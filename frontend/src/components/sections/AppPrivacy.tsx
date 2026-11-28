@@ -80,7 +80,6 @@ export function AppPrivacySection() {
   const stacked = useMobile(900)
   const phone = useMobile(640)
   // Installed app (PWA): the domain-check figure leads the KPI row, right under the Check now button (Simeon 22.11.).
-  const [pwa] = useState(() => typeof window !== 'undefined' && window.matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches)
   const [active, setActive] = useState(0)
   const [completedSegments, setCompletedSegments] = useState(0)
   const [flowPhase, setFlowPhase] = useState<'hold' | 'filling' | 'finished'>('hold')
@@ -279,9 +278,9 @@ export function AppPrivacySection() {
                 </div></div>
               </Reveal>
             ))}
-            {/* Fourth figure (Simeon 19.11.): live total of domain checks, in the same row. Icon W3 from the picker. Hidden until the number has loaded. */}
+            {/* Fourth figure (Simeon 19.11.): live total of domain checks, in the same row. Icon W3 from the picker. Hidden until the number has loaded. Last on every device now (Simeon 28.11.): it leads into the Domain Security Test below. */}
             {checkTotal !== null && (
-              <Reveal delay={3} style={pwa ? { order: -1 } : undefined}>
+              <Reveal delay={3}>
                 <div className="kpi-cq"><div className="kpi-card kpi-card--2">
                   <KpiArt kind="globe" />
                   <div className="kpi-card__rule" aria-hidden="true" />
