@@ -72,6 +72,7 @@ export const DE: Content = {
     emailPlaceholder: 'name@unternehmen.at',
     passwordLabel: 'Passwort',
     signIn: 'Zum Portal anmelden',
+    seeItInAction: 'Live ausprobieren',
     requestPortalAccess: 'Zum Portal',
     signInNote: 'Bereits Kunde? Nutzen Sie das Konto aus Ihrer Einladungsmail.',
     requestAccess: 'Zugang erhalten',

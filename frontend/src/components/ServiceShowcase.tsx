@@ -16,7 +16,7 @@ import {
 } from '@tabler/icons-react'
 import { IconFlask, IconMessageCircle, IconSitemap } from '@tabler/icons-react'
 import type { Icon as TablerIcon } from '@tabler/icons-react'
-import { DEMO_START_URL } from '../lib/demoInstance'
+import { DEMO_START_URL, addDemoFrom } from '../lib/demoInstance'
 
 const CONTROL_ICONS = [IconMapPin, IconWorld, IconUserShield, IconLockCheck]
 const HUES = ['#36cdb2', '#4f8cf0', '#8f76f2', '#ee6a98', '#f0ad3c', '#f27a54']
@@ -55,7 +55,7 @@ export function ShowcaseTop({ doc, locale, slug, onTalk }: { doc: ShowcaseDoc; l
       <Reveal delay={1}><p className="data-lede">{doc.lede}</p></Reveal>
       <Reveal delay={2}><div className="svc-hero-actions">
         {/* Simeon 28.11.2026: the left hero button opens the demo instance (was "Plans and prices"). */}
-        <a href={DEMO_START_URL} className="svc-secondary"><IconFlask size={18} stroke={2} aria-hidden />{de ? 'Hier ausprobieren' : 'Put it to the test'}</a>
+        <a href={DEMO_START_URL} onClick={addDemoFrom} className="svc-secondary"><IconFlask size={18} stroke={2} aria-hidden />{de ? 'Hier ausprobieren' : 'Put it to the test'}</a>
         {/* Simeon 23.11.2026: "Talk to us" opens the enquiry pop-up for this service (was "Start the Quick Check"). */}
         {onTalk
           ? <button type="button" onClick={onTalk} className="data-cta"><IconMessageCircle size={18} stroke={2} aria-hidden />{de ? 'Sprechen Sie mit uns' : 'Talk to us'}</button>
@@ -97,7 +97,7 @@ export function ShowcaseTop({ doc, locale, slug, onTalk }: { doc: ShowcaseDoc; l
       <Reveal><div className="data-section-head"><h2>{doc.boardH2}</h2><p>{doc.boardIntro}</p></div></Reveal>
       <Reveal><DraggableBoard board={doc.board} locale={locale} tag={doc.boardTag} /></Reveal>
       {/* Simeon 28.11.2026: under the board widget a second way into the demo instance, where the real board runs. */}
-      <Reveal><div className="svc-cta-row"><a href={DEMO_START_URL} className="data-cta">{de ? 'Einen ersten Blick werfen' : 'Get a first look'} <span aria-hidden="true">→</span></a></div></Reveal>
+      <Reveal><div className="svc-cta-row"><a href={DEMO_START_URL} onClick={addDemoFrom} className="data-cta">{de ? 'Einen ersten Blick werfen' : 'Get a first look'} <span aria-hidden="true">→</span></a></div></Reveal>
     </section>
 
     <section className="data-section">

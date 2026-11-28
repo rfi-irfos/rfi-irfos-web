@@ -1,0 +1,35 @@
+import { useLocale } from '../../hooks/useLocale'
+import { AgentDrop } from './AgentDrop'
+
+// First section under the hero (Simeon 28.11.2026): "Agent-Native by Design" means the visitor's agent speaks our
+// dialect. One copyable line is the lowest entry point we have, ahead of the Free Check. Every point below is a
+// capability of the live MCP server (15 tools, write scope only after explicit consent, audit log like the portal).
+const COPY = {
+  en: {
+    h: 'Give your agents security clearance',
+    sub: 'Agent-native means your agents speak our language. One line connects our MCP connector to Claude, Cursor, VS Code or Codex. No lengthy setup, instantly ready to use.',
+  },
+  de: {
+    h: 'Geben Sie Ihren Agenten die Sicherheitsfreigabe',
+    sub: 'Agent-nativ bedeutet, dass Ihre Agenten unsere Sprache sprechen. Eine Zeile verbindet unseren MCP-Connector mit Claude, Cursor, VS Code oder Codex. Ohne lange Einrichtung, sofort einsatzbereit.',
+  },
+}
+
+// Title and description on the left, the copy widget beside them at the same height (Simeon 28.11.2026: no
+// checkmark list, the widget's own hints already say what the connector does).
+function AgentConnectInner({ de, id }: { de: boolean; id: string }) {
+  const c = COPY[de ? 'de' : 'en']
+  return <div className="agc-inner">
+    <div className="agc-copy">
+      <h2 id={id}>{c.h}</h2>
+      <p className="agc-sub">{c.sub}</p>
+    </div>
+    <AgentDrop de={de} />
+  </div>
+}
+
+export function AgentConnectSection() {
+  const { locale } = useLocale()
+  return <section id="agent-connect" className="agc" aria-labelledby="agc-title"><AgentConnectInner de={locale === 'de'} id="agc-title" /></section>
+}
+

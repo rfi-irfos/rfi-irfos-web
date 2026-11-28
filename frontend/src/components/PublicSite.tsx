@@ -1,4 +1,5 @@
 import { useState, useEffect, useLayoutEffect, useRef, lazy, Suspense, type MouseEvent as ReactMouseEvent } from 'react'
+import { AgentConnectSection } from './sections/AgentConnect'
 import { IconMoodSmile, IconCheck } from '@tabler/icons-react'
 import { useTheme, type Theme } from '../hooks/useTheme'
 import { LoginPreview } from './LoginPreview'
@@ -1793,6 +1794,7 @@ export function PublicSite({ initialSection, initialReportSlug, initialDocSlug, 
         {view === 'home' && <>
           <HeroSection mobile={mobile} theme={theme} onOpenPortal={() => setLoginOpen(true)} onOpenCompliance={() => setComplianceOpen(true)} />
           <IntegrationsSection />
+          <AgentConnectSection />
           <AppPrivacySection />
           <CoopPartnersSection mobile={mobile} />
           <SubmitSection mobile={mobile} tipForm={tipForm} setTipForm={setTipForm} tipFormState={tipFormState} submitTip={submitTip} />

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import type { Content } from '../content/en'
 import { useLocale, LOCALES } from '../hooks/useLocale'
+import { DEMO_START_URL, addDemoFrom } from '../lib/demoInstance'
 
 // Login screen behind the nav profile icon (Simeon 11.11.2026, opened 17.11.2026). Left: link to the real
 // portal sign-in (email, password and MFA are typed there only, never on this page) and a Get access button
@@ -197,6 +198,12 @@ export function LoginPreview({ t, onClose, onRequestAccess, busy, view = 'portal
               fontSize: 15, fontWeight: 700, color: '#fff', background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.28)',
               borderRadius: 10, textDecoration: 'none',
             }}>{c.signIn}</a>
+            {/* Simeon 28.11.2026: a third way in, straight into the demo workspace, for visitors not ready to buy. */}
+            <a href={DEMO_START_URL} onClick={addDemoFrom} data-testid="login-see-it" style={{
+              display: 'flex', alignItems: 'center', justifyContent: 'center', width: '100%', boxSizing: 'border-box', height: 50, fontFamily: FONT,
+              fontSize: 15, fontWeight: 700, color: '#fff', background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.18)',
+              borderRadius: 10, textDecoration: 'none',
+            }}>{c.seeItInAction}</a>
             <button type="button" disabled={busy} onClick={onRequestAccess} data-testid="login-request-access" style={{
               width: '100%', height: 50, fontFamily: FONT, fontSize: 15, fontWeight: 700, color: '#fff', background: ACCENT,
               border: 'none', borderRadius: 10, cursor: busy ? 'progress' : 'pointer', opacity: busy ? 0.7 : 1,

@@ -86,6 +86,7 @@ export const EN = {
     emailPlaceholder: 'name@company.com',
     passwordLabel: 'Password',
     signIn: 'Sign in to the portal',
+    seeItInAction: 'See it in action',
     requestPortalAccess: 'Access the portal',
     signInNote: 'Already a customer? Use the account from your invitation email.',
     requestAccess: 'Get access',
