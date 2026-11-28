@@ -15,7 +15,7 @@ const COPY = {
   },
 }
 
-// Title and description on the left, the copy widget beside them at the same height (Simeon 28.11.2026: no
+// Title and description centred above the copy widget (Simeon 28.11.2026: no
 // checkmark list, the widget's own hints already say what the connector does).
 function AgentConnectInner({ de, id }: { de: boolean; id: string }) {
   const c = COPY[de ? 'de' : 'en']

@@ -52,7 +52,11 @@ const CSS = `
 .rfi-int-logo span { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-size: 19px; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap; }
 .rfi-int-logo img { display: block; width: auto; }
 .rfi-int-logo svg { fill: currentColor; }
-.rfi-int-line { text-align: center; margin: 26px 24px 0; font-size: var(--fs-small); font-weight: 600; color: var(--text); opacity: .8; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+/* Simeon 28.11.: quieter grey, sits in the hero just above the strip (desktop); phones keep the line under the strip. */
+.rfi-int:not([data-fill]) { overflow: visible; z-index: 2; }
+.rfi-int:not([data-fill]) .rfi-int-wrap { overflow: hidden; }
+.rfi-int:not([data-fill]) .rfi-int-line { position: absolute; left: 0; right: 0; bottom: 100%; margin: 0 24px 3px; }
+.rfi-int-line { text-align: center; margin: 8px 24px 0; font-size: var(--fs-small); font-weight: 600; color: #8a909b; opacity: 1; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
 @media (max-width: 760px) {
   .rfi-int { padding-top: 22px; }
   .rfi-int-logo { margin: 0 24px; gap: 7px; }

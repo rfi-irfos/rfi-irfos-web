@@ -164,7 +164,7 @@ export const EN = {
       appsAudited: 'Mobile apps audited',
       smaliClasses: 'Smali classes read',
       criticalFindings: 'Critical findings discovered',
-      trackersFound: 'Tracking references documented',
+      trackersFound: 'Trackers found',
       endpointsInvestigated: 'Endpoints investigated',
       sdkClasses: 'SDK instances mapped',
       domainChecks: 'Domain checks processed',
@@ -250,6 +250,9 @@ export const EN = {
       { title: 'We verify', text: 'Our specialists review every finding by hand, rate its risk for your business and document the attack path with evidence and a PoC.' },
       { title: 'We fix', text: 'We engineer the fix down to the code, ready to apply where possible, while your dashboard in the customer portal keeps every step traceable.' },
     ],
+    howLabel: 'How this works',
+    testHeading: 'Domain Security Test',
+    testSub: 'Put your domain under audit. Submit it for an initial external security assessment of your publicly accessible attack surface.',
     scopeLabel: 'What we examine',
     evidenceLabel: 'What you receive',
     scope: [
@@ -275,6 +278,7 @@ export const EN = {
 
   initialReview: {
     badge: 'Quick Check',
+    headedTitle: 'Read-only audit',
     introTitle: 'Domain Security Test',
     introSubtitle: 'Find out what your security tools might be missing.',
     introText: [

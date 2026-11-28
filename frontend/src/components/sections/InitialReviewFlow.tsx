@@ -23,7 +23,8 @@ function emailMatchesDomain(email: string, domain: string): boolean {
 // from email+consent across two steps. Same /api/initial-review contract,
 // unchanged on the backend.
 // `wide`: full-width band with the intro left and the form right, for the homepage block.
-export function InitialReviewFlow({ variant, wide = false }: { variant: 'embedded' | 'modal'; wide?: boolean }) {
+// headed: the page shows the title and lead above the widget (homepage, Simeon 28.11.), so the widget shows a short title instead and leaves out the lead.
+export function InitialReviewFlow({ variant, wide = false, headed = false }: { variant: 'embedded' | 'modal'; wide?: boolean; headed?: boolean }) {
   const { t, locale } = useLocale()
   const c = t.initialReview
   const pre = locale === 'de' ? '/de' : ''
@@ -143,7 +144,7 @@ export function InitialReviewFlow({ variant, wide = false }: { variant: 'embedde
 
       {/* `display: contents` keeps the stacked card flat; wide groups the intro into its own column. */}
       <div style={wide ? { display: 'flex', flexDirection: 'column', gap: 14, paddingLeft: 15, position: 'relative' } : { display: 'contents' }}>
-        <div style={{ display: 'flex', alignItems: wide ? 'center' : 'flex-start', justifyContent: wide ? 'flex-start' : 'space-between', gap: wide ? 16 : 10, flexWrap: wide ? 'wrap' : undefined }}>
+        <div style={{ display: 'flex', alignItems: wide ? 'center' : 'flex-start', justifyContent: wide && !headed ? 'flex-start' : 'space-between', gap: wide ? 16 : 10, flexWrap: wide ? 'wrap' : undefined }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: wide ? 14 : 10 }}>
             <span className="rfi-glass-icon" style={{ width: wide ? 50 : 44, height: wide ? 50 : 44, borderRadius: wide ? 14 : 12, color: 'var(--accent-text)', flexShrink: 0 }}>
               <svg width={wide ? 32 : 28} height={wide ? 32 : 28} viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
@@ -152,20 +153,20 @@ export function InitialReviewFlow({ variant, wide = false }: { variant: 'embedde
                 <path d="M18.500 21l1.800 1.800 3.200-3.400" />
               </svg>
             </span>
-            <div className={wide ? 'irf-dlt-title' : undefined} style={{ fontWeight: 700, fontSize: wide ? 23 : 'var(--fs-lead)', lineHeight: 1.15, color: 'var(--text)' }}>{c.introTitle}</div>
+            <div className={wide ? 'irf-dlt-title' : undefined} style={{ fontWeight: 700, fontSize: wide ? 23 : 'var(--fs-lead)', lineHeight: 1.15, color: 'var(--text)' }}>{headed ? c.headedTitle : c.introTitle}</div>
           </div>
           {badge}
         </div>
         {wide ? (
           <div key={mode} style={{ display: 'flex', flexDirection: 'column', gap: 10, flex: 1, marginTop: 14, animation: 'dsc-pop .4s ease' }}>
-            <p style={{ fontSize: 16, fontWeight: 700, color: 'var(--text)', lineHeight: 1.35, margin: 0 }}>{mode === 'any' ? sc.anyLead : c.introText[0]}</p>
+            {(mode === 'any' || !headed) && <p style={{ fontSize: 16, fontWeight: 700, color: 'var(--text)', lineHeight: 1.35, margin: 0 }}>{mode === 'any' ? sc.anyLead : c.introText[0]}</p>}
             <p style={{ fontSize: 16, fontWeight: 400, color: 'var(--text)', lineHeight: 'var(--lh-body)', margin: 0 }}>{mode === 'any' ? sc.anyBody : c.introText[2]}</p>
             {mode !== 'any' && <p style={{ fontSize: 16, fontWeight: 400, color: 'var(--text)', lineHeight: 'var(--lh-body)', margin: 0 }}>{c.introText[3]}</p>}
             {mode === 'any' && <p style={{ fontSize: 16, fontWeight: 400, color: 'var(--text)', lineHeight: 'var(--lh-body)', margin: 0 }}>{sc.anyMore}</p>}
           </div>
         ) : (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-            {c.introText.slice(0, -1).filter((_, i) => i !== 1).map((para, i) => (
+            {c.introText.slice(0, -1).filter((_, i) => i !== 1 && !(headed && i === 0)).map((para, i) => (
               <p key={i} style={{ fontSize: 'var(--fs-small)', fontWeight: 400, color: 'var(--text)', lineHeight: 'var(--lh-body)', margin: 0 }}>{para}</p>
             ))}
           </div>

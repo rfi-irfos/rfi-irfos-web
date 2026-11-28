@@ -14,6 +14,9 @@ const b64 = (s: string) => (typeof btoa === 'function' ? btoa(s) : '')
 const vsJson = JSON.stringify({ name: NAME, type: 'http', url: CONNECTOR_URL })
 
 const AGENTS: Agent[] = [
+  // Claude.ai first and preselected (Simeon 28.11.): no terminal needed, works for everyone.
+  { id: 'claude-ai', label: same('Claude.ai'), code: same(CONNECTOR_URL),
+    hint: { en: 'Settings → Connectors → Add custom connector, paste this address. The commands sit under + in the chat.', de: 'Einstellungen → Konnektoren → Benutzerdefinierten Konnektor hinzufügen, Adresse einfügen. Die Befehle liegen im Chat unter +.' } },
   { id: 'claude-code', label: same('Claude Code'), code: same(`claude mcp add --transport http ${NAME} ${CONNECTOR_URL}`),
     hint: { en: 'Paste into your terminal, then type /mcp__rfi-irfos__scan.', de: 'Im Terminal einfügen und danach /mcp__rfi-irfos__scan eingeben.' } },
   { id: 'cursor', label: same('Cursor'), code: same(CONNECTOR_URL),
@@ -22,16 +25,15 @@ const AGENTS: Agent[] = [
   { id: 'vscode', label: same('VS Code'), code: same(`code --add-mcp '${vsJson}'`),
     href: `vscode:mcp/install?${encodeURIComponent(vsJson)}`, hrefLabel: { en: 'Add to VS Code', de: 'Zu VS Code hinzufügen' },
     hint: { en: 'Paste into your terminal or use the button, then type /mcp.rfi-irfos.scan.', de: 'Im Terminal einfügen oder den Knopf nutzen, danach /mcp.rfi-irfos.scan eingeben.' } },
-  { id: 'claude-ai', label: same('Claude.ai'), code: same(CONNECTOR_URL),
-    hint: { en: 'Settings → Connectors → Add custom connector, paste this address. The commands sit under + in the chat.', de: 'Einstellungen → Konnektoren → Benutzerdefinierten Konnektor hinzufügen, Adresse einfügen. Die Befehle liegen im Chat unter +.' } },
   { id: 'codex', label: same('Codex'), code: same(`codex mcp add ${NAME} --url ${CONNECTOR_URL}`),
     hint: { en: 'Paste into your terminal, then ask Codex to check your dependencies.', de: 'Im Terminal einfügen und Codex danach die Abhängigkeiten prüfen lassen.' } },
   { id: 'hermes', label: same('Hermes'), code: same(`hermes mcp add ${NAME} --auth oauth --url ${CONNECTOR_URL}`),
     hint: { en: 'Paste into your terminal and press Enter to enable the tools. Sign-in only starts once you use your own portal.', de: 'Im Terminal einfügen und mit Enter die Werkzeuge einschalten. Die Anmeldung startet erst, wenn Sie Ihr eigenes Portal nutzen.' } },
   { id: 'prompt', label: { en: 'Agent prompt', de: 'Agent-Prompt' }, prose: true,
     code: {
-      en: `Connect to the RFI-IRFOS Managed SOC connector at ${CONNECTOR_URL} (Streamable HTTP). Then check this project's dependencies for known vulnerabilities and tell me what to fix first.`,
-      de: `Verbinde dich mit dem RFI-IRFOS Managed SOC-Connector unter ${CONNECTOR_URL} (Streamable HTTP). Prüf danach die Abhängigkeiten dieses Projekts auf bekannte Schwachstellen und sag mir, was ich zuerst beheben soll.`,
+      // Spelled out step by step (Simeon 28.11.): Codex read the short version as "audit locally" and never added the server.
+      en: `Add the RFI-IRFOS MCP server to your MCP configuration: name "rfi-irfos", Streamable HTTP, URL ${CONNECTOR_URL}. No sign-in is needed for its free tools. In Claude Code run: claude mcp add --transport http rfi-irfos ${CONNECTOR_URL} ; in Codex run: codex mcp add rfi-irfos --url ${CONNECTOR_URL} . If the new tools only appear after a restart, tell me so and stop. Once connected, call its tool check_dependencies with the content of this project's package-lock.json (or package.json, requirements.txt, go.mod; files up to 200 KB). Do not use npm audit or another scanner instead. Then list what to fix first: actively exploited (KEV) issues, then by EPSS, each with the version that fixes it.`,
+      de: `Füge den MCP-Server von RFI-IRFOS zu deiner MCP-Konfiguration hinzu: Name "rfi-irfos", Streamable HTTP, URL ${CONNECTOR_URL}. Für die frei nutzbaren Werkzeuge braucht es keine Anmeldung. In Claude Code: claude mcp add --transport http rfi-irfos ${CONNECTOR_URL} ; in Codex: codex mcp add rfi-irfos --url ${CONNECTOR_URL} . Erscheinen die neuen Werkzeuge erst nach einem Neustart, sag mir das und halte an. Sobald die Verbindung steht, ruf das Werkzeug check_dependencies mit dem Inhalt der package-lock.json dieses Projekts auf (oder package.json, requirements.txt, go.mod; Dateien bis 200 KB). Nutze dafür kein npm audit und keinen anderen Scanner. Nenn mir danach, was zuerst behoben werden soll: aktiv ausgenutzte Lücken (KEV) zuerst, dann nach EPSS, jeweils mit der Version, die den Fehler behebt.`,
     },
     hint: { en: 'Paste into any agent that can use MCP servers.', de: 'In jeden Agenten einfügen, der MCP-Server nutzen kann.' } },
 ]
@@ -84,7 +86,8 @@ export function AgentDrop({ de }: { de: boolean }) {
     </div>
     <div className="had-grow" style={grow.style}><div ref={grow.inner}>
     <div className={`had-line${agent.prose ? ' is-prose' : ''}`} key={agent.id}>
-      <span className="had-prompt" aria-hidden>{agent.prose ? '›' : '$'}</span>
+      {/* No shell prompt in front of a bare address (Claude.ai, Cursor): it is pasted, not run (Simeon 28.11.). */}
+      {code !== CONNECTOR_URL && <span className="had-prompt" aria-hidden>{agent.prose ? '›' : '$'}</span>}
       <Typed text={code} />
       <button type="button" className={`had-copy${copied ? ' is-done' : ''}`} onClick={copy} aria-label={de ? 'Kopieren' : 'Copy'}>
         {copied ? <IconCheck size={17} stroke={2.2} aria-hidden /> : <IconCopy size={17} stroke={2} aria-hidden />}

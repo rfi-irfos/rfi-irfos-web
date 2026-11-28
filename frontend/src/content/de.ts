@@ -144,7 +144,7 @@ export const DE: Content = {
       appsAudited: 'Mobile Apps geprüft',
       smaliClasses: 'Smali-Klassen gelesen',
       criticalFindings: 'Kritische Funde entdeckt',
-      trackersFound: 'Tracking-Verweise dokumentiert',
+      trackersFound: 'Tracker gefunden',
       endpointsInvestigated: 'Endpunkte untersucht',
       sdkClasses: 'SDK-Instanzen kartiert',
       domainChecks: 'Domain-Checks gesamt',
@@ -226,6 +226,9 @@ export const DE: Content = {
       { title: 'Wir prüfen', text: 'Unsere Fachleute prüfen jeden Fund von Hand, bewerten sein Risiko für Ihr Geschäft und dokumentieren den Angriffspfad mit Nachweis und PoC.' },
       { title: 'Wir beheben', text: 'Wir entwickeln den Fix bis in den Code, wo möglich direkt anwendbar, und Ihr Dashboard im Kundenportal hält jeden Schritt nachvollziehbar.' },
     ],
+    howLabel: 'So läuft es ab',
+    testHeading: 'Domain Security Test',
+    testSub: 'Stellen Sie Ihre Domain auf den Prüfstand. Reichen Sie sie für eine erste externe Sicherheitsbewertung Ihrer öffentlich erreichbaren Angriffsfläche ein.',
     scopeLabel: 'Das prüfen wir',
       evidenceLabel: 'Das bekommen Sie',
     scope: [
@@ -251,6 +254,7 @@ export const DE: Content = {
 
   initialReview: {
     badge: 'Quick Check',
+    headedTitle: 'Prüfung nur lesend',
     introTitle: 'Domain-Sicherheitstest',
     introSubtitle: 'Finden Sie heraus, was Ihre Security-Tools übersehen könnten.',
     introText: [

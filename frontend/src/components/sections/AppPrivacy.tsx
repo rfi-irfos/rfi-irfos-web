@@ -149,6 +149,8 @@ export function AppPrivacySection() {
               glow on its right (live feedback 2026-10-14: the glow "overshadows" this card where
               its blur bleeds across the grid gap - without this, the later grid item wins paint
               order by default and the glow sits in front of this card's edge). */}
+          {/* Own heading above the process card, small label like "What we examine" (Simeon 28.11.). */}
+          <p style={{ fontSize: 'var(--fs-small)', fontWeight: 600, color: 'var(--text)', margin: '0 0 -10px', textAlign: 'center' }}>{c.howLabel}</p>
           <div className="fx-panel irf-scope-band" style={{ position: 'relative', zIndex: 1, minWidth: 0, borderRadius: 20, padding: phone ? 18 : 28 }}>
             <div ref={stepsRef} style={{ display: 'grid', gridTemplateColumns: phone ? '1fr' : 'repeat(4, 1fr)', gap: phone ? 0 : 18, marginBottom: 28, alignItems: 'start' }}>
               {c.steps.map((s, i) => {
@@ -258,27 +260,10 @@ export function AppPrivacySection() {
             </div>
           </div>
 
-          {/* Right: the embedded review flow (2026-10-14 redesign — this
-              used to be four trust-point cards stacked above a CTA link to
-              #submit; live direction moved the actual intake flow onto the
-              page itself instead of behind a click). */}
-          {/* id="domain-check" is the anchor every DLT benchmark mail links to
-              (rfi-irfos.com/#domain-check). It didn't exist until 2026-10-31, so
-              those clicks landed on the top of the homepage instead of the form. */}
-          <div id="domain-check" style={{
-            display: 'flex', flexDirection: 'column', gap: 16, alignSelf: 'stretch', scrollMarginTop: 84,
-          }}>
-            <Reveal delay={1} style={{ flex: 1 }}>
-              <InitialReviewFlow variant="embedded" wide={!stacked} />
-            </Reveal>
-          </div>
-        </div>
-        </div>
-
-        {/* Evidence strip: the same three live figures as the ledger KPI row
+          {/* Evidence strip (Simeon 28.11.: above the Domain Security Test, so the figures lead into the check): the same three live figures as the ledger KPI row
             (auditStats.json - build-time extract of AUDIT_HIGHLIGHTS - plus
             corpus-stats.json), never hand-typed numbers. */}
-        <div style={{ maxWidth: 1320, margin: '0 auto 40px', textAlign: 'center' }}>
+        <div style={{ maxWidth: 1320, margin: '0 auto', width: '100%', textAlign: 'center' }}>
           {/* Glass cards after Simeon's reference (01.11.): icon tile, hairline, figure and label left-aligned.
               Phone stacks them full width, the horizontal card reads better as a row than squeezed in pairs. */}
           <div className="kpi-grid" style={phone ? { gridTemplateColumns: '1fr' } : checkTotal === null ? { gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', maxWidth: 1000 } : undefined}>
@@ -309,6 +294,30 @@ export function AppPrivacySection() {
             )}
           </div>
         </div>
+          {/* Right: the embedded review flow (2026-10-14 redesign — this
+              used to be four trust-point cards stacked above a CTA link to
+              #submit; live direction moved the actual intake flow onto the
+              page itself instead of behind a click). */}
+          {/* id="domain-check" is the anchor every DLT benchmark mail links to
+              (rfi-irfos.com/#domain-check). It didn't exist until 2026-10-31, so
+              those clicks landed on the top of the homepage instead of the form. */}
+          <div id="domain-check" style={{
+            display: 'flex', flexDirection: 'column', gap: 16, alignSelf: 'stretch', scrollMarginTop: 84,
+          }}>
+            {/* Own heading for the check (Simeon 28.11.): the widget below drops its title and lead, so the block reads calmer. */}
+            <Reveal>
+              <div style={{ textAlign: 'center', margin: phone ? '18px 0 4px' : '28px 0 8px' }}>
+                <h2 className="rfi-section-h2" style={{ marginBottom: 12 }}>{c.testHeading}</h2>
+                <p style={{ color: 'var(--text)', fontSize: 'var(--fs-lead)', margin: '0 auto', maxWidth: 720 }}>{c.testSub}</p>
+              </div>
+            </Reveal>
+            <Reveal delay={1} style={{ flex: 1 }}>
+              <InitialReviewFlow variant="embedded" wide={!stacked} headed />
+            </Reveal>
+          </div>
+        </div>
+        </div>
+
 
       </div>
     </section>

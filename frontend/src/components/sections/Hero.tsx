@@ -326,7 +326,7 @@ export function HeroSection({ theme, onOpenPortal, onOpenCompliance }: { mobile:
       display: 'flex', flexDirection: 'column', position: 'relative', overflow: 'hidden',
       // minHeight keeps the hero at its pre-2026-10-10 size (live: 551px at 2133x964) now that the KPI row is gone, then trimmed 64px (~1.7cm) off the bottom, and another ~36px on 2026-11-01.
       // Hero + Logo-Band füllen zusammen den ersten Bildschirm (Simeon 20.11.), das Widget folgt erst beim Scrollen.
-      // `/ 0.9` hebt `html { zoom: 0.9 }` auf, 80px = Logo-Streifen; „Integrates with“ liegt schon unter der Falz.
+      // `/ 0.9` hebt `html { zoom: 0.9 }` auf, 80px = Logo-Streifen; „Integrates with“ steht darüber noch im Hero (Simeon 28.11.).
       minHeight: 'max(420px, calc(100svh / 0.9 - 80px))',
       alignItems: 'center', justifyContent: 'center', textAlign: 'center',
       // Top padding +24px (Simeon 18.11.): the text sits centred between the nav pill and the end of the hero.
