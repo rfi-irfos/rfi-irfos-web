@@ -948,7 +948,7 @@ a[href^="mailto:"]:not(footer a) { color: var(--text) !important; }
 .kpi-art--tilt { perspective: 600px; }
 .kpi-glyph { color: var(--accent-text); filter: drop-shadow(0 0 6px color-mix(in srgb, var(--accent-text) 45%, transparent)); }
 .kpi-glyph--light { color: color-mix(in srgb, var(--accent-text) 55%, #ffffff); }
-.kpi-floor { position: absolute; left: 6px; right: 0; bottom: 0; height: 34px; background-image: linear-gradient(color-mix(in srgb, var(--accent-text) 18%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--accent-text) 18%, transparent) 1px, transparent 1px); background-size: 14px 10px; transform: perspective(200px) rotateX(55deg); transform-origin: bottom; mask-image: linear-gradient(transparent, #000 40%, transparent); -webkit-mask-image: linear-gradient(transparent, #000 40%, transparent); }
+.kpi-floor { display: none; position: absolute; left: 6px; right: 0; bottom: 0; height: 34px; background-image: linear-gradient(color-mix(in srgb, var(--accent-text) 18%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--accent-text) 18%, transparent) 1px, transparent 1px); background-size: 14px 10px; transform: perspective(200px) rotateX(55deg); transform-origin: bottom; mask-image: linear-gradient(transparent, #000 40%, transparent); -webkit-mask-image: linear-gradient(transparent, #000 40%, transparent); }
 @container (max-width: 460px) {
   .kpi-card { gap: 14px; padding: 22px 18px; }
   .kpi-art { zoom: .6; }
