@@ -966,7 +966,8 @@ export function PublicSite({ initialSection, initialReportSlug, initialDocSlug, 
     params.delete('checkout')
     const rest = params.toString()
     window.history.replaceState(null, '', window.location.pathname + (rest ? `?${rest}` : '') + window.location.hash)
-    beacon('trust_center_checkout')
+    // The demo's Get access links here too (Simeon 2026-11-28) and carries ?demo=, so the two sources stay apart in the funnel.
+    beacon(params.get('demo') ? 'demo_checkout' : 'trust_center_checkout')
     // Deferred out of the effect body (it sets state) and deliberately without a cleanup: the parameter is already gone, so a remount
     // cannot start a second purchase, while clearing the timer would swallow the only one.
     window.setTimeout(() => { void handleCheckout('review_starter') }, 0)
