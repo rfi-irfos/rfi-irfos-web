@@ -542,13 +542,12 @@ async fn geo_lookup(ip: &str) -> String {
     let Ok(addr) = ip.parse::<std::net::IpAddr>() else { return "unbekannt".into() };
     let (city_db, asn_db) = readers();
     let (mut city, mut country) = (String::new(), String::new());
-    if let Some(Ok(c)) = city_db.as_ref().map(|r| r.lookup::<maxminddb::geoip2::City>(addr)) {
-        let name = |n: &Option<std::collections::BTreeMap<&str, &str>>| n.as_ref().and_then(|m| m.get("en")).map(|s| s.to_string()).unwrap_or_default();
-        city = c.city.as_ref().map(|x| name(&x.names)).unwrap_or_default();
-        country = c.country.as_ref().map(|x| name(&x.names)).unwrap_or_default();
+    if let Some(Ok(Some(c))) = city_db.as_ref().map(|r| r.lookup(addr).and_then(|l| l.decode::<maxminddb::geoip2::City>())) {
+        city = c.city.names.english.unwrap_or_default().to_string();
+        country = c.country.names.english.unwrap_or_default().to_string();
     }
     let (mut provider, mut asn) = (String::new(), None);
-    if let Some(Ok(a)) = asn_db.as_ref().map(|r| r.lookup::<maxminddb::geoip2::Asn>(addr)) {
+    if let Some(Ok(Some(a))) = asn_db.as_ref().map(|r| r.lookup(addr).and_then(|l| l.decode::<maxminddb::geoip2::Asn>())) {
         provider = a.autonomous_system_organization.unwrap_or("").to_string();
         asn = a.autonomous_system_number;
     }

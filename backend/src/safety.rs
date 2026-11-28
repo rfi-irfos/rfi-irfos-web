@@ -13,10 +13,10 @@
 
 use axum::{extract::State, http::{HeaderMap, StatusCode}, response::{IntoResponse, Response}, Json};
 use hickory_resolver::{
-    config::{ResolverConfig, ResolverOpts},
-    error::ResolveErrorKind,
-    proto::rr::RecordType,
-    TokioAsyncResolver,
+    config::{ResolverConfig, ResolverOpts, QUAD9},
+    net::{runtime::TokioRuntimeProvider, NetError},
+    proto::rr::{RData, RecordType},
+    TokioResolver,
 };
 use serde::{Deserialize, Serialize};
 use std::{
@@ -222,15 +222,18 @@ const MAX_PARALLEL: usize = 12;
 
 // ───────────────────────── DNS ─────────────────────────
 
-static RESOLVER: OnceLock<TokioAsyncResolver> = OnceLock::new();
+static RESOLVER: OnceLock<TokioResolver> = OnceLock::new();
 
-fn resolver() -> &'static TokioAsyncResolver {
+fn resolver() -> &'static TokioResolver {
     RESOLVER.get_or_init(|| {
         let mut opts = ResolverOpts::default();
         opts.timeout = Duration::from_secs(4);
         opts.attempts = 2;
         // Quad9: validating resolver based in Switzerland.
-        TokioAsyncResolver::tokio(ResolverConfig::quad9(), opts)
+        TokioResolver::builder_with_config(ResolverConfig::udp_and_tcp(&QUAD9), TokioRuntimeProvider::default())
+            .with_options(opts)
+            .build()
+            .expect("resolver with a fixed Quad9 configuration")
     })
 }
 
@@ -240,13 +243,11 @@ enum Lookup<T> {
     Failed,
 }
 
-fn classify<T>(r: Result<T, hickory_resolver::error::ResolveError>) -> Lookup<T> {
+fn classify<T>(r: Result<T, NetError>) -> Lookup<T> {
     match r {
         Ok(v) => Lookup::Found(v),
-        Err(e) => match e.kind() {
-            ResolveErrorKind::NoRecordsFound { .. } => Lookup::None,
-            _ => Lookup::Failed,
-        },
+        Err(e) if e.is_no_records_found() => Lookup::None,
+        Err(_) => Lookup::Failed,
     }
 }
 
@@ -254,8 +255,12 @@ async fn txt_records(name: &str) -> Lookup<Vec<String>> {
     match classify(resolver().txt_lookup(format!("{name}.")).await) {
         Lookup::Found(l) => {
             let v: Vec<String> = l
+                .answers()
                 .iter()
-                .map(|t| t.txt_data().iter().map(|b| String::from_utf8_lossy(b).into_owned()).collect::<String>())
+                .filter_map(|r| match &r.data {
+                    RData::TXT(t) => Some(t.txt_data.iter().map(|b| String::from_utf8_lossy(b).into_owned()).collect::<String>()),
+                    _ => None,
+                })
                 .collect();
             if v.is_empty() { Lookup::None } else { Lookup::Found(v) }
         }
@@ -267,7 +272,7 @@ async fn txt_records(name: &str) -> Lookup<Vec<String>> {
 async fn has_record(name: &str, rt: RecordType) -> Lookup<usize> {
     match classify(resolver().lookup(format!("{name}."), rt).await) {
         Lookup::Found(l) => {
-            let n = l.record_iter().filter(|r| r.record_type() == rt).count();
+            let n = l.answers().iter().filter(|r| r.record_type() == rt).count();
             if n == 0 { Lookup::None } else { Lookup::Found(n) }
         }
         Lookup::None => Lookup::None,
@@ -640,9 +645,12 @@ async fn area_dns(host: &str) -> AreaResult {
     // Dangling CNAME: alias whose target no longer exists (takeover candidate).
     let target = match cname {
         Lookup::Found(l) => l
-            .record_iter()
-            .find(|r| r.record_type() == RecordType::CNAME)
-            .and_then(|r| r.data().and_then(|d| d.as_cname().map(|c| c.0.to_string()))),
+            .answers()
+            .iter()
+            .find_map(|r| match &r.data {
+                RData::CNAME(c) => Some(c.0.to_string()),
+                _ => None,
+            }),
         _ => None,
     };
     checks.push(match target {
@@ -650,7 +658,7 @@ async fn area_dns(host: &str) -> AreaResult {
             let t = t.trim_end_matches('.').to_string();
             match resolver().lookup_ip(format!("{t}.")).await {
                 Ok(_) => chk(St::Ok, "no_dangling"),
-                Err(e) if matches!(e.kind(), ResolveErrorKind::NoRecordsFound { .. }) => chk_v(St::Bad, "dangling_cname", t),
+                Err(e) if e.is_no_records_found() => chk_v(St::Bad, "dangling_cname", t),
                 Err(_) => chk(St::Info, "lookup_failed"),
             }
         }
