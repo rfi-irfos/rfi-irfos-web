@@ -23,7 +23,7 @@ export function FaqRichText({ a }: { a: string }) { return <>{faqRich(a)}</> }
 // .fx-expand transition (grid rows 0fr -> 1fr plus fade). The answer stays in the DOM for search engines.
 export function FaqItem({ q, a, id }: { q: string; a: string; id: string }) {
   const [open, setOpen] = useState(false)
-  return <div className={`svc-faq-item rfi-glass-flat rfi-glass-solid${open ? ' is-open' : ''}`}>
+  return <div className={`svc-faq-item${open ? ' is-open' : ''}`}>
     <h3><button type="button" className="svc-faq-q" aria-expanded={open} aria-controls={id} onClick={() => setOpen(o => !o)}>
       <span>{q}</span><span className="svc-faq-toggle" aria-hidden="true"><IconPlus size={16} stroke={2} /></span>
     </button></h3>

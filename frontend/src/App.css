@@ -1649,16 +1649,20 @@ button { cursor: pointer; font-family: inherit; }
 @media (max-width: 480px) { .svc-control { grid-template-columns: 1fr; } }
 
 /* Service pages, FAQ as accordion + "Noch Fragen?" card (Simeon 2026-11-22). */
-.svc-faq { max-width: 860px; margin: 0 auto; display: grid; gap: 12px; }
-.svc-faq-item { border-radius: 14px; padding: 0; transition: border-color .3s, box-shadow .3s; }
+.svc-faq { max-width: 860px; margin: 0 auto; display: grid; --faq-line: color-mix(in srgb, var(--text) 12%, transparent); border-top: 1px solid var(--faq-line); }
+/* Flat accordion, picker F3 (Zabih + Simeon 28.11.): hairlines between the questions, the open one gets an accent bar on the left. */
+.svc-faq-item { position: relative; padding-left: 16px; border-bottom: 1px solid var(--faq-line); }
+/* The top line sits on the list: landing pages wrap every item in its own Reveal, so :first-child would match each row. */
+.svc-faq-item::before { content: ''; position: absolute; left: 0; top: 14px; bottom: 14px; width: 2px; border-radius: 2px; background: var(--accent); opacity: 0; transition: opacity .3s ease; }
+.svc-faq-item.is-open::before { opacity: 1; }
 .svc-faq-item h3 { margin: 0; }
-.svc-faq-q { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 20px 24px; background: none; border: 0; cursor: pointer; font: inherit; font-size: var(--fs-body); font-weight: 700; color: var(--text); text-align: left; }
-.svc-faq-toggle { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); transition: transform .38s cubic-bezier(.2,.7,.2,1), background .3s; }
-.svc-faq-item.is-open .svc-faq-toggle { transform: rotate(45deg); background: color-mix(in srgb, var(--accent) 18%, transparent); }
+.svc-faq-q { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 20px 0; background: none; border: 0; cursor: pointer; font: inherit; font-size: var(--fs-body); font-weight: 700; color: var(--text); text-align: left; }
+.svc-faq-toggle { flex: none; display: grid; place-items: center; width: 20px; height: 20px; color: var(--accent); transition: transform .38s cubic-bezier(.2,.7,.2,1); }
+.svc-faq-item.is-open .svc-faq-toggle { transform: rotate(45deg); }
 /* Closed FAQ rows stay centred: the house .fx-expand pulls a closed panel up by 14px, which cut the bottom padding of the question (Simeon 22.11.). */
 .svc-faq-panel.fx-expand { margin-top: 0; }
-.svc-faq-panel p { margin: 0; padding: 0 24px 22px; color: var(--text); font-size: var(--fs-body); line-height: var(--lh-body); }
-@media (prefers-reduced-motion: reduce) { .svc-faq-toggle { transition: none; } }
+.svc-faq-panel p { margin: 0; padding: 0 0 22px; color: var(--text); font-size: var(--fs-body); line-height: var(--lh-body); }
+@media (prefers-reduced-motion: reduce) { .svc-faq-toggle, .svc-faq-item::before { transition: none; } }
 .svc-ask { position: relative; max-width: 860px; margin: 36px auto 0; display: flex; align-items: center; gap: 20px; padding: 24px 28px; border-radius: 16px; overflow: hidden; }
 .svc-ask::before { content: ''; position: absolute; inset: 14px auto 14px 0; width: 4px; border-radius: 0 4px 4px 0; background: var(--accent); box-shadow: 0 0 18px color-mix(in srgb, var(--accent) 55%, transparent); }
 .svc-ask .data-icon { flex: none; width: 56px; height: 56px; }
