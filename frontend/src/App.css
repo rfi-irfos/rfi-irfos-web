@@ -1849,7 +1849,7 @@ button { cursor: pointer; font-family: inherit; }
 
 .agc { padding: 88px var(--sec-pad-x) 24px; } /* +32px (Simeon 28.11.): air below the logo strip now that "Integrates with" sits above it */
 /* Centred stack (Simeon 28.11.): title and line above, command widget below, same axis as "How this works". */
-.agc-inner { max-width: 760px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; justify-items: stretch; text-align: center; }
+.agc-inner { max-width: 880px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; justify-items: stretch; text-align: center; }
 .agc-inner > :not(.agc-copy) { text-align: left; }
 .agc-copy h2 { margin: 0 0 12px; font-size: var(--fs-h2); font-weight: 900; line-height: var(--lh-tight); color: var(--text); }
 .agc-sub { margin: 0; font-size: var(--fs-lead); line-height: var(--lh-body); color: var(--text); text-wrap: pretty; }

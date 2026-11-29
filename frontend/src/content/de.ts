@@ -223,7 +223,7 @@ export const DE: Content = {
     steps: [
       { title: 'Sie geben Zugang', text: 'Zeigen Sie uns Ihre Codebasis mit Lesezugriff: ein GitHub- oder GitLab-Repository, ein Archiv, einen Build, eine API-Spezifikation oder eine Staging-Umgebung.' },
       { title: 'Wir untersuchen', text: 'Unsere selbst gebauten Agenten führen Tausende parallele Tests über Code, Abhängigkeiten, APIs, Endpunkte, Zertifikate, Konfigurationen und Datenflüsse aus.' },
-      { title: 'Wir prüfen', text: 'Unsere Fachleute prüfen jeden Fund von Hand, bewerten sein Risiko für Ihr Geschäft und dokumentieren den Angriffspfad mit Nachweis und PoC.' },
+      { title: 'Wir prüfen', text: 'Jeder Fund wird nach seinem Risiko für Ihr Geschäft bewertet, und sein Angriffspfad ist mit Nachweis und lauffähigem PoC belegt.' },
       { title: 'Wir beheben', text: 'Wir entwickeln den Fix bis in den Code, wo möglich direkt anwendbar, und Ihr Dashboard im Kundenportal hält jeden Schritt nachvollziehbar.' },
     ],
     howLabel: 'So läuft es ab',

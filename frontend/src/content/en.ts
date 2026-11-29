@@ -247,7 +247,7 @@ export const EN = {
     steps: [
       { title: 'You share access', text: 'Point us to your codebase with read access: a GitHub or GitLab repository, an archive, a build, an API specification or a staging environment.' },
       { title: 'We investigate', text: 'Our in-house agents run thousands of parallel tests across code, dependencies, APIs, endpoints, certificates, configurations and data flows.' },
-      { title: 'We verify', text: 'Our specialists review every finding by hand, rate its risk for your business and document the attack path with evidence and a PoC.' },
+      { title: 'We verify', text: 'Every finding is rated for its risk to your business, and its attack path is documented with evidence and a working PoC.' },
       { title: 'We fix', text: 'We engineer the fix down to the code, ready to apply where possible, while your dashboard in the customer portal keeps every step traceable.' },
     ],
     howLabel: 'How this works',
