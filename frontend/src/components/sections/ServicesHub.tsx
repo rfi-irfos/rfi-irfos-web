@@ -61,8 +61,7 @@ export const SERVICE_GROUP_IDS = SERVICE_GROUPS.map(g => g.id) as readonly Servi
 export const HUB_COPY = {
   en: {
     title: 'Services',
-    intro: 'Six areas, from round-the-clock monitoring to the evidence an auditor asks for. Pick the area that matches your question and go one level deeper.',
-    lead: 'Every service runs through our own agents on our side, while your team keeps its tools and its process. Depending on the area, the findings reach you proven in the portal, as a pull request or patch file, or as evidence in Vanta or Drata.',
+    intro: 'Six areas, from round-the-clock monitoring to the evidence an auditor asks for, all carried out by our own agents while your team keeps its tools. Pick the area that matches your question and go one level deeper.',
     cta: 'See scope, delivery and price on Access',
     // Simeon 28.11.2026: the AI stays on our side, written into every area page (no stand-alone block on the hub).
     aiTitle: 'Add us to your workflow, the AI stays with us',
@@ -89,8 +88,7 @@ export const HUB_COPY = {
   },
   de: {
     title: 'Leistungen',
-    intro: 'Sechs Bereiche, von der Überwachung rund um die Uhr bis zu den Nachweisen, die Prüfer verlangen. Wählen Sie den Bereich, der zu Ihrer Frage passt, und gehen Sie eine Ebene tiefer.',
-    lead: 'Jede Leistung läuft über unsere eigenen Agenten auf unserer Seite, während Ihr Team bei seinen Werkzeugen und seinem Prozess bleibt. Je nach Bereich erreichen Sie die Befunde belegt im Portal, als Pull Request oder Patch-Datei oder als Nachweis in Vanta oder Drata.',
+    intro: 'Sechs Bereiche, von der Überwachung rund um die Uhr bis zu den Nachweisen, die Prüfer verlangen, und unsere eigenen Agenten erledigen die Arbeit, während Ihr Team bei seinen Werkzeugen bleibt. Wählen Sie den Bereich, der zu Ihrer Frage passt, und gehen Sie eine Ebene tiefer.',
     cta: 'Umfang, Lieferzeit und Preis auf Access ansehen',
     aiTitle: 'Holen Sie uns in Ihren Ablauf, die KI bleibt bei uns',
     ai: {
@@ -206,7 +204,6 @@ function HubPage({ t, group, onOpen }: {
     <header className="data-hero data-wrap">
       <Reveal><h1>{c.title}</h1></Reveal>
       <Reveal delay={1}><p className="data-lede">{c.intro}</p></Reveal>
-      <Reveal delay={2}><p className="data-lede">{c.lead}</p></Reveal>
     </header>
     <section className="data-section svc-section"><div className="data-wrap">
       <div className="svc-grid">{SERVICE_GROUPS.map((x, i) => <Reveal key={x.id} delay={(i % 3) + 1}>
