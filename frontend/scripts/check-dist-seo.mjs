@@ -70,7 +70,8 @@ async function checkSnapshot(route, enRoute, lang) {
   // 2026-10-31 (Lighthouse round 15): German pages must link to German twins, live
   // they linked 13-14x per page to the EN paths (src/lib/localeHref.ts).
   if (lang === 'de') {
-    const enTwins = [...html.matchAll(/href="(\/[^"#?]*)/g)].map(m => m[1])
+    // The language switcher is the one legitimate link to the EN twin (<a href hreflang="en">, 2026-11-29 crawlability fix).
+    const enTwins = [...html.matchAll(/<a\s[^>]*>/g)].filter(m => !/\shreflang="/.test(m[0])).flatMap(m => [...m[0].matchAll(/href="(\/[^"#?]*)/g)].map(x => x[1]))
       .filter(h => !h.startsWith('/de/') && LOCALIZED_ROUTES.includes(h.replace(/\/$/, '') || '/'))
     if (enTwins.length) errors.push(`${route}: ${enTwins.length} links to EN twins (${[...new Set(enTwins)].slice(0, 4).join(', ')})`)
   }
@@ -326,7 +327,7 @@ console.log(`check-dist-seo: sitewide scan covered ${scanned} indexable pages`)
       // is a duplicate whose canonical points elsewhere - link the real target instead.
       const path = h.replace(/^https:\/\/rfi-irfos\.com/, '').replace(/[#?].*$/, '')
       if (path && path !== '/' && !path.endsWith('/') && !/\.[a-z0-9]+$/i.test(path)) slashless.add(`${src} -> ${path}`)
-      if (ALIAS_ROUTES.has(dst)) aliasLinks.add(`${src} -> ${dst}`)
+      if (ALIAS_ROUTES.has(dst) && dst !== src) aliasLinks.add(`${src} -> ${dst}`) // a page linking to itself (language switcher on an EN-only alias) is harmless
     }
   }
   for (const l of [...slashless].slice(0, 20)) errors.push(`slashless internal link (308 hop): ${l}`)
