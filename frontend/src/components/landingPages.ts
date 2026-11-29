@@ -897,6 +897,12 @@ export const LANDING: Record<LandingSlug, Record<LandingLocale, LandingDoc>> = {
           ],
         },
         {
+          h2: 'We fix what the checks find',
+          p: [
+            'Monitoring shows which controls are open. Behind an open control can sit a vulnerability in your own application, and that is where we work: our specialists verify the finding, write the fix into the affected code as a pull request or merge request on your Git host, and run a retest after the merge. The retest becomes the evidence on the control, so a closed finding arrives together with proof of the fix.',
+          ],
+        },
+        {
           h2: 'The frameworks',
           p: ['We map to thirteen frameworks. For each one you see the share of controls that already carry evidence, in percent, across your whole organisation.'],
           ul: [
@@ -954,6 +960,7 @@ export const LANDING: Record<LandingSlug, Record<LandingLocale, LandingDoc>> = {
         ['What do you find that a compliance checklist misses?', 'Controls that are documented yet ineffective: a secret-scanning policy while a key sits in the repository, a patch process while a library with a known CVE ships in every release, or an access policy that the code never enforces. A checklist records that the control exists, and our scans show whether it works.'],
         ['How much work stays with our team?', 'Connect your repositories and choose the frameworks you report against. Evidence collection, scanning, mapping to controls and the evidence trail run automatically on our side, which removes manual work for up to 90% of your compliance tasks, and fixes follow from the Growth plan. Statements that only a person in your company can make remain with you.'],
         ['How does a finding become evidence for our auditor?', 'Each finding is verified with a proof of concept, rated and fixed, and a retest confirms the fix. The portal links that trail to the controls it satisfies, so your auditor sees control, finding, fix and retest in one place, sorted by framework.'],
+        ['Do you only monitor controls, or do you fix vulnerabilities too?', 'We fix them. Every verified finding gets its fix as a pull request or merge request in the affected repository, and the retest after the merge closes the loop. Starter brings fix guidance and the retest, and from the Growth plan on we write the fix itself. If a GRC platform already runs your program, [this page](/vanta-remediation/) shows how the two fit together.'],
         ['Can we cover several frameworks at once?', 'Yes. One control often satisfies requirements in several frameworks, access control for example in ISO 27001, SOC 2 and NIS2. The portal maps each piece of evidence to every requirement it supports, so the same work counts everywhere.'],
         ['How do we stop answering the same security questionnaire for every deal?', 'The evidence collected in the portal supplies the answers, and the Trust Center gives buyers self-service access to your security documentation, with access approvals and NDAs automated. Prospects see which frameworks you work to and which controls are in place before they send a questionnaire at all.'],
         ['Do you certify us for ISO 27001 or SOC 2?', 'Your auditor certifies. We deliver the technical evidence that the auditor needs.'],
@@ -973,6 +980,12 @@ export const LANDING: Record<LandingSlug, Record<LandingLocale, LandingDoc>> = {
           p: [
             'Jedes Rahmenwerk listet Kontrollen: Regeln, die Ihr Unternehmen einhalten und belegen muss. Unsere Prüfungen liefern technische Fakten über Ihre Software und Ihre Systeme, und die Compliance-Automatisierung hält Kontrollen, Befunde und Belege verbunden. Jeder Befund und jeder Beleg trägt die Kontrolle, zu der er gehört, sodass der laufend gesammelte Nachweis bereitliegt, wenn das Audit beginnt.',
             'Die Compliance-Automatisierung ergänzt die Prüfberichte, die auf den anderen Seiten beschrieben sind.',
+          ],
+        },
+        {
+          h2: 'Wir beheben, was die Prüfungen finden',
+          p: [
+            'Monitoring zeigt, welche Kontrollen offen sind. Hinter einer offenen Kontrolle kann eine Schwachstelle in Ihrer eigenen Anwendung stecken, und genau dort setzen wir an: Unsere Fachleute verifizieren den Fund, schreiben die Behebung als Pull Request oder Merge Request auf Ihrem Git-Host in den betroffenen Code und starten nach dem Merge einen Retest. Dieser Retest wird zum Beleg an der Kontrolle, sodass ein geschlossener Fund samt Nachweis der Behebung bei Ihnen ankommt.',
           ],
         },
         {
@@ -1033,6 +1046,7 @@ export const LANDING: Record<LandingSlug, Record<LandingLocale, LandingDoc>> = {
         ['Was finden Sie, das eine Compliance-Checkliste übersieht?', 'Kontrollen, die dokumentiert und trotzdem wirkungslos sind: eine Richtlinie zum Secret Scanning, während ein Schlüssel im Repository liegt, ein Patch-Prozess, während eine Bibliothek mit bekannter CVE in jedem Release mitläuft, oder eine Zugriffsrichtlinie, die der Code nie durchsetzt. Eine Checkliste hält fest, dass es die Kontrolle gibt, und unsere Scans zeigen, ob sie wirkt.'],
         ['Wie viel Arbeit bleibt bei unserem Team?', 'Sie verbinden Ihre Repositories und wählen die Regelwerke, nach denen Sie berichten. Nachweiserhebung, Scans, Zuordnung zu Kontrollen und die Nachweiskette laufen bei uns automatisch, was die manuelle Arbeit bei bis zu 90 % Ihrer Compliance-Aufgaben entfernt, und Fixes folgen ab dem Growth-Plan. Erklärungen, die nur eine Person in Ihrem Unternehmen abgeben kann, bleiben bei Ihnen.'],
         ['Wie wird aus einem Fund ein Prüfnachweis?', 'Jeder Fund wird mit einem Proof of Concept belegt, bewertet und behoben, und ein Retest bestätigt die Behebung. Das Portal verknüpft diese Spur mit den Kontrollen, die sie erfüllt, sodass Ihre Prüfenden Kontrolle, Fund, Behebung und Retest an einem Ort sehen, geordnet nach Framework.'],
+        ['Überwachen Sie nur Kontrollen, oder beheben Sie auch Schwachstellen?', 'Wir beheben sie. Jeder verifizierte Fund erhält seine Behebung als Pull Request oder Merge Request im betroffenen Repository, und der Retest nach dem Merge schließt den Kreis. Starter liefert die Anleitung zur Behebung und den Retest, ab dem Tarif Growth schreiben wir die Behebung selbst. Läuft Ihr Programm bereits auf einer GRC-Plattform, zeigt [diese Seite](/de/vanta-remediation/), wie beides zusammenspielt.'],
         ['Lassen sich mehrere Frameworks gleichzeitig abdecken?', 'Ja. Eine Kontrolle erfüllt oft Anforderungen mehrerer Frameworks, die Zugriffskontrolle etwa in ISO 27001, SOC 2 und NIS2. Das Portal ordnet jeden Nachweis allen Anforderungen zu, die er stützt, damit dieselbe Arbeit überall zählt.'],
         ['Wie hören wir auf, bei jedem Abschluss dieselben Sicherheitsfragen zu beantworten?', 'Die im Portal gesammelten Nachweise liefern die Antworten, und das Trust Center gibt Käufern Selbstbedienungszugang zu Ihrer Sicherheitsdokumentation, mit automatisierten Zugriffsfreigaben und NDAs. Interessenten sehen schon vor dem ersten Fragebogen, nach welchen Frameworks Sie arbeiten und welche Kontrollen umgesetzt sind.'],
         ['Zertifizieren Sie uns nach ISO 27001 oder SOC 2?', 'Die Zertifizierung erteilen Ihre Prüfenden. Wir liefern die technischen Nachweise, die sie dafür brauchen.'],
@@ -2041,6 +2055,134 @@ export const LANDING: Record<LandingSlug, Record<LandingLocale, LandingDoc>> = {
         ['Deckt das die NIS2-Anforderungen an die Lieferkette ab?', 'Artikel 21 der NIS2-Richtlinie verlangt, dass Einrichtungen die Sicherheit ihrer Lieferanten berücksichtigen, und die Bewertungen samt Belegen dokumentieren genau das. Ob die Pflichten Sie betreffen, klärt unsere [NIS2-Beratung](/de/nis2-consulting/).'],
         ['Helfen Sie uns bei Fragebögen unserer eigenen Kunden?', 'Ja. Nachweise aus dem [Compliance-Bereich](/de/compliance-automation/) speisen Ihr Trust Center, das Käufern sofortigen Zugriff auf Ihre Sicherheitsdokumentation gibt und wiederkehrende Fragebögen reduziert, und die übrigen Antworten bereiten wir mit Ihrem Team vor.'],
         ['Wie hängt das mit dem SDK-Check zusammen?', 'Der [Tracker- und SDK-Check](/de/app-tracker-sdk-check/) untersucht die Bibliotheken einer App in der Tiefe. Das Vendor Risk Management umfasst alle Ihre Lieferanten und nutzt diese Ergebnisse für Softwareanbieter.'],
+      ],
+    },
+  },
+  'vanta-remediation': {
+    en: {
+      title: 'RFI-IRFOS + Vanta: Fixes and Retests in Your Code',
+      description: 'Vanta stays your system of record for SOC 2 and ISO 27001. RFI-IRFOS finds and fixes vulnerabilities in your code and sends the retest proof to Vanta.',
+      label: 'RFI-IRFOS + Vanta',
+      h1: 'RFI-IRFOS + Vanta: vulnerabilities fixed in code, proof in Vanta',
+      lead: 'Vanta stays your system of record for SOC 2 and ISO 27001 and keeps watching your controls. RFI-IRFOS finds the vulnerabilities in your applications, writes the fix into your code and retests it, and the retest proof arrives in the Vanta document you choose.',
+      sections: [
+        {
+          h2: 'Two layers, one audit',
+          p: [
+            'Vanta works at the control layer: it monitors your controls, holds your policies and gives your auditor one place to work. RFI-IRFOS works in the application layer underneath. Our agents test web apps, mobile apps, APIs and cloud environments, a specialist verifies every finding with a working proof of concept, and the fix goes into the affected repository as a pull request or merge request on your Git host.',
+            'Your auditor keeps reading Vanta, and the technical proof that a vulnerability was found, fixed and retested sits in the same place as the rest of the evidence.',
+          ],
+        },
+        {
+          h2: 'How it works in four steps',
+          p: [],
+          ul: [
+            'Connect: in the RFI-IRFOS portal you add the Vanta connector with the client credentials of a Vanta application and the ID of the Vanta document that should hold the evidence.',
+            'Find: agents test your applications, APIs and cloud, and a specialist verifies and rates each finding.',
+            'Fix: the fix arrives as a pull request or merge request in the affected repository, and your team reviews and merges it.',
+            'Retest and hand over: after the merge the retest runs, and its proof file is uploaded to your Vanta document and submitted.',
+          ],
+        },
+        {
+          h2: 'What lands in Vanta',
+          p: [
+            'Every fixed and retested finding produces a retest proof file in JSON format, which the portal uploads to your Vanta document and submits. Vanta keeps the most recent submitted upload as the current evidence of a document, so the document always shows the latest proof, while the audit workpaper in the portal carries the evidence files with a SHA-256 checksum.',
+          ],
+        },
+        {
+          h2: 'Who it fits',
+          p: [],
+          ul: [
+            'Teams that run SOC 2 or ISO 27001 in Vanta and ship web, mobile or API software.',
+            'Companies whose auditor wants proof that vulnerabilities were fixed and retested.',
+            'Engineering teams that want each fix delivered as a pull request they can review and merge.',
+          ],
+        },
+      ],
+      evidenceH2: 'Evidence from audited software',
+      evidenceIntro: 'The public ledger lists {apps}+ audited apps and {critical}+ critical findings. These full reports show how we document what we find:',
+      evidence: [
+        { slug: 'sap', label: 'SAP', note: 'A Chinese push SDK in a field-service app, and Firebase keys hardcoded across five apps.' },
+        { slug: 'nike', label: 'Nike', note: 'Development and production push credentials hardcoded in the shipped build.' },
+        { slug: 'strava', label: 'Strava', note: 'A hardcoded key and a security configuration that protects nothing.' },
+        { slug: 'revolut', label: 'Revolut', note: 'The largest third-party SDK in the series and what it sends to a US company.' },
+      ],
+      startH2: 'Start with the Domain Security Test',
+      startText: [
+        'The Domain Security Test examines one domain from the outside: read-only, from a European IP address, with no login and no payloads. We reply within one business day.',
+      ],
+      faqH2: 'Questions about RFI-IRFOS and Vanta',
+      faq: [
+        ['Does this replace Vanta?', 'No. Vanta remains your system of record, and RFI-IRFOS adds the application layer: finding vulnerabilities, writing the fix and retesting it. If you would rather run the whole program in one place, the [compliance workspace](/compliance-automation/) in our portal covers that as well.'],
+        ['Does Vanta find and fix vulnerabilities in our applications?', 'Vanta monitors controls and tracks the findings that your connected tools report. Testing your applications and writing the fix into your code is the work RFI-IRFOS adds.'],
+        ['What do we set up in Vanta?', 'You create an application with client credentials, grant it the scopes vanta-api.all:read, vanta-api.all:write and vanta-api.documents:upload, and note the ID of the document that should hold the evidence. A send-test button in the portal checks the credentials without creating evidence.'],
+        ['Which plan includes the fix?', 'Starter includes fix guidance and the retest. From the Growth plan on we write the fix into your code. The [Access page](/access/) lists what each plan contains.'],
+        ['Does this work with other platforms?', 'Drata receives the retest proof through its own connector. Any other system can take a signed webhook for each fixed and retested finding, and a read-only evidence token lets a platform or your own scripts pull the audit workpaper.'],
+        ['Does the fix go into our code without our approval?', 'No. The fix arrives as a pull request or merge request, and your team approves and merges it. The retest starts after the merge.'],
+        ['Do you issue the SOC 2 or ISO 27001 report?', 'An independent, accredited auditor issues the report or certificate. We supply the technical evidence that the auditor works from.'],
+      ],
+    },
+    de: {
+      title: 'RFI-IRFOS + Vanta: Fixes und Retests im Code',
+      description: 'Vanta bleibt Ihr System of Record für SOC 2 und ISO 27001. RFI-IRFOS findet und behebt Schwachstellen im Code und liefert den Retest-Beleg an Vanta.',
+      label: 'RFI-IRFOS + Vanta',
+      h1: 'RFI-IRFOS + Vanta: Schwachstellen im Code behoben, Beleg in Vanta',
+      lead: 'Vanta bleibt Ihr System of Record für SOC 2 und ISO 27001 und überwacht weiterhin Ihre Kontrollen. RFI-IRFOS findet die Schwachstellen in Ihren Anwendungen, schreibt die Behebung in Ihren Code und testet sie erneut, und der Retest-Beleg landet in dem Vanta-Dokument, das Sie auswählen.',
+      sections: [
+        {
+          h2: 'Zwei Ebenen, ein Audit',
+          p: [
+            'Vanta arbeitet auf der Ebene der Kontrollen: Es überwacht Ihre Kontrollen, verwaltet Ihre Richtlinien und gibt Ihrer Prüfstelle einen zentralen Arbeitsplatz. RFI-IRFOS arbeitet eine Ebene darunter, in der Anwendung selbst. Unsere Agenten testen Web-Apps, mobile Apps, APIs und Cloud-Umgebungen, eine Fachperson verifiziert jeden Fund mit einem funktionierenden Proof of Concept, und die Behebung gelangt als Pull Request oder Merge Request auf Ihrem Git-Host in das betroffene Repository.',
+            'Ihre Prüfstelle liest weiterhin in Vanta, und der technische Nachweis, dass eine Schwachstelle gefunden, behoben und erneut getestet wurde, liegt dort neben den übrigen Belegen.',
+          ],
+        },
+        {
+          h2: 'So läuft es in vier Schritten',
+          p: [],
+          ul: [
+            'Verbinden: Im RFI-IRFOS-Portal richten Sie den Vanta-Connector mit den Client-Zugangsdaten einer Vanta-Anwendung ein und tragen die ID des Vanta-Dokuments ein, das die Belege aufnehmen soll.',
+            'Finden: Agenten testen Ihre Anwendungen, APIs und Cloud, und eine Fachperson verifiziert und bewertet jeden Fund.',
+            'Beheben: Die Behebung kommt als Pull Request oder Merge Request im betroffenen Repository an, und Ihr Team prüft und übernimmt sie.',
+            'Retest und Übergabe: Nach dem Merge läuft der Retest, und seine Nachweisdatei wird in Ihr Vanta-Dokument hochgeladen und eingereicht.',
+          ],
+        },
+        {
+          h2: 'Was in Vanta ankommt',
+          p: [
+            'Jeder behobene und erneut getestete Fund erzeugt eine Retest-Nachweisdatei im JSON-Format, die das Portal in Ihr Vanta-Dokument hochlädt und einreicht. Vanta hält den zuletzt eingereichten Upload als aktuellen Beleg eines Dokuments, sodass das Dokument stets den jüngsten Nachweis zeigt, während das Audit-Workpaper im Portal die Nachweisdateien mit einer SHA-256-Prüfsumme führt.',
+          ],
+        },
+        {
+          h2: 'Für wen es passt',
+          p: [],
+          ul: [
+            'Teams, die SOC 2 oder ISO 27001 in Vanta führen und Web-, Mobile- oder API-Software ausliefern.',
+            'Unternehmen, deren Prüfstelle den Nachweis verlangt, dass Schwachstellen behoben und erneut getestet wurden.',
+            'Entwicklungsteams, die jede Behebung als Pull Request erhalten möchten, den sie prüfen und übernehmen können.',
+          ],
+        },
+      ],
+      evidenceH2: 'Belege aus geprüfter Software',
+      evidenceIntro: 'Das öffentliche Verzeichnis führt {apps}+ geprüfte Apps und {critical}+ kritische Befunde. Diese vollständigen Berichte zeigen, wie wir dokumentieren, was wir finden:',
+      evidence: [
+        { slug: 'sap', label: 'SAP', note: 'Ein chinesisches Push-SDK in einer Außendienst-App und hartkodierte Firebase-Schlüssel in fünf Apps.' },
+        { slug: 'nike', label: 'Nike', note: 'Entwicklungs- und Produktiv-Push-Zugangsdaten hartkodiert im ausgelieferten Build.' },
+        { slug: 'strava', label: 'Strava', note: 'Ein hartkodierter Schlüssel und eine Sicherheitskonfiguration, die nichts schützt.' },
+        { slug: 'revolut', label: 'Revolut', note: 'Das größte Drittanbieter-SDK der Serie und was es an ein US-Unternehmen sendet.' },
+      ],
+      startH2: 'Starten Sie mit dem Domain Security Test',
+      startText: [
+        'Der Domain Security Test untersucht eine Domain von außen: ausschließlich lesend, von einer europäischen IP-Adresse aus, ohne Login und ohne Payloads. Wir antworten innerhalb eines Werktags.',
+      ],
+      faqH2: 'Fragen zu RFI-IRFOS und Vanta',
+      faq: [
+        ['Ersetzt das Vanta?', 'Nein. Vanta bleibt Ihr System of Record, und RFI-IRFOS ergänzt die Anwendungsebene: Schwachstellen finden, die Behebung schreiben und sie erneut testen. Möchten Sie das ganze Programm an einem Ort führen, deckt auch der [Compliance-Bereich](/de/compliance-automation/) unseres Portals ab.'],
+        ['Findet und behebt Vanta Schwachstellen in unseren Anwendungen?', 'Vanta überwacht Kontrollen und verfolgt die Funde, die Ihre angebundenen Werkzeuge melden. Ihre Anwendungen zu testen und die Behebung in Ihren Code zu schreiben, ist die Arbeit, die RFI-IRFOS hinzufügt.'],
+        ['Was richten wir in Vanta ein?', 'Sie legen eine Anwendung mit Client-Zugangsdaten an, erteilen ihr die Scopes vanta-api.all:read, vanta-api.all:write und vanta-api.documents:upload und notieren die ID des Dokuments, das die Belege aufnehmen soll. Eine Testschaltfläche im Portal prüft die Zugangsdaten, ohne einen Beleg zu erzeugen.'],
+        ['Welcher Tarif enthält die Behebung?', 'Starter enthält die Anleitung zur Behebung und den Retest. Ab dem Tarif Growth schreiben wir die Behebung in Ihren Code. Was jeder Tarif umfasst, steht auf der Seite [Zugang](/de/access/).'],
+        ['Funktioniert das auch mit anderen Plattformen?', 'Drata erhält den Retest-Beleg über einen eigenen Connector. Jedes andere System kann zu jedem behobenen und erneut getesteten Fund einen signierten Webhook empfangen, und mit einem lesenden Evidence-Token holen eine Plattform oder Ihre eigenen Skripte das Audit-Workpaper ab.'],
+        ['Landet die Behebung ohne unsere Freigabe in unserem Code?', 'Nein. Die Behebung kommt als Pull Request oder Merge Request, und Ihr Team gibt sie frei und übernimmt sie. Der Retest startet nach dem Merge.'],
+        ['Stellen Sie den Bericht für SOC 2 oder ISO 27001 aus?', 'Den Bericht oder das Zertifikat stellt eine unabhängige, akkreditierte Prüfstelle aus. Wir liefern die technischen Nachweise, mit denen die Prüfstelle arbeitet.'],
       ],
     },
   },

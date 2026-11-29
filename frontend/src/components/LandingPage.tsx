@@ -33,7 +33,7 @@ const ICONS: Record<LandingSlug, typeof IconLock> = {
   'app-security-audit': IconDeviceMobile, 'gdpr-app-audit': IconLock, 'nis2-software-vendors': IconCertificate, 'app-tracker-sdk-check': IconRadar2,
   'ai-app-privacy-audit': IconRobot, 'managed-soc': IconHeadset, 'compliance-automation': IconListCheck, 'domain-security-test': IconWorldSearch,
   'penetration-testing': IconBug, 'api-security-testing': IconApi, 'cloud-security-assessment': IconCloudLock, 'secure-code-review': IconCode, 'vulnerability-remediation': IconTool, 'it-security-graz': IconMapPin, 'nis2-consulting': IconCertificate,
-  'ai-llm-security-testing': IconRobot, 'security-architecture-review': IconBuildingFortress, 'threat-intelligence': IconRadar2, 'vendor-risk-management': IconTruckDelivery,
+  'ai-llm-security-testing': IconRobot, 'security-architecture-review': IconBuildingFortress, 'threat-intelligence': IconRadar2, 'vendor-risk-management': IconTruckDelivery, 'vanta-remediation': IconTool,
 }
 
 // One icon per bullet card, by position. The bullets are sentences from landingPages.ts
@@ -101,7 +101,9 @@ export function LandingBody({ slug, locale, onAsk }: { slug: LandingSlug; locale
       <Reveal delay={1}><p className="data-lede">{d.lead}</p></Reveal>
       <Reveal delay={2}><div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, justifyContent: 'center' }}>
         <a href={DEMO_START_URL} onClick={addDemoFrom} style={SECONDARY}>{de ? 'Hier ausprobieren' : 'Put it to the test'}</a>
-        <a href="#domain-check" onClick={toCheck} className="data-cta" style={{ textDecoration: 'none', display: 'inline-block' }}>{de ? 'Quick Check starten' : 'Start the Quick Check'} <span aria-hidden="true">→</span></a>
+        {slug === 'vanta-remediation'
+          ? <a href={localePath(locale, '/access/')} className="data-cta" style={{ textDecoration: 'none', display: 'inline-block' }}>{de ? 'Zugang und Pläne ansehen' : 'See access and plans'} <span aria-hidden="true">→</span></a>
+          : <a href="#domain-check" onClick={toCheck} className="data-cta" style={{ textDecoration: 'none', display: 'inline-block' }}>{de ? 'Quick Check starten' : 'Start the Quick Check'} <span aria-hidden="true">→</span></a>}
       </div></Reveal>
     </header>
 

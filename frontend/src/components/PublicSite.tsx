@@ -1021,6 +1021,7 @@ export function PublicSite({ initialSection, initialReportSlug, initialDocSlug, 
       { label: t.footer.groups.services.links.nis2, href: `${servicesPrefix}/nis2-software-vendors/` },
       { label: t.footer.groups.services.links.threatIntel, href: `${servicesPrefix}/threat-intelligence/` },
       { label: t.footer.groups.services.links.vendorRisk, href: `${servicesPrefix}/vendor-risk-management/` },
+      { label: t.footer.groups.services.links.vantaRemediation, href: `${servicesPrefix}/vanta-remediation/` },
       { label: t.footer.groups.services.links.dataSolutions, href: '/data-solutions/' },
     ],
   }

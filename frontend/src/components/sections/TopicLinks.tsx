@@ -32,6 +32,7 @@ const ICONS: Record<LandingSlug, typeof IconShieldCheck> = {
   'security-architecture-review': IconShieldCheck,
   'threat-intelligence': IconShieldSearch,
   'vendor-risk-management': IconListCheck,
+  'vanta-remediation': IconTool,
 }
 
 const KEYS = {
@@ -43,7 +44,7 @@ const KEYS = {
   'cloud-security-assessment': 'cloud', 'secure-code-review': 'codeReview', 'vulnerability-remediation': 'remediation',
   'it-security-graz': 'itSecurityGraz', 'nis2-consulting': 'nis2Consulting',
   'ai-llm-security-testing': 'aiLlm', 'security-architecture-review': 'architecture',
-  'threat-intelligence': 'threatIntel', 'vendor-risk-management': 'vendorRisk',
+  'threat-intelligence': 'threatIntel', 'vendor-risk-management': 'vendorRisk', 'vanta-remediation': 'vantaRemediation',
 } as const
 
 // Simeon 2026-11-10: five pills, not one per landing page. Penetration testing leads (strongest

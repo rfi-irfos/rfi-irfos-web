@@ -44,7 +44,7 @@ Allow: /
 #   /vulnerability-remediation/, /it-security-graz/,
 #   /nis2-consulting/, /ai-llm-security-testing/,
 #   /security-architecture-review/, /threat-intelligence/,
-#   /vendor-risk-management/   what an audit or service
+#   /vendor-risk-management/, /vanta-remediation/   what an audit or service
 #   covers, by topic (also under /de/).
 #
 # Two things you cannot see from here, because they sit behind a sign-in
