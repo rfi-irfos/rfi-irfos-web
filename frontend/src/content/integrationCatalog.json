@@ -1,0 +1,328 @@
+{
+  "source": {
+    "repo": "rfi-soc",
+    "file": "lib/connector-catalog.ts",
+    "commit": "56c0f65"
+  },
+  "generated": "2026-11-29",
+  "entries": [
+    {
+      "id": "anthropic",
+      "name": "Anthropic Claude API",
+      "category": "ai",
+      "status": "live"
+    },
+    {
+      "id": "aws",
+      "name": "Amazon Web Services",
+      "category": "cloud",
+      "status": "live"
+    },
+    {
+      "id": "azure",
+      "name": "Microsoft Azure",
+      "category": "cloud",
+      "status": "live"
+    },
+    {
+      "id": "azure_devops",
+      "name": "Azure DevOps",
+      "category": "code",
+      "status": "live"
+    },
+    {
+      "id": "bamboohr",
+      "name": "BambooHR",
+      "category": "hr",
+      "status": "live"
+    },
+    {
+      "id": "cloudflare",
+      "name": "Cloudflare",
+      "category": "cloud",
+      "status": "live"
+    },
+    {
+      "id": "crowdsec",
+      "name": "CrowdSec",
+      "category": "siem",
+      "status": "live"
+    },
+    {
+      "id": "custom_webhook",
+      "name": "Security event webhook",
+      "category": "custom",
+      "status": "live"
+    },
+    {
+      "id": "defectdojo",
+      "name": "DefectDojo",
+      "category": "scanners",
+      "status": "live"
+    },
+    {
+      "id": "dependencytrack",
+      "name": "OWASP Dependency-Track",
+      "category": "scanners",
+      "status": "live"
+    },
+    {
+      "id": "drata",
+      "name": "Drata",
+      "category": "grc",
+      "status": "export"
+    },
+    {
+      "id": "elevenlabs",
+      "name": "ElevenLabs",
+      "category": "ai",
+      "status": "live"
+    },
+    {
+      "id": "falco",
+      "name": "Falco",
+      "category": "siem",
+      "status": "live"
+    },
+    {
+      "id": "gcp",
+      "name": "Google Cloud",
+      "category": "cloud",
+      "status": "live"
+    },
+    {
+      "id": "github",
+      "name": "GitHub",
+      "category": "code",
+      "status": "live"
+    },
+    {
+      "id": "gitlab",
+      "name": "GitLab",
+      "category": "code",
+      "status": "live"
+    },
+    {
+      "id": "google_workspace",
+      "name": "Google Workspace",
+      "category": "identity",
+      "status": "live"
+    },
+    {
+      "id": "greenbone",
+      "name": "Greenbone / OpenVAS",
+      "category": "scanners",
+      "status": "live"
+    },
+    {
+      "id": "hibob",
+      "name": "HiBob",
+      "category": "hr",
+      "status": "live"
+    },
+    {
+      "id": "jamf",
+      "name": "Jamf Pro",
+      "category": "devices",
+      "status": "live"
+    },
+    {
+      "id": "jira_cloud",
+      "name": "Jira Cloud",
+      "category": "tickets",
+      "status": "live"
+    },
+    {
+      "id": "jumpcloud",
+      "name": "JumpCloud Directory",
+      "category": "identity",
+      "status": "live"
+    },
+    {
+      "id": "kertos",
+      "name": "Kertos",
+      "category": "grc",
+      "status": "export"
+    },
+    {
+      "id": "knowbe4",
+      "name": "KnowBe4",
+      "category": "awareness",
+      "status": "live"
+    },
+    {
+      "id": "kubernetes",
+      "name": "Kubernetes",
+      "category": "cloud",
+      "status": "live"
+    },
+    {
+      "id": "langsmith",
+      "name": "LangSmith",
+      "category": "ai",
+      "status": "live"
+    },
+    {
+      "id": "microsoft_entra",
+      "name": "Microsoft Entra ID",
+      "category": "identity",
+      "status": "live"
+    },
+    {
+      "id": "microsoft_intune",
+      "name": "Microsoft Intune",
+      "category": "devices",
+      "status": "live"
+    },
+    {
+      "id": "microsoft_secure_score",
+      "name": "Microsoft 365 Secure Score",
+      "category": "identity",
+      "status": "live"
+    },
+    {
+      "id": "n8n",
+      "name": "n8n Security Audit",
+      "category": "cloud",
+      "status": "live"
+    },
+    {
+      "id": "nuclei",
+      "name": "ProjectDiscovery Nuclei",
+      "category": "scanners",
+      "status": "live"
+    },
+    {
+      "id": "nvidia_nim",
+      "name": "NVIDIA NIM",
+      "category": "ai",
+      "status": "live"
+    },
+    {
+      "id": "okta",
+      "name": "Okta Workforce Identity",
+      "category": "identity",
+      "status": "live"
+    },
+    {
+      "id": "openai",
+      "name": "OpenAI API",
+      "category": "ai",
+      "status": "live"
+    },
+    {
+      "id": "opensearch",
+      "name": "OpenSearch Security Analytics",
+      "category": "siem",
+      "status": "live"
+    },
+    {
+      "id": "pagerduty",
+      "name": "PagerDuty",
+      "category": "tickets",
+      "status": "live"
+    },
+    {
+      "id": "perplexity",
+      "name": "Perplexity",
+      "category": "ai",
+      "status": "live"
+    },
+    {
+      "id": "personio",
+      "name": "Personio",
+      "category": "hr",
+      "status": "live"
+    },
+    {
+      "id": "pinecone",
+      "name": "Pinecone",
+      "category": "ai",
+      "status": "live"
+    },
+    {
+      "id": "private_connector",
+      "name": "Private environment",
+      "category": "custom",
+      "status": "live"
+    },
+    {
+      "id": "scytale",
+      "name": "Scytale",
+      "category": "grc",
+      "status": "export"
+    },
+    {
+      "id": "slack",
+      "name": "Slack",
+      "category": "identity",
+      "status": "live"
+    },
+    {
+      "id": "snowflake",
+      "name": "Snowflake",
+      "category": "ai",
+      "status": "live"
+    },
+    {
+      "id": "snyk",
+      "name": "Snyk",
+      "category": "scanners",
+      "status": "live"
+    },
+    {
+      "id": "supabase",
+      "name": "Supabase",
+      "category": "cloud",
+      "status": "live"
+    },
+    {
+      "id": "suricata",
+      "name": "Suricata",
+      "category": "siem",
+      "status": "live"
+    },
+    {
+      "id": "thehive",
+      "name": "TheHive",
+      "category": "siem",
+      "status": "live"
+    },
+    {
+      "id": "trivy",
+      "name": "Trivy",
+      "category": "scanners",
+      "status": "live"
+    },
+    {
+      "id": "vanta",
+      "name": "Vanta",
+      "category": "grc",
+      "status": "export"
+    },
+    {
+      "id": "wazuh",
+      "name": "Wazuh",
+      "category": "siem",
+      "status": "live"
+    },
+    {
+      "id": "xai",
+      "name": "xAI · Grok API",
+      "category": "ai",
+      "status": "live"
+    },
+    {
+      "id": "zap",
+      "name": "OWASP ZAP",
+      "category": "scanners",
+      "status": "live"
+    },
+    {
+      "id": "zeek",
+      "name": "Zeek",
+      "category": "siem",
+      "status": "live"
+    }
+  ]
+}

@@ -1,72 +1,56 @@
 // "Integrates with" band under the hero (Simeon 18.11.): one slow row of logos, the line below. Each mark
 // is a tool the customer portal really connects (app/api/v1/integrations) and has a freely usable logo;
 // the others appear as plain text names until their owners' brand files are cleared (Simeon 29.11.: the band had fallen
-// behind the connector catalog; every live or GRC-export entry of rfi-soc lib/connector-catalog.ts is now in it). Marks are recoloured to the text colour; brands whose
+// behind the connector catalog; it is now built from src/content/integrationCatalog.json, synced from rfi-soc lib/connector-catalog.ts by
+// scripts/sync-integrations.mjs: every live or GRC-export entry is in it. Brand check: ~/scratch/integration-logos/check.md, 29.11.). Marks are recoloured to the text colour; brands whose
 // guidelines forbid recolouring (AWS, Azure, Google Cloud) appear as plain text names (Simeon 18.11.).
 import { useEffect, useRef } from 'react'
 import { useLocale } from '../../hooks/useLocale'
 import { BRANDS } from './integrationBrandPaths'
+import catalog from '../../content/integrationCatalog.json'
 
-const LOGOS: { key: string; name: string; textOnly?: boolean; img?: [string, number] }[] = [
-  { key: 'github', name: 'GitHub' },
-  { key: 'okta', name: 'Okta', textOnly: true },
-  { key: 'aws', name: 'AWS', textOnly: true },
-  { key: 'vanta', name: 'Vanta', textOnly: true },
-  { key: 'gitlab', name: 'GitLab' },
-  { key: 'slack', name: 'Slack', textOnly: true },
-  { key: 'azure', name: 'Microsoft Azure', textOnly: true },
-  { key: 'personio', name: 'Personio', textOnly: true },
-  { key: 'anthropic', name: 'Anthropic' },
-  { key: 'cloudflare', name: 'Cloudflare', textOnly: true },
-  { key: 'gcp', name: 'Google Cloud', textOnly: true },
-  { key: 'drata', name: 'Drata', textOnly: true },
-  { key: 'k8s', name: 'Kubernetes' },
-  { key: 'jira', name: 'Jira', textOnly: true },
-  { key: 'supabase', name: 'Supabase' },
-  { key: 'googleworkspace', name: 'Google Workspace', textOnly: true },
-  { key: 'n8n', name: 'n8n', textOnly: true },
-  { key: 'snyk', name: 'Snyk', textOnly: true },
-  { key: 'mcp', name: 'MCP' },
-  { key: 'hibob', name: 'HiBob', textOnly: true },
-  { key: 'wazuh', name: 'Wazuh', textOnly: true },
-  { key: 'm365', name: 'Microsoft 365', textOnly: true },
-  { key: 'opensearch', name: 'OpenSearch' },
-  { key: 'pagerduty', name: 'PagerDuty', textOnly: true },
-  { key: 'zeek', name: 'Zeek', textOnly: true },
-  { key: 'jamf', name: 'Jamf', textOnly: true },
-  { key: 'suricata', name: 'Suricata', img: ['/brands/suricata.png', 468] },
-  { key: 'knowbe4', name: 'KnowBe4', textOnly: true },
-  { key: 'xai', name: 'xAI', textOnly: true },
-  { key: 'bamboohr', name: 'BambooHR', textOnly: true },
-  { key: 'elevenlabs', name: 'ElevenLabs' },
-  { key: 'azuredevops', name: 'Azure DevOps', textOnly: true },
-  { key: 'greenbone', name: 'Greenbone', textOnly: true },
-  { key: 'jumpcloud', name: 'JumpCloud', textOnly: true },
-  { key: 'falco', name: 'Falco' },
-  { key: 'kertos', name: 'Kertos', textOnly: true },
-  { key: 'defectdojo', name: 'DefectDojo', textOnly: true },
-  { key: 'crowdsec', name: 'CrowdSec', img: ['/brands/crowdsec.png', 396] },
-  { key: 'intune', name: 'Microsoft Intune', textOnly: true },
-  { key: 'dependencytrack', name: 'Dependency-Track', textOnly: true },
-  { key: 'openai', name: 'OpenAI' },
-  { key: 'langsmith', name: 'LangSmith', textOnly: true },
-  { key: 'thehive', name: 'TheHive' },
-  { key: 'scytale', name: 'Scytale', textOnly: true },
-  { key: 'nuclei', name: 'Nuclei', textOnly: true },
-  { key: 'perplexity', name: 'Perplexity' },
-  { key: 'nvidianim', name: 'NVIDIA NIM', textOnly: true },
-  { key: 'zap', name: 'OWASP ZAP', textOnly: true },
-  { key: 'trivy', name: 'Trivy' },
-  { key: 'entra', name: 'Microsoft Entra ID', textOnly: true },
-  { key: 'snowflake', name: 'Snowflake' },
-  { key: 'dependabot', name: 'Dependabot', textOnly: true },
-  { key: 'pinecone', name: 'Pinecone' },
-]
+type Item = { key: string; name: string; textOnly?: boolean; img?: [string, number] }
+
+// Catalog id -> band key and display name, where they differ from the catalog row. Everything else in the catalog
+// appears under its catalog name as a plain text name, so a connector added in rfi-soc shows up here after the next sync.
+const BAND: Record<string, [key: string, name: string]> = {
+  aws: ['aws', 'AWS'], gcp: ['gcp', 'Google Cloud'], kubernetes: ['k8s', 'Kubernetes'], n8n: ['n8n', 'n8n'],
+  okta: ['okta', 'Okta'], jumpcloud: ['jumpcloud', 'JumpCloud'], microsoft_entra: ['entra', 'Microsoft Entra ID'],
+  google_workspace: ['googleworkspace', 'Google Workspace'], microsoft_secure_score: ['m365', 'Microsoft 365'],
+  jira_cloud: ['jira', 'Jira'], azure_devops: ['azuredevops', 'Azure DevOps'], microsoft_intune: ['intune', 'Microsoft Intune'],
+  jamf: ['jamf', 'Jamf'], dependencytrack: ['dependencytrack', 'Dependency-Track'], greenbone: ['greenbone', 'Greenbone'],
+  nuclei: ['nuclei', 'Nuclei'], opensearch: ['opensearch', 'OpenSearch'], openai: ['openai', 'OpenAI'], anthropic: ['anthropic', 'Anthropic'],
+  xai: ['xai', 'xAI'], nvidia_nim: ['nvidianim', 'NVIDIA NIM'],
+}
+// Catalog rows that name no product (generic ways in): not shown as a brand.
+const NOT_A_BRAND = new Set(['custom_webhook', 'private_connector'])
+// PNG marks (Suricata, CrowdSec) and the brands whose owners' rules or licence keep them as plain names even though a path exists.
+const IMG: Record<string, [string, number]> = { suricata: ['/brands/suricata.png', 468], crowdsec: ['/brands/crowdsec.png', 396] }
+const NAME_ONLY = new Set(['aws', 'azure', 'gcp', 'n8n'])
+// Not catalog rows, but real: MCP is our own connector (mcp.rfi-irfos.com); Dependabot alerts arrive through the GitHub connector.
+const EXTRA: Item[] = [{ key: 'mcp', name: 'MCP' }, { key: 'dependabot', name: 'Dependabot', textOnly: true }]
+
+function buildBand(): Item[] {
+  const all: Item[] = [...catalog.entries.filter(e => !NOT_A_BRAND.has(e.id)).map(e => {
+    const [key, name] = BAND[e.id] ?? [e.id, e.name]
+    return { key, name, img: IMG[key], textOnly: NAME_ONLY.has(key) || !(BRANDS[key] || IMG[key]) }
+  }), ...EXTRA]
+  // Weave marks and plain names evenly so neither clumps (deterministic: catalog order is sorted by id).
+  const marks = all.filter(i => !i.textOnly), names = all.filter(i => i.textOnly)
+  const out: Item[] = []
+  let m = 0, n = 0
+  while (m < marks.length || n < names.length) {
+    const takeMark = n >= names.length || (m < marks.length && m * names.length <= n * marks.length)
+    out.push(takeMark ? marks[m++] : names[n++])
+  }
+  return out
+}
+const LOGOS = buildBand()
 
 const H = 26
 const CSS = `
 .rfi-int { padding: 30px 0 0; margin-bottom: -14px; overflow: hidden; position: relative; background: transparent; }
-.rfi-int-track { display: flex; width: max-content; align-items: center; animation: rfi-int-left 376s linear infinite;
+.rfi-int-track { display: flex; width: max-content; align-items: center; animation: rfi-int-left calc(var(--n) * 7.1s) linear infinite; /* 7,1 s je Eintrag: 376 s bei 53, früher 220 s bei 31 */
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
 .rfi-int-wrap { -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
   mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
@@ -91,12 +75,12 @@ const CSS = `
 @media (min-width: 761px) {
   .rfi-int { padding-top: 22px; }
   .rfi-int-wrap { zoom: 1.2; }
-  /* zoom macht die Spur 1,2-mal breiter: Dauer mitwachsen lassen, damit das Tempo bleibt (376s x 1,2). */
-  .rfi-int-track { animation-duration: 451s; }
+  /* zoom macht die Spur 1,2-mal breiter: Dauer mitwachsen lassen, damit das Tempo bleibt (7,1 s x 1,2). */
+  .rfi-int-track { animation-duration: calc(var(--n) * 8.52s); }
 }
 @keyframes rfi-int-left { to { transform: translateX(-33.3333%); } }
 /* Installierte App (PWA): schneller als im Browser (Simeon 18.11.). */
-@media (display-mode: standalone), (display-mode: fullscreen) { .rfi-int-track { animation-duration: 205s; } }
+@media (display-mode: standalone), (display-mode: fullscreen) { .rfi-int-track { animation-duration: calc(var(--n) * 3.87s); } }
 /* PWA mit Tab-Leiste (Simeon 21.11.): Das Band füllt den ersten Bildschirm bis ganz unten, die Logos sitzen
    mittig zwischen Hero und Tab-Leiste, hinter der halbdurchsichtigen Leiste liegt nur Hintergrund. Die Höhen
    setzt useFillToTabBar als --int-fill und --int-bar. */
@@ -110,7 +94,7 @@ const CSS = `
   opacity: 0; transition: opacity .35s ease; }
 .rfi-int[data-fill][data-scrolled] .rfi-int-line { opacity: .8; }
 .rfi-int[data-fill] .rfi-int-wrap { zoom: 1.3; }
-.rfi-int[data-fill] .rfi-int-track { animation-duration: 267s; } /* 205s x 1,3, gleiches Tempo wie vorher */
+.rfi-int[data-fill] .rfi-int-track { animation-duration: calc(var(--n) * 5.03s); } /* 3,87 s x 1,3, gleiches Tempo wie vorher */
 @media (prefers-reduced-motion: reduce) {
   .rfi-int-wrap { -webkit-mask-image: none; mask-image: none; }
   .rfi-int-track { animation: none; width: auto; flex-wrap: wrap; justify-content: center; row-gap: 22px; }
@@ -181,7 +165,7 @@ export function IntegrationsSection() {
     <section ref={ref} className="rfi-int" aria-label={line}>
       <style>{CSS}</style>
       <div className="rfi-int-wrap">
-        <div className="rfi-int-track">
+        <div className="rfi-int-track" style={{ '--n': LOGOS.length } as React.CSSProperties}>
           {[0, 1, 2].flatMap(copy => LOGOS.map(({ key, name, textOnly, img }) => {
             const b = BRANDS[key]
             const wide = !!b && b.w > 7

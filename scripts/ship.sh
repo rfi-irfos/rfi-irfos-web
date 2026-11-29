@@ -11,6 +11,16 @@ cd "$(dirname "$0")/.."
 SHA="${1:-$(git rev-parse --short HEAD)}"
 echo "shipping $SHA"
 ssh colony 'pkill -f "[v]ite --host" || true'
+# The "Integrates with" band is built from src/content/integrationCatalog.json (rfi-soc connector catalog). Sync it against the local
+# rfi-soc checkout first; a change means the committed band is stale, so stop before building (Simeon 29.11.).
+if [ -d "$HOME/projects/rfi-soc" ]; then
+  node frontend/scripts/sync-integrations.mjs "$HOME/projects/rfi-soc"
+  if ! git diff --quiet -- frontend/src/content/integrationCatalog.json; then
+    echo "Band veraltet, sync laufen lassen und committen (frontend/src/content/integrationCatalog.json hat sich geändert)" >&2; exit 1
+  fi
+else
+  echo "warning: ~/projects/rfi-soc missing, integration band not checked" >&2
+fi
 rm -rf frontend/dist
 # 2026-10-24 fix: the quoted command below runs in its OWN bash -lc on the
 # Colony - it does NOT inherit this script's `set -o pipefail` (that only
