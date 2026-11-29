@@ -1,6 +1,7 @@
 // "Integrates with" band under the hero (Simeon 18.11.): one slow row of logos, the line below. Each mark
 // is a tool the customer portal really connects (app/api/v1/integrations) and has a freely usable logo;
-// the others stay out until their owners' brand files are cleared. Marks are recoloured to the text colour; brands whose
+// the others appear as plain text names until their owners' brand files are cleared (Simeon 29.11.: the band had fallen
+// behind the connector catalog; every live or GRC-export entry of rfi-soc lib/connector-catalog.ts is now in it). Marks are recoloured to the text colour; brands whose
 // guidelines forbid recolouring (AWS, Azure, Google Cloud) appear as plain text names (Simeon 18.11.).
 import { useEffect, useRef } from 'react'
 import { useLocale } from '../../hooks/useLocale'
@@ -8,30 +9,52 @@ import { BRANDS } from './integrationBrandPaths'
 
 const LOGOS: { key: string; name: string; textOnly?: boolean; img?: [string, number] }[] = [
   { key: 'github', name: 'GitHub' },
+  { key: 'okta', name: 'Okta', textOnly: true },
   { key: 'aws', name: 'AWS', textOnly: true },
+  { key: 'vanta', name: 'Vanta', textOnly: true },
   { key: 'gitlab', name: 'GitLab' },
+  { key: 'slack', name: 'Slack', textOnly: true },
   { key: 'azure', name: 'Microsoft Azure', textOnly: true },
+  { key: 'personio', name: 'Personio', textOnly: true },
   { key: 'anthropic', name: 'Anthropic' },
+  { key: 'cloudflare', name: 'Cloudflare', textOnly: true },
   { key: 'gcp', name: 'Google Cloud', textOnly: true },
+  { key: 'drata', name: 'Drata', textOnly: true },
   { key: 'k8s', name: 'Kubernetes' },
+  { key: 'jira', name: 'Jira', textOnly: true },
   { key: 'supabase', name: 'Supabase' },
+  { key: 'googleworkspace', name: 'Google Workspace', textOnly: true },
   { key: 'n8n', name: 'n8n', textOnly: true },
+  { key: 'snyk', name: 'Snyk', textOnly: true },
   { key: 'mcp', name: 'MCP' },
+  { key: 'hibob', name: 'HiBob', textOnly: true },
   { key: 'wazuh', name: 'Wazuh', textOnly: true },
+  { key: 'm365', name: 'Microsoft 365', textOnly: true },
   { key: 'opensearch', name: 'OpenSearch' },
+  { key: 'pagerduty', name: 'PagerDuty', textOnly: true },
   { key: 'zeek', name: 'Zeek', textOnly: true },
+  { key: 'jamf', name: 'Jamf', textOnly: true },
   { key: 'suricata', name: 'Suricata', img: ['/brands/suricata.png', 468] },
+  { key: 'knowbe4', name: 'KnowBe4', textOnly: true },
   { key: 'xai', name: 'xAI', textOnly: true },
+  { key: 'bamboohr', name: 'BambooHR', textOnly: true },
   { key: 'elevenlabs', name: 'ElevenLabs' },
+  { key: 'azuredevops', name: 'Azure DevOps', textOnly: true },
   { key: 'greenbone', name: 'Greenbone', textOnly: true },
+  { key: 'jumpcloud', name: 'JumpCloud', textOnly: true },
   { key: 'falco', name: 'Falco' },
+  { key: 'kertos', name: 'Kertos', textOnly: true },
   { key: 'defectdojo', name: 'DefectDojo', textOnly: true },
   { key: 'crowdsec', name: 'CrowdSec', img: ['/brands/crowdsec.png', 396] },
+  { key: 'intune', name: 'Microsoft Intune', textOnly: true },
   { key: 'dependencytrack', name: 'Dependency-Track', textOnly: true },
   { key: 'openai', name: 'OpenAI' },
+  { key: 'langsmith', name: 'LangSmith', textOnly: true },
   { key: 'thehive', name: 'TheHive' },
+  { key: 'scytale', name: 'Scytale', textOnly: true },
   { key: 'nuclei', name: 'Nuclei', textOnly: true },
   { key: 'perplexity', name: 'Perplexity' },
+  { key: 'nvidianim', name: 'NVIDIA NIM', textOnly: true },
   { key: 'zap', name: 'OWASP ZAP', textOnly: true },
   { key: 'trivy', name: 'Trivy' },
   { key: 'entra', name: 'Microsoft Entra ID', textOnly: true },
@@ -43,7 +66,7 @@ const LOGOS: { key: string; name: string; textOnly?: boolean; img?: [string, num
 const H = 26
 const CSS = `
 .rfi-int { padding: 30px 0 0; margin-bottom: -14px; overflow: hidden; position: relative; background: transparent; }
-.rfi-int-track { display: flex; width: max-content; align-items: center; animation: rfi-int-left 220s linear infinite;
+.rfi-int-track { display: flex; width: max-content; align-items: center; animation: rfi-int-left 376s linear infinite;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
 .rfi-int-wrap { -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
   mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
@@ -68,12 +91,12 @@ const CSS = `
 @media (min-width: 761px) {
   .rfi-int { padding-top: 22px; }
   .rfi-int-wrap { zoom: 1.2; }
-  /* zoom macht die Spur 1,2-mal breiter: Dauer mitwachsen lassen, damit das Tempo bleibt (220s x 1,2). */
-  .rfi-int-track { animation-duration: 264s; }
+  /* zoom macht die Spur 1,2-mal breiter: Dauer mitwachsen lassen, damit das Tempo bleibt (376s x 1,2). */
+  .rfi-int-track { animation-duration: 451s; }
 }
 @keyframes rfi-int-left { to { transform: translateX(-33.3333%); } }
 /* Installierte App (PWA): schneller als im Browser (Simeon 18.11.). */
-@media (display-mode: standalone), (display-mode: fullscreen) { .rfi-int-track { animation-duration: 120s; } }
+@media (display-mode: standalone), (display-mode: fullscreen) { .rfi-int-track { animation-duration: 205s; } }
 /* PWA mit Tab-Leiste (Simeon 21.11.): Das Band füllt den ersten Bildschirm bis ganz unten, die Logos sitzen
    mittig zwischen Hero und Tab-Leiste, hinter der halbdurchsichtigen Leiste liegt nur Hintergrund. Die Höhen
    setzt useFillToTabBar als --int-fill und --int-bar. */
@@ -87,7 +110,7 @@ const CSS = `
   opacity: 0; transition: opacity .35s ease; }
 .rfi-int[data-fill][data-scrolled] .rfi-int-line { opacity: .8; }
 .rfi-int[data-fill] .rfi-int-wrap { zoom: 1.3; }
-.rfi-int[data-fill] .rfi-int-track { animation-duration: 156s; } /* 120s x 1,3, gleiches Tempo wie vorher */
+.rfi-int[data-fill] .rfi-int-track { animation-duration: 267s; } /* 205s x 1,3, gleiches Tempo wie vorher */
 @media (prefers-reduced-motion: reduce) {
   .rfi-int-wrap { -webkit-mask-image: none; mask-image: none; }
   .rfi-int-track { animation: none; width: auto; flex-wrap: wrap; justify-content: center; row-gap: 22px; }
