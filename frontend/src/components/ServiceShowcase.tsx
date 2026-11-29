@@ -9,6 +9,7 @@ import { Reveal } from './sections/shared'
 import { localePath, type LandingLocale } from './landingPages'
 import { type ShowcaseDoc } from './serviceShowcase'
 import { DraggableBoard } from './DraggableBoard'
+import { BackToArea } from './sections/ServicesHub'
 import {
   IconRadar2, IconAlarm, IconCode, IconListCheck, IconUsersGroup, IconBuildingSkyscraper, IconEye, IconFilterSearch,
   IconShieldBolt, IconTools, IconFileCheck, IconRocket, IconMapPin, IconWorld, IconUserShield, IconLockCheck, IconTrendingUp, IconBuilding,
@@ -51,7 +52,7 @@ export function ShowcaseTop({ doc, locale, slug, onTalk }: { doc: ShowcaseDoc; l
   const [capIcons, stepIcons, audIcons] = PAGE_ICONS[slug] ?? [CAP_ICONS, STEP_ICONS, AUD_ICONS]
   return <>
     <header className="data-hero">
-      <Reveal><h1>{doc.h1}</h1></Reveal>
+      <div className="svc-title-row"><Reveal><h1>{doc.h1}</h1></Reveal><BackToArea slug={slug} locale={locale} /></div>
       <Reveal delay={1}><p className="data-lede">{doc.lede}</p></Reveal>
       <Reveal delay={2}><div className="svc-hero-actions">
         {/* Simeon 28.11.2026: the left hero button opens the demo instance (was "Plans and prices"). */}

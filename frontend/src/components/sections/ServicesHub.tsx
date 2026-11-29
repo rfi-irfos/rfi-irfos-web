@@ -73,6 +73,7 @@ export const HUB_COPY = {
       'fix-and-harden': 'Our agents and engineers write the fix on our side, and you review it as a pull request or patch file and merge it the way you always do.',
     },
     all: 'All services',
+    back: 'Back to',
     others: 'Need something else?',
     faq: 'Common questions',
     groups: {
@@ -97,6 +98,7 @@ export const HUB_COPY = {
       'fix-and-harden': 'Unsere Agenten und Ingenieure schreiben die Korrektur bei uns, und Sie sehen sie als Pull Request oder Patch-Datei durch und übernehmen sie wie gewohnt.',
     },
     all: 'Alle Leistungen',
+    back: 'Zurück zu',
     others: 'Sie suchen etwas anderes?',
     faq: 'Häufige Fragen',
     groups: {
@@ -114,6 +116,22 @@ export const HUB_COPY = {
 export function serviceGroupFromSection(section?: string | null): ServiceGroupId | null {
   const m = /^services\/([a-z-]+)\/?$/.exec(section ?? '')
   return m && (SERVICE_GROUP_IDS as readonly string[]).includes(m[1]) ? (m[1] as ServiceGroupId) : null
+}
+
+/** Bereich, in dem eine Service-Seite gelistet ist (erster Treffer); null, wenn sie in keinem Bereich steht. */
+function serviceGroupOfSlug(slug: string): ServiceGroupId | null {
+  return SERVICE_GROUPS.find(g => g.services.some(s => s.slug === slug))?.id ?? null
+}
+
+/** Runder Zurück-Knopf rechts auf Titelhöhe, wie auf den Bereichsseiten (Simeon 29.11.2026): führt von einer
+ *  Service-Seite zurück in ihren Bereich, sonst zur Übersicht aller Leistungen. */
+export function BackToArea({ slug, locale }: { slug: string; locale: 'en' | 'de' }) {
+  const c = HUB_COPY[locale]
+  const g = serviceGroupOfSlug(slug)
+  const label = g ? `${c.back} ${c.groups[g][0]}` : c.all
+  return <a className="svc-back svc-secondary" href={localeHref(g ? `/services/${g}/` : '/services/', locale)} aria-label={label} title={label}>
+    <IconArrowLeft size={20} stroke={2} aria-hidden />
+  </a>
 }
 
 // Lazy: the FAQ copy lives in landingPages.ts (~240 KB), which only service pages load.
@@ -211,10 +229,7 @@ function HubPage({ t, group, onOpen }: {
           <h2><TitleArrow text={links[s.key]} /></h2>
         </a>
       </Reveal>)}</div>
-      <div className="svc-area-faq">
-        <h2 className="data-sr-only">{c.faq}</h2>
-        <Suspense fallback={null}><AreaFaq area={g.id} locale={locale} /></Suspense>
-      </div>
+      {/* Simeon 29.11.2026: Leistungen, dann "Add us to your workflow", dann FAQ, dann die anderen Bereiche. */}
       <Reveal><div className="svc-ask svc-ai-card rfi-glass-flat rfi-glass-solid">
         <div className="data-icon rfi-ri-box"><IconPlugConnected size={26} stroke={1.6} aria-hidden /></div>
         <div className="svc-ask-copy">
@@ -222,6 +237,10 @@ function HubPage({ t, group, onOpen }: {
           <p>{c.ai[g.id]}</p>
         </div>
       </div></Reveal>
+      <div className="svc-area-faq">
+        <h2 className="data-sr-only">{c.faq}</h2>
+        <Suspense fallback={null}><AreaFaq area={g.id} locale={locale} /></Suspense>
+      </div>
       <nav className="svc-others" aria-label={c.others}>
         <span>{c.others}</span>
         {SERVICE_GROUPS.filter(x => x.id !== g.id).map(x => <a key={x.id} href={href(`/services/${x.id}/`)} onClick={e => onOpen(e, `/services/${x.id}/`)}><x.Icon size={16} stroke={1.8} aria-hidden />{c.groups[x.id][0]}</a>)}

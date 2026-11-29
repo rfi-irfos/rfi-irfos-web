@@ -18,6 +18,7 @@ import { LANDING, LANDING_SLUGS, landingDoc, localePath, type LandingLocale, typ
 import { AREA_FAQ, type AreaFaqId } from './areaFaq'
 import { InitialReviewFlow } from './sections/InitialReviewFlow'
 import { RelatedTiles } from './RelatedTiles'
+import { BackToArea } from './sections/ServicesHub'
 import { Reveal } from './sections/shared'
 import { SHOWCASE } from './serviceShowcase'
 import { ShowcaseTop } from './ServiceShowcase'
@@ -98,7 +99,7 @@ export function LandingBody({ slug, locale, onAsk }: { slug: LandingSlug; locale
     {showcase ? <ShowcaseTop doc={showcase} locale={locale} slug={slug} onTalk={onAsk ? () => onAsk(d.label) : undefined} /> : <>
     <header className="data-hero">
       <Reveal><div className="data-icon rfi-ri-box"><Icon size={30} stroke={1.6} /></div></Reveal>
-      <Reveal><h1>{d.h1}</h1></Reveal>
+      <div className="svc-title-row"><Reveal><h1>{d.h1}</h1></Reveal><BackToArea slug={slug} locale={locale} /></div>
       <Reveal delay={1}><p className="data-lede">{d.lead}</p></Reveal>
       <Reveal delay={2}><div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, justifyContent: 'center' }}>
         <a href={DEMO_START_URL} onClick={addDemoFrom} style={SECONDARY}>{de ? 'Hier ausprobieren' : 'Put it to the test'}</a>
