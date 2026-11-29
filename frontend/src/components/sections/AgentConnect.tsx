@@ -7,11 +7,11 @@ import { AgentDrop } from './AgentDrop'
 const COPY = {
   en: {
     h: 'Give your agents security clearance',
-    sub: 'Agent-native means your agents speak our language. One line connects our MCP connector to Claude, Cursor, VS Code or Codex. No lengthy setup, instantly ready to use.',
+    sub: 'Agent-native means your agents speak our language. One line connects our MCP connector to Claude, Muse, Cursor, Codex or any other agent that speaks MCP. No lengthy setup, instantly ready to use.',
   },
   de: {
     h: 'Geben Sie Ihren Agenten die Sicherheitsfreigabe',
-    sub: 'Agent-nativ bedeutet, dass Ihre Agenten unsere Sprache sprechen. Eine Zeile verbindet unseren MCP-Connector mit Claude, Cursor, VS Code oder Codex. Ohne lange Einrichtung, sofort einsatzbereit.',
+    sub: 'Agent-nativ bedeutet, dass Ihre Agenten unsere Sprache sprechen. Eine Zeile verbindet unseren MCP-Connector mit Claude, Muse, Cursor, Codex oder jedem anderen Agenten, der MCP spricht. Ohne lange Einrichtung, sofort einsatzbereit.',
   },
 }
 

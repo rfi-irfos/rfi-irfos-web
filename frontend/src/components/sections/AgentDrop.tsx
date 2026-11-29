@@ -17,6 +17,10 @@ const AGENTS: Agent[] = [
   // Claude.ai first and preselected (Simeon 28.11.): no terminal needed, works for everyone.
   { id: 'claude-ai', label: same('Claude.ai'), code: same(CONNECTOR_URL),
     hint: { en: 'Settings → Connectors → Add custom connector, paste this address. The commands sit under + in the chat.', de: 'Einstellungen → Konnektoren → Benutzerdefinierten Konnektor hinzufügen, Adresse einfügen. Die Befehle liegen im Chat unter +.' } },
+  // Muse (Meta, 29.11.2026): no CLI, the chat builds the connector from a request; Settings → Connectors works too.
+  { id: 'muse', label: same('Muse'), prose: true,
+    code: { en: `Please create a custom connector for the RFI-IRFOS MCP server at ${CONNECTOR_URL}`, de: `Bitte lege einen benutzerdefinierten Connector für den MCP-Server von RFI-IRFOS unter ${CONNECTOR_URL} an.` },
+    hint: { en: 'Send this in the Muse chat and press Connect on the card. Settings → Connectors → Add custom connector works as well.', de: 'Im Muse-Chat senden und auf der Karte Verbinden drücken. Einstellungen → Connectors → Benutzerdefinierten Connector hinzufügen geht ebenso.' } },
   { id: 'claude-code', label: same('Claude Code'), code: same(`claude mcp add --transport http ${NAME} ${CONNECTOR_URL}`),
     hint: { en: 'Paste into your terminal, then type /mcp__rfi-irfos__scan.', de: 'Im Terminal einfügen und danach /mcp__rfi-irfos__scan eingeben.' } },
   { id: 'cursor', label: same('Cursor'), code: same(CONNECTOR_URL),
@@ -29,6 +33,12 @@ const AGENTS: Agent[] = [
     hint: { en: 'Paste into your terminal, then ask Codex to check your dependencies.', de: 'Im Terminal einfügen und Codex danach die Abhängigkeiten prüfen lassen.' } },
   { id: 'hermes', label: same('Hermes'), code: same(`hermes mcp add ${NAME} --auth oauth --url ${CONNECTOR_URL}`),
     hint: { en: 'Paste into your terminal and press Enter to enable the tools. Sign-in only starts once you use your own portal.', de: 'Im Terminal einfügen und mit Enter die Werkzeuge einschalten. Die Anmeldung startet erst, wenn Sie Ihr eigenes Portal nutzen.' } },
+  // OpenClaw defaults to SSE, so the transport flag is required (docs.openclaw.ai/cli/mcp/registry, 29.11.2026).
+  { id: 'openclaw', label: same('OpenClaw'), code: same(`openclaw mcp add ${NAME} --url ${CONNECTOR_URL} --transport streamable-http`),
+    hint: { en: 'Paste into your terminal. For your own portal add --auth oauth and run openclaw mcp login rfi-irfos.', de: 'Im Terminal einfügen. Für Ihr eigenes Portal --auth oauth ergänzen und openclaw mcp login rfi-irfos ausführen.' } },
+  // OpenCode: remote servers use Streamable HTTP and OAuth by default (opencode.ai/docs/mcp-servers, 29.11.2026).
+  { id: 'opencode', label: same('OpenCode'), code: same(`opencode mcp add ${NAME} --url ${CONNECTOR_URL}`),
+    hint: { en: 'Paste into your project folder, then ask OpenCode to check your dependencies. Sign-in for your portal runs under /mcps.', de: 'Im Projektordner einfügen und OpenCode danach die Abhängigkeiten prüfen lassen. Die Anmeldung für Ihr Portal läuft über /mcps.' } },
   { id: 'prompt', label: { en: 'Agent prompt', de: 'Agent-Prompt' }, prose: true,
     code: {
       // Spelled out step by step (Simeon 28.11.): Codex read the short version as "audit locally" and never added the server.
