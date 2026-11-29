@@ -364,7 +364,7 @@ export const EN = {
     managedSoc: {
       heading: 'Your outsourced security department',
       text: 'Everything in Business, plus operation.',
-      points: ['Monitoring around the clock, 24/7', 'Incident response within 1 hour', 'Fix within 24 hours, down to the code', 'One dedicated team as your security department', 'MSP and multi-tenant setups', 'White-label and agreed SLAs'],
+      points: ['Monitoring around the clock, 24/7', 'Response to every incident within 1 hour', 'Fix within 24 hours of a confirmed finding', 'One dedicated team as your security department', 'MSP and multi-tenant setups', 'White-label and agreed SLAs'],
       price: 'Priced by scope, offered in writing.',
       cta: 'Request Managed SOC',
     },

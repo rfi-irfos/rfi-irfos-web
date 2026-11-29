@@ -118,7 +118,7 @@ export const PART: Partial<Record<LandingSlug, { en: ShowcaseDoc; de: ShowcaseDo
         ['Risiko für Ihr Geschäft', 'Ingenieure klären, ob sich eine Lücke ausnutzen lässt, und bewerten ihr Risiko für Ihr Geschäft, damit die wichtigsten Fixes zuerst kommen.'],
         ['Fix als Patch-Datei', 'Die Änderung kommt als Patch-Datei für git apply auf jedem Git-Host oder als Anleitung, wenn ein Patch nicht möglich ist.'],
         ['Retest nach dem Livegang', 'Sobald Ihr Team den Fix ausgeliefert hat, testen wir die Stelle erneut und schließen die Aufgabe erst bei bestätigtem Erfolg.'],
-        ['Fix binnen 24 Stunden', 'Mit Managed SOC oder Pentest liegt der Fix binnen 24 Stunden vor, in den übrigen Plänen richtet sich das Tempo nach dem vereinbarten Umfang.'],
+        ['Fix binnen 24 Stunden', 'Mit Managed SOC oder Pentest liegt der Fix binnen 24 Stunden ab bestätigtem Fund vor, als Pull Request oder Anleitung, in den übrigen Plänen richtet sich das Tempo nach dem vereinbarten Umfang.'],
       ],
       capabilitiesCta: 'Umfang und Preis auf Zugang ansehen',
       prose: {
@@ -170,7 +170,7 @@ export const PART: Partial<Record<LandingSlug, { en: ShowcaseDoc; de: ShowcaseDo
         ['Risk for your business', 'Engineers establish whether a flaw can be exploited and rate its risk for your business, so the most important fixes come first.'],
         ['Fix as a patch file', 'The change arrives as a patch file for git apply on any Git host, or as a guide when a patch is not possible.'],
         ['Retest after go-live', 'Once your team has shipped the fix, we test the spot again and close the task only when the result is confirmed.'],
-        ['Fix within 24 hours', 'With Managed SOC or pentest the fix arrives within 24 hours, and in the other plans the pace follows the agreed scope.'],
+        ['Fix within 24 hours', 'With Managed SOC or pentest the fix arrives within 24 hours of a confirmed finding, as a pull request or a guide, and in the other plans the pace follows the agreed scope.'],
       ],
       capabilitiesCta: 'See scope and price on Access',
       prose: {

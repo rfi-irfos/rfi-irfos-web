@@ -283,7 +283,7 @@ export const AREA_FAQ: Record<AreaFaqId, { en: [string, string][]; de: [string, 
     en: [
       [
         "We have hundreds of open findings from scanners and audits. How do we get them fixed?",
-        "Send the report or scanner export and grant read access to the repository. Our agents reproduce each finding in your code, group them by root cause, which often turns one problem reported twenty times into a single fix, and set aside alerts in code that never runs. Our engineers write the fix down to the affected code, and your team reviews and merges each change. See [Vulnerability Remediation](/vulnerability-remediation/).",
+        "Connect your scanners and repository in the portal and the findings flow in by themselves, or send the report or scanner export together with read access to the repository. Our agents reproduce each finding in your code, group them by root cause, which often turns one problem reported twenty times into a single fix, and set aside alerts in code that never runs. Our engineers write the fix down to the affected code, and your team reviews and merges each change. See [Vulnerability Remediation](/vulnerability-remediation/).",
       ],
       [
         "Which vulnerabilities should we patch first?",
@@ -303,13 +303,13 @@ export const AREA_FAQ: Record<AreaFaqId, { en: [string, string][]; de: [string, 
       ],
       [
         "How do we know a fix works, and how fast does it arrive?",
-        "Once your team merges the change, a retest runs the original proof of concept again, started by the portal itself when a Git host is connected, and the finding closes once the attack fails. The closed finding with its retest then serves as evidence for your next audit. With the Managed SOC we fix findings within 24 hours, down to the code. From Growth, our engineers write the fix into your code, and Starter includes fix guidance for every finding. See [Vulnerability Remediation](/vulnerability-remediation/).",
+        "Once your team merges the change, a retest runs the original proof of concept again, started by the portal itself when a Git host is connected, and the finding closes once the attack fails. The closed finding with its retest then serves as evidence for your next audit. With the Managed SOC every confirmed finding has its fix within 24 hours, as a pull request or, where no patch applies, as a guide. From Growth, our engineers write the fix into your code, and Starter includes fix guidance for every finding. See [Vulnerability Remediation](/vulnerability-remediation/).",
       ],
     ],
     de: [
       [
         "Wir haben Hunderte offene Funde aus Scannern und Audits. Wie bekommen wir sie behoben?",
-        "Senden Sie uns den Bericht oder den Scanner-Export und gewähren Sie Lesezugriff auf das Repository. Unsere Agenten stellen jeden Fund in Ihrem Code nach, gruppieren sie nach Ursache, wodurch aus einem zwanzigfach gemeldeten Problem oft ein einziger Fix wird, und legen Alarme in Code beiseite, der nie ausgeführt wird. Unsere Ingenieure schreiben den Fix bis in den betroffenen Code, Ihr Team prüft und übernimmt jede Änderung. Mehr unter [Schwachstellen-Behebung](/vulnerability-remediation/).",
+        "Verbinden Sie Scanner und Repository im Portal, dann laufen die Funde von selbst ein. Alternativ senden Sie uns den Bericht oder den Scanner-Export und gewähren Lesezugriff auf das Repository. Unsere Agenten stellen jeden Fund in Ihrem Code nach, gruppieren sie nach Ursache, wodurch aus einem zwanzigfach gemeldeten Problem oft ein einziger Fix wird, und legen Alarme in Code beiseite, der nie ausgeführt wird. Unsere Ingenieure schreiben den Fix bis in den betroffenen Code, Ihr Team prüft und übernimmt jede Änderung. Mehr unter [Schwachstellen-Behebung](/vulnerability-remediation/).",
       ],
       [
         "Welche Schwachstellen sollen wir zuerst patchen?",
@@ -329,7 +329,7 @@ export const AREA_FAQ: Record<AreaFaqId, { en: [string, string][]; de: [string, 
       ],
       [
         "Woran erkennen wir, dass ein Fix wirkt, und wie schnell kommt er?",
-        "Sobald Ihr Team die Änderung übernommen hat, läuft der ursprüngliche Proof of Concept erneut, bei verbundenem Git-Host vom Portal selbst gestartet, und der Fund schließt, sobald der Angriff scheitert. Der geschlossene Fund samt Retest dient dann als Nachweis für Ihr nächstes Audit. Mit dem Managed SOC beheben wir Funde innerhalb von 24 Stunden, bis hinunter in den Code. Ab Growth schreiben unsere Ingenieure den Fix in Ihren Code, und Starter enthält zu jedem Fund eine Fix-Anleitung. Mehr unter [Schwachstellen-Behebung](/vulnerability-remediation/).",
+        "Sobald Ihr Team die Änderung übernommen hat, läuft der ursprüngliche Proof of Concept erneut, bei verbundenem Git-Host vom Portal selbst gestartet, und der Fund schließt, sobald der Angriff scheitert. Der geschlossene Fund samt Retest dient dann als Nachweis für Ihr nächstes Audit. Mit dem Managed SOC liegt für jeden bestätigten Fund binnen 24 Stunden der Fix vor, als Pull Request oder, wo kein Patch greift, als Anleitung. Ab Growth schreiben unsere Ingenieure den Fix in Ihren Code, und Starter enthält zu jedem Fund eine Fix-Anleitung. Mehr unter [Schwachstellen-Behebung](/vulnerability-remediation/).",
       ],
     ],
   },
