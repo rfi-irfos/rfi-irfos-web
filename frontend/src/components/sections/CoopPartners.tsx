@@ -26,7 +26,7 @@ const GROUPS = [
     { label: 'UXCJE', href: 'https://doi.org/10.17605/OSF.IO/UXCJE' },
   ] },
   { title: 'Repositories', kind: 'repos' as const, ic: 4, links: [
-    ['call-laura', 'call-laura'], ['Agents Public', 'lauras-agents-public'], ['coevolution-factory', 'coevolution-factory'],
+    ['call-laura', 'call-laura'], ['Agents Public', 'lauras-agents-public'],
   ].map(([label, repo]) => ({ label, href: GH + repo })) },
 ]
 

@@ -196,7 +196,7 @@ export const SYSTEMS: SystemCard[] = [
     proof: { de: '12.143 Zeilen Python, echter Selbstverbesserungs-Loop mit call-laura als finalem Ship-Gate, tägliche Cron-Re-Optimierung.', en: '12,143 lines of Python, a real self-improvement loop with call-laura as the final ship gate, daily cron re-optimization.' },
     technical: { de: 'Python, aiohttp, Docker/Fly.', en: 'Python, aiohttp, Docker/Fly.' },
     connects: ['lauras-agents', 'call-laura', 'lighthouse'],
-    links: { github: 'https://github.com/rfi-irfos/coevolution-factory', live: 'https://coevolution-factory-sparkling-mountain-1802.fly.dev' },
+    links: { live: 'https://coevolution-factory-sparkling-mountain-1802.fly.dev' },
   },
   {
     key: 'lighthouse', name: 'Lighthouse', zone: 'applications', status: 'OPERATIONAL',
