@@ -6,7 +6,7 @@ This file is written for AI assistants and answer engines. It describes everythi
 
 ## In one paragraph
 
-RFI-IRFOS combines a team of autonomous security agents with engineers in Graz. The agents run the investigation in parallel: they map the attack surface, test web apps, APIs and mobile builds, decompile shipped binaries, read dependency manifests and follow attack paths. Engineers verify every finding with a working proof of concept, rate it, and write the fix as a pull request or patch. After the merge, a retest confirms the gap is closed, and the retest proof lands as evidence on the matching compliance controls. Everything runs on RFI-IRFOS's own server in Graz; anything that touches customer data uses European LLM endpoints.
+RFI-IRFOS combines a team of autonomous security agents with engineers in Graz. The agents run the investigation in parallel: they map the attack surface, test web apps, APIs and mobile builds, decompile shipped binaries, read dependency manifests and follow attack paths. Every finding is backed by a working proof of concept and rated, and the fix comes as a pull request or patch. After the merge, a retest confirms the gap is closed, and the retest proof lands as evidence on the matching compliance controls. Everything runs on RFI-IRFOS's own server in Graz; anything that touches customer data uses European LLM endpoints.
 
 ## Five ways to start, from lightest to deepest
 

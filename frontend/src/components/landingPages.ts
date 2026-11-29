@@ -1255,7 +1255,7 @@ export const LANDING: Record<LandingSlug, Record<LandingLocale, LandingDoc>> = {
       description: 'API security testing for REST and GraphQL: authentication, authorization and attack paths, each with a proof of concept and a fix down to the code.',
       label: 'API Security Testing',
       h1: 'API Security Testing for REST and GraphQL',
-      lead: 'APIs expose your data and your logic to anyone who can reach them. We test authentication, authorization and the attack surface of your APIs, verify every finding with a proof of concept and engineer the fix down to the code.',
+      lead: 'APIs expose your data and your logic to anyone who can reach them. We test authentication, authorization and the attack surface of your APIs, back every finding with a proof of concept and engineer the fix down to the code.',
       sections: [
         {
           h2: 'What the test covers',
@@ -2057,7 +2057,7 @@ export const LANDING: Record<LandingSlug, Record<LandingLocale, LandingDoc>> = {
         {
           h2: 'Two layers, one audit',
           p: [
-            'Vanta works at the control layer: it monitors your controls, holds your policies and gives your auditor one place to work. RFI-IRFOS works in the application layer underneath. Our agents test web apps, mobile apps, APIs and cloud environments, a specialist verifies every finding with a working proof of concept, and the fix goes into the affected repository as a pull request or merge request on your Git host.',
+            'Vanta works at the control layer: it monitors your controls, holds your policies and gives your auditor one place to work. RFI-IRFOS works in the application layer underneath. Our agents test web apps, mobile apps, APIs and cloud environments, every finding is backed by a working proof of concept, and the fix goes into the affected repository as a pull request or merge request on your Git host.',
             'Your auditor keeps reading Vanta, and the technical proof that a vulnerability was found, fixed and retested sits in the same place as the rest of the evidence.',
           ],
         },
@@ -2066,7 +2066,7 @@ export const LANDING: Record<LandingSlug, Record<LandingLocale, LandingDoc>> = {
           p: [],
           ul: [
             'Connect: in the RFI-IRFOS portal you add the Vanta connector with the client credentials of a Vanta application and the ID of the Vanta document that should hold the evidence.',
-            'Find: agents test your applications, APIs and cloud, and a specialist verifies and rates each finding.',
+            'Find: agents test your applications, APIs and cloud, and each finding is backed by a proof of concept and rated.',
             'Fix: the fix arrives as a pull request or merge request in the affected repository, and your team reviews and merges it.',
             'Retest and hand over: after the merge the retest runs, and its proof file is uploaded to your Vanta document and submitted.',
           ],
@@ -2120,7 +2120,7 @@ export const LANDING: Record<LandingSlug, Record<LandingLocale, LandingDoc>> = {
         {
           h2: 'Zwei Ebenen, ein Audit',
           p: [
-            'Vanta arbeitet auf der Ebene der Kontrollen: Es überwacht Ihre Kontrollen, verwaltet Ihre Richtlinien und gibt Ihrer Prüfstelle einen zentralen Arbeitsplatz. RFI-IRFOS arbeitet eine Ebene darunter, in der Anwendung selbst. Unsere Agenten testen Web-Apps, mobile Apps, APIs und Cloud-Umgebungen, eine Fachperson verifiziert jeden Fund mit einem funktionierenden Proof of Concept, und die Behebung gelangt als Pull Request oder Merge Request auf Ihrem Git-Host in das betroffene Repository.',
+            'Vanta arbeitet auf der Ebene der Kontrollen: Es überwacht Ihre Kontrollen, verwaltet Ihre Richtlinien und gibt Ihrer Prüfstelle einen zentralen Arbeitsplatz. RFI-IRFOS arbeitet eine Ebene darunter, in der Anwendung selbst. Unsere Agenten testen Web-Apps, mobile Apps, APIs und Cloud-Umgebungen, jeder Fund wird mit einem funktionierenden Proof of Concept belegt, und die Behebung gelangt als Pull Request oder Merge Request auf Ihrem Git-Host in das betroffene Repository.',
             'Ihre Prüfstelle liest weiterhin in Vanta, und der technische Nachweis, dass eine Schwachstelle gefunden, behoben und erneut getestet wurde, liegt dort neben den übrigen Belegen.',
           ],
         },
@@ -2129,7 +2129,7 @@ export const LANDING: Record<LandingSlug, Record<LandingLocale, LandingDoc>> = {
           p: [],
           ul: [
             'Verbinden: Im RFI-IRFOS-Portal richten Sie den Vanta-Connector mit den Client-Zugangsdaten einer Vanta-Anwendung ein und tragen die ID des Vanta-Dokuments ein, das die Belege aufnehmen soll.',
-            'Finden: Agenten testen Ihre Anwendungen, APIs und Cloud, und eine Fachperson verifiziert und bewertet jeden Fund.',
+            'Finden: Agenten testen Ihre Anwendungen, APIs und Cloud, und jeder Fund wird mit einem Proof of Concept belegt und bewertet.',
             'Beheben: Die Behebung kommt als Pull Request oder Merge Request im betroffenen Repository an, und Ihr Team prüft und übernimmt sie.',
             'Retest und Übergabe: Nach dem Merge läuft der Retest, und seine Nachweisdatei wird in Ihr Vanta-Dokument hochgeladen und eingereicht.',
           ],
