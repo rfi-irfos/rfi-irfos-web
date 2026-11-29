@@ -14,10 +14,9 @@ import React, { useEffect } from 'react'
 import { FaqItem } from './FaqItem'
 import { faqPlain } from '../lib/faqText'
 import { upsertJsonLd, breadcrumbJsonLd, faqPageJsonLd, landingServiceJsonLd } from '../lib/structuredData'
-import { LANDING, LANDING_SLUGS, landingDoc, localePath, type LandingLocale, type LandingSlug } from './landingPages'
+import { landingDoc, localePath, type LandingLocale, type LandingSlug } from './landingPages'
 import { AREA_FAQ, type AreaFaqId } from './areaFaq'
 import { InitialReviewFlow } from './sections/InitialReviewFlow'
-import { RelatedTiles } from './RelatedTiles'
 import { BackToArea } from './sections/ServicesHub'
 import { Reveal } from './sections/shared'
 import { SHOWCASE } from './serviceShowcase'
@@ -74,8 +73,7 @@ export function LandingBody({ slug, locale, onAsk }: { slug: LandingSlug; locale
   }, [slug, locale, d])
   const fill = (s: string) => s.replace('{apps}', String(auditStats.appsAudited)).replace('{critical}', String(auditStats.criticalFindings))
   const de = locale === 'de'
-  const others = LANDING_SLUGS.filter(s => s !== slug)
-  const Icon = ICONS[slug]
+    const Icon = ICONS[slug]
   // Consecutive text-only sections share one editorial band (heading left, text right) instead of
   // stacking as centred paragraphs; the Graz section joins the band that ends the page body.
   const graz = {
@@ -190,10 +188,7 @@ export function LandingBody({ slug, locale, onAsk }: { slug: LandingSlug; locale
       </div></Reveal>
     </section>
 
-    <section className="data-section rfi-landing-related">
-      <RelatedTiles title={de ? 'Weitere Leistungen' : 'More services'}
-        items={others.map(s => ({ href: localePath(locale, `/${s}/`), label: LANDING[s][locale].label, Icon: ICONS[s] }))} />
-    </section>
+    {/* Simeon 29.11.2026: die Service-Seite endet mit "Still have questions?"; das Raster aller Leistungen fiel weg (Footer listet sie). */}
   </div></div>
 }
 
