@@ -897,12 +897,6 @@ export const LANDING: Record<LandingSlug, Record<LandingLocale, LandingDoc>> = {
           ],
         },
         {
-          h2: 'We fix what the checks find',
-          p: [
-            'Monitoring shows which controls are open. Behind an open control can sit a vulnerability in your own application, and that is where we work: our specialists verify the finding, write the fix into the affected code as a pull request or merge request on your Git host, and run a retest after the merge. The retest becomes the evidence on the control, so a closed finding arrives together with proof of the fix.',
-          ],
-        },
-        {
           h2: 'The frameworks',
           p: ['We map to thirteen frameworks. For each one you see the share of controls that already carry evidence, in percent, across your whole organisation.'],
           ul: [
@@ -980,12 +974,6 @@ export const LANDING: Record<LandingSlug, Record<LandingLocale, LandingDoc>> = {
           p: [
             'Jedes Rahmenwerk listet Kontrollen: Regeln, die Ihr Unternehmen einhalten und belegen muss. Unsere Prüfungen liefern technische Fakten über Ihre Software und Ihre Systeme, und die Compliance-Automatisierung hält Kontrollen, Befunde und Belege verbunden. Jeder Befund und jeder Beleg trägt die Kontrolle, zu der er gehört, sodass der laufend gesammelte Nachweis bereitliegt, wenn das Audit beginnt.',
             'Die Compliance-Automatisierung ergänzt die Prüfberichte, die auf den anderen Seiten beschrieben sind.',
-          ],
-        },
-        {
-          h2: 'Wir beheben, was die Prüfungen finden',
-          p: [
-            'Monitoring zeigt, welche Kontrollen offen sind. Hinter einer offenen Kontrolle kann eine Schwachstelle in Ihrer eigenen Anwendung stecken, und genau dort setzen wir an: Unsere Fachleute verifizieren den Fund, schreiben die Behebung als Pull Request oder Merge Request auf Ihrem Git-Host in den betroffenen Code und starten nach dem Merge einen Retest. Dieser Retest wird zum Beleg an der Kontrolle, sodass ein geschlossener Fund samt Nachweis der Behebung bei Ihnen ankommt.',
           ],
         },
         {
