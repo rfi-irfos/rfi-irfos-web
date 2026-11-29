@@ -5,7 +5,7 @@ import type { Locale } from '../hooks/useLocale'
 // /research stay EN-only, so they are left out on purpose.
 export const DE_ROUTES = new Set([
   '/',
-  '/world-model', '/squad', '/evidence', '/data-solutions', '/access',
+  '/world-model', '/world-model/film', '/squad', '/squad/film', '/evidence', '/data-solutions', '/access',
   '/services', '/services/monitoring', '/services/testing', '/services/code-and-apps', '/services/ai-security', '/services/compliance', '/services/fix-and-harden',
   '/impressum', '/datenschutz', '/agb', '/security', '/standards', '/methodology', '/faq',
   '/app-security-audit', '/gdpr-app-audit', '/nis2-software-vendors', '/app-tracker-sdk-check', '/ai-app-privacy-audit', '/managed-soc', '/compliance-automation', '/domain-security-test', '/penetration-testing', '/api-security-testing', '/cloud-security-assessment', '/secure-code-review', '/vulnerability-remediation', '/it-security-graz', '/nis2-consulting', '/ai-llm-security-testing', '/security-architecture-review', '/threat-intelligence', '/vendor-risk-management',
@@ -28,4 +28,24 @@ export function localeHref(href: string, locale: Locale): string {
   if (!DE_ROUTES.has(base)) return href
   const out = base === '/' ? '/de/' : `/de${base}/`
   return hash !== undefined ? `${out}#${hash}` : out
+}
+
+/**
+ * Real URL of the current page in the other language, for the language switcher's <a href>
+ * (crawlers follow it, so the whole /de/ tree is reachable from /). Without a /de twin the
+ * link falls back to the EN path. Same-page switching in the browser stays animated: the
+ * click handler calls setLocale() and cancels the navigation.
+ */
+export function altLocaleHref(pathname: string, target: Locale): string {
+  const enPath = pathname.replace(/^\/de(?=\/|$)/, '') || '/'
+  const clean = enPath === '/' ? '/' : enPath.replace(/\/?$/, '/')
+  if (target === 'en') return clean
+  return hasDeTwin(clean) ? (clean === '/' ? '/de/' : `/de${clean}`) : clean
+}
+
+/** Click handler for a language-switch link: plain left click switches in place (animated), modified clicks open the link. */
+export function localeLinkClick(e: React.MouseEvent<HTMLAnchorElement>, go: () => void) {
+  if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+  e.preventDefault()
+  go()
 }

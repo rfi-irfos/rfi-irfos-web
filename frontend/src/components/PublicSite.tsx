@@ -5,7 +5,7 @@ import { useTheme, type Theme } from '../hooks/useTheme'
 import { LoginPreview } from './LoginPreview'
 import { ManagedSocModal } from './sections/ManagedSocModal'
 import { useLocale, type Locale, LOCALES } from '../hooks/useLocale'
-import { localeHref, DE_ROUTES } from '../lib/localeHref'
+import { localeHref, altLocaleHref, localeLinkClick, DE_ROUTES } from '../lib/localeHref'
 import type { Content } from '../content/en'
 import { TEAL, useMobile, useFormAbandonment, beacon, attributionParams, LIGHTHOUSE_BEACON, ModalTierBody, revealSuppressed, useModalExit } from './sections/shared'
 import { HeroSection } from './sections/Hero'
@@ -1743,17 +1743,17 @@ export function PublicSite({ initialSection, initialReportSlug, initialDocSlug, 
                 the same always-dark hero photo unscrolled, so var(--text2) (tuned for
                 a white light-theme background) went near-invisible there (live bug
                 report: "DE and theme button in whitemode have unreadable grey font"). */}
-            <button onClick={toggleLocale} title={t.nav.localeTitle(LOCALE_LABEL[locale])} aria-label={t.nav.localeAria(LOCALE_LABEL[locale])} style={{
+            <a href={altLocaleHref(typeof window === 'undefined' ? '/' : window.location.pathname, locale === 'de' ? 'en' : 'de')} hrefLang={locale === 'de' ? 'en' : 'de'} onClick={e => localeLinkClick(e, toggleLocale)} title={t.nav.localeTitle(LOCALE_LABEL[locale])} aria-label={t.nav.localeAria(LOCALE_LABEL[locale])} style={{
               width: 38, height: 38, display: 'flex', alignItems: 'center', justifyContent: 'center',
               background: theme === 'light' ? 'transparent' : 'var(--bg2)',
               color: overDarkHero ? '#a0a0b8' : 'var(--text2)',
               border: `1px solid ${overDarkHero ? 'rgba(255,255,255,0.18)' : 'var(--border)'}`, borderRadius: 8,
-              cursor: 'pointer', transition: 'background 0.15s, color 0.15s, border-color 0.15s',
+              cursor: 'pointer', textDecoration: 'none', transition: 'background 0.15s, color 0.15s, border-color 0.15s',
             }}
               onMouseEnter={e => { e.currentTarget.style.background = 'var(--bg3)'; e.currentTarget.style.color = overDarkHero ? '#e8e8f0' : 'var(--text)' }}
               onMouseLeave={e => { e.currentTarget.style.background = theme === 'light' ? 'transparent' : 'var(--bg2)'; e.currentTarget.style.color = overDarkHero ? '#a0a0b8' : 'var(--text2)' }}>
               <LocaleIcon locale={locale} />
-            </button>
+            </a>
             <button onClick={cycle} title={t.nav.themeTitle(t.nav.themeLabel[theme])} aria-label={t.nav.themeAria(t.nav.themeLabel[theme])} style={{
               width: 38, height: 38, display: 'flex', alignItems: 'center', justifyContent: 'center',
               background: theme === 'light' ? 'transparent' : 'var(--bg2)',
@@ -1942,6 +1942,9 @@ export function PublicSite({ initialSection, initialReportSlug, initialDocSlug, 
                     // zero internal links pointing at it, the only orphan among 284 URLs.
                     { label: t.footer.groups.research.links.humanRights, href: '/humanrights/' },
                     { label: t.footer.groups.research.links.albert, href: 'https://albert.rfi-irfos.com/' },
+                    // Film watch pages (static, public/<route>/film/): real links so crawlers and visitors reach all four.
+                    { label: locale === 'de' ? 'The Squad Film' : 'The Squad film', href: '/squad/film/' },
+                    { label: locale === 'de' ? 'DINGIR Film' : 'DINGIR film', href: '/world-model/film/' },
                   ],
                 },
                 servicesGroup,
@@ -1974,6 +1977,8 @@ export function PublicSite({ initialSection, initialReportSlug, initialDocSlug, 
                       // The free check is an in-page anchor on home: plain navigation, the
                       // mount-time #domain-check jump above handles the scroll.
                       if (l.href.includes('#')) return
+                      // Static watch pages outside the SPA: normal navigation.
+                      if (l.href.endsWith('/film/')) return
                       if (target === 'data-solutions' || target === 'access') {
                         e.preventDefault()
                         navigateTo(target)

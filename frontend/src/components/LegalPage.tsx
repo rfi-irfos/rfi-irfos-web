@@ -49,7 +49,7 @@ import { upsertJsonLd, breadcrumbJsonLd, faqPageJsonLd } from '../lib/structured
 import { attributionParams } from './sections/shared'
 import auditStats from '../content/auditStats.json'
 import { localePath } from './landingPages'
-import { localeHref } from '../lib/localeHref'
+import { localeHref, altLocaleHref, localeLinkClick } from '../lib/localeHref'
 import { faqPlain } from '../lib/faqText'
 import { FaqRichText } from './FaqItem'
 
@@ -397,17 +397,19 @@ export function LegalPage({ slug }: { slug: string }) {
           </nav>
           {/* Wrapped in a pill (2026-08-19, live feedback) - same chrome as the
               System Card modal's link pills, was bare text before. */}
-          <button
-            onClick={() => setLocale(locale === 'de' ? 'en' : 'de')}
+          <a
+            href={altLocaleHref(typeof window === 'undefined' ? '/' : window.location.pathname, locale === 'de' ? 'en' : 'de')}
+            hrefLang={locale === 'de' ? 'en' : 'de'}
+            onClick={e => localeLinkClick(e, () => setLocale(locale === 'de' ? 'en' : 'de'))}
             title={locale === 'de' ? 'Language: German (click to switch)' : 'Sprache: Englisch (klicken zum Wechseln)'}
             style={{
               flexShrink: 0,
               fontSize: 'var(--fs-label)', fontWeight: 700, color: '#8fe8d0', background: 'rgba(0,245,196,0.07)', border: '1px solid rgba(0,245,196,0.22)',
-              borderRadius: 999, padding: '6px 14px', cursor: 'pointer',
+              borderRadius: 999, padding: '6px 14px', cursor: 'pointer', textDecoration: 'none',
             }}
           >
             {locale === 'de' ? 'EN' : 'DE'}
-          </button>
+          </a>
         </div>
         {/* AnimatePresence + key={slug} (2026-08-19, live feedback: "not just
             instant change and dynamic animation") - a quicklink click now
