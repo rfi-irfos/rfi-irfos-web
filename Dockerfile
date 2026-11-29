@@ -18,7 +18,7 @@
 # ─────────────────────────────────────────────────────────────────────────────
 
 # ── backend ───────────────────────────────────────────────────────────────────
-FROM rust:1.88-slim AS backend
+FROM rust:1.89-slim AS backend
 RUN apt-get update && apt-get install -y pkg-config libssl-dev && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 COPY backend/Cargo.toml backend/Cargo.lock ./
