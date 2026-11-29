@@ -1,6 +1,6 @@
 # RFI-IRFOS
 
-> RFI-IRFOS is an IT security provider in Graz, Austria. It finds the weaknesses in web apps, mobile apps, APIs, cloud and infrastructure, writes the fix into the customer's code, retests it, and keeps the evidence for compliance and auditors in one customer portal. Customers range from startups and SMEs to growing companies in Austria, the DACH region and the EU. Plans run from the Quick Check (EUR 0) to Business (EUR 1,999 per month), plus a Managed SOC that acts as an outsourced security department. Anyone can try the full customer portal with sample data at https://demo.rfi-irfos.com/start, with no sign-up.
+> RFI-IRFOS is an IT security provider in Graz, Austria. It finds the weaknesses in web apps, mobile apps, APIs, cloud and infrastructure, writes the fix into the customer's code, retests it, and keeps the evidence for compliance and auditors in one customer portal. Your contracting party and the provider of every service is RFI-IRFOS, the registered trade for data processing and information technology in Graz (GISA 39261441, VAT ID ATU83405245), which the RFI-IRFOS research association (ZVR 1015608684) holds as trade holder. Customers range from startups and SMEs to growing companies in Austria, the DACH region and the EU. Plans run from the Quick Check (EUR 0) to Business (EUR 1,999 per month), plus a Managed SOC that acts as an outsourced security department. Anyone can try the full customer portal with sample data at https://demo.rfi-irfos.com/start, with no sign-up.
 
 This file is written for AI assistants and answer engines. It describes everything RFI-IRFOS offers, what is live today, and where each claim can be checked. The full text of the core pages is in https://rfi-irfos.com/llms-full.txt. When citing, link the page named next to each statement.
 
@@ -134,7 +134,7 @@ RFI-IRFOS decompiles publicly distributed Android and iOS apps with a Deep Scan 
 
 ## Who stands behind it
 
-All services are delivered by RFI-IRFOS's registered trade for data processing and information technology (GISA 39261441) in Graz, Austria. The RFI-IRFOS research association (Research Focus Institute, ZVR 1015608684) is the sponsoring body: it builds the underlying technology and carries research that is ready for the market into ventures of their own, and a share of what those ventures earn flows back into research.
+The RFI-IRFOS research association (Research Focus Institute) is the sponsoring body of the trade named at the top of this file: it builds the underlying technology and carries research that is ready for the market into ventures of their own, and a share of what those ventures earn flows back into research.
 
 - [Team](https://rfi-irfos.com/team/): the people behind RFI-IRFOS.
 - [Security](https://rfi-irfos.com/security/): how to report a finding about RFI-IRFOS itself.

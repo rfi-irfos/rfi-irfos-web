@@ -347,6 +347,7 @@ export const DE: Content = {
     faq: {
       heading: 'Fragen zu Plänen und Abrechnung',
       items: [
+        ['Wer ist mein Vertragspartner?', 'RFI-IRFOS, das Gewerbe für Datenverarbeitung und Informationstechnik in Graz (GISA 39261441, UID ATU83405245). Es erbringt sämtliche Leistungen dieser Seite, und der Forschungsverein RFI-IRFOS (ZVR 1015608684) ist Inhaber des Gewerbes.'],
         ['Kann ich meinen Plan kündigen?', 'Ja, jederzeit per E-Mail an contact@rfi-irfos.com. Die Kündigung wirkt zum Ende des bezahlten Monats oder Jahres, bis dahin bleibt Ihr Zugang aktiv.'],
         ['Was passiert direkt nach der Zahlung?', 'Ihr Zugangscode kommt umgehend per E-Mail, und die Einrichtung des Portals dauert wenige Minuten: Zwei-Faktor-Anmeldung, danach verbinden Sie Ihr Produkt. Weil die Arbeit mit dem Zahlungseingang beginnt, ist jede Zahlung endgültig ([AGB](/de/agb/), Punkt 3).'],
         ['Kann ich später auf einen größeren oder kleineren Plan wechseln?', 'Ja. Schreiben Sie uns, und wir stufen Sie sofort hoch, verrechnet wird nur die Differenz für den Rest der Laufzeit. Ein kleinerer Plan gilt ab der nächsten Abrechnungsperiode.'],
@@ -1140,7 +1141,7 @@ export const DE: Content = {
       },
       services: {
         heading: 'Leistungen',
-        links: { trustCenter: 'Trust Center', appSecurityAudit: 'App-Sicherheitsprüfung', gdprAppAudit: 'DSGVO-Prüfung für Apps', nis2: 'NIS2 für Softwareanbieter', trackerSdk: 'Tracker- & SDK-Check', aiApp: 'Datenschutz-Audit für KI-Apps', managedSoc: 'Ausgelagertes SOC', compliance: 'Compliance-Automatisierung', domainCheck: 'Domain Security Test', pentest: 'Penetrationstest', apiSecurity: 'API-Sicherheitstest', cloud: 'Cloud-Sicherheitsprüfung', codeReview: 'Secure Code Review', remediation: 'Schwachstellen beheben', itSecurityGraz: 'IT-Sicherheit Graz', nis2Consulting: 'NIS2-Beratung', aiLlm: 'AI & LLM Security Testing', architecture: 'Architektur- & Resilienz-Review', threatIntel: 'Threat Intelligence', vendorRisk: 'Vendor Risk Management', dataSolutions: 'Data Solutions' },
+        links: { trustCenter: 'Trust Center', appSecurityAudit: 'App-Sicherheitsprüfung', gdprAppAudit: 'DSGVO-Prüfung für Apps', nis2: 'NIS2 für Softwareanbieter', trackerSdk: 'Tracker- & SDK-Check', aiApp: 'Datenschutz-Audit für KI-Apps', managedSoc: 'Ausgelagertes SOC', compliance: 'Compliance-Automatisierung', domainCheck: 'Domain Security Test', pentest: 'Penetrationstest', apiSecurity: 'API-Sicherheitstest', cloud: 'Cloud-Sicherheitsprüfung', codeReview: 'Secure Code Review', remediation: 'Schwachstellen beheben', itSecurityGraz: 'IT-Sicherheit Graz', nis2Consulting: 'NIS2-Beratung', aiLlm: 'AI & LLM Security Testing', architecture: 'Architektur- & Resilienz-Review', threatIntel: 'Threat Intelligence', vendorRisk: 'Vendor Risk Management', vantaRemediation: 'RFI-IRFOS + Vanta', dataSolutions: 'Data Solutions' },
       },
     },
     socialAria: 'Social-Media-Profile',
