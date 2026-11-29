@@ -214,7 +214,6 @@ export function ResearchDocModal({ slug, onClose, h1 }: { slug: string | null; o
         boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.06), inset 0 0 50px rgba(0,0,0,0.55), 0 20px 60px rgba(0,0,0,0.65)',
         border: '1px solid rgba(255,255,255,0.08)', borderRadius: 14,
       }}>
-        {h1 && <h1 style={{ position: 'absolute', width: 1, height: 1, margin: -1, padding: 0, overflow: 'hidden', clip: 'rect(0 0 0 0)', whiteSpace: 'nowrap', border: 0 }}>{doc.title[locale]}</h1>}
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '10px 16px', borderBottom: '1px solid rgba(255,255,255,0.1)', gap: 8 }}>
           <span style={{ fontSize: 'var(--fs-label)', color: TEAL, marginRight: 4 }}>{TX.modalLabel[locale]}</span>
           {doi && <a href={doi} target="_blank" rel="noopener noreferrer" onClick={() => beacon('research_doc_doi:' + doc.slug)}
@@ -223,6 +222,15 @@ export function ResearchDocModal({ slug, onClose, h1 }: { slug: string | null; o
             className="doc-meta-link" title="Zenodo"><IconDatabase size={13} stroke={2} aria-hidden="true" />{TX.data[locale]}</a>}
           <DocShare doc={doc} locale={locale} />
           <button onClick={onClose} aria-label={TX.close[locale]} style={{ background: 'none', border: 'none', color: '#8a8aa0', cursor: 'pointer', fontSize: 'var(--fs-lead)', lineHeight: 'var(--lh-tight)', padding: '9px 11px' }}>&#x2715;</button>
+        </div>
+        <div style={{ padding: '14px 20px 12px', borderBottom: '1px solid rgba(255,255,255,0.08)', display: 'flex', flexDirection: 'column', gap: 6, maxHeight: '34%', overflowY: 'auto' }}>
+          <span style={{ fontSize: 'var(--fs-label)', fontWeight: 700, color: TEAL }}>
+            {TX.kind[doc.kind][locale]} · {fmtDate(doc.date, locale)}{doc.pages ? ` · ${doc.pages} ${locale === 'de' ? 'Seiten' : 'pages'}` : ''}{doc.doi ? ` · DOI ${doc.doi}` : ''}
+          </span>
+          {h1
+            ? <h1 style={{ margin: 0, fontWeight: 900, fontSize: 'var(--fs-lead)', lineHeight: 'var(--lh-tight)', color: '#f2f2f7' }}>{doc.title[locale]}</h1>
+            : <div style={{ fontWeight: 900, fontSize: 'var(--fs-lead)', lineHeight: 'var(--lh-tight)', color: '#f2f2f7' }}>{doc.title[locale]}</div>}
+          <p style={{ margin: 0, color: '#c4c4d6', fontSize: 'var(--fs-small)', lineHeight: 'var(--lh-body)' }}>{doc.blurb[locale]}</p>
         </div>
         {mobile ? (
           <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 18, padding: '32px 24px', textAlign: 'center' }}>
