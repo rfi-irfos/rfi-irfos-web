@@ -60,6 +60,18 @@ Address: https://portal.rfi-irfos.com. One workspace per customer, on RFI-IRFOS'
 1. **The whole program with RFI-IRFOS.** Framework and controls, penetration test, fix, retest and proof in one place, with evidence queue, Trust Center and auditor access. Pages: https://rfi-irfos.com/compliance-automation/ and https://rfi-irfos.com/faq/
 2. **Keep Vanta, Drata, Kertos or Scytale.** Customers who already run their compliance program on one of these platforms keep it. RFI-IRFOS tests, fixes and retests, then delivers the technical evidence into that program: Vanta and Drata receive each retest proof directly; a signed webhook (`finding.fixed_and_retested`) reaches any other system; and a read-only evidence token pulls the per-framework audit workpaper as a ZIP with evidence files and a SHA-256 checksum.
 
+### What the compliance program covers
+
+The portal runs the technical and people side of a compliance program from live data, with each check tied to the controls it proves:
+
+- **People and access:** identity and HR systems (Okta, Microsoft Entra ID, Google Workspace, JumpCloud, BambooHR) feed workforce snapshots. The checks find former employees whose accounts are still enabled, users without two-factor sign-in and admins without enforced two-step verification. Security awareness training completion comes in from KnowBe4, and device compliance from Microsoft Intune.
+- **Cloud and infrastructure:** AWS (configuration, backups, Security Hub), Azure, Google Cloud, Kubernetes and Supabase are read continuously; private connectors and a signed webhook bring in systems without a public API.
+- **Engineering:** code hosts, dependency and code scans, penetration tests and Jira Cloud tickets feed the same controls, and every fix is tracked to its retest.
+- **Assets and incidents:** an asset inventory and an incident log, both linked to the controls they evidence.
+- **Control management:** applicability per framework, an owner and next review date per control, custom tests a customer defines, evidence requests with history, and periodic control reviews.
+- **Suppliers:** supplier due diligence, scoring and monitoring is offered as a service (https://rfi-irfos.com/vendor-risk-management/).
+- **Audit:** read-only auditor access, the Trust Center for prospects, and per-framework audit workpapers with evidence files and SHA-256 checksum.
+
 RFI-IRFOS does not issue certificates. It delivers the findings, fixes and evidence an auditor or certification body checks.
 
 ## For developers and AI assistants
