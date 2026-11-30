@@ -163,38 +163,29 @@ await new Promise((resolve) => server.listen(PORT, resolve))
 // to 6 was what got a build past "Target crashed" on a box with <1.5G free -
 // more restarts cost build time, not correctness, so it's a dial, not a fix).
 const ROUTES_PER_BROWSER = Number(process.env.PRERENDER_ROUTES_PER_BROWSER) || 25
-let browser = await chromium.launch({ args: ['--disable-dev-shm-usage'] })
-let page = await browser.newPage()
-let routesSinceRestart = 0
+// Parallel workers (Simeon 30.11.2026, ship faster): each worker owns a browser and a page and renders
+// its share of the routes; PRERENDER_CONCURRENCY=1 restores the old one-by-one run.
+const CONCURRENCY = Math.max(1, Number(process.env.PRERENDER_CONCURRENCY) || 3)
 
 // Prerender output is serialized DOM only - decoded image/video pixels never
-// end up in it, but they dominate the renderer's memory (the hero PNGs are
-// up to 3MB compressed, tens of MB decoded). Under memory pressure (recurred
-// 2026-08-17 with <900MB available: renderer killed outright, surfacing as
-// "Target crashed" with no console output) that's exactly what pushed the
-// renderer over the edge. Abort those requests here - <img> src attributes
-// and CSS url()s still serialize identically, only the pixel decode is skipped.
-async function abortMedia() {
+// end up in it, but they dominate the renderer's memory. Abort those requests
+// (<img> src attributes and CSS url()s still serialize identically). The init
+// script clears localStorage['rfi-locale'] before every navigation, so a /de/
+// route rendered earlier on the same page cannot leak its language into an
+// EN-only route (2026-10-31).
+async function newWorker() {
+  const browser = await chromium.launch({ args: ['--disable-dev-shm-usage'] })
+  const page = await browser.newPage()
   await page.route(/\.(png|jpe?g|webp|gif|mp4|webm)(\?|$)/, r => r.abort())
-  // Sprachwahl pro Route deterministisch (2026-10-31): useLocale.ts speichert die aktive Sprache unter
-  // localStorage['rfi-locale'] (Effekt nach jedem Render). Die Seite wird ueber bis zu ROUTES_PER_BROWSER
-  // Routen wiederverwendet; eine zuvor gerenderte /de/-Route hinterliess 'de', und EN-only Routen ohne
-  // initialLocale (19 Report-Seiten live: <html lang="de"> + deutscher Inhalt) lasen es beim naechsten
-  // goto. Das Init-Skript laeuft vor dem App-Code jeder Navigation und loescht den Schluessel; /de/-Routen
-  // bekommen ihre Sprache ohnehin ueber initialLocale aus der URL (App.tsx).
   await page.addInitScript(() => { try { localStorage.removeItem('rfi-locale') } catch { /* ignore */ } })
+  return { browser, page, count: 0 }
 }
-await abortMedia()
 
-async function restartBrowserIfDue() {
-  routesSinceRestart += 1
-  if (routesSinceRestart < ROUTES_PER_BROWSER) return
-  routesSinceRestart = 0
-  await page.close()
-  await browser.close()
-  browser = await chromium.launch({ args: ['--disable-dev-shm-usage'] })
-  page = await browser.newPage()
-  await abortMedia()
+async function restartBrowserIfDue(w) {
+  w.count += 1
+  if (w.count < ROUTES_PER_BROWSER) return
+  await w.page.close(); await w.browser.close()
+  Object.assign(w, await newWorker())
 }
 
 // Some crawlable routes render byte-identical content to another route: either
@@ -231,7 +222,8 @@ const CANONICAL_ALIAS = {
 // the page body. Every route carries exactly one h1 (check-dist-seo enforces it), so the gate waits for the h1,
 // and any route other than / additionally waits until the page has set its own title.
 const TEMPLATE_TITLE = (await readFile(join(DIST, 'index.html'), 'utf8')).match(/<title>([^<]*)<\/title>/)?.[1]?.replace(/&amp;/g, '&') ?? ''
-async function renderRoute(route, canonicalRoute, waitSelector = '#root h1') {
+async function renderRoute(w, route, canonicalRoute, waitSelector = '#root h1') {
+  const page = w.page
   // See the original inline comment (still applies): 'networkidle' hangs
   // intermittently because of the Hero route's looping <video>; swallow just
   // its timeout and fall back to the waitForSelector gate below.
@@ -326,7 +318,7 @@ async function renderRoute(route, canonicalRoute, waitSelector = '#root h1') {
   await mkdir(dirname(outPath), { recursive: true })
   await writeFile(outPath, html)
   console.log(`prerendered ${route === '/' ? '/' : route + '/'} (canonical: ${canonicalUrl})`)
-  await restartBrowserIfDue()
+  await restartBrowserIfDue(w)
 }
 
 // The evidence view's ledger (TrackRecord) is a lazily-loaded chunk since the
@@ -335,39 +327,36 @@ async function renderRoute(route, canonicalRoute, waitSelector = '#root h1') {
 // a heading INSIDE the ledger panel itself or the snapshot could miss the ledger.
 const WAIT_SELECTOR = { '/evidence': '#evidence h2', ...Object.fromEntries(LANDING_ROUTES.map(r => [r, '.rfi-landing h1'])) }
 
+const JOBS = []
 for (const route of ROUTES) {
   if (ONLY && route !== '/' && !ONLY.includes(route)) continue
-  await renderRoute(route, CANONICAL_ALIAS[route] ?? route, WAIT_SELECTOR[CANONICAL_ALIAS[route] ?? route])
+  JOBS.push([route, CANONICAL_ALIAS[route] ?? route, WAIT_SELECTOR[CANONICAL_ALIAS[route] ?? route]])
 }
-
-// German twins of the localized routes - canonical to themselves (/de/...),
-// never back to the EN page: they are real alternate-language pages, not
-// duplicates, and hreflang (injected above) is what ties the pair together.
 for (const route of LOCALIZED_ROUTES) {
   const de = deRoute(route)
   if (ONLY && !ONLY.includes(de)) continue
-  await renderRoute(de, de, WAIT_SELECTOR[route])
+  JOBS.push([de, de, WAIT_SELECTOR[route]])
 }
-
-// Individual /evidence/<slug>/ report pages - each is its own indexable page
-// (own <title>/description/JSON-LD, set client-side by PublicSite.tsx's
-// initialReportSlug effect before this snapshot happens), canonical to itself
-// rather than aliased back to /evidence/ - these are NOT duplicate content of
-// the ledger, each one is about one specific disclosure.
 for (const slug of REPORT_SLUGS) {
   const route = `/evidence/${slug}`
   if (ONLY && !ONLY.includes(route)) continue
-  await renderRoute(route, route, '.rfi-modal-backdrop')
+  JOBS.push([route, route, '.rfi-modal-backdrop'])
 }
-
-// Research library pages: own title/description/JSON-LD per document (PublicSite initialDocSlug effect).
 for (const slug of RESEARCH_DOC_SLUGS) {
   const route = `/research/${slug}`
   if (ONLY && !ONLY.includes(route)) continue
-  await renderRoute(route, route, '.rfi-modal-backdrop')
+  JOBS.push([route, route, '.rfi-modal-backdrop'])
 }
+// '/' first and alone: it overwrites dist/index.html, the shell the server hands every other route,
+// exactly as in the old sequential order.
+const workers = await Promise.all(Array.from({ length: CONCURRENCY }, newWorker))
+const home = JOBS.findIndex(j => j[0] === '/')
+if (home >= 0) await renderRoute(workers[0], ...JOBS.splice(home, 1)[0])
+let next = 0
+await Promise.all(workers.map(async w => { while (next < JOBS.length) await renderRoute(w, ...JOBS[next++]) }))
+console.log(`prerender: ${JOBS.length + (home >= 0 ? 1 : 0)} routes with ${CONCURRENCY} workers`)
 
-await browser.close()
+await Promise.all(workers.map(w => w.browser.close()))
 server.close()
 
 if (!ONLY) {
