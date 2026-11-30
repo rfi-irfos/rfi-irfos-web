@@ -1927,17 +1927,7 @@ export function PublicSite({ initialSection, initialReportSlug, initialDocSlug, 
                   ],
                 },
                 {
-                  heading: t.footer.groups.legal.heading, span: 2, col: 3, links: [
-                    { label: t.footer.groups.legal.links.impressum, href: '/impressum/' },
-                    { label: t.footer.groups.legal.links.datenschutz, href: '/datenschutz/' },
-                    { label: t.footer.groups.legal.links.agb, href: '/agb/' },
-                    { label: t.footer.groups.legal.links.security, href: '/security/' },
-                    // Standards left the footer (Simeon 22.11.2026, columns even): all 15 landing pages link it in their text.
-                    { label: 'FAQ', href: '/faq/' },
-                  ],
-                },
-                {
-                  heading: t.footer.groups.research.heading, span: 2, col: 5, links: [
+                  heading: t.footer.groups.research.heading, span: 2, col: 3, links: [
                     { label: t.footer.groups.research.links.research, href: '/research/' },
                     { label: t.footer.groups.research.links.trackRecord, href: '/evidence/' },
                     { label: t.footer.groups.research.links.methodology, href: '/methodology/' },
@@ -1948,6 +1938,16 @@ export function PublicSite({ initialSection, initialReportSlug, initialDocSlug, 
                     // Film watch pages (static, public/<route>/film/): real links so crawlers and visitors reach all four.
                     { label: locale === 'de' ? 'The Squad Film' : 'The Squad film', href: '/squad/film/' },
                     { label: locale === 'de' ? 'DINGIR Film' : 'DINGIR film', href: '/world-model/film/' },
+                  ],
+                },
+                {
+                  heading: t.footer.groups.legal.heading, span: 2, col: 5, links: [
+                    { label: t.footer.groups.legal.links.impressum, href: '/impressum/' },
+                    { label: t.footer.groups.legal.links.datenschutz, href: '/datenschutz/' },
+                    { label: t.footer.groups.legal.links.agb, href: '/agb/' },
+                    { label: t.footer.groups.legal.links.security, href: '/security/' },
+                    // Standards left the footer (Simeon 22.11.2026, columns even): all 15 landing pages link it in their text.
+                    { label: 'FAQ', href: '/faq/' },
                   ],
                 },
                 servicesGroup,
