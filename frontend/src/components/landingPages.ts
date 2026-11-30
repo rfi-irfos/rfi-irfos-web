@@ -901,7 +901,7 @@ export const LANDING: Record<LandingSlug, Record<LandingLocale, LandingDoc>> = {
         },
         {
           h2: 'The frameworks',
-          p: ['We map to thirteen frameworks. For each one you see the share of controls that already carry evidence, in percent, across your whole organisation.'],
+          p: ['We map to 31 frameworks. For each one you see the share of controls that already carry evidence, in percent, across your whole organisation.'],
           ul: [
             'NIS2, in Austria the NISG 2026: risk management, cryptography, access control and supply-chain security.',
             'ISO/IEC 27001:2022: the standard for an information security management system.',
@@ -916,6 +916,10 @@ export const LANDING: Record<LandingSlug, Record<LandingLocale, LandingDoc>> = {
             'COPPA: the US children\'s privacy law for services aimed at children under 13.',
             'UK GDPR: the data protection rules for customers in the United Kingdom.',
             'HIPAA: the US rules for protecting health data.',
+            'Management systems and cloud: ISO/IEC 42001 for AI, ISO/IEC 27017, 27018 and 27701 for cloud and privacy, ISO 22301 for business continuity, CSA CCM v4.',
+            'German-speaking markets: BSI C5:2026, BSI IT-Grundschutz, TISAX for the automotive industry, NIS2UmsuCG in Germany and the NISG 2026 in Austria.',
+            'US and further: NIST SP 800-53 and 800-171, SOX ITGC, Cyber Essentials in the UK and ENS in Spain.',
+            'Application security: OWASP ASVS 5.0 for web applications and OWASP MASVS for mobile apps.',
           ],
         },
         {
@@ -961,7 +965,7 @@ export const LANDING: Record<LandingSlug, Record<LandingLocale, LandingDoc>> = {
         ['Can we cover several frameworks at once?', 'Yes. One control often satisfies requirements in several frameworks, access control for example in ISO 27001, SOC 2 and NIS2. The portal maps each piece of evidence to every requirement it supports, so the same work counts everywhere.'],
         ['How do we stop answering the same security questionnaire for every deal?', 'The evidence collected in the portal supplies the answers, and the Trust Center gives buyers self-service access to your security documentation, with access approvals and NDAs automated. Prospects see which frameworks you work to and which controls are in place before they send a questionnaire at all.'],
         ['Do you certify us for ISO 27001 or SOC 2?', 'Your auditor certifies. We deliver the technical evidence that the auditor needs.'],
-        ['Which frameworks do you cover?', 'All thirteen listed above. The EU AI Act, COPPA, UK GDPR and HIPAA count once you confirm that they concern your organisation, and the other nine are checked by default.'],
+        ['Which frameworks do you cover?', 'All 31 listed above. The portal suggests the ones that apply from your product and your answers, and a framework counts once you confirm it.'],
         ['Which plan includes compliance automation?', 'Automated compliance is included in the Pro and Business plans and in the [Managed SOC](/managed-soc/). The [Access page](/access/) lists what each plan contains.'],
       ],
     },
@@ -982,7 +986,7 @@ export const LANDING: Record<LandingSlug, Record<LandingLocale, LandingDoc>> = {
         },
         {
           h2: 'Die Rahmenwerke',
-          p: ['Wir ordnen dreizehn Rahmenwerken zu. Für jedes sehen Sie in Prozent, wie viele Kontrollen in Ihrer gesamten Organisation schon einen Beleg tragen.'],
+          p: ['Wir ordnen 31 Rahmenwerken zu. Für jedes sehen Sie in Prozent, wie viele Kontrollen in Ihrer gesamten Organisation schon einen Beleg tragen.'],
           ul: [
             'NIS2, in Österreich das NISG 2026: Risikomanagement, Kryptografie, Zugriffskontrolle und Sicherheit der Lieferkette.',
             'ISO/IEC 27001:2022: der Standard für ein Informationssicherheits-Managementsystem.',
@@ -997,6 +1001,10 @@ export const LANDING: Record<LandingSlug, Record<LandingLocale, LandingDoc>> = {
             'COPPA: das US-Kinderdatenschutzgesetz für Dienste, die sich an Kinder unter 13 Jahren richten.',
             'UK GDPR: die Datenschutzregeln für Kunden im Vereinigten Königreich.',
             'HIPAA: die US-Regeln zum Schutz von Gesundheitsdaten.',
+            'Managementsysteme und Cloud: ISO/IEC 42001 für KI, ISO/IEC 27017, 27018 und 27701 für Cloud und Datenschutz, ISO 22301 für den Notfallbetrieb, CSA CCM v4.',
+            'Für den deutschsprachigen Raum: BSI C5:2026, BSI IT-Grundschutz, TISAX für die Automobilbranche, das NIS2UmsuCG in Deutschland und das NISG 2026 in Österreich.',
+            'USA und weitere Märkte: NIST SP 800-53 und 800-171, SOX ITGC, Cyber Essentials im Vereinigten Königreich und ENS in Spanien.',
+            'Anwendungssicherheit: OWASP ASVS 5.0 für Webanwendungen und OWASP MASVS für mobile Apps.',
           ],
         },
         {
@@ -1042,7 +1050,7 @@ export const LANDING: Record<LandingSlug, Record<LandingLocale, LandingDoc>> = {
         ['Lassen sich mehrere Frameworks gleichzeitig abdecken?', 'Ja. Eine Kontrolle erfüllt oft Anforderungen mehrerer Frameworks, die Zugriffskontrolle etwa in ISO 27001, SOC 2 und NIS2. Das Portal ordnet jeden Nachweis allen Anforderungen zu, die er stützt, damit dieselbe Arbeit überall zählt.'],
         ['Wie hören wir auf, bei jedem Abschluss dieselben Sicherheitsfragen zu beantworten?', 'Die im Portal gesammelten Nachweise liefern die Antworten, und das Trust Center gibt Käufern Selbstbedienungszugang zu Ihrer Sicherheitsdokumentation, mit automatisierten Zugriffsfreigaben und NDAs. Interessenten sehen schon vor dem ersten Fragebogen, nach welchen Frameworks Sie arbeiten und welche Kontrollen umgesetzt sind.'],
         ['Zertifizieren Sie uns nach ISO 27001 oder SOC 2?', 'Die Zertifizierung erteilen Ihre Prüfenden. Wir liefern die technischen Nachweise, die sie dafür brauchen.'],
-        ['Welche Frameworks decken Sie ab?', 'Alle dreizehn, die oben stehen. EU AI Act, COPPA, UK GDPR und HIPAA zählen, sobald Sie bestätigen, dass sie Ihre Organisation betreffen, und die übrigen neun prüft das Portal standardmäßig.'],
+        ['Welche Frameworks decken Sie ab?', 'Alle 31, die oben stehen. Das Portal schlägt aus Ihrem Produkt und Ihren Antworten vor, welche gelten, und ein Rahmenwerk zählt, sobald Sie es bestätigen.'],
         ['Welcher Tarif enthält die Compliance-Automatisierung?', 'Die automatisierte Compliance ist in den Tarifen Pro und Business sowie im [Managed SOC](/de/managed-soc/) enthalten. Die [Seite Zugang](/de/access/) listet, was jeder Tarif enthält.'],
       ],
     },

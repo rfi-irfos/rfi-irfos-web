@@ -87,7 +87,7 @@ export const DE: Content = {
     trustImage: '/login/trust-example-de.webp',
     trustAlt: 'Beispiel eines Trust Centers mit Standards und bestätigten Kontrollen',
     complianceTitle: 'Automatisierte Compliance',
-    complianceLead: 'Die automatisierte Compliance prüft dreizehn Frameworks von ISO 27001 und SOC 2 bis NIS2, DORA und EU AI Act laufend an echten Daten aus Ihren Scans, Anmeldungen, Audit-Trail und Inventar. Jede Kontrolle führt ihren Nachweis, ihre Verantwortlichen und den nächsten Prüftermin, deshalb gehen Sie mit allem Nötigen in ein Audit. Welche Frameworks für Ihr Produkt gelten, ermittelt das Portal selbst, und Zertifikate wie Prüfdokumente bleiben im Vault.',
+    complianceLead: 'Die automatisierte Compliance prüft 31 Frameworks von ISO 27001 und SOC 2 bis NIS2, DORA und EU AI Act laufend an echten Daten aus Ihren Scans, Anmeldungen, Audit-Trail und Inventar. Jede Kontrolle führt ihren Nachweis, ihre Verantwortlichen und den nächsten Prüftermin, deshalb gehen Sie mit allem Nötigen in ein Audit. Welche Frameworks für Ihr Produkt gelten, ermittelt das Portal selbst, und Zertifikate wie Prüfdokumente bleiben im Vault.',
     complianceAccessNote: 'Pro-Tarif, 799 \u20ac pro Monat. Der Zugangscode kommt direkt nach der Zahlung per E-Mail, und das Setup steht in Minuten.',
     complianceMore: 'So funktioniert die automatisierte Compliance',
     complianceAlt: 'Compliance-Ansicht des Kundenportals mit Frameworks, automatischen Prüfungen und Kontrollen',
