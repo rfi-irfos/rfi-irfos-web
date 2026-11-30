@@ -329,6 +329,10 @@ const BREADCRUMB_BY_VIEW: Partial<Record<PublicView, { navKey: keyof Content['na
 
 export function PublicSite({ initialSection, initialReportSlug, initialDocSlug, initialLanding }: { initialSection?: string | null; initialReportSlug?: string | null; initialDocSlug?: string | null; initialLanding?: LandingSlug | null } = {}) {
   const { locale, setLocale, t } = useLocale()
+  // The popstate listener below is registered once; refs hand it the current text and language.
+  const tRef = useRef(t)
+  const localeRef = useRef(locale)
+  useEffect(() => { tRef.current = t; localeRef.current = locale }, [t, locale])
   // /?login=open opens the customer portal window (not ?portal=: index.html reads any query starting with p as an encoded path) (link back from the Trust Center landing page, 2026-11-18). The parameter is removed on mount.
   const [socModalOpen, setSocModalOpen] = useState(false)
   const [earlyModalOpen, setEarlyModalOpen] = useState(false)
@@ -342,9 +346,20 @@ export function PublicSite({ initialSection, initialReportSlug, initialDocSlug, 
   // Services hub: which area page is open (null = the overview). Follows the URL on back/forward.
   const [serviceGroup, setServiceGroup] = useState<ServiceGroupId | null>(() => serviceGroupFromSection(initialSection))
   useEffect(() => {
+    // Every client-side link (hub tiles, footer, "See scope and price on Access") ends in pushState + popstate.
+    // This listener used to follow only /services/…, so /access/, /world-model/ and the rest changed the URL
+    // and left the page where it was (Simeon 30.11.2026). It now switches the view for every section path;
+    // legal pages and service landings stay with App.tsx (slug, landingSlug), which reads the same event.
     const onPop = () => {
       const p = window.location.pathname.replace(/^\/de(?=\/|$)/, '').replace(/^\/|\/$/g, '')
-      if (p === 'services' || p.startsWith('services/')) { setView('services'); setServiceGroup(serviceGroupFromSection(p)) }
+      if (p === 'services' || p.startsWith('services/')) { setView('services'); setServiceGroup(serviceGroupFromSection(p)); return }
+      const next = viewForSection(p)
+      if (next !== 'home' || p === '') {
+        setView(next)
+        const meta = p ? sectionMeta(tRef.current, p, localeRef.current === 'de' ? 'de' : 'en') : tRef.current.meta
+        if (meta) document.title = meta.title
+        window.scrollTo({ top: 0 })
+      }
     }
     window.addEventListener('popstate', onPop)
     return () => window.removeEventListener('popstate', onPop)
