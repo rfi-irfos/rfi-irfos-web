@@ -379,6 +379,7 @@ export const EN = {
         ['What happens right after payment?', 'Your access code arrives by e-mail within moments. Setting up the portal takes a few minutes: two-factor sign-in, then connect your product. Work begins as soon as the payment arrives, which makes every payment final ([Terms](/agb/), section 3).'],
         ['Can I move to a larger or smaller plan later?', 'Yes. Write to us and we move you up straight away, billing only the difference for the rest of the period. A smaller plan applies from your next billing period.'],
         ['Where is my data processed?', 'On our own server in Graz, Austria. Scans, findings, reports and the documents in your Vault are stored and processed there.'],
+        ['How is your website check different from ScamAdviser?', 'ScamAdviser estimates for shoppers whether an online shop can be trusted and sums that up in a trust score. Our website check looks at the security of any site: certificate, security headers, e-mail protection and DNS, read live at the moment you click, with a fix for each finding. You need no account, and this page runs without advertising and without third-party trackers. If the domain is yours, the Quick Check goes deeper and closes with an evidence-backed PDF report for \u20ac0.'],
         ['Can I see results before I buy?', 'Yes. The Quick Check examines one website or application from the outside, read-only, and closes with an evidence-backed PDF report for \u20ac0.'],
       ] as [string, string][],
     },
