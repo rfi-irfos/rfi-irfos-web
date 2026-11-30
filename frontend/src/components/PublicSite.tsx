@@ -1848,6 +1848,8 @@ export function PublicSite({ initialSection, initialReportSlug, initialDocSlug, 
 
         {view === 'access' && <section id="access" className="rfi-view-panel">
           <PricingSection onSelectTier={selectTier} onCheckout={handleCheckout} onOpenLogin={() => setLoginOpen(true)} />
+          {/* Earned listing (Simeon 30.11.2026), followed link back to the list that names us. */}
+          <p className="rfi-listed"><a href="https://europeanpurpose.com/category/compliance-automation-software" target="_blank" rel="noopener" className="rfi-inline-link" style={{ color: 'var(--accent-text)', textDecoration: 'none', fontWeight: 600 }}>{locale === 'de' ? 'Von European Purpose unter den europäischen Alternativen zu Vanta, Drata und Secureframe gelistet (2026)' : 'Listed by European Purpose among the European alternatives to Vanta, Drata and Secureframe (2026)'}</a></p>
         </section>}
       </main>
 

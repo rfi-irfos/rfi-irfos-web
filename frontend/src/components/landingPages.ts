@@ -36,6 +36,8 @@ export type LandingDoc = {
   startText: string[]
   faqH2: string
   faq: [string, string][]
+  /** Independent listing that names us, shown under the hero buttons as a followed link. */
+  listed?: { text: string; href: string }
 }
 
 import type { LandingSlug } from './landingSlugs'
@@ -883,6 +885,7 @@ export const LANDING: Record<LandingSlug, Record<LandingLocale, LandingDoc>> = {
   },
   'compliance-automation': {
     en: {
+      listed: { text: 'Listed by European Purpose among the European alternatives to Vanta, Drata and Secureframe (2026)', href: 'https://europeanpurpose.com/category/compliance-automation-software' },
       title: 'Compliance Automation: NIS2, ISO 27001, SOC 2 · RFI-IRFOS',
       description: 'Remove manual work for up to 90% of your compliance tasks: continuous evidence mapped to NIS2, ISO 27001 and SOC 2 controls, plus a branded Trust Center.',
       label: 'Compliance Automation',
@@ -963,6 +966,7 @@ export const LANDING: Record<LandingSlug, Record<LandingLocale, LandingDoc>> = {
       ],
     },
     de: {
+      listed: { text: 'Von European Purpose unter den europäischen Alternativen zu Vanta, Drata und Secureframe gelistet (2026)', href: 'https://europeanpurpose.com/category/compliance-automation-software' },
       title: 'Compliance-Automatisierung: NIS2, ISO 27001 · RFI-IRFOS',
       description: 'Bis zu 90 % weniger manuelle Arbeit bei Compliance-Aufgaben: laufende Nachweise zu NIS2, ISO 27001 und SOC 2 und ein Trust Center im eigenen Auftritt.',
       label: 'Compliance-Automatisierung',
@@ -2048,6 +2052,7 @@ export const LANDING: Record<LandingSlug, Record<LandingLocale, LandingDoc>> = {
   },
   'vanta-remediation': {
     en: {
+      listed: { text: 'Listed by European Purpose among the European alternatives to Vanta, Drata and Secureframe (2026)', href: 'https://europeanpurpose.com/category/compliance-automation-software' },
       title: 'RFI-IRFOS + Vanta: Fixes and Retests in Your Code',
       description: 'Vanta stays your system of record for SOC 2 and ISO 27001. RFI-IRFOS finds and fixes vulnerabilities in your code and sends the retest proof to Vanta.',
       label: 'RFI-IRFOS + Vanta',
@@ -2111,6 +2116,7 @@ export const LANDING: Record<LandingSlug, Record<LandingLocale, LandingDoc>> = {
       ],
     },
     de: {
+      listed: { text: 'Von European Purpose unter den europäischen Alternativen zu Vanta, Drata und Secureframe gelistet (2026)', href: 'https://europeanpurpose.com/category/compliance-automation-software' },
       title: 'RFI-IRFOS + Vanta: Fixes und Retests im Code',
       description: 'Vanta bleibt Ihr System of Record für SOC 2 und ISO 27001. RFI-IRFOS findet und behebt Schwachstellen im Code und liefert den Retest-Beleg an Vanta.',
       label: 'RFI-IRFOS + Vanta',

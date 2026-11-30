@@ -112,6 +112,7 @@ button { cursor: pointer; font-family: inherit; }
 .data-hero h1 { margin: 0; text-align: center; }
 .data-section h2, .data-experts h2 { margin: 0; text-align: center; }
 .data-lede { max-width: 680px; margin: 16px auto 0; color: var(--text2); font-size: var(--fs-lead); line-height: var(--lh-body); }
+.rfi-listed { max-width: 680px; margin: 18px auto 0; padding: 0 16px; text-align: center; font-size: var(--fs-small, 14px); line-height: 1.5; }
 .data-cta { margin-top: 28px; padding: 13px 21px; border: 1px solid var(--accent); border-radius: 8px; background: var(--accent); color: var(--on-primary, #07110e); font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-size: var(--fs-body); line-height: var(--lh-tight); font-weight: 700; letter-spacing: 0; cursor: pointer; box-shadow: 0 0 24px color-mix(in srgb, var(--accent) 18%, transparent); transition: transform .2s, box-shadow .2s; }
 .data-cta:hover { transform: translateY(-2px); box-shadow: 0 0 34px color-mix(in srgb, var(--accent) 30%, transparent); }
 .data-section { padding: 72px 0; }

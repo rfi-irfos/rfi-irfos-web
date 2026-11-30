@@ -105,6 +105,7 @@ export function LandingBody({ slug, locale, onAsk }: { slug: LandingSlug; locale
           ? <a href={localePath(locale, '/access/')} className="data-cta" style={{ textDecoration: 'none', display: 'inline-block' }}>{de ? 'Zugang und Pläne ansehen' : 'See access and plans'} <span aria-hidden="true">→</span></a>
           : <a href="#domain-check" onClick={toCheck} className="data-cta" style={{ textDecoration: 'none', display: 'inline-block' }}>{de ? 'Quick Check starten' : 'Start the Quick Check'} <span aria-hidden="true">→</span></a>}
       </div></Reveal>
+      {d.listed && <Reveal delay={3}><p className="rfi-listed"><a href={d.listed.href} target="_blank" rel="noopener" style={A} className="rfi-inline-link">{d.listed.text}</a></p></Reveal>}
     </header>
 
     {blocks.map((b, bi) => b.kind === 'cards'
