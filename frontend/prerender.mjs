@@ -164,7 +164,8 @@ await new Promise((resolve) => server.listen(PORT, resolve))
 // more restarts cost build time, not correctness, so it's a dial, not a fix).
 const ROUTES_PER_BROWSER = Number(process.env.PRERENDER_ROUTES_PER_BROWSER) || 25
 // Parallel workers (Simeon 30.11.2026, ship faster): each worker owns a browser and a page and renders
-// two browsers fit the 7 GB colony next to a CI run (30.11.2026: three pushed it into swap); its share of the routes; PRERENDER_CONCURRENCY=1 restores the old one-by-one run.
+// its share of the routes. Two browsers fit the 7 GB colony next to a CI run (three pushed it into swap
+// on 30.11.2026); PRERENDER_CONCURRENCY=1 restores the old one-by-one run.
 const CONCURRENCY = Math.max(1, Number(process.env.PRERENDER_CONCURRENCY) || 2)
 
 // Prerender output is serialized DOM only - decoded image/video pixels never
