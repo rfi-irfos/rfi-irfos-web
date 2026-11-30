@@ -137,6 +137,7 @@ RFI-IRFOS decompiles publicly distributed Android and iOS apps with a Deep Scan 
 The RFI-IRFOS research association (Research Focus Institute) is the sponsoring body of the trade named at the top of this file: it builds the underlying technology and carries research that is ready for the market into ventures of their own, and a share of what those ventures earn flows back into research.
 
 - [Team](https://rfi-irfos.com/team/): the people behind RFI-IRFOS.
+- [Transparency](https://rfi-irfos.com/transparency/): income, expenses and annual result of each closed financial year, from the signed annual accounts.
 - [Security](https://rfi-irfos.com/security/): how to report a finding about RFI-IRFOS itself.
 - [FAQ](https://rfi-irfos.com/faq/): services, portal, connectors, Trust Center, frameworks, data location and setup.
 - Contact: contact@rfi-irfos.com

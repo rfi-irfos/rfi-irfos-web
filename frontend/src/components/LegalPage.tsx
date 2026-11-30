@@ -16,7 +16,7 @@ function PageBackdrop({ reduce }: { reduce: boolean | null }) {
 
 const TILE_ICONS: Record<string, typeof IconScale> = {
   impressum: IconScale, datenschutz: IconShieldLock, agb: IconFileText, security: IconShieldCheck,
-  standards: IconCertificate, team: IconUsers, methodology: IconFlask, faq: IconHelpCircle,
+  standards: IconCertificate, team: IconUsers, methodology: IconFlask, transparency: IconReportMoney, faq: IconHelpCircle,
 }
 const PROSE = { maxWidth: 1120, margin: '0 auto', lineHeight: 'var(--lh-body)' }
 const H1 = { fontSize: 'var(--fs-h2)', fontWeight: 900, marginBottom: 8, color: '#e8e8f0' }
@@ -42,7 +42,7 @@ function NextSteps({ de, locale }: { de: boolean; locale: 'en' | 'de' }) {
 
 import React, { useEffect, useRef, useState } from 'react'
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
-import { IconScale, IconShieldLock, IconFileText, IconShieldCheck, IconCertificate, IconUsers, IconFlask, IconHelpCircle } from '@tabler/icons-react'
+import { IconScale, IconShieldLock, IconFileText, IconShieldCheck, IconCertificate, IconUsers, IconFlask, IconHelpCircle, IconReportMoney } from '@tabler/icons-react'
 import { RelatedTiles } from './RelatedTiles'
 import { useLocale } from '../hooks/useLocale'
 import { upsertJsonLd, breadcrumbJsonLd, faqPageJsonLd } from '../lib/structuredData'
@@ -110,6 +110,10 @@ const META: Record<string, { title: string; description: string; titleDe?: strin
     title: 'Security Audit Methodology & Disclosure Rules · RFI-IRFOS', description: "The four principles behind every RFI-IRFOS audit: sources, methods, handling of results and disclosure. The same rules apply regardless of who is paying.",
     titleDe: 'Prüfmethodik & Offenlegungsregeln · RFI-IRFOS', descriptionDe: 'Die vier Prinzipien hinter jedem Audit von RFI-IRFOS: Quellen, Methoden, Umgang mit Ergebnissen, Offenlegung. Dieselben Regeln für jede Kundschaft.',
   },
+  transparency: {
+    title: 'Annual Accounts & Finances · RFI-IRFOS', description: 'Income, expenses and annual result of the RFI-IRFOS research association in Graz, year by year, taken from the signed annual accounts.',
+    titleDe: 'Jahresabschlüsse & Finanzen · RFI-IRFOS', descriptionDe: 'Einnahmen, Ausgaben und Jahresergebnis des Forschungsvereins RFI-IRFOS in Graz, Jahr für Jahr, übernommen aus den unterzeichneten Jahresabschlüssen.',
+  },
   faq: {
     title: 'FAQ: Security Testing, Compliance, Managed SOC · RFI-IRFOS', description: 'Plain-language answers on security testing, compliance automation, the Managed SOC, findings and disclosure, agents, data systems, and the boundaries RFI-IRFOS keeps.',
     titleDe: 'FAQ: Sicherheitstests, Compliance, Managed SOC · RFI-IRFOS', descriptionDe: 'Verständliche Antworten zu Security Testing, Compliance-Automatisierung, Managed SOC, Funden und Offenlegung, Agenten, Datensystemen und den Grenzen, die RFI-IRFOS einhält.',
@@ -133,6 +137,7 @@ const LEGAL_QUICKLINKS: { slug: string; labelEn: string; labelDe: string }[] = [
   { slug: 'standards', labelEn: 'Standards', labelDe: 'Standards' },
   { slug: 'team', labelEn: 'Team', labelDe: 'Team' },
   { slug: 'methodology', labelEn: 'Methodology', labelDe: 'Methodology' },
+  { slug: 'transparency', labelEn: 'Transparency', labelDe: 'Transparenz' },
   { slug: 'faq', labelEn: 'FAQ', labelDe: 'FAQ' },
 ]
 
@@ -435,9 +440,10 @@ export function LegalPage({ slug }: { slug: string }) {
             {slug === 'standards'   && <Standards />}
             {slug === 'team'        && <Team />}
             {slug === 'methodology' && <Methodology />}
+            {slug === 'transparency' && <Transparency />}
             {slug === 'faq'         && <FaqPage locale={locale} />}
             {(slug === 'faq' || slug === 'methodology' || slug === 'standards') && <NextSteps de={locale === 'de'} locale={locale} />}
-            {!['impressum', 'datenschutz', 'agb', 'security', 'standards', 'team', 'methodology', 'faq'].includes(slug) && (
+            {!['impressum', 'datenschutz', 'agb', 'security', 'standards', 'team', 'methodology', 'transparency', 'faq'].includes(slug) && (
               <p style={P}>Seite nicht gefunden.</p>
             )}
             {LEGAL_QUICKLINKS.some(q => q.slug === slug) && (
@@ -1537,5 +1543,90 @@ function MethodologyDE() {
         </div>
       ))}
     </div>
+  </>
+}
+
+// Transparenz (Simeon 30.11.2026): Jahresabschlüsse als echte HTML-Tabellen, weil Suchmaschinen und
+// KI-Systeme eingebettete PDFs schlecht lesen. Zahlen 1:1 aus der unterzeichneten Einnahmen-Ausgaben-
+// Rechnung (~/Desktop/Finanzen/Buchhaltung/), Spenden nur als Summe und Anzahl, keine Namen.
+type FinRow = [string, string, string]
+const FIN_2025_IN: FinRow[] = [
+  ['Service revenue: AI integration for one company with two branches', 'Leistungserlös: KI-Integration für ein Unternehmen mit zwei Filialen', '2.500,00'],
+  ['Donations from 5 supporters, paid directly to the association', 'Spenden von 5 Unterstützern, direkt an den Verein', '1.250,00'],
+  ['Crowdfunding (GoFundMe)', 'Crowdfunding (GoFundMe)', '500,00'],
+]
+const FIN_2025_OUT: FinRow[] = [
+  ['Office rent and running costs (power, heating, 5G, phone and server), 9 months', 'Büromiete und Betriebskosten (Strom, Fernwärme, 5G, Handy und Server), 9 Monate', '6.300,00'],
+  ['Software and AI services (OpenAI, Google Workspace, Claude)', 'Software und KI-Dienste (OpenAI, Google Workspace, Claude)', '389,88'],
+  ['Chamber levy (WKO)', 'Kammerumlage (WKO)', '0,00'],
+]
+
+function FinTable({ de, head, rows, total }: { de: boolean; head: string; rows: FinRow[]; total: [string, string] }) {
+  const cell: React.CSSProperties = { padding: '10px 14px', borderBottom: '1px solid rgba(255,255,255,0.08)', fontSize: 'var(--fs-small)', color: '#c8cad8', verticalAlign: 'top' }
+  const num: React.CSSProperties = { ...cell, textAlign: 'right', whiteSpace: 'nowrap', fontVariantNumeric: 'tabular-nums', width: 130 }
+  return (
+    <table style={{ width: '100%', borderCollapse: 'collapse', margin: '8px 0 20px', background: 'rgba(255,255,255,0.02)', borderRadius: 10, overflow: 'hidden' }}>
+      <thead><tr>
+        <th style={{ ...cell, textAlign: 'left', color: 'var(--accent-text)', fontWeight: 700 }}>{head}</th>
+        <th style={{ ...num, color: 'var(--accent-text)', fontWeight: 700 }}>{de ? 'Betrag' : 'Amount'}</th>
+      </tr></thead>
+      <tbody>
+        {rows.map(r => <tr key={r[0]}><td style={cell}>{de ? r[1] : r[0]}</td><td style={num}>€ {r[2]}</td></tr>)}
+        <tr><td style={{ ...cell, fontWeight: 800, color: '#e8e8f0', borderTop: '2px solid rgba(0,245,196,0.35)' }}>{total[0]}</td>
+          <td style={{ ...num, fontWeight: 800, color: '#e8e8f0', borderTop: '2px solid rgba(0,245,196,0.35)' }}>€ {total[1]}</td></tr>
+      </tbody>
+    </table>
+  )
+}
+
+function FinResult({ de, items }: { de: boolean; items: [string, string, string, boolean?][] }) {
+  return (
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 12, margin: '4px 0 16px' }}>
+      {items.map(([en, deL, v, accent]) => (
+        <div key={en} style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)', borderTop: accent ? '3px solid var(--accent-text)' : undefined, borderRadius: 10, padding: '12px 16px' }}>
+          <div style={{ fontSize: 'var(--fs-label)', color: 'var(--text2)', fontWeight: 700 }}>{de ? deL : en}</div>
+          <div style={{ fontSize: 'var(--fs-h3, 22px)', fontWeight: 800, color: accent ? 'var(--accent-text)' : '#e8e8f0', fontVariantNumeric: 'tabular-nums', marginTop: 2 }}>€ {v}</div>
+        </div>
+      ))}
+    </div>
+  )
+}
+
+function Transparency() {
+  const { locale } = useLocale()
+  const de = locale === 'de'
+  return <>
+    <h1 style={H1}>{de ? 'Transparenz' : 'Transparency'}</h1>
+    <p style={{ ...P, fontSize: 'var(--fs-label)', color: 'var(--text2)' }}>{de ? 'Jahresabschlüsse des Forschungsvereins' : 'Annual accounts of the research association'}</p>
+    <p style={P}>{de
+      ? 'RFI-IRFOS ist ein Forschungsverein in Graz (ZVR 1015608684) und hält das Gewerbe (GISA 39261441), das unsere Leistungen erbringt. Für jedes abgeschlossene Geschäftsjahr stehen hier Einnahmen, Ausgaben und Ergebnis, übernommen aus der unterzeichneten Einnahmen-Ausgaben-Rechnung gemäß § 21 Vereinsgesetz 2002.'
+      : 'RFI-IRFOS is a research association in Graz (ZVR 1015608684) and holds the registered trade (GISA 39261441) that delivers our services. For every closed financial year this page lists income, expenses and the annual result, taken from the signed income and expense statement under § 21 of the Austrian Associations Act 2002.'}</p>
+
+    <h2 style={{ ...H2, marginTop: 32 }}>{de ? 'Geschäftsjahr 2025' : 'Financial year 2025'}</h2>
+    <p style={P}>{de
+      ? 'Im ersten Jahr in Graz bezog das Institut sein Büro, und die Infrastruktur für Forschung und Plattform entstand. Den ersten Leistungserlös brachte eine KI-Integration: Agenten und ein Knowledge Graph aus dem Firmenwissen eines Unternehmens mit zwei Filialen, seit September 2025 dort im Einsatz.'
+      : 'In its first year in Graz the institute moved into its office and built the infrastructure for research and the platform. The first service revenue came from an AI integration: agents and a knowledge graph built from the internal knowledge of a company with two branches, running there since September 2025.'}</p>
+    <FinResult de={de} items={[['Income', 'Einnahmen', '4.250,00'], ['Expenses', 'Ausgaben', '6.689,88'], ['Annual result', 'Jahresergebnis', '−2.439,88', true]]} />
+    <FinTable de={de} head={de ? 'Einnahmen' : 'Income'} rows={FIN_2025_IN} total={[de ? 'Summe Einnahmen' : 'Total income', '4.250,00']} />
+    <FinTable de={de} head={de ? 'Ausgaben' : 'Expenses'} rows={FIN_2025_OUT} total={[de ? 'Summe Ausgaben' : 'Total expenses', '6.689,88']} />
+    <p style={{ ...P, fontSize: 'var(--fs-small)' }}>
+      <a href="/finances/einnahmen-ausgaben-rechnung-2025.pdf" target="_blank" rel="noopener" style={A} className="rfi-inline-link">{de ? 'Einnahmen-Ausgaben-Rechnung 2025, unterzeichnet (PDF)' : 'Income and expense statement 2025, signed (PDF, German)'}</a>
+    </p>
+
+    <h2 style={{ ...H2, marginTop: 32 }}>{de ? 'Geschäftsjahr 2024' : 'Financial year 2024'}</h2>
+    <p style={P}>{de
+      ? 'RFI-IRFOS arbeitete als stiller Forschungsverein: eigene Forschung und Publikationen, Aufbau interner Strukturen und Datensätze sowie die Übersiedlung von Vorarlberg nach Graz. Es fielen weder Einnahmen noch Ausgaben an.'
+      : 'RFI-IRFOS worked as a quiet research association: its own research and publications, internal structures and datasets, and the move from Vorarlberg to Graz. The year had no income and no expenses.'}</p>
+    <FinResult de={de} items={[['Income', 'Einnahmen', '0,00'], ['Expenses', 'Ausgaben', '0,00'], ['Annual result', 'Jahresergebnis', '0,00', true]]} />
+
+    <h2 style={{ ...H2, marginTop: 32 }}>{de ? 'Wohin Überschüsse fließen' : 'Where surpluses go'}</h2>
+    <p style={P}>{de
+      ? 'Überschüsse investieren wir am Monatsende in Infrastruktur und Forschung, höchstens 10 % gehen in eine Rücklage. Ein Ergebnis nahe null ist deshalb gewollt und zeigt, dass Erlöse in die Arbeit zurückfließen.'
+      : 'At the end of each month we invest surpluses in infrastructure and research, and at most 10 % go into a reserve. A result close to zero is therefore intended: it shows that revenue flows back into the work.'}</p>
+
+    <h2 style={{ ...H2, marginTop: 32 }}>{de ? 'Geschäftsjahr 2026' : 'Financial year 2026'}</h2>
+    <p style={P}>{de
+      ? 'Das laufende Jahr erscheint hier, sobald sein Abschluss im Frühjahr 2027 geprüft und unterzeichnet ist.'
+      : 'The current year appears here once its accounts are reviewed and signed in spring 2027.'}</p>
   </>
 }

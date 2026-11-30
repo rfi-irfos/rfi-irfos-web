@@ -1917,6 +1917,8 @@ export function PublicSite({ initialSection, initialReportSlug, initialDocSlug, 
                     { label: t.footer.groups.company.links.freeCheck, href: '/#domain-check' },
                     { label: t.footer.groups.company.links.pricing, href: '/access/' },
                     { label: t.footer.groups.company.links.team, href: '/team/' },
+                    // Transparenz (Simeon 30.11.2026): Jahresabschlüsse als HTML-Seite, damit Suchmaschinen und KI sie lesen können.
+                    { label: t.footer.groups.company.links.transparency, href: '/transparency/' },
                     { label: t.footer.groups.company.links.careers, href: 'mailto:career@rfi-irfos.com' },
                     { label: t.footer.groups.company.links.docs, href: 'https://docs.rfi-irfos.com' },
                     // Social profiles (LinkedIn, YouTube, Instagram, Facebook, TikTok, GitHub) live in the

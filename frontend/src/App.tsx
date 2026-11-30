@@ -19,7 +19,7 @@ const LegalPage = lazy(() => import('./components/LegalPage').then(m => ({ defau
 // gdpr-app-audit, nis2-software-vendors, app-tracker-sdk-check - content in
 // components/landingPages.ts) ride the same standalone-route path as the legal pages:
 // LegalPage renders them inside its shell, prerender.mjs lists them in ROUTES + LOCALIZED_ROUTES.
-const LEGAL_SLUGS = ['impressum', 'datenschutz', 'agb', 'security', 'standards', 'team', 'methodology', 'faq']
+const LEGAL_SLUGS = ['impressum', 'datenschutz', 'agb', 'security', 'standards', 'team', 'methodology', 'transparency', 'faq']
 // Service pages (2026-11-22, Zabih + Simeon): no longer inside LegalPage's glass card. They are a view of
 // PublicSite like Data Solutions, with the site's own nav and footer. Same prerendered routes as before.
 function getLandingSlug() {
