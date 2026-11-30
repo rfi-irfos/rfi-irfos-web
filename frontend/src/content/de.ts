@@ -942,9 +942,9 @@ export const DE: Content = {
     intro: 'The Squad besteht aus spezialisierten Agenten, jeder auf eine klare Verantwortung zugeschnitten: Marktintelligenz, Förder-Recherche, Evidenzprüfung, Delivery-Checks, Sichtbarkeit und Security. Setzen Sie einen einzelnen Agenten auf ein Problem an, oder kombinieren Sie mehrere zu einer Pipeline für die gesamte Fragestellung. Alles läuft auf unserem eigenen Server in Graz.',
     worldModelLinkLabel: 'DINGIR',
     customSolutionsLinkLabel: 'Brauchen Sie etwas Individuelles? Wir bauen auch maßgeschneiderte Agenten →',
-    primaryCta: 'Agent finden',
+    primaryCta: 'Kontakt aufnehmen',
     statusLine: 'Im Produktiveinsatz',
-    trustBadges: ['Nachvollziehbar durch Design', 'Jede Entscheidung rückverfolgbar'],
+    trustBadges: ['Nachvollziehbar durch Design', 'Jede Entscheidung rückverfolgbar', 'EU-AI-Act-konform'],
     overview: {
       heading: 'Direkt aus unserer eigenen Produktion',
       sub: 'Jeder übernimmt ein ganzes Arbeitsfeld selbständig, mit Recherche, Überwachung und Handlung, so wie ein Teammitglied nach einer einzigen Einarbeitung. Wählen Sie einen aus oder starten Sie mit dem ganzen Squad.',

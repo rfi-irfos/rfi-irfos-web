@@ -10,7 +10,7 @@
 import { useState, type CSSProperties, type FormEvent } from 'react'
 import { motion } from 'framer-motion'
 import {
-  IconTrendingUp, IconCoin, IconGitCompare, IconCircleCheck, IconSearch, IconShieldLock,
+  IconTrendingUp, IconCoin, IconGitCompare, IconCircleCheck, IconSearch, IconShieldLock, IconMessageCircle,
   IconDatabase, IconPlug, IconTerminal2, IconRobot, IconWorld,
   IconSend, IconCpu, IconScale, IconBulb, IconHistory, IconUserCheck,
 } from '@tabler/icons-react'
@@ -28,7 +28,7 @@ const NEED_TO_KNOW_ICONS = [IconTrendingUp, IconCoin, IconGitCompare, IconCircle
 // One distinct icon per trust badge instead of the same checkmark four times
 // over (live feedback 2026-10-14: "change them a bit to be more expressive"),
 // same locale-independent, position-keyed convention as NEED_TO_KNOW_ICONS.
-const TRUST_BADGE_ICONS = [IconScale, IconBulb, IconHistory, IconUserCheck]
+const TRUST_BADGE_ICONS = [IconScale, IconBulb, IconShieldLock, IconHistory, IconUserCheck]
 
 // Icons are locale-independent (module-level, matches the SQUAD_AGENTS convention
 // in content/squadAgents.ts) - one icon per step, keyed by a stable id so content/
@@ -94,7 +94,7 @@ function SquadHero({ onRequestAccess }: { onRequestAccess: () => void }) {
                 primary and one secondary button side by side - "Explore" +
                 "Request API access"). Reuses that same two-button shape here:
                 this real link-as-button replaces both. */}
-            <button type="button" className="wm-btn-primary" onClick={onRequestAccess}><IconSearch size={18} stroke={2} aria-hidden />{s.primaryCta}</button>
+            <button type="button" className="wm-btn-primary" onClick={onRequestAccess}><IconMessageCircle size={18} stroke={2} aria-hidden />{s.primaryCta}</button>
           </div>
         </Reveal>
         <Reveal>
@@ -226,7 +226,7 @@ function SquadOverview({
               })}
             </ul>
             <button type="button" className="wm-btn-primary" onClick={() => onRequestAccess([selectedKey])}>
-              <IconSearch size={18} stroke={2} aria-hidden />{s.primaryCta}
+              <IconMessageCircle size={18} stroke={2} aria-hidden />{s.primaryCta}
             </button>
           </div>
         </div>

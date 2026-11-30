@@ -125,7 +125,7 @@ function ShieldIcon() {
 export function LoginPreview({ t, onClose, onRequestAccess, busy, view = 'portal' }: { t: Content; onClose: () => void; onRequestAccess: () => void; busy: boolean; view?: 'portal' | 'compliance' }) {
   const c = t.login
   const comp = view === 'compliance'
-  const shot = comp ? '/login/demo-compliance-2026-11-21.webp' : '/login/demo-dashboard-2026-11-18.webp'
+  const shot = comp ? '/login/demo-compliance-2026-11-30.webp' : '/login/demo-dashboard-2026-11-30.webp'
   const shotAlt = comp ? c.complianceAlt : c.previewAlt
   const { locale, setLocale } = useLocale()
   const closeRef = useRef<HTMLButtonElement>(null)

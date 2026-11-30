@@ -975,9 +975,9 @@ export const EN = {
     intro: 'The Squad is a set of specialized agents, each taking on a whole area of work on its own: market intelligence, funding research, evidence verification, delivery checks, visibility and security. Run a single agent against one problem, or combine them into a pipeline for the whole question. Everything runs on our own server in Graz.',
     worldModelLinkLabel: 'DINGIR',
     customSolutionsLinkLabel: 'Need something custom? We also build bespoke agents →',
-    primaryCta: 'Find your agent',
+    primaryCta: 'Get in touch',
     statusLine: 'In production',
-    trustBadges: ['Explainable by Design', 'Every Decision Traceable'],
+    trustBadges: ['Explainable by Design', 'Every Decision Traceable', 'EU AI Act Compliant'],
     overview: {
       heading: 'Selected From Our Own Production',
       sub: 'Each takes on a whole area of work autonomously, researching, monitoring and acting, the way a team member does after one onboarding. Pick one, or start with the whole squad.',
