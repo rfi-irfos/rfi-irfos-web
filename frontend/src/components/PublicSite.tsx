@@ -1933,9 +1933,7 @@ export function PublicSite({ initialSection, initialReportSlug, initialDocSlug, 
                     { label: t.footer.groups.research.links.research, href: '/research/' },
                     { label: t.footer.groups.research.links.trackRecord, href: '/evidence/' },
                     { label: t.footer.groups.research.links.methodology, href: '/methodology/' },
-                    // Lighthouse round 56 (2026-10-31): /humanrights/ sat in the sitemap with
-                    // zero internal links pointing at it, the only orphan among 284 URLs.
-                    { label: t.footer.groups.research.links.humanRights, href: '/humanrights/' },
+                    // /humanrights/ left the footer and the sitemap 2026-11-30 (Simeon: track inactive); the page itself stays reachable.
                     { label: t.footer.groups.research.links.albert, href: 'https://albert.rfi-irfos.com/' },
                     // Film watch pages (static, public/<route>/film/): real links so crawlers and visitors reach all four.
                     { label: locale === 'de' ? 'The Squad Film' : 'The Squad film', href: '/squad/film/' },
