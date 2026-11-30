@@ -498,6 +498,13 @@ export function PublicSite({ initialSection, initialReportSlug, initialDocSlug, 
       window.scrollTo({ top: 0, behavior: 'smooth' })
       return
     }
+    // A real path (Simeon 30.11.2026): '#squad' on top of /access/ left the address on the old page, so
+    // sharing, reloading and the back button all led somewhere else. The popstate listener sets the view.
+    if (next !== 'home') {
+      history.pushState(null, '', localeHref(`/${target}/`, locale))
+      window.dispatchEvent(new PopStateEvent('popstate'))
+      return
+    }
     setView(next)
     window.history.replaceState(null, '', `#${target}`)
     // Access used to jump straight to the offer card, skipping the heading
