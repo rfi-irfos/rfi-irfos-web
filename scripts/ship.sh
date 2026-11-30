@@ -48,7 +48,8 @@ rm -rf frontend/dist
 # keeps getting silently undone. Installing fresh inside the very colony-run
 # that's about to consume it means the revision is always present when
 # needed, regardless of what any other project's cache GC did in between.
-colony-run -a frontend/dist -- "cd frontend && npm ci --no-audit --no-fund >/dev/null 2>&1; npx playwright install chromium >/dev/null 2>&1; set -o pipefail; npm run build 2>&1 | tail -8"
+# Web builds skip the bake lock while 1.2 GB RAM are free (Simeon 30.11.2026: a midday DINGIR bake held the lock for hours and every ship waited behind it).
+HEAVY_PARALLEL=1 HEAVY_PARALLEL_MIN_MB=1200 colony-run -a frontend/dist -- "cd frontend && npm ci --no-audit --no-fund >/dev/null 2>&1; npx playwright install chromium >/dev/null 2>&1; set -o pipefail; npm run build 2>&1 | tail -8"
 test -f frontend/dist/index.html
 ssh colony 'rm -rf ~/work/rfi-web-img && mkdir -p ~/work/rfi-web-img'
 git archive HEAD | ssh colony 'tar -x -C ~/work/rfi-web-img'
