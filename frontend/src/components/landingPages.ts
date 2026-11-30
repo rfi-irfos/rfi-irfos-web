@@ -36,8 +36,6 @@ export type LandingDoc = {
   startText: string[]
   faqH2: string
   faq: [string, string][]
-  /** Independent listing that names us, shown under the hero buttons as a followed link. */
-  listed?: { text: string; href: string }
 }
 
 import type { LandingSlug } from './landingSlugs'
@@ -885,7 +883,6 @@ export const LANDING: Record<LandingSlug, Record<LandingLocale, LandingDoc>> = {
   },
   'compliance-automation': {
     en: {
-      listed: { text: 'Listed by European Purpose among the European alternatives to Vanta, Drata and Secureframe (2026)', href: 'https://europeanpurpose.com/category/compliance-automation-software' },
       title: 'Compliance Automation: NIS2, ISO 27001, SOC 2 · RFI-IRFOS',
       description: 'Remove manual work for up to 90% of your compliance tasks: continuous evidence mapped to NIS2, ISO 27001 and SOC 2 controls, plus a branded Trust Center.',
       label: 'Compliance Automation',
@@ -958,6 +955,7 @@ export const LANDING: Record<LandingSlug, Record<LandingLocale, LandingDoc>> = {
       faqH2: 'Questions about compliance automation',
       faq: [
         ['How does this compare with other compliance platforms?', 'Other platforms collect evidence that controls exist, mostly from configuration and policy documents. Our compliance automation adds technical proof that the controls hold: Semgrep, Gitleaks, Trivy and ClamAV scan your code and artefacts continuously, results from Dependency-Track and DefectDojo can be imported, and every finding passes through analysis, fix and retest before it becomes evidence in the portal.'],
+        ['Is RFI-IRFOS listed as a European alternative to Vanta, Drata and Secureframe?', 'Yes. [European Purpose](https://europeanpurpose.com/category/compliance-automation-software) names us in its 2026 list of European compliance automation software.'],
         ['What do you find that a compliance checklist misses?', 'Controls that are documented yet ineffective: a secret-scanning policy while a key sits in the repository, a patch process while a library with a known CVE ships in every release, or an access policy that the code never enforces. A checklist records that the control exists, and our scans show whether it works.'],
         ['How much work stays with our team?', 'Connect your repositories and choose the frameworks you report against. Evidence collection, scanning, mapping to controls and the evidence trail run automatically on our side, which removes manual work for up to 90% of your compliance tasks, and fixes follow from the Growth plan. Statements that only a person in your company can make remain with you.'],
         ['How does a finding become evidence for our auditor?', 'Each finding is verified with a proof of concept, rated and fixed, and a retest confirms the fix. The portal links that trail to the controls it satisfies, so your auditor sees control, finding, fix and retest in one place, sorted by framework.'],
@@ -970,7 +968,6 @@ export const LANDING: Record<LandingSlug, Record<LandingLocale, LandingDoc>> = {
       ],
     },
     de: {
-      listed: { text: 'Von European Purpose unter den europäischen Alternativen zu Vanta, Drata und Secureframe gelistet (2026)', href: 'https://europeanpurpose.com/category/compliance-automation-software' },
       title: 'Compliance-Automatisierung: NIS2, ISO 27001 · RFI-IRFOS',
       description: 'Bis zu 90 % weniger manuelle Arbeit bei Compliance-Aufgaben: laufende Nachweise zu NIS2, ISO 27001 und SOC 2 und ein Trust Center im eigenen Auftritt.',
       label: 'Compliance-Automatisierung',
@@ -1043,6 +1040,7 @@ export const LANDING: Record<LandingSlug, Record<LandingLocale, LandingDoc>> = {
       faqH2: 'Fragen zur Compliance-Automatisierung',
       faq: [
         ['Wie verhält sich das zu anderen Compliance-Plattformen?', 'Andere Plattformen sammeln Nachweise, dass Kontrollen existieren, meist aus Konfiguration und Richtliniendokumenten. Unsere Compliance-Automatisierung ergänzt den technischen Beleg, dass die Kontrollen greifen: Semgrep, Gitleaks, Trivy und ClamAV prüfen Ihren Code und Ihre Artefakte laufend, Ergebnisse aus Dependency-Track und DefectDojo lassen sich übernehmen, und jeder Fund durchläuft Analyse, Fix und Retest, bevor er im Portal zum Nachweis wird.'],
+        ['Wird RFI-IRFOS als europäische Alternative zu Vanta, Drata und Secureframe geführt?', 'Ja. [European Purpose](https://europeanpurpose.com/category/compliance-automation-software) führt uns 2026 in seiner Liste europäischer Software für Compliance-Automatisierung.'],
         ['Was finden Sie, das eine Compliance-Checkliste übersieht?', 'Kontrollen, die dokumentiert und trotzdem wirkungslos sind: eine Richtlinie zum Secret Scanning, während ein Schlüssel im Repository liegt, ein Patch-Prozess, während eine Bibliothek mit bekannter CVE in jedem Release mitläuft, oder eine Zugriffsrichtlinie, die der Code nie durchsetzt. Eine Checkliste hält fest, dass es die Kontrolle gibt, und unsere Scans zeigen, ob sie wirkt.'],
         ['Wie viel Arbeit bleibt bei unserem Team?', 'Sie verbinden Ihre Repositories und wählen die Regelwerke, nach denen Sie berichten. Nachweiserhebung, Scans, Zuordnung zu Kontrollen und die Nachweiskette laufen bei uns automatisch, was die manuelle Arbeit bei bis zu 90 % Ihrer Compliance-Aufgaben entfernt, und Fixes folgen ab dem Growth-Plan. Erklärungen, die nur eine Person in Ihrem Unternehmen abgeben kann, bleiben bei Ihnen.'],
         ['Wie wird aus einem Fund ein Prüfnachweis?', 'Jeder Fund wird mit einem Proof of Concept belegt, bewertet und behoben, und ein Retest bestätigt die Behebung. Das Portal verknüpft diese Spur mit den Kontrollen, die sie erfüllt, sodass Ihre Prüfenden Kontrolle, Fund, Behebung und Retest an einem Ort sehen, geordnet nach Framework.'],
@@ -2060,7 +2058,6 @@ export const LANDING: Record<LandingSlug, Record<LandingLocale, LandingDoc>> = {
   },
   'vanta-remediation': {
     en: {
-      listed: { text: 'Listed by European Purpose among the European alternatives to Vanta, Drata and Secureframe (2026)', href: 'https://europeanpurpose.com/category/compliance-automation-software' },
       title: 'RFI-IRFOS + Vanta: Fixes and Retests in Your Code',
       description: 'Vanta stays your system of record for SOC 2 and ISO 27001. RFI-IRFOS finds and fixes vulnerabilities in your code and sends the retest proof to Vanta.',
       label: 'RFI-IRFOS + Vanta',
@@ -2119,12 +2116,12 @@ export const LANDING: Record<LandingSlug, Record<LandingLocale, LandingDoc>> = {
         ['What do we set up in Vanta?', 'You create an application with client credentials, grant it the scopes vanta-api.all:read, vanta-api.all:write and vanta-api.documents:upload, and note the ID of the document that should hold the evidence. A send-test button in the portal checks the credentials without creating evidence.'],
         ['Which plan includes the fix?', 'Starter includes fix guidance and the retest. From the Growth plan on we write the fix into your code. The [Access page](/access/) lists what each plan contains.'],
         ['Does this work with other platforms?', 'Drata receives the retest proof through its own connector. Any other system can take a signed webhook for each fixed and retested finding, and a read-only evidence token lets a platform or your own scripts pull the audit workpaper.'],
+        ['Is RFI-IRFOS listed as a European alternative to Vanta, Drata and Secureframe?', 'Yes. [European Purpose](https://europeanpurpose.com/category/compliance-automation-software) names us in its 2026 list of European compliance automation software.'],
         ['Does the fix go into our code without our approval?', 'No. The fix arrives as a pull request or merge request, and your team approves and merges it. The retest starts after the merge.'],
         ['Do you issue the SOC 2 or ISO 27001 report?', 'An independent, accredited auditor issues the report or certificate. We supply the technical evidence that the auditor works from.'],
       ],
     },
     de: {
-      listed: { text: 'Von European Purpose unter den europäischen Alternativen zu Vanta, Drata und Secureframe gelistet (2026)', href: 'https://europeanpurpose.com/category/compliance-automation-software' },
       title: 'RFI-IRFOS + Vanta: Fixes und Retests im Code',
       description: 'Vanta bleibt Ihr System of Record für SOC 2 und ISO 27001. RFI-IRFOS findet und behebt Schwachstellen im Code und liefert den Retest-Beleg an Vanta.',
       label: 'RFI-IRFOS + Vanta',
@@ -2185,6 +2182,7 @@ export const LANDING: Record<LandingSlug, Record<LandingLocale, LandingDoc>> = {
         ['Funktioniert das auch mit anderen Plattformen?', 'Drata erhält den Retest-Beleg über einen eigenen Connector. Jedes andere System kann zu jedem behobenen und erneut getesteten Fund einen signierten Webhook empfangen, und mit einem lesenden Evidence-Token holen eine Plattform oder Ihre eigenen Skripte das Audit-Workpaper ab.'],
         ['Landet die Behebung ohne unsere Freigabe in unserem Code?', 'Nein. Die Behebung kommt als Pull Request oder Merge Request, und Ihr Team gibt sie frei und übernimmt sie. Der Retest startet nach dem Merge.'],
         ['Stellen Sie den Bericht für SOC 2 oder ISO 27001 aus?', 'Den Bericht oder das Zertifikat stellt eine unabhängige, akkreditierte Prüfstelle aus. Wir liefern die technischen Nachweise, mit denen die Prüfstelle arbeitet.'],
+        ['Wird RFI-IRFOS als europäische Alternative zu Vanta, Drata und Secureframe geführt?', 'Ja. [European Purpose](https://europeanpurpose.com/category/compliance-automation-software) führt uns 2026 in seiner Liste europäischer Software für Compliance-Automatisierung.'],
       ],
     },
   },

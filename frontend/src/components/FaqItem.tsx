@@ -6,12 +6,12 @@ import { FAQ_LINK } from '../lib/faqText'
 
 const LINK: React.CSSProperties = { color: 'var(--accent-text)', textDecoration: 'none', fontWeight: 600 }
 
-// FAQ answers may carry internal links as [text](/path/). The page renders them as links, the
+// FAQ answers may carry links as [text](/path/) or [text](https://…); external ones open in a new tab. The page renders them as links, the
 // FAQPage JSON-LD gets the same sentence as plain text, so markup and visible text stay identical.
 function faqRich(a: string): React.ReactNode[] {
   const out: React.ReactNode[] = []; let last = 0
   for (const m of a.matchAll(FAQ_LINK)) {
-    out.push(a.slice(last, m.index)); out.push(<a key={m.index} href={m[2]} style={LINK}>{m[1]}</a>); last = m.index! + m[0].length
+    out.push(a.slice(last, m.index)); out.push(m[2].startsWith('/') ? <a key={m.index} href={m[2]} style={LINK}>{m[1]}</a> : <a key={m.index} href={m[2]} target="_blank" rel="noopener" style={LINK}>{m[1]}</a>); last = m.index! + m[0].length
   }
   out.push(a.slice(last)); return out
 }

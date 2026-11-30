@@ -381,6 +381,7 @@ export const EN = {
         ['Where is my data processed?', 'On our own server in Graz, Austria. Scans, findings, reports and the documents in your Vault are stored and processed there.'],
         ['How is your website check different from ScamAdviser?', 'ScamAdviser gives online shoppers a trust score that answers one question: can I buy here? Our website check answers another: how well is this site protected? It reads the certificate, security headers, e-mail protection and DNS at the moment you click and lists every check on its own, with the result and the way to fix it, so you see exactly how the verdict comes about. This page sets no cookies and shows no ads, and if the domain is yours, the Quick Check adds an evidence-backed PDF report for \u20ac0.'],
         ['Can I see results before I buy?', 'Yes. The Quick Check examines one website or application from the outside, read-only, and closes with an evidence-backed PDF report for \u20ac0.'],
+        ['Is RFI-IRFOS listed as a European alternative to Vanta, Drata and Secureframe?', 'Yes. [European Purpose](https://europeanpurpose.com/category/compliance-automation-software) names us in its 2026 list of European compliance automation software.'],
       ] as [string, string][],
     },
     needSomethingElse: 'Need something else?',

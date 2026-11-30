@@ -44,6 +44,7 @@ const PAGE_ICONS: Record<string, [TablerIcon[], TablerIcon[], TablerIcon[]]> = {
   'it-security-graz': [[IconBug, IconScale, IconRadar2, IconFileCheck, IconWorld, IconLayoutDashboard], [IconMessages, IconSearch, IconFileCheck, IconTools, IconRefresh], [IconBuilding, IconMapPin, IconHelpCircle]],
   'secure-code-review': [[IconCode, IconPackage, IconPackages, IconKey, IconRoute, IconFileCode], [IconDatabaseImport, IconSearch, IconScale, IconTools, IconRefresh], [IconPackage, IconRocket, IconClock]],
   'vulnerability-remediation': [[IconInbox, IconBug, IconChartBar, IconFileCode, IconRefresh, IconClock], [IconInbox, IconBug, IconScale, IconTools, IconRefresh], [IconStack2, IconBug, IconClipboardList]],
+  'vanta-remediation': [[IconRadar2, IconBug, IconCode, IconRefresh, IconFileCheck, IconApi], [IconKey, IconSearch, IconTools, IconRefresh, IconSend], [IconCertificate, IconClipboardCheck, IconCode]],
   'domain-security-test': [[IconWorldWww, IconCertificate, IconMail, IconShieldHalf, IconEye, IconFileText], [IconPencil, IconUserCheck, IconRadar2, IconFileText, IconZoomIn], [IconRocket, IconUsers, IconSearch]],
 }
 

@@ -354,6 +354,7 @@ export const DE: Content = {
         ['Wo werden meine Daten verarbeitet?', 'Auf unserem eigenen Server in Graz. Scans, Funde, Berichte und die Dokumente in Ihrem Vault liegen und laufen dort.'],
         ['Was unterscheidet Ihren Website-Test von ScamAdviser?', 'ScamAdviser gibt Leuten, die online einkaufen, einen Trust Score auf eine Frage: Kann ich hier kaufen? Unser Website-Test beantwortet eine andere, nämlich wie gut eine Seite geschützt ist. Er liest Zertifikat, Security-Header, E-Mail-Schutz und DNS im Moment Ihres Klicks und zeigt jede Prüfung einzeln mit Ergebnis und Weg zur Behebung, sodass Sie selbst sehen, wie das Urteil zustande kommt. Diese Seite setzt dabei weder Cookies noch Werbung ein, und gehört die Domain Ihnen, liefert der Quick Check für 0 \u20ac einen belegten PDF-Bericht.'],
         ['Kann ich Ergebnisse sehen, bevor ich kaufe?', 'Ja. Der Quick Check prüft eine Website oder Anwendung von außen, nur lesend, und endet mit einem belegten PDF-Bericht für \u20ac0.'],
+        ['Wird RFI-IRFOS als europäische Alternative zu Vanta, Drata und Secureframe geführt?', 'Ja. [European Purpose](https://europeanpurpose.com/category/compliance-automation-software) führt uns 2026 in seiner Liste europäischer Software für Compliance-Automatisierung.'],
       ] as [string, string][],
     },
     needSomethingElse: 'Etwas anderes gesucht?',
