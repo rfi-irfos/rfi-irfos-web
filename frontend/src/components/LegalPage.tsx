@@ -1602,6 +1602,11 @@ function Transparency() {
       ? 'RFI-IRFOS ist ein Forschungsverein in Graz (ZVR 1015608684) und hält das Gewerbe (GISA 39261441), das unsere Leistungen erbringt. Für jedes abgeschlossene Geschäftsjahr stehen hier Einnahmen, Ausgaben und Ergebnis, übernommen aus der unterzeichneten Einnahmen-Ausgaben-Rechnung gemäß § 21 Vereinsgesetz 2002.'
       : 'RFI-IRFOS is a research association in Graz (ZVR 1015608684) and holds the registered trade (GISA 39261441) that delivers our services. For every closed financial year this page lists income, expenses and the annual result, taken from the signed income and expense statement under § 21 of the Austrian Associations Act 2002.'}</p>
 
+    <h2 style={{ ...H2, marginTop: 32 }}>{de ? 'Geschäftsjahr 2026' : 'Financial year 2026'}</h2>
+    <p style={P}>{de
+      ? 'Das laufende Jahr erscheint hier, sobald sein Abschluss im Frühjahr 2027 geprüft und unterzeichnet ist.'
+      : 'The current year appears here once its accounts are reviewed and signed in spring 2027.'}</p>
+
     <h2 style={{ ...H2, marginTop: 32 }}>{de ? 'Geschäftsjahr 2025' : 'Financial year 2025'}</h2>
     <p style={P}>{de
       ? 'Im ersten Jahr in Graz bezog das Institut sein Büro, und die Infrastruktur für Forschung und Plattform entstand. Den ersten Leistungserlös brachte eine KI-Integration: Agenten und ein Knowledge Graph aus dem Firmenwissen eines Unternehmens mit zwei Filialen, seit September 2025 dort im Einsatz.'
@@ -1623,10 +1628,5 @@ function Transparency() {
     <p style={P}>{de
       ? 'Überschüsse investieren wir am Monatsende in Infrastruktur und Forschung, höchstens 10 % gehen in eine Rücklage. Ein Ergebnis nahe null ist deshalb gewollt und zeigt, dass Erlöse in die Arbeit zurückfließen.'
       : 'At the end of each month we invest surpluses in infrastructure and research, and at most 10 % go into a reserve. A result close to zero is therefore intended: it shows that revenue flows back into the work.'}</p>
-
-    <h2 style={{ ...H2, marginTop: 32 }}>{de ? 'Geschäftsjahr 2026' : 'Financial year 2026'}</h2>
-    <p style={P}>{de
-      ? 'Das laufende Jahr erscheint hier, sobald sein Abschluss im Frühjahr 2027 geprüft und unterzeichnet ist.'
-      : 'The current year appears here once its accounts are reviewed and signed in spring 2027.'}</p>
   </>
 }
