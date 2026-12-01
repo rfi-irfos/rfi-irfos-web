@@ -59,6 +59,9 @@ fn dir_slash_target(path: &str, query: Option<&str>, is_dir_with_index: impl Fn(
 fn listing_target(path: &str) -> Option<&'static str> {
     match path {
         "/reports" | "/reports/" => Some("/evidence/"),
+        // Annual accounts page withdrawn 01.12.2026; old links and the PDF lead to the legal notice.
+        "/transparency" | "/transparency/" | "/finances/einnahmen-ausgaben-rechnung-2025.pdf" => Some("/impressum/"),
+        "/de/transparency" | "/de/transparency/" => Some("/de/impressum/"),
         // Graz-Sichtbarkeit 21.11.2026: /nis2/ war ein 404, kurze Merk-URLs zeigen auf die Leistungsseiten.
         "/nis2" | "/nis2/" => Some("/nis2-consulting/"),
         "/de/nis2" | "/de/nis2/" => Some("/de/nis2-consulting/"),
@@ -375,6 +378,9 @@ mod tests {
         use super::listing_target;
         assert_eq!(listing_target("/reports/"), Some("/evidence/"));
         assert_eq!(listing_target("/reports"), Some("/evidence/"));
+        assert_eq!(listing_target("/transparency/"), Some("/impressum/"));
+        assert_eq!(listing_target("/de/transparency"), Some("/de/impressum/"));
+        assert_eq!(listing_target("/finances/einnahmen-ausgaben-rechnung-2025.pdf"), Some("/impressum/"));
         assert_eq!(listing_target("/reports/gemini-2026-report.pdf"), None);
         assert_eq!(listing_target("/evidence/"), None);
         assert_eq!(listing_target("/nis2/"), Some("/nis2-consulting/"));

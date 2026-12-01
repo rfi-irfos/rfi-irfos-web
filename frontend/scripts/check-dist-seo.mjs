@@ -22,7 +22,7 @@ const LOCALIZED_ROUTES = [
   // /team has no German translation (LegalPage META: no titleDe/body-DE) - a /de/team
   // page would claim an alternate that doesn't exist, same reasoning as the EN-only
   // evidence reports.
-  '/impressum', '/datenschutz', '/agb', '/security', '/standards', '/methodology', '/transparency', '/faq',
+  '/impressum', '/datenschutz', '/agb', '/security', '/standards', '/methodology', '/faq',
   '/app-security-audit', '/gdpr-app-audit', '/nis2-software-vendors', '/app-tracker-sdk-check', '/ai-app-privacy-audit', '/managed-soc', '/compliance-automation', '/domain-security-test', '/penetration-testing', '/api-security-testing', '/cloud-security-assessment', '/secure-code-review', '/vulnerability-remediation', '/it-security-graz', '/nis2-consulting', '/ai-llm-security-testing', '/security-architecture-review', '/threat-intelligence', '/vendor-risk-management', '/vanta-remediation',
 ]
 const DIST = process.argv[2] ?? fileURLToPath(new URL('../dist/', import.meta.url))
