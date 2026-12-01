@@ -12,19 +12,8 @@
 import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { LOCALIZED_ROUTES, EN_ONLY_ROUTES, CANONICAL_ALIAS } from '../src/routes.mjs'
 
-// Keep in sync with prerender.mjs's LOCALIZED_ROUTES.
-const LOCALIZED_ROUTES = [
-  '/',
-  '/world-model', '/squad', '/evidence', '/data-solutions', '/access',
-  // Services hub (23.11.2026): overview and six area pages, EN and /de twins.
-  '/services', '/services/monitoring', '/services/testing', '/services/code-and-apps', '/services/ai-security', '/services/compliance', '/services/fix-and-harden',
-  // /team has no German translation (LegalPage META: no titleDe/body-DE) - a /de/team
-  // page would claim an alternate that doesn't exist, same reasoning as the EN-only
-  // evidence reports.
-  '/impressum', '/datenschutz', '/agb', '/security', '/standards', '/methodology', '/faq',
-  '/app-security-audit', '/gdpr-app-audit', '/nis2-software-vendors', '/app-tracker-sdk-check', '/ai-app-privacy-audit', '/managed-soc', '/compliance-automation', '/domain-security-test', '/penetration-testing', '/api-security-testing', '/cloud-security-assessment', '/secure-code-review', '/vulnerability-remediation', '/it-security-graz', '/nis2-consulting', '/ai-llm-security-testing', '/security-architecture-review', '/threat-intelligence', '/vendor-risk-management', '/vanta-remediation',
-]
 const DIST = process.argv[2] ?? fileURLToPath(new URL('../dist/', import.meta.url))
 const absUrl = (route) => route === '/' ? 'https://rfi-irfos.com' : `https://rfi-irfos.com${route}/`
 const deRoute = (route) => route === '/' ? '/de' : `/de${route}`
@@ -119,14 +108,6 @@ for (const route of LOCALIZED_ROUTES) {
 //     carrying /access's/evidence's/home's triple, which is exactly right).
 //   - Everything else (just /team) has no localized equivalent anywhere and
 //     must carry zero hreflang tags.
-// Keep in sync with prerender.mjs's CANONICAL_ALIAS.
-const CANONICAL_ALIAS = {
-  '/track-record': '/evidence',
-  '/pricing': '/access',
-  '/datasets': '/data-solutions',
-  '/submit': '/',
-}
-const EN_ONLY_ROUTES = ['/research', '/datasets', '/submit', '/track-record', '/pricing', '/team']
 const { access } = await import('node:fs/promises')
 for (const route of EN_ONLY_ROUTES) {
   let html

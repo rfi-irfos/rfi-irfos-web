@@ -40,6 +40,7 @@ function NextSteps({ de, locale }: { de: boolean; locale: 'en' | 'de' }) {
   )
 }
 
+import { LEGAL_SLUGS } from '../routes.mjs'
 import React, { useEffect, useRef, useState } from 'react'
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import { IconScale, IconShieldLock, IconFileText, IconShieldCheck, IconCertificate, IconUsers, IconFlask, IconHelpCircle } from '@tabler/icons-react'
@@ -438,7 +439,7 @@ export function LegalPage({ slug }: { slug: string }) {
             {slug === 'methodology' && <Methodology />}
             {slug === 'faq'         && <FaqPage locale={locale} />}
             {(slug === 'faq' || slug === 'methodology' || slug === 'standards') && <NextSteps de={locale === 'de'} locale={locale} />}
-            {!['impressum', 'datenschutz', 'agb', 'security', 'standards', 'team', 'methodology', 'faq'].includes(slug) && (
+            {!LEGAL_SLUGS.includes(slug) && (
               <p style={P}>Seite nicht gefunden.</p>
             )}
             {LEGAL_QUICKLINKS.some(q => q.slug === slug) && (

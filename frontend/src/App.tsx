@@ -5,6 +5,7 @@ import { LocaleProvider } from './hooks/useLocale'
 import { EN } from './content/en'
 import { DE } from './content/de'
 import { LANDING_SLUGS } from './components/landingSlugs'
+import { LEGAL_SLUGS, SECTION_SLUGS } from './routes.mjs'
 import { NotFoundNotice, CheckoutReturnNotice } from './components/FunnelNotice'
 import './App.css'
 import { RESEARCH_DOC_SLUGS } from './lib/researchLibrary'
@@ -18,8 +19,7 @@ const LegalPage = lazy(() => import('./components/LegalPage').then(m => ({ defau
 // The four search-facing landing pages (2026-10-31, buyer-term sweep: app-security-audit,
 // gdpr-app-audit, nis2-software-vendors, app-tracker-sdk-check - content in
 // components/landingPages.ts) ride the same standalone-route path as the legal pages:
-// LegalPage renders them inside its shell, prerender.mjs lists them in ROUTES + LOCALIZED_ROUTES.
-const LEGAL_SLUGS = ['impressum', 'datenschutz', 'agb', 'security', 'standards', 'team', 'methodology', 'faq']
+// LegalPage renders them inside its shell, their paths live in routes.mjs.
 // Service pages (2026-11-22, Zabih + Simeon): no longer inside LegalPage's glass card. They are a view of
 // PublicSite like Data Solutions, with the site's own nav and footer. Same prerendered routes as before.
 function getLandingSlug() {
@@ -32,7 +32,6 @@ function getLandingSlug() {
 // Evidence / Access views. 'systems'/'projects' dropped from primary nav
 // (live feedback 2026-08-31: redundant with the footer's own repo directory) -
 // old bookmarks to those URLs still resolve gracefully, just to the homepage.
-const SECTION_SLUGS = ['services', 'world-model', 'squad', 'evidence', 'data-solutions', 'datasets', 'access', 'submit', 'research', 'track-record', 'pricing']
 
 // /de/<route> is the same app route in German (real crawlable German URLs,
 // 2026-10-24 language-architecture work): the prefix only decides the initial

@@ -15,6 +15,7 @@ import { createServer as createViteServer } from 'vite'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { dirname, extname, join } from 'node:path'
 import { OG_PAGE_ROUTES, ogPageKey } from './scripts/og-pages.mjs'
+import { ROUTES, LOCALIZED_ROUTES, LANDING_ROUTES, CANONICAL_ALIAS } from './src/routes.mjs'
 import { fileURLToPath } from 'node:url'
 import { execFileSync } from 'node:child_process'
 
@@ -26,26 +27,6 @@ const DIST = process.env.PRERENDER_DIST
   : fileURLToPath(new URL('./dist/', import.meta.url))
 // PRERENDER_PORT: colony-ci renders on its own port so a CI build never collides with a running ship (4173).
 const PORT = Number(process.env.PRERENDER_PORT) || 4173
-
-// Legal pages (own standalone content, App.tsx's LEGAL_SLUGS) + public views
-// (App.tsx's SECTION_SLUGS) - keep the crawlable routes in sync with those lists.
-// Service pages (content in src/components/landingPages.ts), EN and /de twins. Since 2026-11-22 a view of
-// PublicSite with a lazy body, so the snapshot gate waits for the page's own h1 (see WAIT_SELECTOR).
-const LANDING_ROUTES = [
-  '/app-security-audit', '/gdpr-app-audit', '/nis2-software-vendors', '/app-tracker-sdk-check', '/ai-app-privacy-audit', '/managed-soc', '/compliance-automation', '/domain-security-test', '/penetration-testing', '/api-security-testing', '/cloud-security-assessment', '/secure-code-review', '/vulnerability-remediation', '/it-security-graz', '/nis2-consulting', '/ai-llm-security-testing', '/security-architecture-review', '/threat-intelligence', '/vendor-risk-management', '/vanta-remediation',
-]
-
-const ROUTES = [
-  '/',
-  '/research', '/world-model', '/squad', '/evidence', '/data-solutions', '/datasets', '/access', '/submit',
-  // Legacy section URLs remain valid and should keep receiving static output.
-  '/track-record', '/pricing',
-  '/impressum', '/datenschutz', '/agb', '/security', '/standards', '/team', '/methodology', '/faq',
-  // Services hub (23.11.2026): overview and six area pages, EN and /de twins.
-  '/services', '/services/monitoring', '/services/testing', '/services/code-and-apps', '/services/ai-security', '/services/compliance', '/services/fix-and-harden',
-  // Search landing pages (2026-10-31, buyer-term sweep) - content in src/components/landingPages.ts.
-  ...LANDING_ROUTES,
-]
 
 // Individual disclosure-report routes (2026-09-25 crawlability sweep) - every
 // published PDF behind the ledger gets its own real /evidence/<slug>/ page instead
@@ -79,19 +60,6 @@ console.log(`discovered ${REPORT_SLUGS.length} individual report routes from AUD
 // reciprocal hreflang triple (en / de / x-default=en) - one-sided hreflang is
 // ignored by Google, which is exactly the bug this sweep removed from
 // index.html.
-const LOCALIZED_ROUTES = [
-  '/',
-  '/world-model', '/squad', '/evidence', '/data-solutions', '/access',
-  // /team has no German translation (LegalPage META: no titleDe/body-DE) - a /de/team
-  // page would claim an alternate that doesn't exist, same reasoning as the EN-only
-  // evidence reports. It stays in ROUTES above (the EN page must render) - removing
-  // it from the wrong list here is exactly what 404'd /team/ on 2026-10-24.
-  '/impressum', '/datenschutz', '/agb', '/security', '/standards', '/methodology', '/faq',
-  // Services hub (23.11.2026): overview and six area pages, EN and /de twins.
-  '/services', '/services/monitoring', '/services/testing', '/services/code-and-apps', '/services/ai-security', '/services/compliance', '/services/fix-and-harden',
-  // DE twins of the four search landing pages (fully translated, 2026-10-31).
-  ...LANDING_ROUTES,
-]
 const absUrl = (route) => route === '/' ? 'https://rfi-irfos.com' : `https://rfi-irfos.com${route}/`
 const deRoute = (route) => route === '/' ? '/de' : `/de${route}`
 const enRouteOf = (route) => route.startsWith('/de') ? (route === '/de' ? '/' : route.slice(3)) : route
@@ -201,12 +169,6 @@ async function restartBrowserIfDue(w) {
 // with no signal which one to rank. Found 2026-09-04 via a GSC/site-structure
 // deep sweep as 3 duplicate-content pairs; /research and /submit are the same
 // underlying bug, found while fixing the named 3.
-const CANONICAL_ALIAS = {
-  '/track-record': '/evidence',
-  '/pricing': '/access',
-  '/datasets': '/data-solutions',
-  '/submit': '/',
-}
 
 
 // Factored out (2026-09-25) so the ~160 individual /evidence/<slug>/ report
