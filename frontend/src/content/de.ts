@@ -343,7 +343,7 @@ export const DE: Content = {
       price: 'Preis nach Umfang, schriftlich angeboten.',
       cta: 'Managed SOC anfragen',
     },
-    termsNote: { text: 'Preise in Euro, zuzüglich gesetzlicher USt. Für Unternehmen (B2B). Abrechnung vorab über Stripe, eine vorhandene UID können Sie im Checkout angeben.', link: 'AGB', href: '/de/agb/' },
+    termsNote: { text: 'Alle Preise sind Endpreise in Euro. Für Unternehmen (B2B). Abrechnung vorab über Stripe.', link: 'AGB', href: '/de/agb/' },
     faq: {
       heading: 'Fragen zu Plänen und Abrechnung',
       items: [

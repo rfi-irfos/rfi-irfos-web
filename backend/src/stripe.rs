@@ -186,8 +186,8 @@ pub async fn create_checkout(
         // correct Lighthouse funnel leg (offer_paid:<tier>) without guessing.
         ("metadata[tier]".to_string(),                                body.tier.clone()),
         // 2026-10-31 (Simeon): B2B only, so every invoice needs the buyer's billing
-        // address. 2026-12-01 (Simeon): the VAT ID field is optional ("never"), because
-        // small businesses and young companies often have none. Consent to the AGB and the
+        // address. 2026-12-01 (Simeon): checkout asks for no VAT ID, because the field
+        // puts off small businesses and young companies. Consent to the AGB and the
         // B2B status is collected on-site in the checkout modal before this call, and
         // Stripe records the ToS consent on the session itself (ToS + privacy URLs set
         // in the Dashboard's public details by Simeon, 2026-10-31).
@@ -195,8 +195,6 @@ pub async fn create_checkout(
         ("consent_collection[terms_of_service]".to_string(),          "required".to_string()),
         // One checkbox for both: ToS and the B2B declaration (Simeon, 2026-10-31).
         ("custom_text[terms_of_service_acceptance][message]".to_string(), tos_text.to_string()),
-        ("tax_id_collection[enabled]".to_string(),                    "true".to_string()),
-        ("tax_id_collection[required]".to_string(),                   "never".to_string()),
     ];
 
     // The click id rides on the session so the webhook can report the paid conversion.
