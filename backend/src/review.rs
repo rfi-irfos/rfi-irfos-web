@@ -3,7 +3,7 @@ use axum_extra::extract::cookie::CookieJar;
 use serde::{Deserialize, Serialize};
 use std::{collections::HashMap, sync::{Mutex, OnceLock}, time::Instant};
 
-use crate::auth::get_session;
+use crate::auth::has_session;
 use crate::AppState;
 
 static REVIEW_RATE_LIMITER: OnceLock<Mutex<HashMap<String, Vec<Instant>>>> = OnceLock::new();
@@ -241,7 +241,7 @@ async fn notify_new_request(key: &str, domain: &str, email: &str) {
     let _ = client
         .post(crate::notify::contact_ntfy_url())
         .header("Title", "New initial review request")
-        .body(format!("domain={domain} email={email} — approve via POST /api/initial-review/:id/approve"))
+        .body(format!("domain={domain} email={email} — run: free-check run {domain} {email}"))
         .send().await;
 
     // ntfy alone is a push, not an inbox record (2026-10-14: "ich hab ne ntfy bekommen, aber
@@ -273,7 +273,7 @@ struct ReviewRow {
 }
 
 pub async fn list_reviews(State(state): State<AppState>, jar: CookieJar) -> impl IntoResponse {
-    if get_session(&jar, &state).is_none() {
+    if !has_session(&jar, &state) {
         return StatusCode::UNAUTHORIZED.into_response();
     }
     let rows: Vec<(i64, String, String, String, Option<String>, String)> = match sqlx::query_as(
@@ -291,7 +291,7 @@ pub async fn list_reviews(State(state): State<AppState>, jar: CookieJar) -> impl
 pub async fn approve_review(
     State(state): State<AppState>, jar: CookieJar, Path(id): Path<i64>,
 ) -> impl IntoResponse {
-    if get_session(&jar, &state).is_none() {
+    if !has_session(&jar, &state) {
         return StatusCode::UNAUTHORIZED.into_response();
     }
     let domain: Option<(String,)> = sqlx::query_as(
@@ -314,7 +314,7 @@ pub async fn approve_review(
 pub async fn reject_review(
     State(state): State<AppState>, jar: CookieJar, Path(id): Path<i64>,
 ) -> impl IntoResponse {
-    if get_session(&jar, &state).is_none() {
+    if !has_session(&jar, &state) {
         return StatusCode::UNAUTHORIZED.into_response();
     }
     match sqlx::query("UPDATE initial_reviews SET status = 'rejected' WHERE id = ?")
@@ -469,21 +469,13 @@ mod tests {
     use super::*;
     use axum::{body::Body, http::{Request, StatusCode}, Router, routing::post};
     use tower::ServiceExt;
-    use std::sync::{Arc, RwLock};
-    use std::collections::HashMap;
-
+    
     async fn test_state() -> AppState {
         let db = sqlx::SqlitePool::connect("sqlite::memory:").await.unwrap();
         create_tables(&db).await;
         AppState {
-            sessions: Arc::new(RwLock::new(HashMap::new())),
-            content_path: std::path::PathBuf::from("content.json"),
-            uploads_dir: std::path::PathBuf::from("uploads"),
+            sessions: Default::default(),
             static_dir: std::path::PathBuf::from("."),
-            allowed_email: String::new(),
-            google_client_id: String::new(),
-            google_client_secret: String::new(),
-            redirect_uri: String::new(),
             dev_mode: true,
             db,
             stripe_secret_key: String::new(),
@@ -503,6 +495,23 @@ mod tests {
         Router::new()
             .route("/api/initial-review", post(submit_review))
             .with_state(state)
+    }
+
+    #[tokio::test]
+    async fn operator_login_exists_only_in_dev_mode() {
+        for (dev_mode, expected) in [(true, StatusCode::NO_CONTENT), (false, StatusCode::NOT_FOUND)] {
+            let mut state = test_state().await;
+            state.dev_mode = dev_mode;
+            let sessions = state.sessions.clone();
+            let res = Router::new()
+                .route("/auth/google", axum::routing::get(crate::auth::dev_login))
+                .with_state(state)
+                .oneshot(Request::builder().uri("/auth/google").body(Body::empty()).unwrap())
+                .await.unwrap();
+            assert_eq!(res.status(), expected);
+            assert_eq!(res.headers().contains_key("set-cookie"), dev_mode);
+            assert_eq!(sessions.read().unwrap().len(), usize::from(dev_mode));
+        }
     }
 
     #[test]

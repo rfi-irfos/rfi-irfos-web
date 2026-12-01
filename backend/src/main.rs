@@ -1,7 +1,6 @@
 mod adclick;
 mod auth;
 mod contact;
-mod content;
 mod notify;
 mod review;
 mod checkcount;
@@ -10,11 +9,10 @@ mod safety;
 mod stripe;
 mod track;
 mod trap;
-mod upload;
 mod worldmodel;
 
 /// Lighthouse moved from Fly to the Colony (lighthouse.rfi-irfos.com, 2026-11); the old
-/// fly.dev default pointed contact leads, early-access signups and visits at the retired instance.
+/// fly.dev default pointed contact leads and visits at the retired instance.
 pub(crate) fn lighthouse_base() -> String {
     std::env::var("LIGHTHOUSE_BASE_URL")
         .map(|s| s.trim_end_matches('/').to_string())
@@ -29,9 +27,8 @@ use axum::{
     routing::{get, post}, Router,
 };
 use sqlx::SqlitePool;
-use std::{collections::HashMap, path::PathBuf, sync::{Arc, RwLock}};
+use std::{collections::HashSet, path::PathBuf, sync::{Arc, RwLock}};
 use tower_http::{cors::CorsLayer, services::{ServeDir, ServeFile}};
-use serde::{Deserialize, Serialize};
 
 // tower-http's ServeDir answers `/security` (a directory) with a 307 to `/security/`. Google reads
 // 307 as temporary and keeps both URLs, which is how slash and no-slash variants ended up
@@ -41,7 +38,7 @@ fn dir_slash_target(path: &str, query: Option<&str>, is_dir_with_index: impl Fn(
     if path == "/" || path.ends_with('/') || path.contains("..") {
         return None;
     }
-    if ["/api", "/auth", "/uploads"].iter().any(|p| path == *p || path.starts_with(&format!("{p}/"))) {
+    if ["/api", "/auth"].iter().any(|p| path == *p || path.starts_with(&format!("{p}/"))) {
         return None;
     }
     if path.rsplit('/').next().is_some_and(|last| last.contains('.')) {
@@ -125,14 +122,14 @@ async fn redirect_www(req: Request, next: Next) -> Response {
 //     middle ground between bandwidth savings and staleness risk; adjust up
 //     if these images turn out to change rarely in practice. The films under
 //     /media/*.mp4 (up to 7.6 MB) follow the same rule (Lighthouse R90).
-// Scoped to the static frontend surface only (excludes /api, /auth,
-// /uploads) so we never accidentally cache something like the tracking
+// Scoped to the static frontend surface only (excludes /api and
+// /auth) so we never accidentally cache something like the tracking
 // pixel at /api/track/pixel.gif, which would silently undercount visits.
 async fn set_cache_control(req: Request, next: Next) -> Response {
     let path = req.uri().path().to_string();
     let mut res = next.run(req).await;
 
-    if path.starts_with("/api/") || path.starts_with("/auth/") || path.starts_with("/uploads/") {
+    if path.starts_with("/api/") || path.starts_with("/auth/") {
         return res;
     }
 
@@ -249,14 +246,9 @@ async fn set_security_headers(req: Request, next: Next) -> Response {
 
 #[derive(Clone)]
 pub struct AppState {
-    pub sessions: Arc<RwLock<HashMap<String, SessionData>>>,
-    pub content_path: PathBuf,
-    pub uploads_dir: PathBuf,
+    /// Operator sessions, only ever filled under `dev_mode` (see auth.rs).
+    pub sessions: Arc<RwLock<HashSet<String>>>,
     pub static_dir: PathBuf,
-    pub allowed_email: String,
-    pub google_client_id: String,
-    pub google_client_secret: String,
-    pub redirect_uri: String,
     pub dev_mode: bool,
     pub db: SqlitePool,
     pub stripe_secret_key: String,
@@ -265,23 +257,13 @@ pub struct AppState {
     pub brevo_api_key: String,
 }
 
-#[derive(Clone, Serialize, Deserialize)]
-pub struct SessionData {
-    pub email: String,
-    pub name: String,
-    pub picture: String,
-}
-
 #[tokio::main]
 async fn main() {
     tracing_subscriber::fmt::init();
     dotenvy::dotenv().ok();
 
     let dev_mode = std::env::var("DEV_MODE").unwrap_or_default() == "true";
-    let uploads_dir = PathBuf::from(std::env::var("UPLOADS_DIR").unwrap_or("uploads".into()));
     let static_dir = PathBuf::from(std::env::var("STATIC_DIR").unwrap_or("../frontend/dist".into()));
-
-    tokio::fs::create_dir_all(&uploads_dir).await.ok();
 
     let db_path = std::env::var("DB_PATH").unwrap_or("visits.db".into());
     let db = SqlitePool::connect(&format!("sqlite://{}?mode=rwc", db_path))
@@ -300,15 +282,8 @@ async fn main() {
     trap::spawn_retention(db.clone());
 
     let state = AppState {
-        sessions: Arc::new(RwLock::new(HashMap::new())),
-        content_path: PathBuf::from(std::env::var("CONTENT_PATH").unwrap_or("content.json".into())),
-        uploads_dir: uploads_dir.clone(),
+        sessions: Default::default(),
         static_dir: static_dir.clone(),
-        allowed_email: std::env::var("ALLOWED_EMAIL").unwrap_or_default(),
-        google_client_id: std::env::var("GOOGLE_CLIENT_ID").unwrap_or_default(),
-        google_client_secret: std::env::var("GOOGLE_CLIENT_SECRET").unwrap_or_default(),
-        redirect_uri: std::env::var("REDIRECT_URI")
-            .unwrap_or("http://localhost:3000/auth/callback".into()),
         dev_mode,
         db,
         stripe_secret_key: std::env::var("STRIPE_SECRET_KEY").unwrap_or_default(),
@@ -317,7 +292,7 @@ async fn main() {
     };
 
     if dev_mode {
-        tracing::warn!("DEV_MODE=true — auth is bypassed, do not use in production");
+        tracing::warn!("DEV_MODE=true — anyone who reaches this port is operator; listening on localhost only");
     }
 
     let index_html = static_dir.join("index.html");
@@ -325,14 +300,9 @@ async fn main() {
         .not_found_service(ServeFile::new(&index_html));
 
     let app = Router::new()
-        // Auth
-        .route("/auth/google", get(auth::google_login))
-        .route("/auth/callback", get(auth::google_callback))
-        .route("/auth/logout", post(auth::logout))
+        // Local operator login (DEV_MODE only)
+        .route("/auth/google", get(auth::dev_login))
         // API
-        .route("/api/me", get(auth::get_me))
-        .route("/api/content", get(content::get_content).put(content::update_content))
-        .route("/api/upload", post(upload::upload_file))
         .route("/api/contact", post(contact::submit_contact))
         .route("/api/health/leads", get(notify::lead_health))
         .route("/api/initial-review", get(review::list_reviews).post(review::submit_review))
@@ -340,7 +310,6 @@ async fn main() {
         .route("/api/initial-review/:id/reject", post(review::reject_review))
         .route("/api/safety-check", post(safety::check))
         .route("/api/stats/checks", get(checkcount::get_total))
-        .route("/api/early-access", post(worldmodel::submit_early_access))
         .route("/api/worldmodel-feed", get(worldmodel::worldmodel_feed).post(worldmodel::ingest_worldmodel_feed))
         .route("/api/worldmodel-stats", get(worldmodel::worldmodel_stats).post(worldmodel::ingest_worldmodel_stats))
         .route("/api/stripe/checkout", post(stripe::create_checkout))
@@ -349,8 +318,6 @@ async fn main() {
         .route("/api/track/pixel.gif", get(track::pixel))
         .route("/api/track", post(track::beacon))
         .route("/api/track/export", get(track::export))
-        // Uploads
-        .nest_service("/uploads", ServeDir::new(&uploads_dir))
         // React SPA
         .fallback_service(spa_fallback)
         .with_state(state.clone())
@@ -362,7 +329,8 @@ async fn main() {
         .layer(middleware::from_fn(redirect_www));
 
     let port = std::env::var("PORT").unwrap_or("3000".into());
-    let addr = format!("0.0.0.0:{port}");
+    let host = if dev_mode { "127.0.0.1" } else { "0.0.0.0" };
+    let addr = format!("{host}:{port}");
     let listener = tokio::net::TcpListener::bind(&addr).await.unwrap();
     tracing::info!("Listening on http://{addr}");
     axum::serve(listener, app).await.unwrap();
@@ -390,7 +358,6 @@ mod tests {
         assert_eq!(dir_slash_target("/.well-known", None, |_| true), None);
         assert_eq!(dir_slash_target("/api", None, |_| true), None);
         assert_eq!(dir_slash_target("/api/track", None, |_| true), None);
-        assert_eq!(dir_slash_target("/uploads/x", None, |_| true), None);
         assert_eq!(dir_slash_target("/not-a-dir", None, dirs), None);
     }
 

@@ -3,7 +3,7 @@
 //! (nur wenn `TRAP_NTFY_TOPIC` gesetzt ist) und landen in der Tabelle `trap_hits`.
 //!
 //! Grundsätze:
-//! * Echte Routen (`/api`, `/auth`, `/uploads`, `/assets`, robots.txt, sitemap.xml, .well-known) bleiben
+//! * Echte Routen (`/api`, `/auth`, `/assets`, robots.txt, sitemap.xml, .well-known) bleiben
 //!   unberührt. Köder liegen nur auf Pfaden, die unsere Seite nie belegt.
 //! * Fake-Dateien enthalten offensichtlichen Unsinn, nie etwas, das wie ein echter Schlüssel aussieht.
 //! * ntfy bekommt IP, Standort und Provider des Treffers (Selbstschutz, siehe Datenschutzerklärung). Der
@@ -285,7 +285,6 @@ const ALLOWED_METHODS: &[Method] = &[
 fn is_protected(path: &str) -> bool {
     path.starts_with("/api/")
         || path.starts_with("/auth/")
-        || path.starts_with("/uploads/")
         || path.starts_with("/assets/")
         || path == "/robots.txt"
         || path == "/sitemap.xml"
