@@ -7,7 +7,7 @@ import { ManagedSocModal } from './sections/ManagedSocModal'
 import { useLocale, type Locale, LOCALES } from '../hooks/useLocale'
 import { localeHref, altLocaleHref, localeLinkClick, DE_ROUTES } from '../lib/localeHref'
 import type { Content } from '../content/en'
-import { TEAL, useMobile, useFormAbandonment, beacon, attributionParams, LIGHTHOUSE_BEACON, ModalTierBody, revealSuppressed, useModalExit } from './sections/shared'
+import { TEAL, useMobile, useFormAbandonment, beacon, attributionParams, LIGHTHOUSE_BEACON, revealSuppressed, useModalExit } from './sections/shared'
 import { HeroSection } from './sections/Hero'
 import { ResearchSection } from './sections/Research'
 import { ResearchDocModal } from './sections/ResearchLibrary'
@@ -620,11 +620,6 @@ export function PublicSite({ initialSection, initialReportSlug, initialDocSlug, 
   const [checkoutLoading, setCheckoutLoading] = useState<string | null>(null)
   // Failed checkout tier: shows the FailToast instead of a blocking browser alert (14.11.2026).
   const [checkoutFail, setCheckoutFail] = useState<string | null>(null)
-  // Cards now show only tier/price/CTA - the full breakdown (what this tier actually
-  // is) moved into this confirmation modal, shown above the B2B/ToS checkboxes, so
-  // nothing gets lost by trimming the card itself.
-  const [checkoutModal, setCheckoutModal]     = useState<{ key: string; tier: string; desc: string; price: string; delivery?: string; directUrl?: string; bullets?: readonly string[]; bring?: readonly string[]; mechanism?: readonly string[]; receive?: readonly string[] } | null>(null)
-  const checkoutModalExit = useModalExit(checkoutModal)
   const openDoc = (slug: string) => {
     libReturnUrl.current = window.location.pathname.startsWith('/research/') && !window.location.pathname.replace(/^\/de/, '').startsWith('/research/') ? null : window.location.pathname + window.location.search + window.location.hash
     window.history.pushState(null, '', `/research/${slug}/`)
@@ -777,8 +772,6 @@ export function PublicSite({ initialSection, initialReportSlug, initialDocSlug, 
   // GitHub/crates.io - see SystemCardModal.tsx.
   const [systemModal, setSystemModal]         = useState<string | null>(null)
   const systemModalExit = useModalExit(systemModal)
-  const [agbChecked, setAgbChecked]           = useState(false)
-  const [b2bChecked, setB2bChecked]           = useState(false)
   const { theme, cycle } = useTheme()
   // Dismissal persists. Previously the banner reopened on every single page load,
   // so a returning visitor (and every click from a paid ad) got the panel back over
@@ -824,11 +817,11 @@ export function PublicSite({ initialSection, initialReportSlug, initialDocSlug, 
   // Lock background scroll while a modal is open - without this the page behind a
   // fixed-position modal keeps scrolling under it, which reads as "scrolling is broken."
   useEffect(() => {
-    if (!checkoutModal && !reportModal && !intelModal && !libDoc) return
+    if (!reportModal && !intelModal && !libDoc) return
     const prevOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
     return () => { document.body.style.overflow = prevOverflow }
-  }, [checkoutModal, reportModal, intelModal, libDoc])
+  }, [reportModal, intelModal, libDoc])
 
   // A tiny, neutral confirmation pop for the confetti action. Synthesized locally so
   // the interaction needs no audio asset or request; deliberately brief and quiet.
@@ -920,15 +913,8 @@ export function PublicSite({ initialSection, initialReportSlug, initialDocSlug, 
     setTimeout(() => { setCookieBannerOpen(false); setBannerClosing(false) }, 240)
   }
 
-  const cancelCheckout = (key: string) => {
-    // Funnel step 2a: user dismissed the confirmation modal without continuing.
-    beacon('offer_cancel:' + key)
-    setCheckoutModal(null)
-  }
-
-  // Pricing tiers route straight to the contact form now (Simeon, 2026-08-21: "ohne
-  // zwischenschritt direkt zum kontaktformular") - the confirmation modal that used to
-  // sit in between is gone. Pre-fills the topic field with the tier name so the visitor
+  // Pricing tiers route straight to the contact form (Simeon, 2026-08-21: "ohne
+  // zwischenschritt direkt zum kontaktformular"). Pre-fills the topic field with the tier name so the visitor
   // doesn't have to type it, and beams the same funnel event a Stripe-bound click gets.
   const selectTier = (tier: string) => {
     beacon('proposal_request:' + tier)
@@ -943,13 +929,12 @@ export function PublicSite({ initialSection, initialReportSlug, initialDocSlug, 
   }
 
   const handleCheckout = async (tier: string) => {
-    // Funnel step 2b: user hit CONTINUE TO STRIPE — beam the attempt BEFORE the
+    // Funnel step 2: user clicked a plan button — beam the attempt BEFORE the
     // redirect so a Stripe-bound click counts even if the tab navigates away.
     // 2026-10-31 (Simeon: "kann nich einfach 1 sein"): tier buttons go straight to Stripe.
     // The one checkbox for ToS + B2B status lives on Stripe's page (consent_collection +
     // custom_text in stripe.rs), so the consent is recorded on the session itself.
     beacon('offer_attempt:' + tier)
-    setCheckoutModal(null)
     setCheckoutLoading(tier)
     setCheckoutFail(null)
     const apiBase = (import.meta.env.VITE_API_BASE as string) ?? ''
@@ -995,21 +980,6 @@ export function PublicSite({ initialSection, initialReportSlug, initialDocSlug, 
     window.setTimeout(() => { void handleCheckout('review_starter') }, 0)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
-
-  // Some tiers use a pre-made Stripe Payment Link (buy.stripe.com) instead of a
-  // backend-generated checkout session - same B2B/ToS-gated modal either way, this
-  // just decides where "Continue to Stripe" actually sends the browser.
-  const confirmCheckout = () => {
-    if (!checkoutModal) return
-    if (checkoutModal.directUrl) {
-      beacon('offer_attempt:' + checkoutModal.key)
-      const url = checkoutModal.directUrl
-      setCheckoutModal(null)
-      window.location.href = url
-      return
-    }
-    handleCheckout(checkoutModal.key)
-  }
 
   const mobile = useMobile()
   // Services footer column (2026-10-31, buyer-term sweep): real crawlable links to the four
@@ -1534,85 +1504,6 @@ export function PublicSite({ initialSection, initialReportSlug, initialDocSlug, 
               </div>
             </div>
           </div>
-        )
-      })()}
-
-      {/* B2B CHECKOUT CONFIRMATION MODAL - cards on the page only show tier/price/CTA now;
-          this is where the full breakdown actually lives, right above the terms. */}
-      {checkoutModalExit.rendered && (() => {
-        const checkoutModal = checkoutModalExit.rendered
-        return (
-        // Backdrop now blurs the page behind it (same idea as the header's scroll blur)
-        // so the modal visually pops forward instead of just dimming - added 2026-07-31
-        // alongside the carbon-gradient panel below, same technique as the cookie banner
-        // but pushed darker for contrast against a blurred page.
-        <div className={`rfi-modal-backdrop${checkoutModalExit.closing ? ' rfi-modal-backdrop-out' : ''}`} style={{ position: 'fixed', inset: 0, zIndex: 9999, background: 'rgba(4,4,7,0.7)', backdropFilter: 'blur(14px)', WebkitBackdropFilter: 'blur(14px)', display: 'flex', alignItems: mobile ? 'flex-end' : 'center', justifyContent: 'center', padding: mobile ? 0 : '1rem' }}>
-          <div className={`rfi-modal-panel${checkoutModalExit.closing ? ' rfi-modal-panel-out' : ''}`} style={{
-            background: 'linear-gradient(155deg, #17171d 0%, #0a0a0c 28%, #050506 52%, #131319 76%, #08080a 100%), repeating-linear-gradient(112deg, rgba(255,255,255,0.04) 0px, rgba(255,255,255,0.04) 1px, transparent 1px, transparent 3px)',
-            backgroundBlendMode: 'overlay',
-            boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.06), inset 0 0 50px rgba(0,0,0,0.55), 0 20px 60px rgba(0,0,0,0.65)',
-            border: '1px solid rgba(255,255,255,0.08)', borderRadius: mobile ? '14px 14px 0 0' : 14, padding: mobile ? '18px 16px 26px' : '32px 28px', maxWidth: mobile ? '100%' : 780, width: '100%', maxHeight: mobile ? '92vh' : '88vh', overflowY: 'auto' }}>
-            {/* This modal's chrome is deliberately always-dark (carbon gradient, same family as
-                the cookie banner but darker), independent of the
-                site theme toggle - so every text color inside it is a fixed light hex, NOT a
-                var(--text*) token, which would resolve to near-black in light mode and read as
-                illegible grey-on-navy. */}
-            <ModalTierBody tier={checkoutModal.tier} price={checkoutModal.price} desc={checkoutModal.desc} delivery={checkoutModal.delivery} mobile={mobile} bullets={checkoutModal.bullets} bring={checkoutModal.bring} mechanism={checkoutModal.mechanism} receive={checkoutModal.receive} />
-            <div style={{ borderTop: '1px solid rgba(255,255,255,0.1)', paddingTop: 20 }}>
-              <div style={{ fontSize: 'var(--fs-label)', color: 'var(--text2)', marginBottom: 10 }}>{t.checkoutModal.orderConfirmation}</div>
-              {/* Single combined checkbox, not two - the old two-checkbox gate (business-customer
-                  declaration + separate ToS/no-refund consent) meant the Continue button stayed
-                  disabled through two clicks, not one, and funnel data showed most people never
-                  cleared it: 68 clicks this month, cancel rates 50-100% per tier, ATTEMPT stuck
-                  at 0-1, PAID at 0 everywhere. Merged 2026-07-31 - same legal content, one action. */}
-              <label style={{ display: 'flex', gap: 12, alignItems: 'flex-start', marginBottom: 24, cursor: 'pointer' }}>
-                <input type="checkbox" checked={agbChecked} onChange={e => { setAgbChecked(e.target.checked); setB2bChecked(e.target.checked) }}
-                  style={{ marginTop: 3, accentColor: TEAL, width: 18, height: 18, flexShrink: 0 }} />
-                <span style={{ color: '#a0a0b8', fontSize: mobile ? 'var(--fs-body)' : 'var(--fs-small)', lineHeight: 'var(--lh-body)' }}>
-                  {t.checkoutModal.agreementPrefix}<strong style={{ color: '#e8e8f0' }}>{t.checkoutModal.agreementBusinessCustomer}</strong>{t.checkoutModal.agreementMiddle}<a href={localeHref('/agb/', locale)} target="_blank" rel="noopener" style={{ color: 'var(--accent-text)' }}>{t.checkoutModal.agreementTos}</a>{t.checkoutModal.agreementSuffix}
-                </span>
-              </label>
-              {/* Cancel/Pay order swapped (live feedback 2026-08-16) - primary action
-                  now sits on the right, the more common placement for the "confirm"
-                  button in a two-button row. */}
-              <div style={{ display: 'flex', flexDirection: mobile ? 'column' : 'row', gap: 10 }}>
-                <button onClick={() => cancelCheckout(checkoutModal.key)}
-                  style={{ flex: 1, padding: '13px', background: 'transparent', border: '1px solid rgba(255,255,255,0.12)', borderRadius: 6, color: '#8a8aa0', fontSize: 'var(--fs-small)', cursor: 'pointer' }}>
-                  {t.checkoutModal.cancel}
-                </button>
-                <button onClick={confirmCheckout}
-                  disabled={!agbChecked || !b2bChecked}
-                  style={{
-                    flex: mobile ? undefined : 2, padding: '13px', borderRadius: 6, fontSize: 'var(--fs-small)', fontWeight: 700,
-                    // Always reads as "the real button", checked or not - a fully disabled-looking
-                    // grey-on-transparent button next to a loud red Cancel was the actual conversion
-                    // killer here, not the copy. Unchecked state keeps a visible teal outline instead.
-                    background: agbChecked && b2bChecked ? TEAL : 'rgba(0,245,196,0.08)',
-                    border: `1px solid ${agbChecked && b2bChecked ? TEAL : 'rgba(0,245,196,0.4)'}`,
-                    color: agbChecked && b2bChecked ? '#070711' : 'rgba(0,245,196,0.55)',
-                    cursor: agbChecked && b2bChecked ? 'pointer' : 'not-allowed',
-                  }}>
-                  {t.checkoutModal.payButton(checkoutModal.price)}
-                </button>
-              </div>
-              {/* Soft off-ramp for someone who reaches checkout but isn't ready to pay
-                  immediately - needs internal approval, wants to talk first - who previously
-                  had no option except Cancel (a dead end, tracked as offer_cancel same as
-                  genuine abandonment). Distinct beacon event so this doesn't get counted as
-                  a dropout in the funnel. */}
-              <div style={{ textAlign: 'center', marginTop: 16 }}>
-                <a href="#submit" onClick={e => {
-                  e.preventDefault()
-                  beacon('offer_talk_first:' + checkoutModal.key)
-                  setCheckoutModal(null)
-                  navigateTo('#submit')
-                }} style={{ fontSize: 'var(--fs-small)', color: '#8a8aa0', textDecoration: 'underline', cursor: 'pointer' }}>
-                  {t.checkoutModal.talkFirstInstead}
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
         )
       })()}
 

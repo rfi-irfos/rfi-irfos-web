@@ -738,6 +738,7 @@ export function ArrowIcon() {
     </svg>
   )
 }
+
 // "You bring / We / You receive" transformation diagram, as one cohesive box with three
 // stacked bullet groups - added 2026-08-15, live feedback (via Laura's own review of the
 // site): a visitor can see what RFI-IRFOS is capable of but not how their own messy,
@@ -746,14 +747,12 @@ export function ArrowIcon() {
 // dividers, bullets wrapping onto the same line) - "very chaotic". Flattened to one
 // uniform surface, hairline dividers only, one bullet per line. Middle label is "We",
 // not "RFI-IRFOS" - the name is already the page's own voice throughout, repeating it
-// here read as oddly formal. This box fully replaces TierBullets/OutputTags in the
-// pricing UI - deliberately not rendered alongside them (see call sites) to avoid the
-// exact redundant, overflowing-card problem this box was built to fix.
+// here read as oddly formal. This box fully replaces the old bullet and tag lists in the
+// pricing UI, which avoids the redundant, overflowing-card problem this box was built to fix.
 // `large` (2026-08-21, live feedback): Pricing.tsx's card is now the only
 // place this renders at full card width with nothing else competing for
 // attention (the old multi-tier-per-line layout had less room to spare) - 2px
-// up on both the label and the list text there. The checkout/proposal modal's
-// usage (ModalTierBody) stays at the original tuned size, unchanged.
+// up on both the label and the list text there.
 export function EngagementFlow({ bring, mechanism, receive, large }: {
   // string = one flowing paragraph (Pricing.tsx's 3 main tiers, 2026-08-25 prose
   // rewrite). readonly string[] = legacy short-bullet-phrase arrays, still used by
@@ -834,129 +833,6 @@ export function EngagementFlow({ bring, mechanism, receive, large }: {
     </div>
   )
 }
-// Compact, non-repeating preview of "what happens after you pay" - added 2026-08-16
-// (live feedback: the checkout modal repeated the exact same You bring/We/You
-// receive box the buyer already read on the card before clicking Buy - by the time
-// someone reaches checkout they've decided, they don't need re-convincing, they
-// want to know what happens now, and internal funnel data already shows this is
-// where people bail: 68 clicks, 50-100% cancel rate per tier, PAID stuck at 0). This
-// reuses the same journey.steps content as the Journey section further down the
-// page - no new copy, just a second, higher-leverage placement for it, right at the
-// moment of highest purchase anxiety. Only used inside ModalTierBody (the modal),
-// never on the card - the card's job is still to convince, via EngagementFlow.
-function JourneyPreview({ mobile }: { mobile: boolean }) {
-  const { t: locale } = useLocale()
-  const steps = locale.journey.steps
-  // Mobile sizing tightened separately (not just a scaled-down version of desktop) -
-  // 5 nowrap labels ("Normalize" is the long one) plus connector lines is close to
-  // the available width even on desktop; the modal's mobile padding leaves noticeably
-  // less room, and this exact "5 fixed columns overflow a narrow viewport" shape is
-  // what broke the Evidence table days earlier - shrinking font/circle/connector-
-  // width here specifically avoids repeating that bug rather than hoping flex-shrink
-  // handles it.
-  const circle = mobile ? 20 : 24
-  const font = mobile ? 8.5 : 10
-  const connectorMin = mobile ? 3 : 8
-  const reduced = prefersReducedMotion()
-  // Relay animation (live feedback 2026-08-16): the first pass used one absolutely-
-  // positioned dot sweeping via guessed percentage left/right offsets - fragile, since
-  // the last step's circle is auto-sized (not evenly spaced like the flex:1 ones), so a
-  // percentage endpoint can't reliably land "behind Learn" the way it was asked to. This
-  // version instead animates each connector's OWN background color in sequence (each one
-  // is already correctly positioned, no guessing needed) and finishes with a glow directly
-  // on the Learn circle itself - the highlight can't help but end exactly where it should,
-  // because it's driven by the real element, not a separately-positioned copy of it. All
-  // four connectors + the glow share one identical `times` array so they can't drift out
-  // of sync across repeats (a `delay` prop resets after the first loop in framer-motion,
-  // baking the stagger into keyframe `times` instead avoids that entirely).
-  // Glow slowed down and given a two-point plateau instead of a single spike (live
-  // feedback 2026-08-16: "this glow could be a bit slower and more gradual") - it now
-  // fades in, holds, and fades out over roughly a third of the (also lengthened) cycle
-  // instead of one sharp keyframe.
-  const CYCLE_SECONDS = 5.5
-  const TIMES = [0, 0.13, 0.26, 0.39, 0.52, 0.68, 0.84, 1]
-  const GREY = 'rgba(255,255,255,0.14)'
-  const HOT = '#00f5c4'
-  const connectorColors = (segmentIndex: number) => TIMES.map((_, ti) => (ti === segmentIndex + 1 ? HOT : GREY))
-  const GLOW_ON = '0 0 16px 4px rgba(0,245,196,0.85)'
-  const GLOW_OFF = '0 0 0 0 rgba(0,245,196,0)'
-  const glowShadows = TIMES.map((_, ti) => (ti === 5 || ti === 6 ? GLOW_ON : GLOW_OFF))
-  return (
-    <div style={{ marginBottom: 20 }}>
-      <div style={{
-        fontSize: 'var(--fs-label)', fontWeight: 700,
-        color: TEAL, marginBottom: 12,
-      }}>{locale.modalTierBody.whatHappensNext}</div>
-      <div style={{ display: 'flex', alignItems: 'flex-start' }}>
-        {steps.map((s, i) => {
-          const isLast = i === steps.length - 1
-          return (
-            <div key={s.stage} style={{ display: 'flex', alignItems: 'flex-start', flex: isLast ? '0 0 auto' : 1, minWidth: 0 }}>
-              <motion.div initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3, delay: i * 0.08 }}
-                style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6, flexShrink: 0 }}>
-                <motion.div
-                  animate={isLast && !reduced ? { boxShadow: glowShadows } : undefined}
-                  transition={isLast && !reduced ? { duration: CYCLE_SECONDS, times: TIMES, repeat: Infinity, ease: 'easeInOut' } : undefined}
-                  style={{
-                    width: circle, height: circle, borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center',
-                    background: 'rgba(0,245,196,0.12)', border: `1px solid ${TEAL}`, color: TEAL,
-                    fontWeight: 700, fontSize: font,
-                  }}>{i + 1}</motion.div>
-                <div style={{ fontSize: font, fontWeight: 700, color: '#e8e8f0', textAlign: 'center', whiteSpace: 'nowrap' }}>{s.stage}</div>
-              </motion.div>
-              {!isLast && (
-                <motion.div
-                  animate={reduced ? undefined : { background: connectorColors(i) }}
-                  transition={reduced ? undefined : { duration: CYCLE_SECONDS, times: TIMES, repeat: Infinity, ease: 'easeInOut' }}
-                  style={{ flex: 1, height: 1, background: GREY, marginTop: circle / 2, minWidth: connectorMin }}
-                />
-              )}
-            </div>
-          )
-        })}
-      </div>
-    </div>
-  )
-}
-// Shared renderer for a tier's concrete-use-case bullets (see CarouselTier.bullets) -
-// same small check-mark-in-a-circle glyph used nowhere else on the pricing UI, so it
-// reads as "here's a list of situations", not another paragraph of prose.
-// NOT rendered on pricing cards/modals any more (superseded by EngagementFlow, live
-// feedback 2026-08-15 - the two together overflowed the card's capped height and read as
-// redundant/broken, showing one truncated bullet). Still exported for any future non-
-// pricing CarouselTier consumer that wants "who this is for" without the 3-part diagram.
-export function TierBullets({ bullets }: { bullets?: readonly string[] }) {
-  if (!bullets || bullets.length === 0) return null
-  return (
-    <ul style={{ listStyle: 'none', margin: '0 0 14px', padding: 0, display: 'flex', flexDirection: 'column', gap: 7 }}>
-      {bullets.map((b, i) => (
-        <li key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: 8, fontSize: 'var(--fs-small)', lineHeight: 'var(--lh-body)', color: 'var(--text)' }}>
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke={TEAL} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0, marginTop: 3 }}><path d="M20 6L9 17l-5-5" /></svg>
-          <span>{b}</span>
-        </li>
-      ))}
-    </ul>
-  )
-}
-export function ClockIcon() {
-  return (
-    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-      <circle cx="12" cy="12" r="9" />
-      <path d="M12 7v5l3.5 2" />
-    </svg>
-  )
-}
-// Added 2026-08-25 for the unified delivery+price bar on pricing cards
-// (PricingOfferCard) - live feedback wanted a lightning-bolt "fast delivery"
-// mark instead of the clock, one wide connected bar rather than two separate
-// pills, matching a reference mockup.
-export function ZapIcon({ size = 20 }: { size?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z" />
-    </svg>
-  )
-}
 // Three icons for EngagementFlow's redesigned per-row icon boxes (2026-08-25,
 // reference mockup) - a viewfinder/reticle for "you bring" (what gets pointed
 // at), a hex network node for "we" (Dingir/agent-swarm processing), a
@@ -989,84 +865,6 @@ export function ReceiveIcon({ size = 22 }: { size?: number }) {
     </svg>
   )
 }
-// Checkout/proposal modal body, shared between both. Was three same-weight paragraphs in
-// a row - read as "one massive block" (Simeon's words) with no way to tell what's the
-// deliverable vs. the closing pitch. Now: a "WHAT YOU GET" label up front, a divider, and
-// the tier copy's closing sentence (always the strongest line - see the pricing rewrite)
-// pulled out as a distinct highlighted callout instead of blending into the paragraph
-// flow. Delivery line upgraded from floating text to an actual bordered pill.
-export function ModalTierBody({ tier, desc, mobile }: {
-  tier: string; price: string; desc: string; delivery?: string; mobile: boolean; bullets?: readonly string[]
-  bring?: readonly string[]; mechanism?: readonly string[]; receive?: readonly string[]
-}) {
-  const { t } = useLocale()
-  const paras = desc.split('\n\n')
-  const body = paras.slice(0, -1)
-  const punchline = paras[paras.length - 1]
-  return (
-    <>
-      {/* Title was a hardcoded #c8c8d8 (fixed light grey, not theme-aware - would've
-          been low-contrast on light theme too) - live feedback 2026-08-14, "fat white
-          [in dark] or black [in light]" - var(--text) instead. Same live feedback for
-          the punchline paragraph below: color was var(--accent-text) (teal), meant as
-          a small closing-line highlight, but for any tier whose desc has no '\n\n'
-          paragraph break, `body` is empty and the ENTIRE description becomes the
-          "punchline" - i.e. a full block of teal body copy, not a highlight. Text is
-          var(--text) now for both cases; the teal left border alone still marks it as
-          the closing/highlighted line when there IS a real body above it. The smaller
-          "WHAT YOU GET" eyebrow stays on its own muted grey - that one's meant to
-          stay quiet, it's just the section label, not primary content. */}
-      {/* Title + the 12h response commitment share one header row (live feedback
-          2026-08-16: "title, next to it the pill, then summary, then what happens
-          next"). First pass gave this its own bordered/background chip - flagged
-          same day as "too much noise" next to the title - downgraded to plain quiet
-          inline text, no box, no uppercase shouting. */}
-      {/* alignItems: 'baseline' (not 'flex-start') - live feedback 2026-08-16: the small
-          pill text was sitting visibly higher than the title, because top-aligning two
-          very different font sizes lines up their box tops, not their actual text
-          baselines. Baseline alignment fixes that regardless of the size difference,
-          no manual marginTop nudge needed any more. */}
-      <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap', marginBottom: 14 }}>
-        <h3 style={{ fontSize: mobile ? 'var(--fs-h3)' : 'var(--fs-h2)', fontWeight: 700, color: 'var(--text)', lineHeight: 'var(--lh-tight)', margin: 0 }}>{tier}</h3>
-        <div style={{ display: 'inline-flex', alignItems: 'center', gap: 5, flexShrink: 0, color: '#8a8aa0', fontSize: 'var(--fs-small)' }}>
-          <ClockIcon /> {t.modalTierBody.inTouchWithin12h}
-        </div>
-      </div>
-      {body.length > 0 && (
-        <div style={{ fontSize: 'var(--fs-label)', color: 'var(--text2)', marginBottom: 12 }}>
-          {t.modalTierBody.whatYouGet}
-        </div>
-      )}
-      {body.map((para, pi) => (
-        <p key={pi} style={{ color: '#e8e8f0', fontSize: mobile ? 'var(--fs-body)' : 'var(--fs-lead)', lineHeight: 'var(--lh-body)', margin: 0, marginBottom: 18 }}>{para}</p>
-      ))}
-      {body.length > 0 && <div style={{ borderTop: '1px solid rgba(255,255,255,0.08)', margin: '2px 0 18px' }} />}
-      {punchline && (
-        body.length > 0 ? (
-          <p style={{
-            color: 'var(--text)', fontSize: mobile ? 'var(--fs-body)' : 'var(--fs-lead)', fontWeight: 700, lineHeight: 'var(--lh-body)',
-            margin: 0, marginBottom: 20, paddingLeft: 14, borderLeft: `2px solid ${TEAL}`,
-          }}>{punchline}</p>
-        ) : (
-          // No real body/punchline split (single-paragraph desc, e.g. First Light) - this
-          // used to get the SAME bold/highlighted treatment as a genuine closing line above
-          // real body text, so the whole description read as one shouting block (live
-          // feedback 2026-08-16: "darf grau sein und bissl kleiner, nich so fett"). Downgraded
-          // to quiet context copy here specifically - the tiers that DO have a real body +
-          // distinct closing punchline keep the emphasized version above untouched.
-          <p style={{
-            color: '#8a8aa0', fontSize: mobile ? 'var(--fs-small)' : 'var(--fs-body)', fontWeight: 400, lineHeight: 'var(--lh-body)',
-            margin: 0, marginBottom: 20,
-          }}>{punchline}</p>
-        )
-      )}
-      <JourneyPreview mobile={mobile} />
-    </>
-  )
-}
-
-
-
 // Soft, low-opacity fills instead of the flat grey/mono-border pills that used
 // to render here - same font/weight/letterspacing as the rest of the site's
 // tag treatment, just a rotating set of desaturated brand-adjacent hues so a
@@ -1132,11 +930,10 @@ export function useMobile(bp = 768) {
 // ── Own-offer funnel telemetry ──────────────────────────────────────────────
 // Every pricing-tier interaction is beamed to the Lighthouse first-party tracker
 // as a tagged `section` value. Lighthouse groups these into a per-tier funnel:
-//   offer_click:<tier>      → user opened the checkout modal (button press)
-//   offer_cancel:<tier>     → user dismissed the modal without continuing
-//   offer_attempt:<tier>    → user hit CONTINUE TO STRIPE (before the redirect)
+//   offer_attempt:<tier>    → user clicked a plan button (before the redirect to Stripe)
+//   offer_error:<tier>      → the checkout session could not be created
 //   proposal_request:<tier> → user hit REQUEST PROPOSAL (contact-only tiers)
-// That gives click → cancel → attempt → paid without any cookies or PII — it's a
+// That gives attempt → paid without any cookies or PII — it's a
 // 1x1 beacon on our own infra, not third-party ad tracking.
 // gclid/utm_* only exist on the URL a paid click actually lands on. PublicSite.tsx's
 // own initial page-load beacon (its 'beacon on page load' effect) already reads and

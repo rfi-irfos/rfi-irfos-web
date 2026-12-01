@@ -368,24 +368,9 @@ export const DE: Content = {
   },
 
   modalTierBody: {
-    whatYouGet: 'Was Sie bekommen',
     youBring: 'Sie bringen',
     we: 'Wir',
     youReceive: 'Sie erhalten',
-    whatHappensNext: 'Was als Nächstes passiert',
-    inTouchWithin12h: 'Zugangscode direkt nach der Zahlung',
-  },
-
-  checkoutModal: {
-    orderConfirmation: 'Bestellbestätigung',
-    agreementPrefix: 'Ich kaufe als ',
-    agreementBusinessCustomer: 'Geschäftskunde/Geschäftskundin',
-    agreementMiddle: ' und stimme den ',
-    agreementTos: 'Allgemeinen Geschäftsbedingungen',
-    agreementSuffix: ' zu. Die Leistung beginnt sofort mit Zahlungseingang; es besteht kein Widerrufsrecht, Rückerstattungen sind ausgeschlossen.',
-    payButton: (price: string) => `${price} zahlen →`,
-    cancel: 'Abbrechen',
-    talkFirstInstead: 'Nicht sicher, welches der fünf passt? Schildern Sie uns das Problem →',
   },
 
   reportModal: {

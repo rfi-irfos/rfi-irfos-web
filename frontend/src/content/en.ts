@@ -395,24 +395,9 @@ export const EN = {
   },
 
   modalTierBody: {
-    whatYouGet: 'What you get',
     youBring: 'You bring',
     we: 'We',
     youReceive: 'You receive',
-    whatHappensNext: 'What happens next',
-    inTouchWithin12h: 'Access code right after payment',
-  },
-
-  checkoutModal: {
-    orderConfirmation: 'Order confirmation',
-    agreementPrefix: "I'm purchasing as a ",
-    agreementBusinessCustomer: 'business customer',
-    agreementMiddle: ' and agree to the ',
-    agreementTos: 'Terms of Service',
-    agreementSuffix: '. The service begins immediately upon payment; no right of withdrawal applies and refunds are excluded.',
-    payButton: (price: string) => `Pay ${price} →`,
-    cancel: 'Cancel',
-    talkFirstInstead: 'Not sure which of the five fits? Tell us the problem →',
   },
 
   reportModal: {
