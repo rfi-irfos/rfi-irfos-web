@@ -370,7 +370,7 @@ export const EN = {
     },
     // Lighthouse round 72: these conditions only appeared on Stripe's page (B2B consent, VAT ID,
     // subscription), a surprise at the last step. Same facts as AGB §3 and the checkout session.
-    termsNote: { text: 'Prices in euro, plus statutory VAT. For businesses (B2B). Billed upfront via Stripe, your VAT ID is requested at checkout.', link: 'Terms', href: '/agb/' },
+    termsNote: { text: 'Prices in euro, plus statutory VAT. For businesses (B2B). Billed upfront via Stripe, you can add your VAT ID at checkout if you have one.', link: 'Terms', href: '/agb/' },
     faq: {
       heading: 'Questions about plans and billing',
       items: [
