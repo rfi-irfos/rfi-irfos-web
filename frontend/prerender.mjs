@@ -40,7 +40,7 @@ const ROUTES = [
   '/research', '/world-model', '/squad', '/evidence', '/data-solutions', '/datasets', '/access', '/submit',
   // Legacy section URLs remain valid and should keep receiving static output.
   '/track-record', '/pricing',
-  '/impressum', '/datenschutz', '/agb', '/security', '/standards', '/team', '/methodology', '/transparency', '/faq',
+  '/impressum', '/datenschutz', '/agb', '/security', '/standards', '/team', '/methodology', '/faq',
   // Services hub (23.11.2026): overview and six area pages, EN and /de twins.
   '/services', '/services/monitoring', '/services/testing', '/services/code-and-apps', '/services/ai-security', '/services/compliance', '/services/fix-and-harden',
   // Search landing pages (2026-10-31, buyer-term sweep) - content in src/components/landingPages.ts.
@@ -86,7 +86,7 @@ const LOCALIZED_ROUTES = [
   // page would claim an alternate that doesn't exist, same reasoning as the EN-only
   // evidence reports. It stays in ROUTES above (the EN page must render) - removing
   // it from the wrong list here is exactly what 404'd /team/ on 2026-10-24.
-  '/impressum', '/datenschutz', '/agb', '/security', '/standards', '/methodology', '/transparency', '/faq',
+  '/impressum', '/datenschutz', '/agb', '/security', '/standards', '/methodology', '/faq',
   // Services hub (23.11.2026): overview and six area pages, EN and /de twins.
   '/services', '/services/monitoring', '/services/testing', '/services/code-and-apps', '/services/ai-security', '/services/compliance', '/services/fix-and-harden',
   // DE twins of the four search landing pages (fully translated, 2026-10-31).
