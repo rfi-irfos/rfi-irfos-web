@@ -9,12 +9,15 @@
 // causality-chain presence here now, not a preview of something bigger.
 import { useEffect, useRef, useState, type CSSProperties, type MouseEvent as ReactMouseEvent } from 'react'
 import {
-  IconActivity, IconAlertTriangle, IconBroadcast, IconBug, IconBuildingSkyscraper, IconChartLine,
-  IconCircleCheck, IconCloudRain, IconFlag, IconFlame, IconFlask, IconMail,
-  IconMessage2, IconMountain, IconRobot, IconRoute, IconShieldLock, IconShip, IconSnowflake, IconTrain,
-  IconWorld, IconX,
+  IconActivity, IconAlertTriangle, IconBolt, IconBroadcast, IconBug, IconBuildingSkyscraper, IconChartLine,
+  IconCircleCheck, IconCloudRain, IconFlame, IconFlask,
+  IconMountain, IconRoute, IconShieldLock, IconShip, IconSnowflake, IconTrain,
+  IconX,
 } from '@tabler/icons-react'
-import { IconUsersGroup, IconKey } from '@tabler/icons-react'
+import { IconUsersGroup, IconKey, IconMessageQuestion } from '@tabler/icons-react'
+import { FaqItem } from '../FaqItem'
+import { upsertJsonLd, faqPageJsonLd } from '../../lib/structuredData'
+import { faqPlain } from '../../lib/faqText'
 import { Reveal, OUTPUT_TAG_HUES, pageZoom, FilmPanel } from './shared'
 import { useLocale } from '../../hooks/useLocale'
 import { localeHref } from '../../lib/localeHref'
@@ -71,7 +74,8 @@ const FEED_META: Record<string, { icon: typeof IconActivity; color: string }> = 
 // entries yet. The live-status dot and heading both switch to an explicit
 // "example data" state whenever this path is the one actually rendering, so a
 // visitor is never shown a placeholder disguised as a live feed.
-const FEED_DISPLAY_COUNT = 10
+// Enough rows to fill the column next to the six chain cards; the panel clips whatever does not fit.
+const FEED_DISPLAY_COUNT = 14
 
 const FEED_FALLBACK: FeedEntry[] = [
   { id: 'ex-1', kind: 'seismic', title: 'M4.8 aftershock, Sumatra region', time: '07:24 UTC', detail: 'Aftershock probability updated continuously via the Omori-Utsu model against the USGS earthquake feed.' },
@@ -79,6 +83,13 @@ const FEED_FALLBACK: FeedEntry[] = [
   { id: 'ex-3', kind: 'maritime', title: 'Vessel reroute, Strait of Hormuz', time: '07:16 UTC', detail: 'AIS position change flagged against the shipping-lane baseline for this route.' },
   { id: 'ex-4', kind: 'infrastructure', title: 'Rail delay cluster, DB network', time: '07:11 UTC', detail: 'Multiple correlated delays on the same line segment within a short window.' },
   { id: 'ex-5', kind: 'model', title: 'Checkpoint evaluated, AUC 0.769', time: '06:58 UTC', detail: 'Nightly retraining run scored against the held-out validation split before acceptance.' },
+  { id: 'ex-6', kind: 'fire', title: 'Wildfire perimeter grows, Attica', time: '06:51 UTC', detail: 'Satellite hotspot count compared with the burn perimeter from the previous pass.' },
+  { id: 'ex-7', kind: 'cyber', title: 'Ransomware advisory, port operator', time: '06:44 UTC', detail: 'Public advisory linked to the terminal systems it names and the routes they serve.' },
+  { id: 'ex-8', kind: 'maritime', title: 'Anchorage queue rises, Rotterdam', time: '06:37 UTC', detail: 'Vessels waiting offshore counted against the seasonal queue baseline.' },
+  { id: 'ex-9', kind: 'weather', title: 'Heat alert issued, Po Valley', time: '06:29 UTC', detail: 'Forecast peak temperature compared with the regional grid-load record.' },
+  { id: 'ex-10', kind: 'seismic', title: 'M5.1 earthquake, central Chile', time: '06:21 UTC', detail: 'Event matched to nearby ports, mines and power lines within the shaking radius.' },
+  { id: 'ex-11', kind: 'infrastructure', title: 'Grid frequency dip, Iberia', time: '06:14 UTC', detail: 'Frequency trace compared with the load-shedding thresholds of the operator.' },
+  { id: 'ex-12', kind: 'security', title: 'Route risk raised, Red Sea', time: '06:02 UTC', detail: 'Incident reports aggregated against the insured-route classification.' },
 ]
 
 function FeedDetailModal({ entry, meta, kindLabel, onClose }: {
@@ -137,17 +148,8 @@ function LiveFeedWidget() {
   const openEntry = rows.find(r => r.id === openId) ?? null
 
   return (
+    <div className="wm-panel-col">
     <div className="wm-panel wm-card">
-      <div className="wm-panel-head">
-        <div className="wm-panel-head-row">
-          <h3>{w.liveFeed.heading}</h3>
-          <div className="wm-live-status">
-            <span className={`wm-live-dot${live ? '' : ' wm-live-dot--muted'}`} />
-            {live ? w.liveStatus : w.liveStatusFallback}
-          </div>
-        </div>
-        <p>{w.liveFeed.sub}</p>
-      </div>
       <div className="wm-chain-list wm-feed-list">
       {rows.length === 0 && <p style={{ color: 'var(--text2)', fontSize: 'var(--fs-small)' }}>{w.liveFeed.empty}</p>}
       {rows.map(entry => {
@@ -163,7 +165,7 @@ function LiveFeedWidget() {
               <div className="wm-feed-time">{entry.time}</div>
             </div>
             <span className="wm-feed-tag">{kindLabel}</span>
-            <span className="wm-feed-new"><IconCircleCheck size={11} />{w.liveFeed.newBadge}</span>
+            {live && <span className="wm-feed-new"><IconCircleCheck size={11} />{w.liveFeed.newBadge}</span>}
           </button>
           </div>
         )
@@ -178,6 +180,7 @@ function LiveFeedWidget() {
         />
       )}
     </div>
+    </div>
   )
 }
 
@@ -186,48 +189,34 @@ function LiveFeedWidget() {
 // CausalChains.tsx owns, since only these five are ever rendered on this page.
 const CHAIN_ICONS: Record<string, typeof IconActivity> = {
   seismic: IconActivity, rain: IconCloudRain, mountain: IconMountain,
-  snowflake: IconSnowflake, shield: IconShieldLock,
+  snowflake: IconSnowflake, shield: IconShieldLock, ship: IconShip, bolt: IconBolt,
 }
-const CHAIN_STEPS = 4
-const CHAIN_COUNT = 5
+// Six of the 20 register chains, trigger plus five traced steps each (Simeon 2026-12-01: deeper chains, a sixth card, one colour per card).
+const CHAIN_STEPS = 6
+const CHAIN_PICK = [0, 1, 3, 4, 8, 9]
 
 function ChainsPreview() {
   const { t } = useLocale()
-  const w = t.worldModel
-  const chains = (t.causalChains.chains ?? []).slice(0, CHAIN_COUNT)
+  const all = t.causalChains.chains ?? []
+  const chains = CHAIN_PICK.map(i => all[i]).filter(Boolean)
   return (
+    <div className="wm-panel-col">
     <div className="wm-panel wm-card">
-      <div className="wm-panel-head">
-        <h3>{w.chainsPreview.heading}</h3>
-        <p>{w.chainsPreview.sub}</p>
-      </div>
-      <div className="wm-chain-list">
-      {chains.map(chain => {
+      <div className="wm-chaincards">
+      {chains.map((chain, ci) => {
         const ChainIcon = CHAIN_ICONS[chain.icon] ?? IconActivity
-        const lastStep = CHAIN_STEPS - 1
+        const steps = chain.nodes.slice(1, CHAIN_STEPS)
         return (
-        <div key={chain.title} className="wm-chain-row">
-          {chain.nodes.slice(0, CHAIN_STEPS).map((node, j) => (
-            <span key={j} style={{ display: 'contents' }}>
-              {j > 0 && <span className="wm-chain-arrow">&rarr;</span>}
-              {/* Step 0 = the real per-chain classification icon (grounded in
-                  content data, not invented per node). Middle steps = the
-                  traced intermediate change, teal. Last step = the flagged
-                  outcome this chain ends on, amber, with a flag mark - not a
-                  fabricated count: the real chain data is descriptive text,
-                  no per-node delta/percentage exists to display honestly. */}
-              <span className={`wm-chain-step wm-chain-step--${j === 0 ? 0 : j === lastStep ? 2 : 1}`}>
-                {j === 0 && <span className="wm-chain-icon"><ChainIcon size={13} stroke={1.8} /></span>}
-                {j !== 0 && <span className="wm-chain-dot" />}
-                {node}
-                {j === lastStep && <span className="wm-chain-flag"><IconFlag size={11} stroke={2} /></span>}
-              </span>
-            </span>
-          ))}
-        </div>
+          <div key={chain.title} className="wm-chaincard" style={{ ['--cc' as string]: `var(--ic-${ci + 1})` }}>
+            <div className="wm-chaincard-head"><span className="wm-chaincard-ic"><ChainIcon size={15} stroke={1.8} /></span>{chain.nodes[0]}</div>
+            <ol className="wm-chaincard-steps">
+              {steps.map((node, j) => <li key={j} className={j === steps.length - 1 ? 'is-end' : undefined}><span className="wm-chaincard-num">{j + 1}</span>{node}</li>)}
+            </ol>
+          </div>
         )
       })}
       </div>
+    </div>
     </div>
   )
 }
@@ -266,53 +255,6 @@ function HeroBlock({ onApiRequest }: { onApiRequest: () => void }) {
   )
 }
 
-// Decorative per-metric glyphs, not charts of real measured series - the
-// underlying numbers are point-in-time counts (see content/*.ts `stats` sub
-// labels for the actual sourcing/dates), not a real day-by-day history, so
-// drawing a smooth "trend line" from them would fabricate precision that
-// doesn't exist. Fixed hand-authored shapes instead, one visual idiom per
-// metric kind (bars / pulse / network / ridge line / icon row / constellation),
-// matching what the metric IS rather than a time series it doesn't have.
-function SparkBars() {
-  const h = [5, 7, 6, 9, 8, 11, 10, 13, 12, 15, 14, 17, 16, 19]
-  const w = 100 / h.length
-  return <svg viewBox="0 0 100 24" preserveAspectRatio="none" style={{ width: '100%', height: 24 }}>
-    {h.map((v, i) => <rect key={i} x={i * w + 0.6} y={24 - v} width={w - 1.2} height={v} rx="0.6" fill="currentColor" opacity={0.35 + (i / h.length) * 0.45} />)}
-  </svg>
-}
-function SparkPulse() {
-  const pts = [[0, 14], [7, 17], [14, 10], [21, 19], [28, 8], [35, 15], [42, 12], [50, 20], [58, 9], [65, 16], [72, 11], [80, 18], [88, 13], [100, 15]]
-  return <svg viewBox="0 0 100 24" preserveAspectRatio="none" style={{ width: '100%', height: 24 }}>
-    <polyline points={pts.map(p => p.join(',')).join(' ')} fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round" opacity={0.85} />
-  </svg>
-}
-const NET_NODES = [[8, 18], [24, 6], [40, 14], [58, 5], [72, 16], [88, 9], [50, 20]]
-const NET_EDGES = [[0, 1], [0, 2], [1, 3], [2, 4], [3, 5], [2, 6], [4, 5], [6, 1]]
-function SparkNetwork() {
-  return <svg viewBox="0 0 100 24" preserveAspectRatio="none" style={{ width: '100%', height: 24 }}>
-    {NET_EDGES.map(([a, b], i) => <line key={i} x1={NET_NODES[a][0]} y1={NET_NODES[a][1]} x2={NET_NODES[b][0]} y2={NET_NODES[b][1]} stroke="currentColor" strokeWidth="0.7" opacity="0.4" />)}
-    {NET_NODES.map(([x, y], i) => <circle key={i} cx={x} cy={y} r={i === 6 ? 2.4 : 1.6} fill="currentColor" opacity={i === 6 ? 0.95 : 0.7} />)}
-  </svg>
-}
-function SparkRidge() {
-  return <svg viewBox="0 0 100 24" preserveAspectRatio="none" style={{ width: '100%', height: 24 }}>
-    <path d="M0,18 C10,16 14,8 24,9 C34,10 38,19 48,17 C58,15 62,4 72,6 C82,8 86,17 100,13"
-      fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" opacity="0.85" />
-  </svg>
-}
-function SparkIconRow() {
-  const icons = [IconActivity, IconShip, IconCloudRain, IconTrain, IconBroadcast]
-  return <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%', height: 24 }}>
-    {icons.map((I, i) => <I key={i} size={14} stroke={1.7} style={{ opacity: 0.55 + (i % 2) * 0.25 }} />)}
-  </div>
-}
-function SparkConstellation() {
-  const dots = [[6, 16, 1.8], [16, 8, 1.2], [28, 18, 2.2], [38, 6, 1], [48, 14, 1.6], [58, 20, 1.2], [68, 9, 2], [78, 17, 1.3], [88, 5, 1.7], [96, 15, 1.1]]
-  return <svg viewBox="0 0 100 24" preserveAspectRatio="none" style={{ width: '100%', height: 24 }}>
-    {dots.map(([x, y, r], i) => <circle key={i} cx={x} cy={y} r={r} fill="currentColor" opacity={0.35 + (r / 2.2) * 0.5} />)}
-  </svg>
-}
-
 // One soft colour per KPI visualizer (tokens --ic-N, index.css), so the six cards read as six different things.
 const STAT_IC = [1, 3, 2, 4, 5, 6]
 
@@ -340,67 +282,163 @@ function StatsRow() {
   const s: typeof base = { ...base }
   if (live) {
     const nf = new Intl.NumberFormat(locale === 'de' ? 'de-DE' : 'en-US')
-    const [y, m, d] = live.as_of.split('-')
-    const day = locale === 'de' ? `${d}.${m}.${y}` : live.as_of
-    // Swap the fixed "· as of <date>" tail for the bake's own date; subs without a date stay as written.
-    const stamp = (sub: string) => sub.replace(/ · (as of|Stand) [\d.-]+$/, ` · ${t.worldModel.statsAsOf(day)}`)
-    s.live = { ...base.live, value: nf.format(live.live_observations), sub: stamp(base.live.sub) }
-    s.nodes = { ...base.nodes, value: nf.format(live.nodes), sub: stamp(base.nodes.sub) }
-    s.edges = { ...base.edges, value: nf.format(live.edges), sub: stamp(base.edges.sub) }
-    s.streams = { ...base.streams, value: nf.format(live.live_streams), sub: stamp(base.streams.sub) }
+    s.live = { ...base.live, value: nf.format(live.live_observations) }
+    s.nodes = { ...base.nodes, value: nf.format(live.nodes) }
+    s.edges = { ...base.edges, value: nf.format(live.edges) }
+    s.streams = { ...base.streams, value: nf.format(live.live_streams) }
   }
-  const items: [keyof typeof s, () => React.ReactElement][] = [
-    ['historical', SparkBars], ['live', SparkPulse], ['nodes', SparkNetwork],
-    ['edges', SparkRidge], ['streams', SparkIconRow], ['domains', SparkConstellation],
-  ]
-  // No .wm-wrap of its own since 2026-10-26: it renders inside the reasoning
-  // section's .wm-section-box, under .wm-split.
+  const keys: (keyof typeof s)[] = ['historical', 'live', 'nodes', 'edges', 'streams', 'domains']
   return (
-    <div className="wm-stats-grid wm-stats-grid--attached" style={HUE_MAIN}>
-      {items.map(([key, Spark], i) => (
-        <Reveal key={key} delay={(i % 3) + 1} style={{ height: '100%' }}>
-          <div className="wm-stat wm-card">
-            <span className="wm-stat-label">{s[key].label}</span>
-            <span className="wm-stat-value">{s[key].value}</span>
-            <span className="wm-stat-sub">{s[key].sub}</span>
-            <span className="wm-stat-accent" style={{ color: `var(--ic-${STAT_IC[i]})` }}><Spark /></span>
+    <Reveal>
+      <div className="wm-statband wm-statband--k1">
+        {keys.map((key, i) => (
+          <div key={key} className="wm-statband-cell" style={{ ['--sc' as string]: `var(--ic-${STAT_IC[i]})` }}>
+            <span className="wm-statband-value">{s[key].value}</span>
+            <span className="wm-statband-label">{s[key].label}</span>
+            <span className="wm-statband-sub">{s[key].sub}</span>
+            <span className="wm-statband-bar" aria-hidden="true" />
           </div>
-        </Reveal>
-      ))}
-    </div>
+        ))}
+      </div>
+    </Reveal>
   )
 }
 
-function ComparisonBlock() {
+type CompareArt = { prompt: string; words: string[]; tools: string[]; days: string[]; chain: string[]; lmNote: string; agentNote: string; lag: string[]; wmNote: string }
+type CompareKey = 'lm' | 'agent' | 'wm'
+
+const LM_PROBS = [62, 23, 9]
+
+function ArtLm({ a }: { a: CompareArt }) {
+  return (
+    <svg viewBox="0 0 300 190" fill="none" className="wm-cmp-art" aria-hidden="true">
+      <g fill="color-mix(in srgb, var(--text) 9%, transparent)">
+        <rect x="24" y="12" width="120" height="5" rx="2.5" /><rect x="150" y="12" width="70" height="5" rx="2.5" />
+        <rect x="24" y="22" width="80" height="5" rx="2.5" /><rect x="110" y="22" width="130" height="5" rx="2.5" />
+      </g>
+      <rect x="20" y="40" width="260" height="40" rx="12" className="wm-cmp-glass" />
+      <text x="36" y="65" className="wm-cmp-t wm-cmp-t--lg">{a.prompt}</text>
+      <rect x="196" y="51" width="2" height="18" rx="1" fill="var(--accent)" className="wm-cmp-caret" />
+      {a.words.map((wd, i) => {
+        const y = 98 + i * 26
+        const on = i === 0
+        return (
+          <g key={wd}>
+            <text x="28" y={y + 13} className={'wm-cmp-t' + (on ? ' wm-cmp-t--acc' : ' wm-cmp-t--dim')}>{wd}</text>
+            <rect x="108" y={y + 3} width="140" height="12" rx="6" fill="color-mix(in srgb, var(--text) 6%, transparent)" />
+            <rect x="108" y={y + 3} width={140 * LM_PROBS[i] / 100} height="12" rx="6" fill={on ? 'var(--accent)' : 'color-mix(in srgb, var(--text) 22%, transparent)'} opacity={on ? 0.9 : 1} className="wm-cmp-bar" style={{ animationDelay: `${i * 0.12}s` }} />
+            <text x="276" y={y + 13} textAnchor="end" className={'wm-cmp-t wm-cmp-t--small' + (on ? ' wm-cmp-t--acc' : '')}>{LM_PROBS[i]}%</text>
+          </g>
+        )
+      })}
+      <text x="150" y="184" textAnchor="middle" className="wm-cmp-t wm-cmp-t--small">{a.lmNote}</text>
+    </svg>
+  )
+}
+
+const AGENT_BOX: [number, number][] = [[20, 62], [20, 134], [208, 62], [208, 134]]
+
+function ArtAgent({ a }: { a: CompareArt }) {
+  return (
+    <svg viewBox="0 0 300 190" fill="none" className="wm-cmp-art" aria-hidden="true">
+      <rect x="100" y="6" width="100" height="28" rx="14" className="wm-cmp-glass" />
+      <text x="150" y="24" textAnchor="middle" className="wm-cmp-t">{a.agentNote}</text>
+      <path d="M150 34v46" stroke="var(--accent)" strokeOpacity=".6" strokeDasharray="3 5" className="wm-cmp-flow" />
+      <g stroke="var(--accent)" strokeOpacity=".55" strokeDasharray="3 5" strokeLinecap="round" className="wm-cmp-flow">
+        <path d="M134 108 92 76" /><path d="M134 120 92 148" /><path d="M166 108 208 76" /><path d="M166 120 208 148" />
+      </g>
+      <circle cx="150" cy="114" r="34" fill="color-mix(in srgb, var(--accent) 6%, transparent)" className="wm-cmp-halo" />
+      <circle cx="150" cy="114" r="22" fill="var(--wm-surface)" stroke="var(--accent)" strokeWidth="1.6" />
+      <circle cx="150" cy="114" r="11" fill="color-mix(in srgb, var(--accent) 22%, transparent)" stroke="var(--accent)" strokeWidth="1.4" />
+      <circle cx="150" cy="114" r="3.5" fill="var(--accent)" />
+      {AGENT_BOX.map(([x, y], i) => (
+        <g key={i}>
+          <rect x={x} y={y} width="72" height="28" rx="9" className="wm-cmp-glass" />
+          <text x={x + 36} y={y + 18} textAnchor="middle" className="wm-cmp-t">{a.tools[i]}</text>
+          <circle cx={x < 150 ? x + 72 : x} cy={y} r="8" fill="var(--wm-surface)" stroke="var(--accent)" strokeWidth="1.2" />
+          <text x={x < 150 ? x + 72 : x} y={y + 3.5} textAnchor="middle" className="wm-cmp-t wm-cmp-t--num">{i + 1}</text>
+        </g>
+      ))}
+    </svg>
+  )
+}
+
+const WM_DAY_X = [40, 118, 196, 274]
+
+function ArtWm({ a }: { a: CompareArt }) {
+  return (
+    <svg viewBox="0 0 320 196" fill="none" className="wm-cmp-art" aria-hidden="true">
+      {WM_DAY_X.map(x => <path key={x} d={`M${x} 26v138`} stroke="var(--wm-border)" strokeDasharray="2 4" />)}
+      <path d="M14 166h292" stroke="var(--wm-border)" />
+      {a.days.map((d, i) => <text key={d} x={WM_DAY_X[i]} y="184" textAnchor="middle" className="wm-cmp-t wm-cmp-t--small">{d}</text>)}
+      <g stroke="var(--accent)" strokeWidth="1.8" strokeLinecap="round">
+        <path d="M40 126 118 76" /><path d="M118 76 196 44" /><path d="M118 76 196 112" />
+        <path d="M196 112 274 100" strokeDasharray="4 4" className="wm-cmp-flow" />
+      </g>
+      <g fill="var(--accent)" opacity=".14" className="wm-cmp-halo">
+        <circle cx="40" cy="126" r="15" /><circle cx="118" cy="76" r="15" /><circle cx="196" cy="112" r="15" />
+      </g>
+      <g fill="var(--wm-surface)" stroke="var(--accent)" strokeWidth="2">
+        <circle cx="40" cy="126" r="7.5" /><circle cx="118" cy="76" r="7.5" /><circle cx="196" cy="44" r="6.5" /><circle cx="196" cy="112" r="7.5" />
+      </g>
+      <circle cx="274" cy="100" r="8" stroke="var(--accent)" strokeWidth="1.6" strokeDasharray="3 3" />
+      <text x="40" y="150" textAnchor="middle" className="wm-cmp-t">{a.chain[0]}</text>
+      <text x="118" y="58" textAnchor="middle" className="wm-cmp-t">{a.chain[1]}</text>
+      <text x="208" y="48" className="wm-cmp-t">{a.chain[2]}</text>
+      <text x="196" y="136" textAnchor="middle" className="wm-cmp-t">{a.chain[3]}</text>
+      <text x="274" y="124" textAnchor="middle" className="wm-cmp-t wm-cmp-t--acc">{a.chain[4]}</text>
+      <text x="70" y="94" textAnchor="middle" className="wm-cmp-t wm-cmp-t--lag">{a.lag[0]}</text>
+      <text x="150" y="110" textAnchor="middle" className="wm-cmp-t wm-cmp-t--lag">{a.lag[1]}</text>
+      <text x="236" y="94" textAnchor="middle" className="wm-cmp-t wm-cmp-t--lag">{a.lag[2]}</text>
+      <rect x="14" y="2" width="150" height="20" rx="10" className="wm-cmp-glass" />
+      <path d="m24 12 3 3 6-6" stroke="var(--accent)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+      <text x="40" y="16" className="wm-cmp-t wm-cmp-t--small wm-cmp-t--strong">{a.wmNote}</text>
+    </svg>
+  )
+}
+
+const COMPARE_KEYS: CompareKey[] = ['lm', 'agent', 'wm']
+const COMPARE_ART = { lm: ArtLm, agent: ArtAgent, wm: ArtWm }
+
+function ComparisonBlock({ onTalk }: { onTalk: () => void }) {
   const { t } = useLocale()
   const c = t.worldModel.comparison
+  const [active, setActive] = useState<CompareKey>('wm')
+  const idx = COMPARE_KEYS.indexOf(active)
   return (
     <div className="wm-wrap">
       <Reveal><div className="wm-section-head wm-section-head--gapped"><h2>{c.heading}</h2><p>{c.sub}</p></div></Reveal>
-      <div className="wm-section-box">
-        <div className="wm-compare-grid">
-          <Reveal style={{ height: '100%' }}><div className="wm-compare-card wm-card">
-            <div className="wm-compare-head"><div className="wm-compare-icon"><IconMessage2 size={19} stroke={1.7} /></div><h3>{c.lm.title}</h3></div>
-            <p>{c.lm.body}</p>
-            <p className="wm-compare-tag">{c.lm.tag}</p>
-            <span className="wm-compare-verdict">{c.lm.verdict}</span>
-          </div></Reveal>
-          <span className="wm-compare-vs">vs.</span>
-          <Reveal delay={1} style={{ height: '100%' }}><div className="wm-compare-card wm-card">
-            <div className="wm-compare-head"><div className="wm-compare-icon"><IconRobot size={19} stroke={1.7} /></div><h3>{c.agent.title}</h3></div>
-            <p>{c.agent.body}</p>
-            <p className="wm-compare-tag">{c.agent.tag}</p>
-            <span className="wm-compare-verdict">{c.agent.verdict}</span>
-          </div></Reveal>
-          <span className="wm-compare-vs">vs.</span>
-          <Reveal delay={2} style={{ height: '100%' }}><div className="wm-compare-card wm-compare-card--wm wm-card">
-            <div className="wm-compare-head"><div className="wm-compare-icon"><IconWorld size={19} stroke={1.7} /></div><h3>{c.wm.title}</h3></div>
-            <p>{c.wm.body}</p>
-            <p className="wm-compare-tag">{c.wm.tag}</p>
-            <span className="wm-compare-verdict">{c.wm.verdict}</span>
-          </div></Reveal>
+      <Reveal>
+        <div className="wm-cmp">
+          <div className="wm-cmp-seg" role="tablist" style={{ '--i': idx } as CSSProperties}>
+            <span className="wm-cmp-thumb" aria-hidden="true" />
+            {COMPARE_KEYS.map(k => (
+              <button key={k} type="button" role="tab" aria-selected={active === k} className={active === k ? 'is-on' : undefined} onClick={() => setActive(k)}>{c[k].tab}</button>
+            ))}
+          </div>
+          <div className="wm-cmp-panes wm-card">
+            {COMPARE_KEYS.map(k => {
+              const Art = COMPARE_ART[k]
+              return (
+                <div key={k} role="tabpanel" aria-hidden={active !== k} className={'wm-cmp-pane' + (active === k ? ' is-on' : '')}>
+                  <div className="wm-cmp-visual"><Art a={c.art} /></div>
+                  <div className="wm-cmp-text">
+                    <h3>{c[k].title}</h3>
+                    <p>{c[k].body}</p>
+                    <span className="wm-compare-verdict">{c[k].verdict}</span>
+                  </div>
+                </div>
+              )
+            })}
+          </div>
         </div>
-      </div>
+      </Reveal>
+      <Reveal>
+        <div className="wm-about">
+          {c.about.map(p => <p key={p}>{p}</p>)}
+          <button type="button" className="wm-btn-primary wm-about-cta" onClick={onTalk}>{c.aboutCta}</button>
+        </div>
+      </Reveal>
     </div>
   )
 }
@@ -415,7 +453,7 @@ function UseCasesGrid() {
   return (
     <div id="wm-usecases" className="wm-wrap">
       <Reveal><div className="wm-section-head wm-section-head--gapped"><h2>{u.heading}</h2><p>{u.sub}</p></div></Reveal>
-      <div className="wm-section-box">
+      <div className="wm-section-box wm-section-box--bare">
       <div ref={spot.ref} className="wm-usecase-grid" style={HUE_MAIN} onMouseMove={spot.onMouseMove}>
         {u.cards.map((card, i) => {
           const Icon = USE_CASE_ICONS[i]
@@ -442,23 +480,30 @@ function UseCasesGrid() {
 function EarlyAccessCard({ onRequest }: { onRequest: () => void }) {
   const { t } = useLocale()
   const e = t.worldModel.earlyAccess
+  // FAQPage JSON-LD from exactly the visible questions, removed again when the page unmounts.
+  useEffect(() => {
+    upsertJsonLd('ld-faqpage', faqPageJsonLd(e.faq.map(([q, a]) => [q, faqPlain(a)] as const)))
+    return () => { document.getElementById('ld-faqpage')?.remove() }
+  }, [e.faq])
   return (
     <div className="wm-wrap wm-early-narrow">
       <Reveal>
         <div className="wm-early wm-card">
-          <div className="wm-early-copy">
-            <div className="wm-early-head">
-              <div className="wm-compare-icon wm-early-icon"><IconMail size={20} stroke={1.7} /></div>
-              <h3>{e.heading}</h3>
-            </div>
-            <p>{e.sub}</p>
-            <ul className="wm-early-benefits">
-              {e.benefits.map(b => <li key={b}><IconCircleCheck size={16} />{b}</li>)}
-            </ul>
-          </div>
+          <div className="wm-compare-icon wm-early-icon"><IconKey size={22} stroke={1.7} /></div>
+          <h3>{e.heading}</h3>
+          <p>{e.sub}</p>
           <button type="button" className="wm-btn-primary wm-early-cta" data-testid="early-access-request" onClick={onRequest}>{e.cta}</button>
         </div>
       </Reveal>
+      <Reveal><h2 className="wm-faq-head">{e.faqHeading}</h2></Reveal>
+      <div className="svc-faq">
+        {e.faq.map(([q, a], i) => <Reveal key={q} delay={(i % 2) + 1}><FaqItem q={q} a={a} id={`wm-faq-${i}`} /></Reveal>)}
+      </div>
+      <Reveal><div className="svc-ask rfi-glass-flat rfi-glass-solid">
+        <div className="data-icon rfi-ri-box"><IconMessageQuestion size={26} stroke={1.6} /></div>
+        <div className="svc-ask-copy"><h3>{e.askHeading}</h3><p>{e.askBody}</p></div>
+        <button type="button" className="data-cta svc-ask-btn" onClick={onRequest}>{e.askCta}</button>
+      </div></Reveal>
     </div>
   )
 }
@@ -470,7 +515,7 @@ export function WorldModelSection({ onRequestEarlyAccess }: { onRequestEarlyAcce
   return (
     <div className="wm">
       <section className="wm-section"><HeroBlock onApiRequest={scrollToApi} /></section>
-      <section id="wm-comparison" className="wm-section"><ComparisonBlock /></section>
+      <section id="wm-comparison" className="wm-section"><ComparisonBlock onTalk={onRequestEarlyAccess} /></section>
       <section id="wm-reasoning" className="wm-section">
         <div className="wm-wrap">
           {/* Reverted 2026-09-13 (Simeon, second look): boxing the heading
@@ -485,6 +530,7 @@ export function WorldModelSection({ onRequestEarlyAccess }: { onRequestEarlyAcce
               <p>{w.reasoningIntro.sub}</p>
             </div>
           </Reveal>
+          <StatsRow />
           <div className="wm-section-box">
             <div className="wm-split">
               {/* Same two-tier contrast as the comparison box (live feedback
@@ -495,11 +541,6 @@ export function WorldModelSection({ onRequestEarlyAccess }: { onRequestEarlyAcce
               <Reveal><ChainsPreview /></Reveal>
               <Reveal delay={1}><LiveFeedWidget /></Reveal>
             </div>
-            {/* The six corpus numbers sit inside this box, right under the chains
-                and the live feed (2026-10-26, Simeon) - they used to be their own
-                strip under the hero, which left World Model's top heavier than
-                Squad's. */}
-            <StatsRow />
           </div>
         </div>
       </section>

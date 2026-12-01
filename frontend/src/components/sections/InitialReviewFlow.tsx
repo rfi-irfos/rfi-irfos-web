@@ -158,10 +158,11 @@ export function InitialReviewFlow({ variant, wide = false, headed = false }: { v
           {badge}
         </div>
         {wide ? (
-          <div key={mode} style={{ display: 'flex', flexDirection: 'column', gap: 10, flex: 1, marginTop: 14, animation: 'dsc-pop .4s ease' }}>
+          <div key={mode} style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 10, flex: 1, marginTop: 14, animation: 'dsc-pop .4s ease' }}>
             {(mode === 'any' || !headed) && <p style={{ fontSize: 16, fontWeight: 700, color: 'var(--text)', lineHeight: 1.35, margin: 0 }}>{mode === 'any' ? sc.anyLead : c.introText[0]}</p>}
             <p style={{ fontSize: 16, fontWeight: 400, color: 'var(--text)', lineHeight: 'var(--lh-body)', margin: 0 }}>{mode === 'any' ? sc.anyBody : c.introText[2]}</p>
             {mode !== 'any' && <p style={{ fontSize: 16, fontWeight: 400, color: 'var(--text)', lineHeight: 'var(--lh-body)', margin: 0 }}>{c.introText[3]}</p>}
+            {mode !== 'any' && <p style={{ fontSize: 16, fontWeight: 400, color: 'var(--text)', lineHeight: 'var(--lh-body)', margin: 0 }}>{c.introText[4]}</p>}
             {mode === 'any' && <p style={{ fontSize: 16, fontWeight: 400, color: 'var(--text)', lineHeight: 'var(--lh-body)', margin: 0 }}>{sc.anyMore}</p>}
           </div>
         ) : (
