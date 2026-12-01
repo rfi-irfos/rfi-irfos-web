@@ -5,7 +5,7 @@
 // a slug without one keeps the plain LandingBody layout until its showcase copy is written.
 // SEO meta, evidence, start text and FAQ stay in landingPages.ts and are shared by both layouts.
 //
-// Facts used here are sourced: portal areas, remediation board columns, roles, read-only MCP and
+// Facts used here are sourced: portal areas, remediation board columns, roles, MCP permissions and
 // the patch-file fix from the portal code (memory reference_customer_portal_capabilities_faq,
 // 19.11.2026); data location Graz and EU LLM endpoints confirmed by Simeon 19.11.2026; 1 h / 24 h
 // response and fix times from the existing managed-soc copy.
@@ -88,7 +88,7 @@ export const SHOWCASE: Partial<Record<LandingSlug, { en: ShowcaseDoc; de: Showca
         'Verarbeitung in Graz auf unserem eigenen Server',
         'KI-Aufrufe mit Kundenkontakt laufen über europäische Endpunkte',
         'Rollen für Admin, Engineer, Analyst und Auditor, Anmeldung mit 2FA',
-        'KI-Assistenten lesen über MCP nur mit, Tokens widerrufen Sie selbst',
+        'KI-Assistenten arbeiten über MCP in den Rechten, die Sie freigeben',
       ],
       audienceH2: 'Für wen sich der Dienst lohnt',
       audience: [
@@ -141,7 +141,7 @@ export const SHOWCASE: Partial<Record<LandingSlug, { en: ShowcaseDoc; de: Showca
         'Processing in Graz on our own server',
         'AI calls that touch customer data run through European endpoints',
         'Roles for admin, engineer, analyst and auditor, sign-in with 2FA',
-        'AI assistants read along over MCP only, and you revoke tokens yourself',
+        'AI assistants work over MCP within the permissions you grant',
       ],
       audienceH2: 'Who the service is for',
       audience: [

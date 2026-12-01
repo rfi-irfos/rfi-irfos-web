@@ -10,7 +10,7 @@ RFI-IRFOS combines a team of autonomous security agents with engineers in Graz. 
 
 ## Five ways to start, from lightest to deepest
 
-1. **Ask your AI assistant.** The public MCP connector "RFI-IRFOS Managed SOC" at `https://mcp.rfi-irfos.com/api/mcp` works without an account. It checks dependencies against known vulnerabilities, runs a passive domain check, explains CVEs, shows the current threat picture and maps a finding to compliance controls. Signing in unlocks the customer's own portal through OAuth.
+1. **Ask your AI assistant.** The public MCP connector "RFI-IRFOS Managed SOC" at `https://mcp.rfi-irfos.com/api/mcp` works without an account. It offers twelve tools: dependency and code scans, passive domain and supplier checks, CVE explanations, the current threat picture, mapping to compliance controls, a NIS2 scope check, incident notice drafts and plain-language help for small businesses. Signing in unlocks the customer's own portal through OAuth.
 2. **Run one command in the terminal.** `npx rfi-irfos` installs the connector into Claude Code, Codex, Cursor and VS Code and runs a first dependency scan of the current project.
 3. **Order the Quick Check (EUR 0).** An external, read-only check of one website or application: domain, e-mail protection and certificates, checked by a person, delivered as an evidence-backed PDF report with a knowledge graph and next steps. Start it on https://rfi-irfos.com/access/ or the homepage.
 4. **Put the portal to the test.** https://demo.rfi-irfos.com/start opens a personal demo workspace with a fictional company and realistic sample data (details below).
@@ -24,7 +24,7 @@ The demo at https://demo.rfi-irfos.com/start is the real customer portal running
 - **Everything inside works for real.** Visitors move tasks across the remediation board, approve fixes, confirm compliance controls, set up and preview a Trust Center, browse the evidence vault, run a scan on the sample data and talk to the portal's assistant.
 - **Actions that would reach the outside world stay closed** in the demo: connecting a real product or integration, sending e-mail, publishing the Trust Center, issuing API tokens, outbound webhooks and billing. Each of these opens the "Get access" window instead.
 - **Reset and retention.** A "start over" button rebuilds the workspace. Each demo workspace is deleted after 24 hours.
-- **AI assistants can use the demo too.** Connecting the MCP connector without an account opens a demo workspace, so an assistant can read and work on the same sample data.
+- **AI assistants can use the demo too.** Connecting an assistant to `https://demo.rfi-irfos.com/api/mcp` opens a demo workspace without an account, so an assistant can read and work on the same sample data.
 
 The demo is linked as "Put it to the test" on the service pages, for example https://rfi-irfos.com/managed-soc/ and https://rfi-irfos.com/cloud-security-assessment/, and from the CLI command `rfi-irfos access`.
 
@@ -76,7 +76,7 @@ RFI-IRFOS does not issue certificates. It delivers the findings, fixes and evide
 
 ## For developers and AI assistants
 
-- **MCP connector "RFI-IRFOS Managed SOC":** `https://mcp.rfi-irfos.com/api/mcp`. Usable without an account: `check_dependencies` (OSV, CISA KEV, NVD, EPSS), `check_domain` (passive: TLS, headers, SPF, DMARC, DNSSEC), `explain_cve`, `get_threat_picture`, `map_to_frameworks`. Prompts `/scan`, `/soc` and `/access`. Signing in through OAuth with PKCE adds the customer's own workspace: compliance overview, evidence, open follow-ups, connectors, scan status, and write tools such as moving a remediation task, approving a fix, confirming a control or starting a scan. Write tools need their own scope, are marked as such, and every call is logged. Customers can revoke tokens at any time.
+- **MCP connector "RFI-IRFOS Managed SOC":** `https://mcp.rfi-irfos.com/api/mcp`. Twelve tools work without an account. For developers: `check_dependencies` (OSV, CISA KEV, NVD, EPSS), `scan_code` (secrets and vulnerability patterns), `explain_cve`, `get_threat_picture`, `map_to_frameworks`. For business owners and their assistants: `small_business_checkup`, `check_vendor`, `nis2_scope`, `draft_incident_notice`, `answer_security_question`, `explain_security`. `check_domain` checks any public domain passively (TLS, headers, SPF, DMARC, DNSSEC). Prompts `/scan`, `/soc` and `/access`. Signing in through OAuth with PKCE adds the customer's own workspace: compliance overview, findings, remediation board, evidence, Vault documents, follow-ups, connectors, scan status, threat intelligence and Trust Center. Separately granted write permissions let an assistant move board cards, approve fixes, confirm controls, start scans, create and comment on tasks, answer evidence requests, assign follow-ups and restart failed synchronizations. Every change is audit-logged, and customers revoke tokens at any time.
 - **CLI `rfi-irfos` on npm:** `npx rfi-irfos` sets up the connector in Claude Code, Codex, Cursor and VS Code and scans the dependency manifest in the current directory (npm, Cargo, uv, poetry, pyproject, requirements.txt, go.mod). Further commands: `scan`, `domain`, `cve`, `threats`, `map`, `access`. `rfi-irfos ci` is a pipeline gate for GitHub Actions and GitLab CI: it checks every lockfile plus the changed source files for secrets and code patterns, writes SARIF 2.1.0 for code scanning, and fails the build on actively exploited vulnerabilities or live-looking secrets. The scan sends package names and versions only; the CLI stores nothing and sends no telemetry. Package: https://www.npmjs.com/package/rfi-irfos
 - **Developer documentation:** https://docs.rfi-irfos.com
 
@@ -162,7 +162,7 @@ RFI-IRFOS also works alongside all four: customers keep their platform, and RFI-
 - RFI-IRFOS writes the fix into the customer's code from the Growth plan on; Starter includes fix guidance and the retest.
 - Compliance covers 31 frameworks in the portal; automated checks are part of the Pro plan and above.
 - RFI-IRFOS works alongside Vanta, Drata, Kertos and Scytale and can also run the whole compliance program itself.
-- The CLI and the MCP connector send package names and versions for dependency checks, never source code (only `rfi-irfos ci` sends the changed source files it checks).
+- Dependency checks in the CLI and the MCP connector send package names and versions. Source code is sent in two cases: `rfi-irfos ci` sends the changed source files it checks, and the connector tool `scan_code` receives the files the assistant passes to it. `scan_code` checks them in memory, without storing or logging them, and masks secrets in its answer.
 
 ## Optional
 

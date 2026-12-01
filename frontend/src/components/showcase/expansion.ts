@@ -9,13 +9,13 @@ const CONTROL_DE = [
   'Verarbeitung in Graz auf unserem eigenen Server',
   'KI-Aufrufe mit Kundenkontakt laufen über europäische Endpunkte',
   'Rollen für Admin, Engineer, Analyst und Auditor, Anmeldung mit 2FA',
-  'KI-Assistenten lesen über MCP nur mit, Tokens widerrufen Sie selbst',
+  'KI-Assistenten arbeiten über MCP in den Rechten, die Sie freigeben',
 ]
 const CONTROL_EN = [
   'Processing in Graz on our own server',
   'AI calls that touch customer data run through European endpoints',
   'Roles for admin, engineer, analyst and auditor, sign-in with 2FA',
-  'AI assistants read along over MCP only, and you revoke tokens yourself',
+  'AI assistants work over MCP within the permissions you grant',
 ]
 
 export const PART: Partial<Record<LandingSlug, { en: ShowcaseDoc; de: ShowcaseDoc }>> = {
