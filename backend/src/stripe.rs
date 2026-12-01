@@ -201,6 +201,8 @@ pub async fn create_checkout(
     if let Some(id) = crate::adclick::clean(body.gclid.as_deref()) {
         params.push(("metadata[gclid]".to_string(), id));
     }
+    // Without a locale Stripe follows the browser, which showed English labels on the German checkout.
+    params.push(("locale".to_string(), if de { "de" } else { "en" }.to_string()));
     if let Some(code) = demo_code(body.demo.as_deref()) {
         params.push(("client_reference_id".to_string(), code));
     }
