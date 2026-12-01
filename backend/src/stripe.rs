@@ -231,13 +231,36 @@ pub async fn create_checkout(
             let status = r.status();
             let text = r.text().await.unwrap_or_default();
             tracing::error!("Stripe checkout error {}: {}", status, text);
-            (StatusCode::BAD_GATEWAY, text).into_response()
+            (StatusCode::BAD_GATEWAY, "checkout unavailable").into_response()
         }
         Err(e) => {
             tracing::error!("Stripe request failed: {}", e);
-            (StatusCode::INTERNAL_SERVER_ERROR, e.to_string()).into_response()
+            (StatusCode::INTERNAL_SERVER_ERROR, "checkout unavailable").into_response()
         }
     }
+}
+
+/// Stripe signs `"{t}.{body}"`. A signature older or newer than this is refused, so a captured
+/// request cannot be replayed later (Stripe's own libraries use the same window).
+const SIGNATURE_TOLERANCE_SECS: u64 = 300;
+
+/// Checks a `stripe-signature` header. Several `v1` entries occur while a secret is being rotated;
+/// any one of them may match. The comparison runs in constant time.
+fn signature_valid(header: &str, body: &[u8], secret: &str, now: i64) -> bool {
+    if secret.is_empty() { return false; }
+    let mut timestamp = "";
+    let mut signatures = Vec::new();
+    for part in header.split(',') {
+        if let Some(t) = part.strip_prefix("t=") { timestamp = t; }
+        if let Some(s) = part.strip_prefix("v1=") { signatures.push(s); }
+    }
+    let Ok(sent_at) = timestamp.parse::<i64>() else { return false };
+    if now.abs_diff(sent_at) > SIGNATURE_TOLERANCE_SECS { return false; }
+    let Ok(mut mac) = Hmac::<Sha256>::new_from_slice(secret.as_bytes()) else { return false };
+    mac.update(timestamp.as_bytes());
+    mac.update(b".");
+    mac.update(body);
+    signatures.iter().filter_map(|s| hex::decode(s).ok()).any(|s| mac.clone().verify_slice(&s).is_ok())
 }
 
 pub async fn webhook(
@@ -250,27 +273,8 @@ pub async fn webhook(
         None => return (StatusCode::BAD_REQUEST, "missing stripe-signature").into_response(),
     };
 
-    let mut timestamp = "";
-    let mut sig = "";
-    for part in sig_header.split(',') {
-        if let Some(t) = part.strip_prefix("t=")  { timestamp = t; }
-        if let Some(s) = part.strip_prefix("v1=") { sig = s; }
-    }
-
-    if timestamp.is_empty() || sig.is_empty() {
-        return (StatusCode::BAD_REQUEST, "malformed stripe-signature").into_response();
-    }
-
-    let signed_payload = format!("{}.{}", timestamp, String::from_utf8_lossy(&body));
-    let mut mac = match Hmac::<Sha256>::new_from_slice(state.stripe_webhook_secret.as_bytes()) {
-        Ok(m) => m,
-        Err(_) => return (StatusCode::INTERNAL_SERVER_ERROR, "hmac init error").into_response(),
-    };
-    mac.update(signed_payload.as_bytes());
-    let expected = hex::encode(mac.finalize().into_bytes());
-
-    if expected != sig {
-        tracing::warn!("Stripe webhook signature mismatch");
+    if !signature_valid(&sig_header, &body, &state.stripe_webhook_secret, chrono::Utc::now().timestamp()) {
+        tracing::warn!("Stripe webhook signature rejected");
         return (StatusCode::UNAUTHORIZED, "invalid signature").into_response();
     }
 
@@ -287,9 +291,8 @@ pub async fn webhook(
             let session = &event["data"]["object"];
             let amount  = session["amount_total"].as_u64().unwrap_or(0);
             let currency= session["currency"].as_str().unwrap_or("eur");
-            let email   = session["customer_details"]["email"].as_str().unwrap_or("");
             let tier    = session["metadata"]["tier"].as_str().unwrap_or("");
-            tracing::info!("Payment completed: {} {} from {} (tier: {})", amount, currency, email, tier);
+            tracing::info!("Payment completed: {} {} (tier: {})", amount, currency, tier);
             crate::adclick::record(session["metadata"]["gclid"].as_str(), crate::adclick::PURCHASE, Some(amount), Some(currency)).await;
             // Close the Lighthouse funnel loop: beam offer_paid:<tier> to the same
             // first-party tracker the public site uses, so click→attempt→paid all
@@ -314,6 +317,25 @@ pub async fn webhook(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn webhook_signature_needs_secret_match_and_fresh_timestamp() {
+        let (body, secret, now) = (br#"{"type":"x"}"#.as_slice(), "whsec_test", 1_800_000_000_i64);
+        let sign = |key: &str, t: i64| {
+            let mut mac = Hmac::<Sha256>::new_from_slice(key.as_bytes()).unwrap();
+            mac.update(format!("{t}.").as_bytes());
+            mac.update(body);
+            hex::encode(mac.finalize().into_bytes())
+        };
+        let good = sign(secret, now);
+        assert!(signature_valid(&format!("t={now},v1={good}"), body, secret, now));
+        assert!(signature_valid(&format!("t={now},v1={good},v1={}", sign("old", now)), body, secret, now));
+        assert!(!signature_valid(&format!("t={now},v1={}", sign("other", now)), body, secret, now));
+        assert!(!signature_valid(&format!("t={now},v1={good}"), b"{}", secret, now));
+        assert!(!signature_valid(&format!("t={now},v1={good}"), body, secret, now + 301));
+        assert!(!signature_valid(&format!("t={now},v1={}", sign("", now)), body, "", now));
+        assert!(!signature_valid("v1=abc", body, secret, now));
+    }
 
     #[test]
     fn demo_code_accepts_only_the_exact_shape() {
