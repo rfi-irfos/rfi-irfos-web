@@ -46,20 +46,6 @@ struct TierInfo {
 
 fn tier_info(tier: &str) -> Option<TierInfo> {
     match tier {
-        // Security audits
-        "remediation"   => Some(TierInfo { label: "RFI-IRFOS Remediation Advisory",        amount:   450_000, recurring: false, yearly: false }),
-        "confidential"  => Some(TierInfo { label: "RFI-IRFOS Confidential Audit",           amount:   900_000, recurring: false, yearly: false }),
-        "enterprise_nda"=> Some(TierInfo { label: "RFI-IRFOS Enterprise NDA Audit",         amount: 1_800_000, recurring: false, yearly: false }),
-        // Retainer (subscription)
-        "retainer"      => Some(TierInfo { label: "RFI-IRFOS Security Retainer",            amount:   150_000, recurring: true, yearly: false  }),
-        // Market research
-        "market_overview"  => Some(TierInfo { label: "RFI-IRFOS Market Overview Report",     amount:   250_000, recurring: false, yearly: false }),
-        "competitor_intel" => Some(TierInfo { label: "RFI-IRFOS Competitor Intelligence",    amount:   750_000, recurring: false, yearly: false }),
-        "sector_intel"     => Some(TierInfo { label: "RFI-IRFOS Sector Intelligence Report", amount: 1_800_000, recurring: false, yearly: false }),
-        "ongoing_intel"    => Some(TierInfo { label: "RFI-IRFOS Ongoing Intelligence",       amount:   450_000, recurring: true, yearly: false  }),
-        // Web development: proposal-only since 2026-08-12 (custom-scoped "from
-        // €10k" base tier, price varies by scope - same pattern Mobile always
-        // used). No direct Stripe checkout for this line anymore.
         // Monthly plans (2026-10-14 pricing redesign). Lighthouse round 74: labelled "Initial
         // Review" until 2026-10-31, the name of the free check, so a paying buyer saw the free
         // product's name on Stripe's page. Tier keys stay, the webhook attributes by key.
@@ -344,6 +330,13 @@ mod tests {
             assert_eq!(demo_code(Some(bad)), None, "{bad}");
         }
         assert_eq!(demo_code(None), None);
+    }
+
+    #[test]
+    fn only_the_published_security_plans_can_be_bought() {
+        for gone in ["remediation", "confidential", "enterprise_nda", "retainer", "market_overview", "competitor_intel", "sector_intel", "ongoing_intel"] {
+            assert!(tier_info(gone).is_none(), "{gone}");
+        }
     }
 
     #[test]
