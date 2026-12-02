@@ -15,8 +15,8 @@ const ACCENT = '#f2501f'
 const TRUST_GREEN = '#4fbf86'
 export const PORTAL_LOGIN_URL = 'https://portal.rfi-irfos.com/login'
 const FONT = "'Plus Jakarta Sans', system-ui, sans-serif"
-// demo-dashboard.webp is 1918x926: the preview is capped so the whole picture fits the window height.
-const PREVIEW_RATIO = 1920 / 929
+// demo-*-2026-12-02.webp are 1906x924 (browser frame and demo bar cut away): the preview is capped so the whole picture fits the window height.
+const PREVIEW_RATIO = 1906 / 927
 
 const CSS = `
 .rfi-login { position: fixed; inset: 0; z-index: 9999; overflow-y: auto; font-family: ${FONT}; color: #fff;
@@ -125,7 +125,7 @@ function ShieldIcon() {
 export function LoginPreview({ t, onClose, onRequestAccess, busy, view = 'portal' }: { t: Content; onClose: () => void; onRequestAccess: () => void; busy: boolean; view?: 'portal' | 'compliance' }) {
   const c = t.login
   const comp = view === 'compliance'
-  const shot = comp ? '/login/demo-compliance-2026-11-30.webp' : '/login/demo-dashboard-2026-11-30.webp'
+  const shot = comp ? '/login/demo-compliance-2026-12-02.webp' : '/login/demo-dashboard-2026-12-02.webp'
   const shotAlt = comp ? c.complianceAlt : c.previewAlt
   const { locale, setLocale } = useLocale()
   const closeRef = useRef<HTMLButtonElement>(null)
