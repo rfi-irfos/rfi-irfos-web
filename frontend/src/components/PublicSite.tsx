@@ -339,7 +339,7 @@ export function PublicSite({ initialSection, initialReportSlug, initialDocSlug, 
   // Service pages: "Noch Fragen?" opens the enquiry pop-up, labelled with the service (Simeon 2026-11-22).
   const [askLabel, setAskLabel] = useState<string | null>(null)
   // Hero Compliance button (Simeon 21.11.): the portal window in its compliance view.
-  const [complianceOpen, setComplianceOpen] = useState(false)
+  const [complianceOpen, setComplianceOpen] = useState(() => typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('login') === 'compliance')
   const [loginOpen, setLoginOpen] = useState(() => typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('login') === 'open')
   const NAV_LINKS = NAV_HREFS.map(n => ({ key: n.key, label: t.nav.links[n.key], href: n.href }))
   const [view, setView] = useState<PublicView>(() => initialLanding ? 'service' : viewForSection(initialSection))

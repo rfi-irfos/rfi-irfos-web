@@ -199,7 +199,7 @@ export function LoginPreview({ t, onClose, onRequestAccess, busy, view = 'portal
               borderRadius: 10, textDecoration: 'none',
             }}>{c.signIn}</a>
             {/* Simeon 28.11.2026: a third way in, straight into the demo workspace, for visitors not ready to buy. */}
-            <a href={DEMO_START_URL} onClick={addDemoFrom} data-testid="login-see-it" style={{
+            <a href={DEMO_START_URL} onClick={addDemoFrom} data-demo-reopen={comp ? 'compliance' : 'open'} data-testid="login-see-it" style={{
               display: 'flex', alignItems: 'center', justifyContent: 'center', width: '100%', boxSizing: 'border-box', height: 50, fontFamily: FONT,
               fontSize: 15, fontWeight: 700, color: '#fff', background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.18)',
               borderRadius: 10, textDecoration: 'none',
