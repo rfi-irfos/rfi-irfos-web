@@ -1143,7 +1143,7 @@ export const DE: Content = {
       },
       research: {
         heading: 'Forschung',
-        links: { research: 'Forschung', trackRecord: 'Evidenz', methodology: 'Methodik', humanRights: 'Menschenrechts-Ledger', albert: 'albert. 3D-Explorer' },
+        links: { research: 'Fokus', trackRecord: 'Evidenz', methodology: 'Methodik', humanRights: 'Menschenrechts-Ledger', albert: 'albert. 3D-Explorer' },
       },
       services: {
         heading: 'Leistungen',
