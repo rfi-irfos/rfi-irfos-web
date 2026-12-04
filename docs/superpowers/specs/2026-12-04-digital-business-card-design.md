@@ -1,6 +1,6 @@
 # Digitale Visitenkarte: businesscard.rfi-irfos.com
 
-Stand 04.12.2026. Status: Design auf localhost abgenommen, noch nicht live.
+Stand 04.12.2026. Status: Design abgenommen und zum Start freigegeben, noch nicht live.
 
 ## Absicht
 Eine offizielle Visitenkarte von RFI-IRFOS, die in Erinnerung bleibt. Wir zeigen einen QR-Code
@@ -24,17 +24,20 @@ auf dem Handy, das Gegenüber scannt, speichert den Kontakt und findet unsere Ka
 2. Eigene Subdomain mit eigenem Deploy: unabhängig, kurze eigene Adresse. **Gewählt** (Adresse vom Team gewählt).
 3. Route in der React-App: lädt die ganze Website mit.
 
-## Endstand 04.12.2026
-- Aufbau auf allen Bildschirmen: Titel frei oben („Digital Business Card“, darunter „RFI-IRFOS“, Großbuchstaben),
-  Glasfläche nur um Kanäle und Buttons, darunter Name, Adresse, Impressum, Datenschutz, E-Mail.
-  Sprachumschalter in der rechten oberen Bildschirmecke.
-- Handy: schmale Liste mit Icon, Name und Kanaladresse, Buttons untereinander. Computer: Icons 4 x 2, Buttons nebeneinander.
+## Endstand 04.12.2026 (abgenommen)
+- Aufbau: Titel frei oben („Digital Business Card“, darunter „RFI-IRFOS“, Großbuchstaben), Glasfläche (75 % deckend)
+  nur um die Kanäle, direkt darunter drei Buttons untereinander (Karte teilen, Kontakt speichern, Trust Center),
+  dann Name, Adresse, Impressum, Datenschutz, E-Mail. Sprachumschalter in der rechten oberen Bildschirmecke.
+- Handy: Liste mit Icon, Name und Kanaladresse. Computer: Icons 4 x 2.
 - Icons reinweiße Linien ohne Kacheln (bewusste Ausnahme von der Zweifarbig-Regel der Website).
 - Titel: weiße Schrift, „Digital Business Card“ mit schwarzem Rand, „RFI-IRFOS“ mit Verlaufsrand in den Farben des Sterns.
 - Hintergrund: eigener Neonverlauf, dazu der Stern sehr blass (Handy mittig, Computer links).
+- QR-Code nur im Vollbild nach „Karte teilen“, ohne Namen und Logo, Variante Q7 aus dem Picker
+  (weiße Punkte im Glasfeld). Erzeugen: `node qr/oncard.js`. Heller Code auf dunklem Grund: mit echten
+  Handykameras prüfen.
 - vCard: Organisation RFI-IRFOS, contact@rfi-irfos.com, https://rfi-irfos.com,
   Elisabethinergasse 25/10, 8020 Graz, Österreich. Keine Telefonnummer.
-- Die Seite zeigt keinen QR-Code. Sperrbildschirm-Varianten: `node qr/variants.js`.
+- Sperrbildschirm-Varianten: `node qr/variants.js`.
 
 ## Technik
 - Ordner `businesscard/` im Repo: statisches HTML/CSS/JS, vCard, Manifest, Service Worker (network first).
@@ -42,7 +45,7 @@ auf dem Handy, das Gegenüber scannt, speichert den Kontakt und findet unsere Ka
 - QR-Inhalt ist nur `https://businesscard.rfi-irfos.com`. Diese Adresse bleibt dauerhaft.
 
 ## Offen vor dem Livestellen
-- QR-Variante wählen (A bis D).
+- Sperrbildschirm-Variante wählen (A bis D).
 - Prüfen, ob die Datenschutzerklärung das Cloudflare-Hosting abdeckt.
 - Danach mit iPhone und Android: scannen, Kontakt speichern, PWA im Flugmodus öffnen.
 - Pille auf trust.rfi-irfos.com, sobald die Karte erreichbar ist.
