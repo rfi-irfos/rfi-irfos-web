@@ -1,0 +1,84 @@
+@font-face{font-family:'Plus Jakarta Sans';font-weight:200 800;font-display:swap;src:url(plus-jakarta-sans-latin.woff2) format('woff2')}
+@font-face{font-family:'Plus Jakarta Sans';font-weight:200 800;font-display:swap;src:url(plus-jakarta-sans-latin-ext.woff2) format('woff2');unicode-range:U+0100-024F}
+:root{--bg:#070711;--text:#f2f2f8;--accent:#00f5c4;--line:rgba(255,255,255,.16);--ease:cubic-bezier(.16,1,.3,1);--font:'Plus Jakarta Sans',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+
+/* page: neon picture, tilted star, card dead centre on every screen */
+body{min-height:100vh;min-height:100dvh;display:flex;padding:14px;background:var(--bg);color:var(--text);font:16px/1.55 var(--font);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(rgba(5,5,18,.3),rgba(5,5,18,.5)),url(bg.webp) center/cover}
+body::after{content:"";position:fixed;z-index:-1;left:50%;top:50%;width:min(118vmin,760px);aspect-ratio:1013/1058;background:url(star.webp) center/contain no-repeat;opacity:.13;transform:translate(-50%,-50%) rotate(-18deg);pointer-events:none}
+@media(min-aspect-ratio:3/4){body::before{background-image:linear-gradient(rgba(5,5,18,.3),rgba(5,5,18,.5)),url(bg-wide.webp)}}
+/* wide screens: the star sits big at the left edge, clear of the card */
+@media(min-width:900px){body::after{left:2vw;width:min(94vh,1100px);transform:translateY(-50%) rotate(-18deg);opacity:.16}}
+
+/* layout on every screen: title floats above, glass panel for the actions, name/address/links below.
+   .card carries no position and only fades in, so .lang is placed against the screen. */
+.card{display:flex;flex-direction:column;width:100%;max-width:440px;margin:auto;text-align:center;animation:fade 600ms var(--ease) both}
+@keyframes fade{from{opacity:0}}
+.panel{padding:30px 18px 20px;border:1px solid var(--line);border-top-color:rgba(255,255,255,.3);border-radius:26px;background:rgba(9,9,26,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 26px 60px rgba(0,0,0,.6);backdrop-filter:blur(10px) saturate(1.2);-webkit-backdrop-filter:blur(10px) saturate(1.2)}
+
+.lang{position:absolute;top:max(10px,env(safe-area-inset-top));right:10px;display:flex;gap:2px}
+.lang button{background:none;border:1px solid transparent;border-radius:8px;color:var(--text);font:700 12px/1 var(--font);padding:7px 9px;cursor:pointer;transition:border-color 200ms,background 200ms}
+.lang button[aria-pressed=true]{border-color:var(--line);background:rgba(0,245,196,.12)}
+
+/* title: solid white capitals, black edge on the card line, light star-coloured edge on the name */
+header{display:flex;flex-direction:column-reverse;margin:0 -28px 22px;text-shadow:0 2px 14px rgba(0,0,0,.7)}
+.claim,h1{font-size:30px;line-height:1.35;text-transform:uppercase;white-space:nowrap}
+.claim{color:#fff;font-weight:700;letter-spacing:.02em;-webkit-text-stroke:3px #000;paint-order:stroke fill}
+h1{position:relative;isolation:isolate;width:fit-content;margin-inline:auto;color:#fff;font-weight:600;letter-spacing:.05em}
+h1::before{content:"RFI-IRFOS";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg in oklab,#22b4bc,#c9f7f5);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:1.8px transparent;text-shadow:none}
+
+/* channel icons: plain white line symbols */
+.apps{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:18px 6px}
+.app{display:flex;flex-direction:column;align-items:center;gap:9px;color:var(--text);text-decoration:none;font-size:12px;font-weight:600}
+.tile{display:grid;place-items:center;width:40px;height:40px;transition:transform 220ms var(--ease)}
+.tile svg{width:32px;height:32px}
+.tile svg,.btn svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media(hover:hover){.app:hover .tile{transform:translateY(-2px)}}
+.app:active .tile{transform:scale(.95)}
+.txt b{font-weight:600}
+.txt small{display:none}
+br.m{display:none}
+
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:30px}
+.btn{display:flex;align-items:center;justify-content:center;min-height:46px;padding:0 8px;border:1px solid rgba(0,245,196,.45);border-radius:12px;background:linear-gradient(90deg,rgba(10,20,34,.85) 55%,rgba(0,120,100,.5));box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 10px 20px rgba(0,0,0,.45);color:var(--text);font:700 13px/1.25 var(--font);text-decoration:none;transition:border-color 200ms,transform 200ms var(--ease)}
+.btn svg{flex:none;width:18px;height:18px;margin-right:7px}
+.btn:hover{border-color:var(--accent);transform:translateY(-1px)}
+.btn:active{transform:scale(.985)}
+
+/* below the panel; positioned so the panel shadow stays behind the text */
+.full,address,footer{position:relative;z-index:1;text-shadow:0 1px 8px rgba(0,0,0,.8)}
+.full{text-wrap:balance;margin-top:22px;font-size:12px;line-height:1.4}
+.full b{display:block;font-size:13px}
+address{margin-top:1px;font-style:normal;font-size:12px;line-height:1.4;text-wrap:balance}
+footer{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 14px;margin-top:22px;font-size:12px;font-weight:600}
+footer a{color:var(--text)}
+
+/* phone: slim and upright, channels as a list; title up, links down, the panel rests in between */
+@media(max-width:599px){
+body{padding-top:max(14px,env(safe-area-inset-top));padding-bottom:max(14px,env(safe-area-inset-bottom))}
+.card{width:68vw;max-width:272px;margin:0 auto}
+header{margin-bottom:14px;padding-top:24px}
+.claim,h1{font-size:min(5.5vw,23px)}
+.panel{margin-block:auto;padding:6px 12px 14px;border-radius:24px;box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 22px 50px rgba(0,0,0,.6)}
+.lang{top:max(8px,env(safe-area-inset-top));right:8px;gap:0}
+.lang button{padding:4px 5px;font-size:10px;border-radius:6px}
+.apps{grid-template-columns:auto;justify-content:center;gap:0;margin-top:6px}
+.app{flex-direction:row;gap:14px;min-height:46px;padding:0 4px;text-align:left}
+.tile{width:24px;height:24px}
+.tile svg{width:22px;height:22px;stroke-width:1.6}
+.txt{display:flex;flex-direction:column;min-width:0;line-height:1.3}
+.txt b{font-size:14px;font-weight:700}
+.txt small{display:block;font-size:11px;font-weight:500}
+.actions{grid-template-columns:1fr;gap:8px;margin-top:18px;padding:0 14px}
+.btn{min-height:34px;padding:0 4px;font-size:12px;font-weight:600;border-radius:10px;border-color:rgba(0,245,196,.3);box-shadow:none}
+.btn svg{width:16px;height:16px;margin-right:5px}
+br.m{display:inline}
+.full{margin-top:32px;font-size:11px;line-height:1.35}
+.full b{font-size:12px}
+address{font-size:11px;line-height:1.35}
+footer{margin-top:38px;font-size:11px}
+}
+@media(max-width:599px) and (max-height:760px){header{margin-bottom:8px;padding-top:10px}.apps{margin-top:2px}.app{min-height:34px}.txt b{font-size:13px}.txt small{font-size:10px}.actions{margin-top:10px;gap:6px}.btn{min-height:32px}.full{margin-top:14px}footer{margin-top:20px}}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

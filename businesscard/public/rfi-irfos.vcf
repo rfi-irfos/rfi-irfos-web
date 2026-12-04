@@ -1,0 +1,11 @@
+BEGIN:VCARD
+VERSION:3.0
+N:;;;;
+FN:RFI-IRFOS
+ORG:RFI-IRFOS
+X-ABShowAs:COMPANY
+EMAIL;TYPE=WORK:contact@rfi-irfos.com
+URL:https://rfi-irfos.com
+ADR;TYPE=WORK:;;Elisabethinergasse 25/10;Graz;;8020;Austria
+NOTE:businesscard.rfi-irfos.com
+END:VCARD
