@@ -7,8 +7,8 @@ html:not([data-theme=light], [data-theme=hc]) #root, html:not([data-theme=light]
 /* The picture: a fixed layer behind everything, dimmed by a flat veil, zooming with the scroll position
    (browsers without scroll timelines show it still). */
 html:not([data-theme=light], [data-theme=hc]) body::before { content: ''; position: fixed; inset: 0; min-height: 100lvh; z-index: -3; pointer-events: none;
-  background: linear-gradient(rgba(3,3,10,.45), rgba(3,3,10,.45)), url(/bg-neon-wide.webp?v=5) center / cover; transform-origin: 50% 40% }
-@media (max-width: 767px) { html:not([data-theme=light], [data-theme=hc]) body::before { background-image: linear-gradient(rgba(3,3,10,.45), rgba(3,3,10,.45)), url(/bg-neon.webp) } }
+  background: linear-gradient(rgba(3,3,10,.5), rgba(3,3,10,.5)), url(/bg-neon-wide.webp?v=5) center / cover; transform-origin: 50% 40% }
+@media (max-width: 767px) { html:not([data-theme=light], [data-theme=hc]) body::before { background-image: linear-gradient(rgba(3,3,10,.5), rgba(3,3,10,.5)), url(/bg-neon.webp) } }
 @keyframes neon-zoom { from { transform: scale(1) } to { transform: scale(1.18) } }
 @supports (animation-timeline: scroll()) { @media (prefers-reduced-motion: no-preference) { html:not([data-theme=light], [data-theme=hc]) body::before { animation: neon-zoom linear both; animation-timeline: scroll(root) } } }
 /* the hero keeps its own solid base under slideshow and graph */
@@ -64,3 +64,6 @@ html:not([data-theme=light], [data-theme=hc]) .irf-formbox { background-color: r
 html:not([data-theme=light], [data-theme=hc]) .fx-evidence.irf-evidence-band { background: rgba(13,13,30,.54) !important }
 /* icons in the navigation dropdowns: white */
 html:not([data-theme=light], [data-theme=hc]) .rfi-nav-menu a > span:first-child { color: #fff !important }
+/* World Model comparison switch: track like the cards, the chosen button solid enough to read as a button */
+html:not([data-theme=light], [data-theme=hc]) .wm-cmp-seg { background: rgba(13,13,30,.54) !important }
+html:not([data-theme=light], [data-theme=hc]) .wm-cmp-thumb { background: linear-gradient(200deg, rgba(255,255,255,.18), rgba(255,255,255,.05) 42%, rgba(255,255,255,.09)), color-mix(in srgb, var(--accent) 16%, rgba(13,13,30,.88)) !important }
