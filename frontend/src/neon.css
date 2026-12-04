@@ -57,3 +57,10 @@ html:not([data-theme=light], [data-theme=hc]) .irf-step-dot[data-on=true] { back
 /* phones: the same translucent cards without live blur, so scrolling stays fluid */
 @media (max-width: 767px) { html:not([data-theme=light], [data-theme=hc]) :is(.fx-panel, .irf-card-glow.irf-dlt-band, .agent-connect .had, #agent-connect .had, .fx-tiers, .fx-soc, .svc-tile, .svc-ask, .svc-board, .wm-card:not(.wm-modal):not(.wm-early), .wm-section-box, .wm-statband, .sq-overview-frame, .svc-card, .data-product, .data-pipeline-module, .svc-control-tile, .rfi-topic-row a) { -webkit-backdrop-filter: none !important; backdrop-filter: none !important } }
 @media (prefers-reduced-transparency: reduce) { html:not([data-theme=light], [data-theme=hc]) :is(.fx-panel, .irf-card-glow.irf-dlt-band, .agent-connect .had, #agent-connect .had, .fx-tiers, .fx-soc, .svc-tile, .svc-ask, .svc-board, .wm-card:not(.wm-modal):not(.wm-early), .wm-section-box, .wm-statband, .sq-overview-frame, .svc-card, .data-product, .data-pipeline-module, .svc-control-tile, .rfi-topic-row a, .rfi-nav-menu) { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background: #12122a !important } }
+
+/* one glass density everywhere: the boxes that were see-through get the same dark base as the cards */
+html:not([data-theme=light], [data-theme=hc]) .irf-formbox { background-color: rgba(13,13,30,.54) !important;
+  background-image: linear-gradient(color-mix(in srgb, var(--accent-text) 6%, transparent), color-mix(in srgb, var(--accent-text) 6%, transparent)) !important }
+html:not([data-theme=light], [data-theme=hc]) .fx-evidence.irf-evidence-band { background: rgba(13,13,30,.54) !important }
+/* icons in the navigation dropdowns: white */
+html:not([data-theme=light], [data-theme=hc]) .rfi-nav-menu a > span:first-child { color: #fff !important }
