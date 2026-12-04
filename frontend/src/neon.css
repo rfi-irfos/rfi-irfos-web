@@ -20,7 +20,7 @@ html:not([data-theme=light], [data-theme=hc]) .rfi-int { background: #000 !impor
   display: flex; flex-direction: column; justify-content: center; overflow: visible; clip-path: inset(0 0 -16px 0); box-shadow: 0 16px 0 #000 }
 /* glass cards instead of solid black */
 html:not([data-theme=light], [data-theme=hc]) :is(.fx-panel, .irf-card-glow.irf-dlt-band, .agent-connect .had, #agent-connect .had) {
-  background: rgba(13,13,30,.72) !important; border: 1px solid rgba(255,255,255,.16) !important;
+  background: rgba(13,13,30,.54) !important; border: 1px solid rgba(255,255,255,.16) !important;
   -webkit-backdrop-filter: blur(22px) saturate(1.35); backdrop-filter: blur(22px) saturate(1.35);
   box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 24px 60px rgba(0,0,0,.4) !important }
 /* surfaces inside a glass card: a light veil */
@@ -34,18 +34,18 @@ html:not([data-theme=light], [data-theme=hc]) .rfi-topic-row a {
 html:not([data-theme=light], [data-theme=hc]) .rfi-topic-row a, html:not([data-theme=light], [data-theme=hc]) .rfi-topic-row a * { color: #fff !important }
 /* subpages: grey and carbon cards become glass */
 html:not([data-theme=light], [data-theme=hc]) :is(.fx-tiers, .fx-soc, .svc-tile, .svc-ask, .svc-board, .wm-card:not(.wm-modal), .wm-section-box, .wm-statband, .sq-overview-frame) {
-  background: rgba(13,13,30,.72) !important; border-color: rgba(255,255,255,.16) !important;
+  background: rgba(13,13,30,.54) !important; border-color: rgba(255,255,255,.16) !important;
   -webkit-backdrop-filter: blur(22px) saturate(1.35); backdrop-filter: blur(22px) saturate(1.35);
   box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 18px 44px rgba(0,0,0,.34) !important }
 html:not([data-theme=light], [data-theme=hc]) :is(.sq-agent-row:not(.sq-agent-row--active), .sq-spec-panel, .wm-compare-card:not(.wm-compare-card--wm), .wm-cmp-visual, .wm-chaincard, .svc-board-col, .svc-kpis li) {
   background: rgba(255,255,255,.055) !important; border-color: rgba(255,255,255,.12) !important }
 /* service detail pages: grey cards and pipeline modules */
 html:not([data-theme=light], [data-theme=hc]) :is(.svc-card, .data-product, .data-pipeline-module, .svc-control-tile) {
-  background: rgba(13,13,30,.72) !important; border-color: rgba(255,255,255,.16) !important;
+  background: rgba(13,13,30,.54) !important; border-color: rgba(255,255,255,.16) !important;
   -webkit-backdrop-filter: blur(22px) saturate(1.35); backdrop-filter: blur(22px) saturate(1.35);
   box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 18px 44px rgba(0,0,0,.34) !important }
 /* dropdowns under the navigation */
-html:not([data-theme=light], [data-theme=hc]) .rfi-nav-menu { background: rgba(16,16,36,.76) !important; border-color: rgba(255,255,255,.18) !important;
+html:not([data-theme=light], [data-theme=hc]) .rfi-nav-menu { background: rgba(16,16,36,.66) !important; border-color: rgba(255,255,255,.18) !important;
   -webkit-backdrop-filter: blur(26px) saturate(1.5) !important; backdrop-filter: blur(26px) saturate(1.5) !important;
   box-shadow: inset 0 1px 0 rgba(255,255,255,.16), 0 20px 48px rgba(0,0,0,.45) !important }
 /* World Model: API access stands free, without a card behind it */
