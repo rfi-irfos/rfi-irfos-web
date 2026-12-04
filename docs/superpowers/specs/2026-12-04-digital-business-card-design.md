@@ -1,6 +1,6 @@
 # Digitale Visitenkarte: businesscard.rfi-irfos.com
 
-Stand 04.12.2026. Status: Design abgenommen und zum Start freigegeben, noch nicht live.
+Stand 04.12.2026. Status: abgenommen und am 04.12.2026 live gestellt.
 
 ## Absicht
 Eine offizielle Visitenkarte von RFI-IRFOS, die in Erinnerung bleibt. Wir zeigen einen QR-Code
@@ -41,11 +41,11 @@ auf dem Handy, das Gegenüber scannt, speichert den Kontakt und findet unsere Ka
 
 ## Technik
 - Ordner `businesscard/` im Repo: statisches HTML/CSS/JS, vCard, Manifest, Service Worker (network first).
-- Geplant: Cloudflare Worker mit statischen Dateien und Custom Domain `businesscard.rfi-irfos.com`.
+- Hosting auf der Kolonie in Graz (Caddy-Container `businesscard`, 127.0.0.1:3113) hinter dem Tunnel `lighthouse`,
+  passend zur Datenschutzerklärung. Ausliefern: `./businesscard/deploy/ship.sh`.
 - QR-Inhalt ist nur `https://businesscard.rfi-irfos.com`. Diese Adresse bleibt dauerhaft.
 
 ## Offen vor dem Livestellen
 - Sperrbildschirm-Variante wählen (A bis D).
-- Prüfen, ob die Datenschutzerklärung das Cloudflare-Hosting abdeckt.
 - Danach mit iPhone und Android: scannen, Kontakt speichern, PWA im Flugmodus öffnen.
 - Pille auf trust.rfi-irfos.com, sobald die Karte erreichbar ist.

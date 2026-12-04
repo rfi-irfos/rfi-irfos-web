@@ -1,0 +1,16 @@
+# businesscard.rfi-irfos.com on the Colony in Graz, behind the lighthouse tunnel (127.0.0.1:3113).
+name: businesscard
+services:
+  web:
+    image: caddy:2-alpine
+    restart: always
+    mem_limit: 64m
+    ports: ["127.0.0.1:3113:80"]
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./public:/srv:ro
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:80/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
