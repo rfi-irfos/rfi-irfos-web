@@ -96,3 +96,15 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 .qrfull:focus{outline:none}
 /* QR style Q7 (picker): white dots on a glass field, shown only full screen */
 .qrfull img{background:rgba(9,9,26,.75);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);border-radius:18px}
+
+/* "add to home screen" card at the bottom */
+.install{position:fixed;z-index:5;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));max-width:440px;margin-inline:auto;display:flex;align-items:center;gap:12px;padding:12px 10px 12px 14px;border:1px solid var(--line);border-radius:20px;background:rgba(18,18,36,.8);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 14px 36px rgba(0,0,0,.6);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);animation:rise 500ms var(--ease) both}
+.install[hidden]{display:none}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+.install img{flex:none;border-radius:10px}
+.install p{flex:1;min-width:0;font-size:12px;line-height:1.4}
+.install b{display:block;font-size:14px}
+.install[data-kind=ios] .android,.install[data-kind=ios] .add,.install[data-kind=android] .ios{display:none}
+.install .add{flex:none;min-height:38px;padding:0 14px;font-size:13px;border-radius:999px}
+.later{flex:none;display:grid;place-items:center;width:32px;height:32px;border:0;background:none;color:var(--text);cursor:pointer}
+.later svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}

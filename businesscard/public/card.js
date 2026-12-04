@@ -13,3 +13,24 @@ document.querySelectorAll('[data-share]').forEach(el => el.addEventListener('cli
 full.addEventListener('click', () => full.close());
 
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+
+// "Add to home screen": Chrome/Android hands us beforeinstallprompt, iOS Safari has no such event and gets a hint.
+// Hidden when installed; closing it keeps it away for 30 days. Same behaviour as on the website.
+const box = document.getElementById('install');
+const KEY = 'rfi-install-dismissed';
+const installed = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+let snoozed = false;
+try { snoozed = Date.now() - Number(localStorage.getItem(KEY) || 0) < 30 * 864e5; } catch {}
+const later = () => { try { localStorage.setItem(KEY, String(Date.now())); } catch {} box.hidden = true; };
+const offer = kind => { box.dataset.kind = kind; setTimeout(() => { box.hidden = false; }, 2500); };
+if (!installed && !snoozed) {
+  let prompt;
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); prompt = e; offer('android'); });
+  if (/iphone|ipad|ipod/i.test(navigator.userAgent) && !/crios|fxios/i.test(navigator.userAgent)) offer('ios');
+  addEventListener('appinstalled', () => { box.hidden = true; });
+  box.querySelector('.add').addEventListener('click', async () => {
+    await prompt.prompt();
+    if ((await prompt.userChoice).outcome === 'dismissed') later(); else box.hidden = true;
+  });
+  box.querySelector('.later').addEventListener('click', later);
+}
