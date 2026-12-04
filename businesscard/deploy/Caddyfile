@@ -6,8 +6,8 @@
 :80 {
 	root * /srv
 	header {
-		# always revalidate: the service worker keeps the offline copy
-		Cache-Control "no-cache"
+		# always revalidate (the service worker keeps the offline copy); no-transform stops Cloudflare rewriting the mail links
+		Cache-Control "no-cache, no-transform"
 		Content-Security-Policy "default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
 		X-Content-Type-Options nosniff
 		Referrer-Policy strict-origin-when-cross-origin
