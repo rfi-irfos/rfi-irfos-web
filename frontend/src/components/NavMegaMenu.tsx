@@ -103,6 +103,7 @@ export function NavMegaMenu({ activeKey, anchorX, t, onNavigate, mobile }: {
           animate={{ opacity: 1, y: 0, x: '-50%' }}
           exit={{ opacity: 0, y: -6, x: '-50%' }}
           transition={{ duration: 0.16, ease: 'easeOut' }}
+          className="rfi-nav-menu"
           style={{
             position: 'fixed', top: 68,
             // Centered under the actually-hovered nav link (anchorX is that

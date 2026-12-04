@@ -8,7 +8,7 @@ function PageBackdrop({ reduce }: { reduce: boolean | null }) {
   return (
     <motion.div aria-hidden="true" initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
       style={{ position: 'fixed', inset: 0, zIndex: -1, pointerEvents: 'none' }}>
-      <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(rgba(0,0,0,0.82), rgba(0,0,0,0.82)), url("/page-structure-dark.webp") center top / cover no-repeat' }} />
+      <div className="page-backdrop" style={{ position: 'absolute', inset: 0, background: 'linear-gradient(rgba(0,0,0,0.82), rgba(0,0,0,0.82)), url("/page-structure-dark.webp") center top / cover no-repeat' }} />
       <div style={{ position: 'absolute', inset: 0, opacity: 0.07, backgroundImage: GRAIN, backgroundRepeat: 'repeat', backgroundSize: '180px 180px' }} />
     </motion.div>
   )

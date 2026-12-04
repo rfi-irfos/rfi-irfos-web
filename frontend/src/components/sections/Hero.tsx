@@ -363,6 +363,7 @@ export function HeroSection({ theme, onOpenPortal, onOpenCompliance }: { mobile:
           -2, and behind the tint gradient above it (the section's own
           `background`, which paints on top of z-index -2/-1 children per
           normal stacking order). */}
+      <div aria-hidden="true" className="irf-hero-base" />
       <HeroSlideshow images={HOME_HERO_IMAGES} />
       <HeroBackground theme={theme} />
       {/* Stays English in both locales (live feedback) - "Rethink the Obvious."

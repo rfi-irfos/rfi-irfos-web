@@ -1,0 +1,59 @@
+/* Neon glass look (Simeon 04.12.2026, "Neon gedämpft"): the business card picture behind the whole site and
+   glass surfaces instead of grey and carbon. Dark theme only; light and high contrast stay as they were. */
+html:not([data-theme=light], [data-theme=hc]) .page-backdrop { background: transparent !important }
+html:not([data-theme=light], [data-theme=hc]), html:not([data-theme=light], [data-theme=hc]) body { background: transparent !important }
+html:not([data-theme=light], [data-theme=hc]) { background: #05050f !important }
+html:not([data-theme=light], [data-theme=hc]) #root, html:not([data-theme=light], [data-theme=hc]) #root > div { background: transparent !important }
+/* The picture: a fixed layer behind everything, dimmed by a flat veil, zooming with the scroll position
+   (browsers without scroll timelines show it still). */
+html:not([data-theme=light], [data-theme=hc]) body::before { content: ''; position: fixed; top: 0; left: 0; right: 0; height: 100lvh; z-index: -3; pointer-events: none;
+  background: linear-gradient(rgba(3,3,10,.5), rgba(3,3,10,.5)), url(/bg-neon-wide.webp) center / cover; transform-origin: 50% 40% }
+@media (max-width: 767px) { html:not([data-theme=light], [data-theme=hc]) body::before { background-image: linear-gradient(rgba(3,3,10,.5), rgba(3,3,10,.5)), url(/bg-neon.webp) } }
+@keyframes neon-zoom { from { transform: scale(1) } to { transform: scale(1.45) } }
+@supports (animation-timeline: scroll()) { @media (prefers-reduced-motion: no-preference) { html:not([data-theme=light], [data-theme=hc]) body::before { animation: neon-zoom linear both; animation-timeline: scroll(root) } } }
+/* the hero keeps its own solid base under slideshow and graph */
+.irf-hero-base { display: none }
+html:not([data-theme=light], [data-theme=hc]) .irf-hero-base { display: block; position: absolute; inset: 0; z-index: -3; background: #05070e }
+/* the logo strip stays black, the new background starts below it */
+/* it reaches the bottom of the first screen (the hero leaves 80px for it) */
+html:not([data-theme=light], [data-theme=hc]) .rfi-int { background: #000 !important; margin-bottom: 0 !important; padding: 0 !important; height: 80px; box-sizing: border-box;
+  display: flex; flex-direction: column; justify-content: center; overflow: visible; clip-path: inset(0 0 -16px 0); box-shadow: 0 16px 0 #000 }
+/* glass cards instead of solid black */
+html:not([data-theme=light], [data-theme=hc]) :is(.fx-panel, .irf-card-glow.irf-dlt-band, .agent-connect .had, #agent-connect .had) {
+  background: rgba(13,13,30,.46) !important; border: 1px solid rgba(255,255,255,.16) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(1.35); backdrop-filter: blur(22px) saturate(1.35);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 24px 60px rgba(0,0,0,.4) !important }
+/* surfaces inside a glass card: a light veil */
+html:not([data-theme=light], [data-theme=hc]) :is(.fx-row, .fx-evidence, .fx-tile, .kpi-card, .fx-input) {
+  background: rgba(255,255,255,.055) !important; border-color: rgba(255,255,255,.12) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.08) !important }
+/* the buttons below the contact form */
+html:not([data-theme=light], [data-theme=hc]) .rfi-topic-row a {
+  background: rgba(255,255,255,.08) !important; border-color: rgba(255,255,255,.2) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(1.35); backdrop-filter: blur(16px) saturate(1.35); box-shadow: inset 0 1px 0 rgba(255,255,255,.16) }
+/* bottom pills: white lettering */
+html:not([data-theme=light], [data-theme=hc]) .rfi-topic-row a, html:not([data-theme=light], [data-theme=hc]) .rfi-topic-row a * { color: #fff !important }
+/* subpages: grey and carbon cards become glass */
+html:not([data-theme=light], [data-theme=hc]) :is(.fx-tiers, .fx-soc, .svc-tile, .svc-ask, .svc-board, .wm-card:not(.wm-modal), .wm-section-box, .wm-statband, .sq-overview-frame) {
+  background: rgba(13,13,30,.46) !important; border-color: rgba(255,255,255,.16) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(1.35); backdrop-filter: blur(22px) saturate(1.35);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 18px 44px rgba(0,0,0,.34) !important }
+html:not([data-theme=light], [data-theme=hc]) :is(.sq-agent-row:not(.sq-agent-row--active), .sq-spec-panel, .wm-compare-card:not(.wm-compare-card--wm), .wm-cmp-visual, .wm-chaincard, .svc-board-col, .svc-kpis li) {
+  background: rgba(255,255,255,.055) !important; border-color: rgba(255,255,255,.12) !important }
+/* service detail pages: grey cards and pipeline modules */
+html:not([data-theme=light], [data-theme=hc]) :is(.svc-card, .data-product, .data-pipeline-module, .svc-control-tile) {
+  background: rgba(13,13,30,.46) !important; border-color: rgba(255,255,255,.16) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(1.35); backdrop-filter: blur(22px) saturate(1.35);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 18px 44px rgba(0,0,0,.34) !important }
+/* dropdowns under the navigation */
+html:not([data-theme=light], [data-theme=hc]) .rfi-nav-menu { background: rgba(16,16,36,.52) !important; border-color: rgba(255,255,255,.18) !important;
+  -webkit-backdrop-filter: blur(26px) saturate(1.5) !important; backdrop-filter: blur(26px) saturate(1.5) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.16), 0 20px 48px rgba(0,0,0,.45) !important }
+/* World Model: API access stands free, without a card behind it */
+html:not([data-theme=light], [data-theme=hc]) .wm-early.wm-card { background: transparent !important; border-color: transparent !important; box-shadow: none !important; -webkit-backdrop-filter: none; backdrop-filter: none }
+/* step circles: tinted glass instead of solid green (the base stays opaque so the connector line does not run through them) */
+html:not([data-theme=light], [data-theme=hc]) .irf-step-dot { background: linear-gradient(180deg, rgba(255,255,255,.14), rgba(255,255,255,.02) 60%), #161a2e !important; border-color: rgba(255,255,255,.24) !important }
+html:not([data-theme=light], [data-theme=hc]) .irf-step-dot[data-on=true] { background: linear-gradient(180deg, rgba(255,255,255,.22), rgba(255,255,255,0) 55%), color-mix(in srgb, var(--accent-text) 24%, #10142a) !important;
+  border-color: color-mix(in srgb, var(--accent-text) 70%, transparent) !important; color: #fff !important }
+/* phones: the same translucent cards without live blur, so scrolling stays fluid */
+@media (max-width: 767px) { html:not([data-theme=light], [data-theme=hc]) :is(.fx-panel, .irf-card-glow.irf-dlt-band, .agent-connect .had, #agent-connect .had, .fx-tiers, .fx-soc, .svc-tile, .svc-ask, .svc-board, .wm-card:not(.wm-modal):not(.wm-early), .wm-section-box, .wm-statband, .sq-overview-frame, .svc-card, .data-product, .data-pipeline-module, .svc-control-tile, .rfi-topic-row a) { -webkit-backdrop-filter: none !important; backdrop-filter: none !important } }
+@media (prefers-reduced-transparency: reduce) { html:not([data-theme=light], [data-theme=hc]) :is(.fx-panel, .irf-card-glow.irf-dlt-band, .agent-connect .had, #agent-connect .had, .fx-tiers, .fx-soc, .svc-tile, .svc-ask, .svc-board, .wm-card:not(.wm-modal):not(.wm-early), .wm-section-box, .wm-statband, .sq-overview-frame, .svc-card, .data-product, .data-pipeline-module, .svc-control-tile, .rfi-topic-row a, .rfi-nav-menu) { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background: #12122a !important } }

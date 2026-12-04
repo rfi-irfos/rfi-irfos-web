@@ -339,7 +339,6 @@ export const DE: Content = {
     },
     managedSoc: {
       heading: 'Ihre ausgelagerte Sicherheitsabteilung',
-      text: 'Alles aus Business, dazu der Betrieb.',
       points: ['Überwachung rund um die Uhr, 24/7', 'Reaktion auf jeden Vorfall binnen 1 Stunde', 'Fix binnen 24 Stunden ab bestätigtem Fund', 'Ein festes Team als Ihre Sicherheitsabteilung', 'MSP und mehrere Mandanten', 'White-Label und vereinbarte SLAs'],
       price: 'Preis nach Umfang, schriftlich angeboten.',
       cta: 'Managed SOC anfragen',

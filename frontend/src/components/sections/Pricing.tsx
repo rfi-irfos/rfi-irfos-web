@@ -176,6 +176,8 @@ function BillingToggle({ billing, onChange }: { billing: 'monthly' | 'annual'; o
       background: 'transparent',
       color: billing === value ? '#fff' : 'var(--text2)',
       border: 'none', borderLeft: borderLeft ? '1px solid var(--border)' : 'none',
+      // Follow the tab's rounded corner (14px minus its 1px border), otherwise the corner clips the outline.
+      borderRadius: value === 'monthly' ? '13px 0 0 0' : '0 13px 0 0',
       padding: '16px 38px', fontWeight: 700, fontSize: 'var(--fs-body)', cursor: 'pointer',
       // Annual carries a soft orange outline while it is not selected, so the second option is easy to see (Simeon 17.11.2026).
       boxShadow: value === 'annual' && billing !== 'annual' ? 'inset 0 0 0 1.5px rgba(242,80,31,0.9)' : 'inset 0 0 0 1px rgba(242,80,31,0)',
@@ -345,8 +347,7 @@ export function PricingSection({
                   (custom surfaces, MSP, multi-tenant, white-label, SLAs) the same day. */}
               <div id="pricing-managed-soc" className="fx-soc" style={{ scrollMarginTop: 84, marginTop: 14, border: '1px solid var(--border)', borderRadius: 16, padding: tablet ? '28px 22px' : '36px 36px', display: 'grid', gridTemplateColumns: tablet ? '1fr' : 'minmax(0, 0.8fr) minmax(0, 1.2fr)', gap: tablet ? 22 : 40, alignItems: 'center' }}>
                 <div>
-                  <h2 style={{ fontSize: 'clamp(1.5rem, 2.4vw, 2rem)', color: 'var(--text)', margin: '0 0 12px', lineHeight: 1.15 }}>{t.pricing.managedSoc.heading}</h2>
-                  <p style={{ fontSize: 'var(--fs-body)', color: 'var(--text)', margin: '0 0 20px', lineHeight: 'var(--lh-body)', maxWidth: 560 }}>{t.pricing.managedSoc.text}</p>
+                  <h2 style={{ fontSize: 'clamp(1.5rem, 2.4vw, 2rem)', color: 'var(--text)', margin: '0 0 20px', lineHeight: 1.15 }}>{t.pricing.managedSoc.heading}</h2>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 16, flexWrap: 'wrap' }}>
                     {/* Simeon 18.11.: a visitor who looks for the customer portal gets the window with sign-in and access here as well. */}
                     <button type="button" onClick={onOpenLogin} aria-haspopup="dialog" data-testid="managed-soc-sign-in" className="btn-frost" style={{ padding: '12px 22px', borderRadius: 8, fontWeight: 700, fontSize: 'var(--fs-body)', whiteSpace: 'nowrap', cursor: 'pointer' }}>

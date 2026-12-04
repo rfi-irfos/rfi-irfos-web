@@ -1323,7 +1323,7 @@ export function PublicSite({ initialSection, initialReportSlug, initialDocSlug, 
           paint layer. Tint opacity raised a touch (0.42->0.5 dark, 0.38->0.46
           light) to push the photo further back as ambient texture. hc untouched,
           its 0.8 overlay is the accessibility-mandated one. */}
-      <div aria-hidden="true" style={{
+      <div aria-hidden="true" className="page-backdrop" style={{
         position: 'absolute', inset: 0, zIndex: -2, pointerEvents: 'none',
         // Own compositor layer: this page-tall photo + gradient stack is otherwise
         // re-rasterised as tiles scroll into view (measured +9 fps with this alone).
