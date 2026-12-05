@@ -1056,6 +1056,12 @@ a[href^="mailto:"]:not(footer a) { color: var(--text) !important; }
 /* Mobile tab bar highlight (Simeon 01.11.: deep green instead of teal). */
 .rfi-tabbar { --tab-hi: #2fbf71; }
 [data-theme="hc"] .rfi-tabbar { --tab-hi: var(--accent-text); }
+/* No grey browser box on tap (Simeon 05.12.2026, installed app); the tapped item gives way a little instead.
+   Keyboard users keep their focus ring. */
+.rfi-tabbar a { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+.rfi-tabbar a > * { transition: transform .18s cubic-bezier(.2, .7, .2, 1); }
+.rfi-tabbar a:active > :not([aria-hidden="true"]), .rfi-tabbar a:active > svg { transform: scale(.9); }
+.rfi-tabbar a:focus:not(:focus-visible) { outline: none; }
 
 /* High contrast keeps the same raised depth, neutral greys instead of tints, and full-strength
    edges so every surface still clears the HC border contrast. */
