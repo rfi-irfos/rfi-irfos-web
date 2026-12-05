@@ -200,6 +200,7 @@ dependencies = [
  "axum-extra",
  "chrono",
  "dotenvy",
+ "futures-util",
  "hex",
  "hickory-resolver",
  "hmac 0.12.1",

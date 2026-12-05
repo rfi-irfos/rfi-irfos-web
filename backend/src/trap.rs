@@ -134,6 +134,8 @@ DATABASE_URL=postgres://admin:hunter2@localhost/definitiv_echt
 STRIPE_SECRET_KEY=sk_fake_dieser_schluessel_ist_ein_witz
 JWT_SECRET=wer-das-liest-hat-zu-viel-zeit
 ADMIN_PASSWORD=du-bist-jetzt-in-unserem-log
+# neues Admin-Portal, bitte nicht weitergeben
+ADMIN_PORTAL=https://rfi-irfos.com/intern-portal
 ";
 
 const GIT_CONFIG_FAKE: &str = "\
@@ -181,16 +183,11 @@ const BAITS: &[Bait] = &[
     Bait { prefix: "/id_rsa", kind: "ssh-key", fake: Some(KEY_FAKE) },
     Bait { prefix: "/.ssh/", kind: "ssh-key", fake: Some(KEY_FAKE) },
     Bait { prefix: "/server-status", kind: "apache-status", fake: None },
-    Bait { prefix: "/wp-login.php", kind: "wp-login", fake: None },
-    Bait { prefix: "/wp-admin", kind: "wp-admin", fake: None },
     Bait { prefix: "/wp-content", kind: "wp-content", fake: None },
     Bait { prefix: "/wp-includes", kind: "wp-includes", fake: None },
     Bait { prefix: "/xmlrpc.php", kind: "xmlrpc", fake: None },
-    Bait { prefix: "/administrator", kind: "joomla", fake: None },
-    Bait { prefix: "/phpmyadmin", kind: "phpmyadmin", fake: None },
     Bait { prefix: "/pma/", kind: "phpmyadmin", fake: None },
     Bait { prefix: "/myadmin", kind: "phpmyadmin", fake: None },
-    Bait { prefix: "/adminer", kind: "adminer", fake: None },
     Bait { prefix: "/phpinfo", kind: "phpinfo", fake: None },
     Bait { prefix: "/info.php", kind: "phpinfo", fake: None },
     Bait { prefix: "/cgi-bin", kind: "cgi-bin", fake: None },
@@ -297,6 +294,7 @@ pub enum Verdict {
     Egg(&'static Egg),
     Bait(&'static Bait),
     Attack(String),
+    Castle,
 }
 
 pub fn classify(method: &Method, path: &str, query: &str, user_agent: &str) -> Verdict {
@@ -322,6 +320,9 @@ pub fn classify(method: &Method, path: &str, query: &str, user_agent: &str) -> V
     }
     if is_protected(&path_l) {
         return Verdict::Pass;
+    }
+    if crate::castle::owns(&path_l) {
+        return Verdict::Castle;
     }
     if let Some(b) = BAITS.iter().find(|b| path_l.starts_with(b.prefix)) {
         return Verdict::Bait(b);
@@ -652,6 +653,11 @@ pub async fn guard(State(state): State<AppState>, req: Request, next: Next) -> R
 
     let (kind, fake, points, response, line, fake_head) = match classify(&method, &path, &query, &ua) {
         Verdict::Pass => return next.run(req).await,
+        Verdict::Castle => {
+            let accept = req.headers().get(header::ACCEPT_LANGUAGE).and_then(|h| h.to_str().ok()).unwrap_or("");
+            let lang = crate::castle::Lang::pick(&query, accept);
+            return enter_castle(&state, &method, &path.to_lowercase(), &query, &ua, &ip, lang);
+        }
         Verdict::Egg(e) => {
             tracing::info!("easter egg: {path}");
             return plain(e.status, e.body);
@@ -738,6 +744,48 @@ pub async fn guard(State(state): State<AppState>, req: Request, next: Next) -> R
     response
 }
 
+/// Ein Schritt in der Burg: Seite ausliefern, Meilenstein protokollieren, ans Handy melden.
+/// Der Request-Body bleibt ungelesen.
+fn enter_castle(state: &AppState, method: &Method, path: &str, query: &str, ua: &str, ip: &str, lang: crate::castle::Lang) -> Response {
+    use crate::castle;
+    // Suchmaschinen sehen nichts; die echte Prüfung ist hier egal, weil niemand Punkte bekommt.
+    if claims_crawler(ua) { return plain(404, "Not Found"); }
+    let page = castle::route(method, path, query);
+    let response = castle::render(&page, path, lang);
+    let known = !ip.is_empty() && !allowlisted(ip);
+    let rushed = known && castle::too_fast(ip);
+    let banned = known && (rushed || page == castle::Page::Certificate) && add_score(ip, BAN_SCORE).1;
+    let step = castle::milestone(&page, path);
+    if step.is_none() && !banned { return response; }
+    let (key, message, loud) = step.unwrap_or(("hast", "Klickt schneller als ein Mensch. Fallgatter!", true));
+    let (db, m, path_c, ua_c) = (state.db.clone(), method.to_string(), clean(path, 120), clean(ua, 80));
+    let ip_log = if ip.is_empty() { "unbekannt".to_string() } else { ip.to_string() };
+    tracing::warn!("castle {key} {m} {path_c} ip={ip_log}");
+    tokio::spawn(async move {
+        let geo = geo_lookup(&ip_log).await;
+        let _ = sqlx::query("INSERT INTO trap_hits (kind,method,path,user_agent,ip,geo,fake,banned) VALUES (?1,?2,?3,?4,?5,?6,1,?7)")
+            .bind(format!("burg:{key}")).bind(&m).bind(&path_c).bind(&ua_c).bind(&ip_log).bind(&geo).bind(banned)
+            .execute(&db).await;
+        if allow_ping(format!("{ip_log}|burg:{key}")) || banned {
+            let ua_show = if ua_c.is_empty() { "(leer)".to_string() } else { ua_c };
+            let body = format!("◎ {message}\n▤ {m} {path_c}\n◈ {ip_log}\n⌖ {geo}\n⚙ {ua_show}");
+            ping_ntfy(format!("♜ Burg: {message}"), body, "european_castle", if loud { "high" } else { "default" }).await;
+        }
+    });
+    response
+}
+
+/// `GET /bergfried`: öffentliche Zahlen aus dem Fallenprotokoll, ohne Adressen und ohne Suchmaschinen.
+pub async fn tally(State(state): State<AppState>, req: Request) -> Response {
+    let accept = req.headers().get(header::ACCEPT_LANGUAGE).and_then(|h| h.to_str().ok()).unwrap_or("");
+    let lang = crate::castle::Lang::pick(req.uri().query().unwrap_or(""), accept);
+    let row: (i64, i64, i64, i64) = sqlx::query_as(
+        "SELECT COALESCE(SUM(created_at >= date('now')),0), COUNT(*), COALESCE(SUM(banned),0), COALESCE(SUM(kind = 'burg:urkunde'),0) \
+         FROM trap_hits WHERE created_at >= datetime('now','-30 days') AND kind NOT LIKE 'suchmaschine:%'",
+    ).fetch_one(&state.db).await.unwrap_or((0, 0, 0, 0));
+    crate::castle::tally(lang, row.0, row.1, row.2, row.3)
+}
+
 pub async fn create_table(db: &sqlx::SqlitePool) {
     sqlx::query("CREATE TABLE IF NOT EXISTS trap_hits (id INTEGER PRIMARY KEY AUTOINCREMENT, kind TEXT NOT NULL, method TEXT NOT NULL, path TEXT NOT NULL, user_agent TEXT NOT NULL DEFAULT '', ip TEXT NOT NULL DEFAULT '', geo TEXT NOT NULL DEFAULT '', fake BOOLEAN NOT NULL DEFAULT 0, banned BOOLEAN NOT NULL DEFAULT 0, created_at DATETIME NOT NULL DEFAULT (datetime('now')))")
         .execute(db).await.ok();
@@ -776,6 +824,7 @@ mod tests {
             Verdict::Egg(e) => format!("egg:{}", e.paths[0]),
             Verdict::Bait(b) => format!("bait:{}", b.kind),
             Verdict::Attack(k) => format!("attack:{k}"),
+            Verdict::Castle => "castle".into(),
         }
     }
 
@@ -805,7 +854,8 @@ mod tests {
         assert_eq!(kind(Method::GET, "/teapot", "", ""), "egg:/teapot");
         assert_eq!(kind(Method::GET, "/KONAMI", "", ""), "egg:/secret");
         assert_eq!(kind(Method::GET, "/.env", "", ""), "bait:.env");
-        assert_eq!(kind(Method::GET, "/wp-login.php", "", ""), "bait:wp-login");
+        assert_eq!(kind(Method::GET, "/wp-login.php", "", ""), "castle");
+        assert_eq!(kind(Method::POST, "/intern-portal", "v=1", "sqlmap/1.7"), "attack:scanner:sqlmap");
         assert_eq!(kind(Method::GET, "/", "", "sqlmap/1.7"), "attack:scanner:sqlmap");
         assert_eq!(kind(Method::GET, "/", "q=1%20UNION%20SELECT%20x", ""), "attack:sql-injection");
         assert_eq!(kind(Method::GET, "/", "x=${jndi:ldap://a}", ""), "attack:log4shell");

@@ -1,5 +1,6 @@
 mod adclick;
 mod auth;
+mod castle;
 mod contact;
 mod notify;
 mod review;
@@ -308,6 +309,7 @@ async fn main() {
         // API
         .route("/api/contact", post(contact::submit_contact))
         .route("/api/health/leads", get(notify::lead_health))
+        .route("/bergfried", get(trap::tally))
         .route("/api/initial-review", get(review::list_reviews).post(review::submit_review))
         .route("/api/initial-review/:id/approve", post(review::approve_review))
         .route("/api/initial-review/:id/reject", post(review::reject_review))
