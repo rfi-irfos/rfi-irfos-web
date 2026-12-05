@@ -103,7 +103,7 @@ footer{margin-top:22px;font-size:11px}
 @media(hover:none) and (pointer:coarse){.panel,.install{backdrop-filter:none;-webkit-backdrop-filter:none}.card{will-change:transform,opacity}}
 a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-/* QR style Q7 (picker): white dots on a glass field, shown only full screen */
+/* QR style "Leitungen" (picker Q4, 05.12.): white lines on a glass field, shown only full screen */
 .qrfull img{background:rgba(9,9,26,.75);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);border-radius:18px}
 
 /* "add to home screen" card at the bottom */
