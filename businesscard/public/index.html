@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="card.css">
+<link rel="stylesheet" href="card.css?v=75">
 </head>
 <body>
 <main class="card">
@@ -49,16 +49,16 @@
     <a href="mailto:contact@rfi-irfos.com">contact@rfi-irfos.com</a>
   </footer>
 </main>
-<dialog class="qrfull" id="qrfull" aria-label="QR-Code" tabindex="-1" autofocus>
+<div class="qrfull" id="qrfull" role="dialog" aria-modal="true" aria-label="QR-Code" hidden>
   <img src="qr.svg" width="320" height="320" alt="QR code: businesscard.rfi-irfos.com">
   <button class="btn" type="button" data-de="Schließen" data-en="Close">Schließen</button>
-</dialog>
+</div>
 <aside class="install" id="install" role="dialog" aria-label="App" hidden>
   <img src="pwa-192.png" alt="" width="40" height="40">
   <p><b data-de="Karte als App" data-en="Card as an app">Karte als App</b><span class="android" data-de="Auf den Startbildschirm legen, ohne Browserleiste." data-en="Add it to your home screen, no browser bar.">Auf den Startbildschirm legen, ohne Browserleiste.</span><span class="ios" data-de="Tippen Sie auf Teilen, dann „Zum Home-Bildschirm“." data-en="Tap Share, then “Add to Home Screen”.">Tippen Sie auf Teilen, dann „Zum Home-Bildschirm“.</span></p>
   <button class="btn add" type="button" data-de="Installieren" data-en="Install">Installieren</button>
   <button class="later" type="button" aria-label="Später / Later"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
 </aside>
-<script src="card.js"></script>
+<script src="card.js?v=75"></script>
 </body>
 </html>

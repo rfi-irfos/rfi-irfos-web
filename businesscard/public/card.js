@@ -25,27 +25,36 @@ const motion = reverse => {
   run(full.querySelector('.btn'), [{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], reverse ? 220 : 520);
   return run(code, [{ transform: `translate(${bx - cx}px,${by - cy}px) scale(.12)`, opacity: 0 }, { transform: 'none', opacity: 1 }], reverse ? 340 : 520);
 };
+// A plain layer rather than <dialog>: the browser's own dialog moves the focus around on close and
+// flashed a frame over the whole screen on phones.
+const card0 = document.querySelector('.card');
+const open = () => !full.hidden;
 const hide = () => {
-  if (closing || !full.open) return;
+  if (closing || !open()) return;
   closing = true;
   motion(true).finished.then(() => {
-    full.close();
-    if (tapped) from.blur();   // a finger leaves no focus ring behind; keyboard users keep theirs
+    full.hidden = true;
     full.getAnimations({ subtree: true }).forEach(a => a.cancel());
+    card0.inert = false;
+    if (!tapped) from.focus();   // keyboard users get their place back
     closing = false;
   });
 };
 document.querySelectorAll('[data-share]').forEach(el => el.addEventListener('click', e => {
-  if (full.open) return;
-  tapped = e.detail > 0;
+  if (open()) return;
   from = el;
-  full.showModal();
-  full.focus({ preventScroll: true });   // on the dialog itself, not on its button
-  full.getAnimations({ subtree: true }).forEach(a => a.cancel());
+  tapped = e.detail > 0;
+  el.blur();
+  full.hidden = false;
+  card0.inert = true;
+  if (!tapped) full.querySelector('.btn').focus();
+  history.pushState({ qr: true }, '');   // so the phone's back gesture closes the code, not the card
   motion(false);
 }));
-full.addEventListener('click', hide);
-full.addEventListener('cancel', e => { e.preventDefault(); hide(); });
+const dismiss = () => { if (history.state?.qr) history.back(); else hide(); };
+full.addEventListener('click', dismiss);
+addEventListener('keydown', e => { if (e.key === 'Escape' && open()) dismiss(); });
+addEventListener('popstate', hide);
 
 // On phones every link dives in: the tapped button opens up into the whole screen, then its target loads.
 // Only two finished layers move (a plain pane and the symbol), by transform and opacity alone, so the phone
