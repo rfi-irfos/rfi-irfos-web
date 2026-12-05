@@ -47,34 +47,58 @@ document.querySelectorAll('[data-share]').forEach(el => el.addEventListener('cli
 full.addEventListener('click', hide);
 full.addEventListener('cancel', e => { e.preventDefault(); hide(); });
 
-// Our own pages: the camera flies into the tapped button, then the page loads. Social links stay plain,
-// so the phone can still hand them to their apps.
+// On phones every link dives in: the camera flies into the tapped button, then its target opens.
+// With a mouse the links stay as they are and open a new tab.
 const card = document.querySelector('.card');
-let veil;
+const phone = matchMedia('(hover:none) and (pointer:coarse)');
+let veil, dive = [], timer;
 const reset = () => {
+  clearTimeout(timer);
+  dive.forEach(a => a.cancel());
+  dive = [];
   veil?.remove();
   veil = undefined;
-  card.getAnimations().forEach(a => { if (!(a instanceof CSSAnimation)) a.cancel(); });
   document.documentElement.classList.remove('zooming');
 };
-document.querySelectorAll('.app[href="https://rfi-irfos.com"], .btn[href="https://trust.rfi-irfos.com/"]').forEach(link => {
+// surface again: the same motion backwards
+const surface = () => {
+  if (!veil) return;
+  clearTimeout(timer);
+  dive.forEach(a => { a.updatePlaybackRate(1.3); a.reverse(); });
+  const running = veil;
+  Promise.all(dive.map(a => a.finished)).then(() => { if (veil === running) reset(); }, () => {});
+};
+const go = link => {
+  const away = link.protocol === 'https:' && !link.download;
+  if (away) location.assign(link.href);
+  else {
+    const a = Object.assign(document.createElement('a'), { href: link.href });
+    if (link.download) a.download = link.download;   // an empty download attribute would break the mail link
+    a.click();   // mail app or contact file: the card stays, so it comes back up
+  }
+  timer = setTimeout(surface, away ? 5000 : 500);
+};
+document.querySelectorAll('.app, .actions a.btn, footer a').forEach(link => {
   link.addEventListener('click', e => {
-    if (still.matches || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    if (!phone.matches || still.matches) return;
     e.preventDefault();
     if (veil) return;
     const [x, y] = middle(link), box = card.getBoundingClientRect();
     document.documentElement.classList.add('zooming');
     card.style.transformOrigin = `${x - box.left}px ${y - box.top}px`;
-    card.animate([{ transform: 'none' }, { transform: `translate(${innerWidth / 2 - x}px,${innerHeight / 2 - y}px) scale(7)` }],
-      { duration: 640, easing: 'cubic-bezier(.65,0,.25,1)', fill: 'forwards' });
+    const timing = { duration: 640, fill: 'forwards' };
     veil = document.body.appendChild(Object.assign(document.createElement('div'), { className: 'veil' }));
-    veil.animate([{ opacity: 0 }, { opacity: 0, offset: .45 }, { opacity: 1 }], { duration: 640, fill: 'forwards' })
-      .finished.then(() => location.assign(link.href));
+    dive = [
+      card.animate([{ transform: 'none' }, { transform: `translate(${innerWidth / 2 - x}px,${innerHeight / 2 - y}px) scale(7)` }],
+        { ...timing, easing: 'cubic-bezier(.65,0,.25,1)' }),
+      veil.animate([{ opacity: 0 }, { opacity: 0, offset: .45 }, { opacity: 1 }], timing),
+    ];
+    dive[1].finished.then(() => { if (dive[1]?.playbackRate > 0) go(link); }, () => {});
   });
 });
-// back from that page (or from the in-app browser of the installed card): the card stands as before
-addEventListener('pageshow', reset);
-document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') reset(); });
+// coming back (back button, or from the app or in-app browser that opened): the card surfaces
+addEventListener('pageshow', e => { if (e.persisted) surface(); });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') surface(); });
 
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
 
