@@ -4,12 +4,15 @@
 *{box-sizing:border-box;margin:0;padding:0}
 
 /* page: neon picture, tilted star, card dead centre on every screen */
-body{min-height:100vh;min-height:100dvh;display:flex;padding:14px;background:var(--bg);color:var(--text);font:16px/1.55 var(--font);-webkit-font-smoothing:antialiased}
+/* height from the page box, not from vh/dvh: in the installed app on Android dvh reported more than
+   was visible and the card scrolled (Simeon 2026-12-05) */
+html{height:100%}
+body{min-height:100%;display:flex;padding:14px;background:var(--bg);color:var(--text);font:16px/1.55 var(--font);-webkit-font-smoothing:antialiased}
 body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(rgba(5,5,18,.3),rgba(5,5,18,.5)),url(bg.webp) center/cover}
 body::after{content:"";position:fixed;z-index:-1;left:50%;top:50%;width:min(118vmin,760px);aspect-ratio:1013/1058;background:url(star.webp) center/contain no-repeat;opacity:.13;transform:translate(-50%,-50%) rotate(-18deg);pointer-events:none}
 @media(min-aspect-ratio:3/4){body::before{background-image:linear-gradient(rgba(5,5,18,.3),rgba(5,5,18,.5)),url(bg-wide.webp)}}
 /* wide screens: the star sits big at the left edge, clear of the card */
-@media(min-width:900px){body::after{left:2vw;width:min(94vh,1100px);transform:translateY(-50%) rotate(-18deg);opacity:.16}}
+@media(min-width:900px){body::after{left:2vw;width:min(94vh,1100px);transform:translateY(-50%) rotate(-18deg);opacity:.16;filter:blur(6px)}}
 
 /* layout on every screen: title floats above, glass panel for the actions, name/address/links below.
    .card carries no position and only fades in, so .lang is placed against the screen. */
@@ -91,6 +94,8 @@ footer{margin-top:22px;font-size:11px}
 .share figcaption{line-height:1.2}
 }
 @media(max-width:599px) and (max-height:760px){header{margin-bottom:8px;padding-top:10px}.apps{margin-top:2px}.app{min-height:34px}.txt b{font-size:13px}.txt small{font-size:10px}.btn{min-height:36px;font-size:13px}.full{margin-top:14px}footer{margin-top:12px}.row{margin-top:8px;padding-bottom:6px}.actions{gap:6px}}
+/* very short phones (320x568): tighter still, so the links stay on the first screen */
+@media(max-width:599px) and (max-height:600px){.claim,h1{font-size:15px}header{padding-top:4px;margin-bottom:4px}.app{min-height:29px}.txt small{display:none}.btn{min-height:32px}.full,footer{margin-top:8px}}
 a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .qrfull:focus{outline:none}
