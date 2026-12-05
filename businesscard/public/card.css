@@ -12,7 +12,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-grad
 body::after{content:"";position:fixed;z-index:-1;left:50%;top:50%;width:min(118vmin,760px);aspect-ratio:1013/1058;background:url(star.webp) center/contain no-repeat;opacity:.13;transform:translate(-50%,-50%) rotate(-18deg);pointer-events:none}
 @media(min-aspect-ratio:3/4){body::before{background-image:linear-gradient(rgba(5,5,18,.3),rgba(5,5,18,.5)),url(bg-wide.webp)}}
 /* wide screens: the star sits big at the left edge, clear of the card */
-@media(min-width:900px){body::after{left:2vw;width:min(94vh,1100px);transform:translateY(-50%) rotate(-18deg);opacity:.16;filter:blur(6px)}}
+@media(min-width:900px){body::after{left:2vw;width:min(94vh,1100px);transform:translateY(-50%) rotate(-18deg);opacity:.15;filter:blur(14px)}}
 
 /* layout on every screen: title floats above, glass panel for the actions, name/address/links below.
    .card carries no position and only fades in, so .lang is placed against the screen. */
