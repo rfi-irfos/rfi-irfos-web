@@ -90,8 +90,8 @@ export function InitialReviewFlow({ variant, wide = false, headed = false }: { v
 
   const cardStyle: React.CSSProperties = {
     borderRadius: 18, padding: wide ? '20px 24px' : variant === 'embedded' ? '22px' : '24px', display: wide ? 'grid' : 'flex', flexDirection: 'column', gap: wide ? '28px 24px' : 14,
-    // Same tracks and gap as the process card above (0.9fr / 1fr, 24 px), so the divider sits on the same vertical line (Simeon 11.11.)
-    gridTemplateColumns: wide ? 'minmax(0, 0.9fr) minmax(0, 1fr)' : undefined,
+    // Same tracks and gap as the process card above (1fr / 1fr, 24 px), so both dividers sit on the page's centre line (Simeon 11.11. + 05.12.)
+    gridTemplateColumns: wide ? 'minmax(0, 1fr) minmax(0, 1fr)' : undefined,
     maxWidth: variant === 'modal' ? 380 : undefined, height: variant === 'embedded' ? '100%' : undefined,
     boxSizing: 'border-box',
   }

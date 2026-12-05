@@ -1478,6 +1478,14 @@ function MethodologyEN() {
       ))}
     </div>
 
+    <h2 style={H2}>How we rate severity</h2>
+    <p style={P}>
+      Every finding starts with its CVSS v4.0 base score, a public standard that lets your own team recalculate the number. The score describes the flaw itself, while its blast radius describes what is at stake around it, such as a very large user base, children among the users or especially sensitive data. Where that radius clearly exceeds what the score expresses, we reserve the right to deviate from it.
+    </p>
+    <p style={P}>
+      The public ledger is updated in real time as companies respond. Silence is public.
+    </p>
+
     <h2 style={H2}>A claim you can't trace back isn't evidence</h2>
     <p style={P}>
       Most reports stop at a severity label: critical, high, medium. That tells you how worried to be, but not why - and a client's own legal or engineering team can't check work they can't see the steps of. So every finding we deliver is required to answer five questions in order, not just the last one: what did we find, what proves it, how did we prove it, how sure are we, and what should you do about it.
@@ -1517,6 +1525,14 @@ function MethodologyDE() {
         </div>
       ))}
     </div>
+
+    <h2 style={H2}>Wie wir Schweregrade bewerten</h2>
+    <p style={P}>
+      Am Anfang jedes Fundes steht sein CVSS-v4.0-Basiswert, ein öffentlicher Standard, mit dem Ihr eigenes Team die Zahl nachrechnen kann. Der Wert beschreibt die Schwachstelle selbst, während ihr Blast-Radius beschreibt, was rundherum auf dem Spiel steht, etwa eine sehr große Nutzerzahl, Kinder unter den Nutzern oder besonders sensible Daten. Geht dieser Radius deutlich über das hinaus, was der Wert ausdrückt, behalten wir uns vor, davon abzuweichen.
+    </p>
+    <p style={P}>
+      Das öffentliche Ledger wird in Echtzeit aktualisiert, sobald Unternehmen reagieren. Schweigen ist öffentlich.
+    </p>
 
     <h2 style={H2}>Eine Behauptung, die man nicht zurückverfolgen kann, ist keine Evidenz</h2>
     <p style={P}>

@@ -137,6 +137,7 @@ export const DE: Content = {
     seoDescription: 'Öffentliches Verzeichnis evidenzbasierter DSGVO- und Sicherheitsberichte zu Android-Apps: Tracker, SDKs, Berechtigungen, hartkodierte Schlüssel.',
     paragraph: 'Das ist unsere eigene Forschung: Wir untersuchen öffentlich verbreitete Android- und iOS-Apps, dekompilieren sie, verfolgen ihren Code und ihre Datenflüsse und jede Verbindung bis zu den Servern, die sie erreichen. Hunderte Agenten arbeiten jede App durch und fügen die technischen Belege zu einem Gesamtbild zusammen. Wir veröffentlichen die Ergebnisse unabhängig, und die Ergebnisse zahlender Kunden bleiben privat, sofern diese nicht zustimmen.',
     follow: { feed: 'Atom-Feed', servicesLabel: 'Sie möchten dieselbe Prüfung für Ihr eigenes Produkt?', audit: 'App Security Audit', review: 'Secure Code Review', soc: 'Managed SOC', faq: 'FAQ' },
+    offer: { title: 'Und Ihre App?', text: 'Dieselbe Untersuchung führen wir im Auftrag an Ihrem Produkt durch.', audit: 'App Security Audit', gdpr: 'DSGVO-App-Audit', ai: 'KI-App-Datenschutz-Audit' },
     focusBanner: (names: string) => `Angezeigt wird der Report zu ${names}.`,
     showFullLedger: 'Gesamtes Ledger anzeigen',
     securityBridgeCta: 'Das umfasst ein Security-Auftrag →',
@@ -207,7 +208,6 @@ export const DE: Content = {
       no: 'Nein',
       pdf: 'PDF',
     },
-    footerNote: 'Dieses Ledger wird in Echtzeit aktualisiert, sobald Unternehmen reagieren. Schweigen ist öffentlich. Die Schwere wird primär nach CVSS v4.0 bewertet, wir behalten uns vor, je nach Blast-Radius davon abzuweichen. · ',
   },
 
   proof: {

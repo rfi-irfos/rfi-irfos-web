@@ -17,7 +17,7 @@
 // the surfaces the spine passes behind are actually opaque, plain z-index
 // stacking works exactly as it should, with no per-component masking logic
 // needed in this file at all.
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import { motion, useMotionValue, useScroll, useSpring, useTransform } from 'framer-motion'
 import { TEAL, prefersReducedMotion, pageZoom } from './shared'
 import type { Theme } from '../../hooks/useTheme'
@@ -32,6 +32,8 @@ import type { Theme } from '../../hooks/useTheme'
 // property - so it needs the actual RGB triple per theme, picked here once.
 const ACCENT_RGB: Record<Theme, string> = { dark: '0,245,196', light: '0,158,122', hc: '255,212,0' }
 
+const SPINE_HIDDEN_BEHIND = '.agc .had, .kpi-grid, .fx-laura'
+
 export function ScrollSpine({ theme }: { theme: Theme }) {
   const reduced = prefersReducedMotion()
   const accentRgb = ACCENT_RGB[theme]
@@ -45,18 +47,14 @@ export function ScrollSpine({ theme }: { theme: Theme }) {
   // ends of the page instead of clipping off the top/bottom edge.
   const topPct = useTransform(reduced ? mv : smooth, v => `${3 + v * 94}%`)
 
-  // Fades the whole spine group in only once scrolled past the Hero (Simeon:
-  // shouldn't compete with the hero's own CTA), using the first section below the
-  // hero (#app-privacy) as "end of hero" rather than giving Hero.tsx an id of its
-  // own purely for this. It used to key off #research, which only worked while
-  // Research sat right under the hero; after the 2026-10-23 section reorder that
-  // made the spine appear only halfway down the page. Reads window.scrollY directly inside the transform
-  // callback (Framer's value pipeline, not React's render phase) so this
-  // doesn't need its own synchronized motion-value plumbing.
+  // Fades the whole spine group in once the visitor leaves the top of the hero (Simeon: it shouldn't
+  // compete with the hero's own CTA). On the home page it runs from the first section on and ducks
+  // behind the MCP box (Simeon 05.12.2026); it used to wait for #app-privacy, one section further down.
+  // Reads window.scrollY directly inside the transform callback (Framer's value pipeline, not React's
+  // render phase) so this doesn't need its own synchronized motion-value plumbing.
   const heroBottom = useMotionValue(600)
   useEffect(() => {
-    const el = document.getElementById('app-privacy')
-    if (el) heroBottom.set(el.offsetTop)
+    if (document.getElementById('agent-connect')) heroBottom.set(200)
   }, [heroBottom])
   const groupOpacity = useTransform([mv, heroBottom], (latest) => {
     const hb = (latest as number[])[1]
@@ -145,6 +143,38 @@ export function ScrollSpine({ theme }: { theme: Theme }) {
   }, [reduced, smooth, accentRgb])
 
 
+  // Cuts line and orb out wherever they would run behind a widget marked here (Simeon 05.12.2026:
+  // MCP box, KPI figures, lab card). A mask on the rail keeps those cards translucent.
+  const railRef = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    let rafId = 0
+    const compute = () => {
+      const rail = railRef.current
+      if (!rail) return
+      const z = pageZoom()
+      const vh = window.innerHeight
+      const gaps = Array.from(document.querySelectorAll<HTMLElement>(SPINE_HIDDEN_BEHIND))
+        .map(el => el.getBoundingClientRect())
+        .filter(r => r.height > 0 && r.bottom > 0 && r.top < vh)
+        .sort((a, b) => a.top - b.top)
+      const stops = gaps.flatMap(r => {
+        const a = `${Math.max(0, r.top / z)}px`, b = `${Math.max(0, r.bottom / z)}px`
+        return [`#000 ${a}`, `transparent ${a}`, `transparent ${b}`, `#000 ${b}`]
+      })
+      const mask = stops.length ? `linear-gradient(to bottom, ${stops.join(', ')})` : ''
+      rail.style.maskImage = mask
+      rail.style.setProperty('-webkit-mask-image', mask)
+    }
+    const schedule = () => { cancelAnimationFrame(rafId); rafId = requestAnimationFrame(compute) }
+    window.addEventListener('scroll', schedule, { passive: true })
+    window.addEventListener('resize', schedule)
+    // Lazy sections and view switches move the cards without a scroll event.
+    const ro = new ResizeObserver(schedule)
+    ro.observe(document.body)
+    schedule()
+    return () => { window.removeEventListener('scroll', schedule); window.removeEventListener('resize', schedule); ro.disconnect(); cancelAnimationFrame(rafId) }
+  }, [theme])
+
   // Fades the orb out over the last ~90px before it reaches the footer clip
   // point, rather than letting it hard-clip and sit pinned to that edge
   // (Simeon, screenshot feedback: it should actually vanish, not visibly park
@@ -164,7 +194,7 @@ export function ScrollSpine({ theme }: { theme: Theme }) {
 
   return (
     <motion.div aria-hidden="true" style={{ position: 'fixed', inset: 0, zIndex: -1, pointerEvents: 'none', opacity: reduced ? 1 : groupOpacity }}>
-      <motion.div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: clipHeight, overflow: 'hidden' }}>
+      <motion.div ref={railRef} style={{ position: 'absolute', top: 0, left: 0, right: 0, height: clipHeight, overflow: 'hidden' }}>
         <div style={{ position: 'absolute', top: 0, bottom: 0, left: '50%', width: 2, transform: 'translateX(-50%)', background: 'rgba(255,255,255,0.1)', boxShadow: `0 0 6px rgba(${accentRgb},0.08)` }} />
         <motion.div style={{ position: 'absolute', left: '50%', width: 0, height: 0, top: topPct, opacity: reduced ? 1 : orbOpacity }}>
           {/* the trail - a short fading tail extending back up the spine, not a

@@ -145,11 +145,19 @@ const EKG_SHAPES = [
   '0,9 5,9 7,6 9,9 12,9 14,6 16,9 19,9 21,6 23,9 37,9',                                              // 11. triple small notches, no spike, no big bump
   '0,9 4,9 6,5 8,9 10,9 12,1 14,17 16,9 18,4 20,9 37,9',                                             // 12. everything packed tight early, long flat tail
   '0,9 6,9 9,4 12,9 15,9 17,9 19,0 21,18 23,9 25,9 29,3 33,9 36,9 37,9',                              // 13. GLOW - archetypal full P-QRS-T silhouette, deepest spike
+  '0,9 4,9 6,7 8,9 11,9 13,12 15,2 17,14 19,9 24,9 28,6 32,9 37,9',                                  // 14. dip before the spike, soft T wave
+  '0,9 7,9 9,3 11,15 13,5 15,12 17,9 26,9 29,7 32,9 37,9',                                           // 15. short flutter with decay
+  '0,9 10,9 12,8 14,9 18,9 20,0 22,13 24,9 37,9',                                                    // 16. one tall clean beat
+  '0,9 4,9 7,7 10,9 12,11 14,3 16,15 18,7 20,9 25,5 29,5 33,9 37,9',                                 // 17. plateau T wave
+  '0,9 3,9 5,4 7,13 9,9 20,9 22,4 24,13 26,9 37,9',                                                  // 18. two equal early/late beats
+  '0,9 8,9 10,10 12,8 14,10 16,9 18,2 20,16 22,6 24,9 30,7 34,9 37,9',                               // 19. fine tremor, then spike
+  '0,9 5,9 8,6 11,9 14,9 16,4 18,12 20,1 22,17 24,9 29,9 32,6 35,9 37,9',                            // 20. double spike between bumps
 ]
-// Glow is deterministic now, not random ("number 7 and 13 makes it softly
-// glow") - shapes at array index 6 and 12 (the 7th and 13th) always glow,
-// every other shape never does.
+// Glow is deterministic ("number 7 and 13 makes it softly glow"): array index 6 and 12.
 const EKG_GLOW_INDICES = new Set([6, 12])
+// One beat at a time: drawn left to right, then wiped from the left. `pathLength={100}` gives every
+// shape the same measured length. With real lengths against a fixed 102px dash, long shapes flashed
+// their tail at the start and short ones sat blank, which read as stutter (Simeon 05.12.2026).
 function EkgLine({ theme }: { theme: Theme }) {
   const [i, setI] = useState(0)
   // ACCENT here is local to PublicSite() (derived from theme) and out of scope for this
@@ -160,13 +168,10 @@ function EkgLine({ theme }: { theme: Theme }) {
   const accent = theme === 'light' ? '#0a7a5c' : TEAL
   const glow = EKG_GLOW_INDICES.has(i)
   return (
-    <svg width="37" height="18" viewBox="0 0 37 18" fill="none" style={{ marginLeft: 4, flexShrink: 0, overflow: 'visible' }}>
-      {/* Advances on the animation's own `animationend` event, not a parallel
-          setInterval (fixed 2026-08-21, see the App.css comment on .ekg-line
-          for why) - the CSS animation is now the single source of truth for
-          timing, this just reacts once it's genuinely finished. */}
-      <polyline key={i} className={glow ? 'ekg-line ekg-line-glow' : 'ekg-line'} points={EKG_SHAPES[i]}
-        stroke={accent} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"
+    <svg width="37" height="18" viewBox="0 0 37 18" fill="none" aria-hidden="true" style={{ marginLeft: 4, flexShrink: 0, overflow: 'visible' }}>
+      {/* Advances on the animation's own `animationend`, so there is no second timer to drift. */}
+      <polyline key={i} className="ekg-line" points={EKG_SHAPES[i]} pathLength={100}
+        stroke={accent} strokeWidth="1.5" strokeLinecap="butt" strokeLinejoin="round"
         onAnimationEnd={() => setI(p => (p + 1) % EKG_SHAPES.length)}
         style={glow ? { filter: `drop-shadow(0 0 2px ${accent}) drop-shadow(0 0 5px ${accent})` } : undefined} />
     </svg>

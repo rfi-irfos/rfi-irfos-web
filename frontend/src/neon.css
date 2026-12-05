@@ -7,9 +7,11 @@ html:not([data-theme=light], [data-theme=hc]) #root, html:not([data-theme=light]
 /* The picture: a fixed layer behind everything, dimmed by a flat veil, zooming with the scroll position
    (browsers without scroll timelines show it still). */
 html:not([data-theme=light], [data-theme=hc]) body::before { content: ''; position: fixed; inset: 0; min-height: 100lvh; z-index: -3; pointer-events: none;
-  background: linear-gradient(rgba(3,3,10,.7), rgba(3,3,10,.7)), url(/bg-neon-wide.webp?v=6) center / cover; transform-origin: 50% 40% }
-@media (max-width: 767px) { html:not([data-theme=light], [data-theme=hc]) body::before { background-image: linear-gradient(rgba(3,3,10,.7), rgba(3,3,10,.7)), url(/bg-neon.webp) } }
-@keyframes neon-zoom { from { transform: scale(1) } to { transform: scale(1.18) } }
+  background: linear-gradient(rgba(3,3,10,.65), rgba(3,3,10,.65)), url(/bg-neon-wide.webp?v=6) center / cover; transform-origin: 50% 40%;
+  --neon-base: 1.4; transform: scale(var(--neon-base)); filter: contrast(1.14) }
+@media (max-width: 767px) { html:not([data-theme=light], [data-theme=hc]) body::before { --neon-base: 1; filter: none; background-image: linear-gradient(rgba(3,3,10,.65), rgba(3,3,10,.65)), url(/bg-neon.webp) } }
+/* wide screens start zoomed in: uncropped, the bright edges read like stage spotlights on short pages */
+@keyframes neon-zoom { from { transform: scale(var(--neon-base)) } to { transform: scale(calc(var(--neon-base) * 1.24)) } }
 @supports (animation-timeline: scroll()) { @media (prefers-reduced-motion: no-preference) { html:not([data-theme=light], [data-theme=hc]) body::before { animation: neon-zoom linear both; animation-timeline: scroll(root) } } }
 /* the hero keeps its own solid base under slideshow and graph */
 .irf-hero-base { display: none }

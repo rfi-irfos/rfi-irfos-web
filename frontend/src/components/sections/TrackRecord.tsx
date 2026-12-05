@@ -844,6 +844,9 @@ export const AUDIT_META: Record<string, { notified?: string; disclosure: string;
 // Verweis deshalb ausgeblendet, nicht geloescht. Nach Embargo-Ende auf true setzen.
 const AUDIT_REPO_PUBLIC = false
 
+// Report slugs of AI apps: their landing page offers the AI privacy audit instead of the GDPR audit.
+const AI_REPORT_SLUGS = new Set(['characterai', 'chatgpt', 'deepseek', 'gemini', 'grok', 'perplexity', 'speakmaster'])
+
 export function reportSlug(url: string): string {
   const file = url.split('/').pop() || ''
   return file.replace(/\.pdf$/i, '').replace(/-2026(-report)?$/i, '')
@@ -3237,11 +3240,40 @@ export function TrackRecordSection({
         </div>
         </div>
 
-        <p style={{ marginTop: 16, textAlign: 'center', fontSize: 'var(--fs-small)', color: 'var(--text2)' }}>
-        {AUDIT_REPO_PUBLIC
-          ? <>{t.trackRecord.footerNote}<a href="https://github.com/rfi-irfos/android-security-audit-2026" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--text3)', textDecoration: 'none' }}>github.com/rfi-irfos/android-security-audit-2026</a></>
-          : t.trackRecord.footerNote.replace(/\s*·\s*$/, '')}
-        </p>
+        {/* Report landing pages (/evidence/<slug>/) hide the Proof block and with it every in-content
+            service link, so a visitor from search found no next step (Search Console review 05.12.2026). */}
+        {focusTargets && (() => {
+          const url = AUDIT_META[focusTargets[0]]?.reportUrl
+          const ai = !!url && AI_REPORT_SLUGS.has(reportSlug(url))
+          const links = [
+            ['/app-security-audit/', t.trackRecord.offer.audit],
+            ai ? ['/ai-app-privacy-audit/', t.trackRecord.offer.ai] : ['/gdpr-app-audit/', t.trackRecord.offer.gdpr],
+          ]
+          return (
+            <div style={{ margin: '28px auto 0', maxWidth: 760, textAlign: 'center' }}>
+              <h2 style={{ margin: 0, fontSize: 'var(--fs-lead)', color: 'var(--text)' }}>{t.trackRecord.offer.title}</h2>
+              <p style={{ margin: '8px 0 16px', fontSize: 'var(--fs-body)', color: 'var(--text2)', lineHeight: 'var(--lh-body)' }}>{t.trackRecord.offer.text}</p>
+              <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 10 }}>
+                {links.map(([href, label]) => (
+                  <a key={href} href={localeHref(href, locale)} style={{ padding: '10px 18px', borderRadius: 999, border: '1px solid var(--border)', background: 'var(--glass-bg-solid)', color: 'var(--accent-text)', fontWeight: 700, fontSize: 'var(--fs-body)', textDecoration: 'none' }}>
+                    {label} →
+                  </a>
+                ))}
+                <a href={localeHref('/access/', locale)} onClick={e => { e.preventDefault(); onNavigateAccess() }} style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '10px 18px', borderRadius: 999, border: '1px solid var(--border)', background: 'var(--glass-bg-solid)', color: 'var(--accent-text)', fontWeight: 700, fontSize: 'var(--fs-body)', textDecoration: 'none' }}>
+                  <IconFileCertificate size={18} stroke={1.8} color="var(--icon-neutral)" aria-hidden />
+                  {t.trackRecord.securityBridgeCta}
+                </a>
+              </div>
+            </div>
+          )
+        })()}
+
+        {!focusTargets && <>
+        {AUDIT_REPO_PUBLIC && (
+          <p style={{ marginTop: 16, textAlign: 'center', fontSize: 'var(--fs-small)' }}>
+            <a href="https://github.com/rfi-irfos/android-security-audit-2026" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--text3)', textDecoration: 'none' }}>github.com/rfi-irfos/android-security-audit-2026</a>
+          </p>
+        )}
 
         {/* Bridge to the Security offer (positioning audit 2026-09-13: the ledger is the strongest
             trust asset and must lead to something purchasable). Simeon 2026-10-31: it belongs under
@@ -3252,6 +3284,7 @@ export function TrackRecordSection({
             {t.trackRecord.securityBridgeCta}
           </a>
         </div>
+        </>}
       </div>
     </section>
   )

@@ -212,7 +212,7 @@ export function AppPrivacySection() {
             {/* Each column gets its own centred label in the first row, so the scope rows and the evidence
                 card still start and end on the same lines (Simeon 01.11. + 03.11.). On phones the DOM order
                 (label, rows, label, card) stacks each label over its own column. */}
-            <div style={{ borderTop: '1px solid var(--border)', paddingTop: 28, display: 'grid', gridTemplateColumns: phone ? '1fr' : 'minmax(0, 0.9fr) minmax(0, 1fr)', gridTemplateRows: phone ? undefined : 'auto 1fr', columnGap: 24, rowGap: 12 }}>
+            <div style={{ borderTop: '1px solid var(--border)', paddingTop: 28, display: 'grid', gridTemplateColumns: phone ? '1fr' : 'minmax(0, 1fr) minmax(0, 1fr)', gridTemplateRows: phone ? undefined : 'auto 1fr', columnGap: 24, rowGap: 12 }}>
               <p style={{ fontSize: 'var(--fs-small)', fontWeight: 600, color: 'var(--text)', margin: 0, textAlign: 'center', gridColumn: phone ? undefined : 1, gridRow: phone ? undefined : 1 }}>{c.scopeLabel}</p>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 8, gridColumn: phone ? undefined : 1, gridRow: phone ? undefined : 2 }}>
                 {c.scope.map((row, i) => (
@@ -302,6 +302,7 @@ export function AppPrivacySection() {
               those clicks landed on the top of the homepage instead of the form. */}
           <div id="domain-check" style={{
             display: 'flex', flexDirection: 'column', gap: 16, alignSelf: 'stretch', scrollMarginTop: 84,
+            width: '100%', maxWidth: 1080, margin: '0 auto',
           }}>
             {/* Own heading for the check (Simeon 28.11.): the widget below drops its title and lead, so the block reads calmer. */}
             <Reveal>
