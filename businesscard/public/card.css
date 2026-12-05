@@ -68,9 +68,9 @@ footer a{color:var(--text)}
 @media(max-width:599px){
 body{padding-top:max(14px,env(safe-area-inset-top));padding-bottom:max(14px,env(safe-area-inset-bottom))}
 .card{width:76vw;max-width:310px;margin:0 auto}
-/* title flush left, language switch flush right, both centred on the same line (Simeon 05.12.): the switch takes
-   exactly the height of the two title lines and the title is pulled up beside it. --t = title size, --pt = gap above. */
-.card{--t:min(5vw,21px);--pt:12px;--head:calc(var(--t) * 2.7)}
+/* title flush left, language switch flush right, level with "Digital Business Card" (Simeon 05.12.): the switch takes
+   exactly the height of the first title line and the title is pulled up beside it. --t = title size, --pt = gap above. */
+.card{--t:min(5vw,21px);--pt:12px;--head:calc(var(--t) * 1.35)}
 .lang,header{margin-inline:calc((100% - 100vw) / 2 + 20px)}
 header{margin-top:0;margin-bottom:12px;padding-top:var(--pt);align-items:flex-start;text-align:left}
 h1{margin-inline:0}
