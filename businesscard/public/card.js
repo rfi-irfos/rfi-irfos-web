@@ -47,7 +47,9 @@ document.querySelectorAll('[data-share]').forEach(el => el.addEventListener('cli
 full.addEventListener('click', hide);
 full.addEventListener('cancel', e => { e.preventDefault(); hide(); });
 
-// On phones every link dives in: the camera flies into the tapped button, then its target opens.
+// On phones every link dives in: the tapped button opens up into the whole screen, then its target loads.
+// Only two finished layers move (a plain pane and the symbol), by transform and opacity alone, so the phone
+// never has to redraw anything while it moves. Scaling the whole card stuttered (Simeon 2026-12-05).
 // With a mouse the links stay as they are and open a new tab.
 const card = document.querySelector('.card');
 const phone = matchMedia('(hover:none) and (pointer:coarse)');
@@ -58,7 +60,6 @@ const reset = () => {
   dive = [];
   veil?.remove();
   veil = undefined;
-  document.documentElement.classList.remove('zooming');
 };
 // surface again: the same motion backwards
 const surface = () => {
@@ -83,17 +84,25 @@ document.querySelectorAll('.app, .actions a.btn, footer a').forEach(link => {
     if (!phone.matches || still.matches) return;
     e.preventDefault();
     if (veil) return;
-    const [x, y] = middle(link), box = card.getBoundingClientRect();
-    document.documentElement.classList.add('zooming');
-    card.style.transformOrigin = `${x - box.left}px ${y - box.top}px`;
-    const timing = { duration: 640, fill: 'forwards' };
+    const r = link.getBoundingClientRect(), icon = link.querySelector('svg');
     veil = document.body.appendChild(Object.assign(document.createElement('div'), { className: 'veil' }));
+    const pane = veil.appendChild(document.createElement('i'));
+    const timing = { duration: 460, easing: 'cubic-bezier(.4,0,.1,1)', fill: 'both' };
     dive = [
-      card.animate([{ transform: 'none' }, { transform: `translate(${innerWidth / 2 - x}px,${innerHeight / 2 - y}px) scale(7)` }],
-        { ...timing, easing: 'cubic-bezier(.65,0,.25,1)' }),
-      veil.animate([{ opacity: 0 }, { opacity: 0, offset: .45 }, { opacity: 1 }], timing),
+      pane.animate([
+        { transform: `translate(${r.left - pane.offsetLeft}px,${r.top - pane.offsetTop}px) scale(${r.width / pane.offsetWidth},${r.height / pane.offsetHeight})`, opacity: 0 },
+        { opacity: 1, offset: .3 },
+        { transform: 'none', opacity: 1 }], timing),
+      card.animate([{ transform: 'none', opacity: 1 }, { transform: 'scale(1.08)', opacity: 0 }], timing),
     ];
-    dive[1].finished.then(() => { if (dive[1]?.playbackRate > 0) go(link); }, () => {});
+    if (icon) {
+      // drawn once at its final size and scaled down to the tapped one, so it stays sharp
+      const big = veil.appendChild(icon.cloneNode(true)), s = icon.getBoundingClientRect(), end = big.getBoundingClientRect();
+      dive.push(big.animate([
+        { transform: `translate(${s.left + s.width / 2 - end.left - end.width / 2}px,${s.top + s.height / 2 - end.top - end.height / 2}px) scale(${s.width / end.width})` },
+        { transform: 'none' }], timing));
+    }
+    dive[0].finished.then(() => { if (dive[0]?.playbackRate > 0) go(link); }, () => {});
   });
 });
 // coming back (back button, or from the app or in-app browser that opened): the card surfaces
