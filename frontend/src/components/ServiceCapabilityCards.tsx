@@ -1,0 +1,89 @@
+// Capability tiles as buttons (Simeon 05.12.2026): icon and title on the page, the explanation in a
+// pop-up that does not scroll. The text also sits hidden inside each tile, so the prerendered page
+// carries it for search engines.
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react'
+import { createPortal } from 'react-dom'
+import { IconArrowUpRight, IconX, type Icon as TablerIcon } from '@tabler/icons-react'
+import { Reveal } from './sections/shared'
+
+type Props = { cards: [string, string][]; details: string[]; icons: TablerIcon[]; hue: (i: number) => CSSProperties; closeLabel: string }
+
+const MOTION = { duration: 320, easing: 'cubic-bezier(.2,.8,.2,1)' }
+const still = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+export function ServiceCapabilityCards({ cards, details, icons, hue, closeLabel }: Props) {
+  const [open, setOpen] = useState<{ i: number; from: DOMRect; opener: HTMLElement } | null>(null)
+  const done = useCallback(() => setOpen(null), [])
+  return <>
+    <div className="data-product-grid svc-tap-grid">{cards.map(([title, body], i) => { const Icon = icons[i % icons.length]; return <Reveal key={title} delay={(i % 3) + 1}>
+      <article className="data-product svc-card svc-tap rfi-glass-flat rfi-glass-solid rfi-hover-card" style={hue(i)}>
+        <div className="data-icon rfi-ri-box"><Icon size={26} stroke={1.6} /></div>
+        <h3><button type="button" aria-haspopup="dialog" onClick={e => { const opener = e.currentTarget; setOpen({ i, opener, from: opener.closest('article')!.getBoundingClientRect() }) }}>{title}</button></h3>
+        <IconArrowUpRight className="svc-tap-corner" size={16} stroke={1.8} aria-hidden />
+        <div hidden><p>{body}</p><p>{details[i]}</p></div>
+      </article>
+    </Reveal> })}</div>
+    {open && createPortal(<Detail title={cards[open.i][0]} body={cards[open.i][1]} detail={details[open.i]} Icon={icons[open.i % icons.length]} style={hue(open.i)} from={open.from} opener={open.opener} closeLabel={closeLabel} onDone={done} />, document.body)}
+  </>
+}
+
+function Detail({ title, body, detail, Icon, style, from, opener, closeLabel, onDone }: { title: string; body: string; detail: string; Icon: TablerIcon; style: CSSProperties; from: DOMRect; opener: HTMLElement; closeLabel: string; onDone: () => void }) {
+  const veil = useRef<HTMLDivElement>(null)
+  const panel = useRef<HTMLDivElement>(null)
+  const closeBtn = useRef<HTMLButtonElement>(null)
+  const closing = useRef(false)
+
+  // Only transform and opacity move: the panel grows out of the tile and returns into it.
+  const play = useCallback((direction: 'in' | 'out') => {
+    const el = panel.current!, to = el.getBoundingClientRect()
+    const dx = from.left + from.width / 2 - (to.left + to.width / 2), dy = from.top + from.height / 2 - (to.top + to.height / 2)
+    const frames = [{ opacity: 0, transform: `translate(${dx}px, ${dy}px) scale(${Math.max(0.4, from.width / to.width * 0.8)})` }, { opacity: 1, transform: 'none' }]
+    const timing: KeyframeAnimationOptions = { ...MOTION, duration: still() ? 0 : MOTION.duration, fill: 'both', direction: direction === 'in' ? 'normal' : 'reverse' }
+    veil.current!.animate([{ opacity: 0 }, { opacity: 1 }], timing)
+    return el.animate(frames, timing)
+  }, [from])
+
+  const leave = useCallback(() => {
+    if (closing.current) return
+    closing.current = true
+    play('out').finished.then(() => { onDone(); opener.focus({ preventScroll: true }) })
+  }, [play, onDone, opener])
+
+  // Close goes through history, so the phone's back gesture and the close button share one path.
+  const close = useCallback(() => { if (history.state?.svcDetail) history.back(); else leave() }, [leave])
+
+  useEffect(() => {
+    const root = document.documentElement, bar = window.innerWidth - root.clientWidth
+    const prev = { overflow: root.style.overflow, pad: document.body.style.paddingRight }
+    root.style.overflow = 'hidden'
+    if (bar > 0) document.body.style.paddingRight = `${bar}px`
+    return () => { root.style.overflow = prev.overflow; document.body.style.paddingRight = prev.pad }
+  }, [])
+
+  useEffect(() => {
+    if (!history.state?.svcDetail) history.pushState({ svcDetail: true }, '')
+    play('in')
+    closeBtn.current?.focus({ preventScroll: true })
+  }, [play])
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') close()
+      if (e.key === 'Tab') { e.preventDefault(); closeBtn.current?.focus() }
+    }
+    window.addEventListener('keydown', onKey)
+    window.addEventListener('popstate', leave)
+    return () => { window.removeEventListener('keydown', onKey); window.removeEventListener('popstate', leave) }
+  }, [close, leave])
+
+  return <div className="svc-modal" onClick={close}>
+    <div ref={veil} className="svc-modal-veil" />
+    <div ref={panel} className="svc-modal-panel" role="dialog" aria-modal="true" aria-labelledby="svc-modal-title" style={style} onClick={e => e.stopPropagation()}>
+      <button ref={closeBtn} type="button" className="svc-modal-close" onClick={close} aria-label={closeLabel}><IconX size={18} stroke={1.8} /></button>
+      <div className="data-icon rfi-ri-box"><Icon size={26} stroke={1.6} /></div>
+      <h2 id="svc-modal-title">{title}</h2>
+      <p className="svc-modal-lead">{body}</p>
+      <p>{detail}</p>
+    </div>
+  </div>
+}

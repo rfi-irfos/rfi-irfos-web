@@ -8,6 +8,8 @@ import type { CSSProperties } from 'react'
 import { Reveal } from './sections/shared'
 import { localePath, type LandingLocale } from './landingPages'
 import { type ShowcaseDoc } from './serviceShowcase'
+import { DETAILS } from './serviceDetails'
+import { ServiceCapabilityCards } from './ServiceCapabilityCards'
 import { DraggableBoard } from './DraggableBoard'
 import { BackToArea } from './sections/ServicesHub'
 import {
@@ -51,6 +53,7 @@ const PAGE_ICONS: Record<string, [TablerIcon[], TablerIcon[], TablerIcon[]]> = {
 export function ShowcaseTop({ doc, locale, slug, onTalk }: { doc: ShowcaseDoc; locale: LandingLocale; slug: string; onTalk?: () => void }) {
   const de = locale === 'de'
   const [capIcons, stepIcons, audIcons] = PAGE_ICONS[slug] ?? [CAP_ICONS, STEP_ICONS, AUD_ICONS]
+  const details = DETAILS[slug as keyof typeof DETAILS]?.[locale]
   return <>
     <header className="data-hero">
       <div className="svc-title-row"><Reveal><h1>{doc.h1}</h1></Reveal><BackToArea slug={slug} locale={locale} /></div>
@@ -69,9 +72,11 @@ export function ShowcaseTop({ doc, locale, slug, onTalk }: { doc: ShowcaseDoc; l
       {/* Simeon 2026-11-22: no visible title over the cards (same as the Data Solutions dataset grid);
           the h2 stays for screen readers so the outline still reads h1 > h2 > h3. */}
       <h2 className="data-sr-only">{doc.capabilitiesH2}</h2>
-      <div className="data-product-grid">{doc.capabilities.map(([title, body], i) => { const Icon = capIcons[i % capIcons.length]; return <Reveal key={title} delay={(i % 3) + 1}>
+      {details
+        ? <ServiceCapabilityCards cards={doc.capabilities} details={details} icons={capIcons} hue={hue} closeLabel={de ? 'Schließen' : 'Close'} />
+        : <div className="data-product-grid">{doc.capabilities.map(([title, body], i) => { const Icon = capIcons[i % capIcons.length]; return <Reveal key={title} delay={(i % 3) + 1}>
         <article className="data-product svc-card rfi-glass-flat rfi-glass-solid rfi-hover-card" style={hue(i)}><div className="data-icon rfi-ri-box"><Icon size={26} stroke={1.6} /></div><h3>{title}</h3><p>{body}</p></article>
-      </Reveal> })}</div>
+      </Reveal> })}</div>}
     </section>
 
     <section className="data-section">
