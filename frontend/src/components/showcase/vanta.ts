@@ -23,7 +23,7 @@ export const PART: Partial<Record<LandingSlug, { en: ShowcaseDoc; de: ShowcaseDo
   'vanta-remediation': {
     en: {
       h1: 'RFI-IRFOS + Vanta: vulnerabilities fixed in code, proof in Vanta',
-      lede: 'Vanta stays your system of record for SOC 2 and ISO 27001 and keeps watching your controls. We find the vulnerabilities in your applications, write the fix into your code and retest it, and the retest proof arrives in the Vanta document you choose.',
+      lede: 'Vanta stays your system of record for SOC 2 and ISO 27001 and keeps watching your controls. We find the vulnerabilities in your applications, write the fix into your code from the Growth plan and retest it, and the retest proof arrives in the Vanta document you choose.',
       capabilitiesH2: 'Services at a glance',
       capabilities: [
         ['Testing below the control layer', 'Agents test your web apps, mobile apps, APIs and cloud environments, where a control monitor has no view.'],
@@ -69,7 +69,7 @@ export const PART: Partial<Record<LandingSlug, { en: ShowcaseDoc; de: ShowcaseDo
     },
     de: {
       h1: 'RFI-IRFOS + Vanta: Schwachstellen im Code behoben, Beleg in Vanta',
-      lede: 'Vanta bleibt Ihr System of Record für SOC 2 und ISO 27001 und überwacht weiterhin Ihre Kontrollen. Wir finden die Schwachstellen in Ihren Anwendungen, schreiben die Behebung in Ihren Code und testen sie erneut, und der Retest-Beleg landet in dem Vanta-Dokument, das Sie auswählen.',
+      lede: 'Vanta bleibt Ihr System of Record für SOC 2 und ISO 27001 und überwacht weiterhin Ihre Kontrollen. Wir finden die Schwachstellen in Ihren Anwendungen, schreiben ab Growth die Behebung in Ihren Code und testen sie erneut, und der Retest-Beleg landet in dem Vanta-Dokument, das Sie auswählen.',
       capabilitiesH2: 'Leistungen im Überblick',
       capabilities: [
         ['Tests unterhalb der Kontrollen', 'Agenten testen Ihre Web-Apps, mobilen Apps, APIs und Cloud-Umgebungen, also dort, wohin eine Kontrollüberwachung keinen Einblick hat.'],

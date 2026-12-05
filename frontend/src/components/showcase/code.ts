@@ -49,7 +49,7 @@ export const PART: Partial<Record<LandingSlug, { en: ShowcaseDoc; de: ShowcaseDo
       ],
       audienceH2: 'Für wen sich die Prüfung lohnt',
       audience: [
-        ['Softwarehersteller und SaaS-Teams', 'Ihre Kunden erhalten einen Bericht, der zeigt, dass Ihr Code gelesen und jeder Fund behoben wurde.'],
+        ['Softwarehersteller und SaaS-Teams', 'Ihre Kunden erhalten einen Bericht, der zeigt, dass Ihr Code gelesen und jede Behebung nachgetestet wurde.'],
         ['Startups vor dem Enterprise-Vertrieb', 'Sicherheitsfragebögen beantworten Sie mit CVSS-Bewertung, Beleg und Retest aus dem Portal.'],
         ['Teams mit Release-Druck', 'Eine Prüfung vor dem nächsten Release zeigt, welche Stellen Sie zuerst ändern.'],
       ],
@@ -101,7 +101,7 @@ export const PART: Partial<Record<LandingSlug, { en: ShowcaseDoc; de: ShowcaseDo
       ],
       audienceH2: 'Who the review is for',
       audience: [
-        ['Software vendors and SaaS teams', 'Your customers receive a report showing that your code was read and every finding was fixed.'],
+        ['Software vendors and SaaS teams', 'Your customers receive a report showing that your code was read and every fix was retested.'],
         ['Startups heading into enterprise sales', 'Answer security questionnaires with a CVSS rating, evidence and retest from the portal.'],
         ['Teams under release pressure', 'A review before the next release shows which places to change first.'],
       ],

@@ -22,7 +22,7 @@ export const PART: Partial<Record<LandingSlug, { en: ShowcaseDoc; de: ShowcaseDo
   'ai-llm-security-testing': {
     de: {
       h1: 'AI und LLM Security Testing für Anwendungen und Agenten',
-      lede: 'Unser eigenes, öffentliches AI-Security-Toolkit bündelt zwanzig Angriffswerkzeuge von Garak bis AgentDojo, und unsere Agenten setzen sie gegen Ihre KI-Anwendung so ein, wie es ein Angreifer täte, von der Prompt Injection bis zum Agenten mit zu weiten Rechten, mit der Behebung zu jedem Befund.',
+      lede: 'Unser eigenes, öffentliches AI-Security-Toolkit bündelt zwanzig Angriffswerkzeuge von Garak bis AgentDojo, und unsere Agenten setzen sie gegen Ihre KI-Anwendung so ein, wie es ein Angreifer täte, von der Prompt Injection bis zum Agenten mit zu weiten Rechten, mit einer Anleitung zur Behebung je Befund und ab Growth dem Fix im Code.',
       capabilitiesH2: 'Leistungen im Überblick',
       capabilities: [
         ['Prompt Injection, direkt und indirekt', 'Wir platzieren Anweisungen in Chats, Webseiten, Dokumenten und E-Mails, die Ihr Modell liest, und zeigen, welchen es folgt.'],
@@ -68,7 +68,7 @@ export const PART: Partial<Record<LandingSlug, { en: ShowcaseDoc; de: ShowcaseDo
     },
     en: {
       h1: 'AI and LLM Security Testing for Applications and Agents',
-      lede: 'Our own public AI security toolkit bundles twenty attack tools from Garak to AgentDojo, and our agents turn them on your AI application the way an adversary would, from prompt injection to agents with too many rights, with the fix for every finding.',
+      lede: 'Our own public AI security toolkit bundles twenty attack tools from Garak to AgentDojo, and our agents turn them on your AI application the way an adversary would, from prompt injection to agents with too many rights, with fix guidance for every finding and, from the Growth plan, the fix in your code.',
       capabilitiesH2: 'Services at a glance',
       capabilities: [
         ['Prompt injection, direct and indirect', 'We plant instructions in chats, web pages, documents and e-mails your model reads and show which ones it follows.'],

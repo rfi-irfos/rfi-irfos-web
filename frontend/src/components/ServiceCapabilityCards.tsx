@@ -1,12 +1,13 @@
 // Capability tiles as buttons (Simeon 05.12.2026): icon and title on the page, the explanation in a
 // pop-up that does not scroll. The text also sits hidden inside each tile, so the prerendered page
 // carries it for search engines.
-import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
 import { createPortal } from 'react-dom'
 import { IconArrowUpRight, IconX, type Icon as TablerIcon } from '@tabler/icons-react'
 import { Reveal } from './sections/shared'
+import { type TileText } from './serviceDetails'
 
-type Props = { cards: [string, string][]; details: string[]; icons: TablerIcon[]; hue: (i: number) => CSSProperties; closeLabel: string }
+type Props = { cards: [string, string][]; details: TileText[]; icons: TablerIcon[]; hue: (i: number) => CSSProperties; closeLabel: string }
 
 const MOTION = { duration: 320, easing: 'cubic-bezier(.2,.8,.2,1)' }
 const still = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -15,19 +16,19 @@ export function ServiceCapabilityCards({ cards, details, icons, hue, closeLabel 
   const [open, setOpen] = useState<{ i: number; from: DOMRect; opener: HTMLElement } | null>(null)
   const done = useCallback(() => setOpen(null), [])
   return <>
-    <div className="data-product-grid svc-tap-grid">{cards.map(([title, body], i) => { const Icon = icons[i % icons.length]; return <Reveal key={title} delay={(i % 3) + 1}>
+    <div className="data-product-grid svc-tap-grid">{cards.map(([title], i) => { const Icon = icons[i % icons.length]; return <Reveal key={title} delay={(i % 3) + 1}>
       <article className="data-product svc-card svc-tap rfi-glass-flat rfi-glass-solid rfi-hover-card" style={hue(i)}>
         <div className="data-icon rfi-ri-box"><Icon size={26} stroke={1.6} /></div>
         <h3><button type="button" aria-haspopup="dialog" onClick={e => { const opener = e.currentTarget; setOpen({ i, opener, from: opener.closest('article')!.getBoundingClientRect() }) }}>{title}</button></h3>
         <IconArrowUpRight className="svc-tap-corner" size={16} stroke={1.8} aria-hidden />
-        <div hidden><p>{body}</p><p>{details[i]}</p></div>
+        <div hidden>{details[i].map((text, n) => <p key={n}>{text}</p>)}</div>
       </article>
     </Reveal> })}</div>
-    {open && createPortal(<Detail title={cards[open.i][0]} body={cards[open.i][1]} detail={details[open.i]} Icon={icons[open.i % icons.length]} style={hue(open.i)} from={open.from} opener={open.opener} closeLabel={closeLabel} onDone={done} />, document.body)}
+    {open && createPortal(<Detail title={cards[open.i][0]} text={details[open.i]} Icon={icons[open.i % icons.length]} style={hue(open.i)} from={open.from} opener={open.opener} closeLabel={closeLabel} onDone={done} />, document.body)}
   </>
 }
 
-function Detail({ title, body, detail, Icon, style, from, opener, closeLabel, onDone }: { title: string; body: string; detail: string; Icon: TablerIcon; style: CSSProperties; from: DOMRect; opener: HTMLElement; closeLabel: string; onDone: () => void }) {
+function Detail({ title, text, Icon, style, from, opener, closeLabel, onDone }: { title: string; text: TileText; Icon: TablerIcon; style: CSSProperties; from: DOMRect; opener: HTMLElement; closeLabel: string; onDone: () => void }) {
   const veil = useRef<HTMLDivElement>(null)
   const panel = useRef<HTMLDivElement>(null)
   const closeBtn = useRef<HTMLButtonElement>(null)
@@ -55,6 +56,24 @@ function Detail({ title, body, detail, Icon, style, from, opener, closeLabel, on
 
   // Close goes through history, so the phone's back gesture and the close button share one path.
   const close = useCallback(() => { if (history.state?.svcDetail) history.back(); else leave() }, [leave])
+
+  // The pop-up never scrolls: the type gets smaller until the whole text fits the screen.
+  useLayoutEffect(() => {
+    const el = panel.current!
+    const fit = () => {
+      let size = 16
+      el.style.setProperty('--svc-fs', `${size}px`)
+      el.classList.remove('is-tight')
+      while (el.offsetHeight > window.innerHeight - 24 && size > 11.5) {
+        el.classList.add('is-tight')
+        el.style.setProperty('--svc-fs', `${size -= 0.5}px`)
+      }
+    }
+    fit()
+    document.fonts.ready.then(fit)
+    window.addEventListener('resize', fit)
+    return () => window.removeEventListener('resize', fit)
+  }, [])
 
   useEffect(() => {
     const root = document.documentElement, bar = window.innerWidth - root.clientWidth
@@ -86,8 +105,7 @@ function Detail({ title, body, detail, Icon, style, from, opener, closeLabel, on
       <button ref={closeBtn} type="button" className="svc-modal-close" onClick={close} aria-label={closeLabel}><IconX size={18} stroke={1.8} /></button>
       <div className="data-icon rfi-ri-box"><Icon size={26} stroke={1.6} /></div>
       <h2 id="svc-modal-title">{title}</h2>
-      <p className="svc-modal-lead">{body}</p>
-      <p>{detail}</p>
+      {text.map((part, n) => <p key={n} className={n === 0 ? 'svc-modal-lead' : undefined}>{part}</p>)}
     </div>
   </div>
 }

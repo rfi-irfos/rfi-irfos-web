@@ -4,7 +4,7 @@ export const PART: Partial<Record<LandingSlug, { en: ShowcaseDoc; de: ShowcaseDo
   'app-security-audit': {
     de: {
       h1: 'App Security Audit Graz für Android und iOS',
-      lede: 'Wir lesen den ausgelieferten Build Ihrer Android- oder iOS-App auf Quellcode-Ebene, finden Schlüssel, Netzwerkfehler und Datenflüsse und liefern jeden Fund mit Beleg und Fix.',
+      lede: 'Wir lesen den ausgelieferten Build Ihrer Android- oder iOS-App auf Quellcode-Ebene, finden Schlüssel, Netzwerkfehler und Datenflüsse und liefern jeden Fund mit Beleg und Anleitung zur Behebung.',
       capabilitiesH2: 'Leistungen im Überblick',
       capabilities: [
         ['Build dekompilieren', 'Das Paket, das der Store ausliefert, wird dekompiliert und samt Manifest, Berechtigungen und Klassen so gelesen, wie ein Angreifer es sieht.'],
@@ -20,7 +20,7 @@ export const PART: Partial<Record<LandingSlug, { en: ShowcaseDoc; de: ShowcaseDo
         p: [
           'Eine mobile App bündelt Ihren eigenen Code, Bibliotheken von Drittanbietern und Konfiguration, und der App-Store liefert dieses Paket an jedes Telefon aus. Deshalb liest unser App Security Audit genau dieses Paket, dekompiliert den Build und prüft Quellcode, Abhängigkeiten, APIs, Konfiguration und Angriffsflächen. Für KMU und Startups in Graz, der Steiermark und im DACH-Raum entsteht so ein belastbares Bild davon, was die App heute tatsächlich tut.',
           'Zudem laufen tausende Tests parallel, und die Ergebnisse werden zusammengeführt, sodass einzelne Signale von echten Sicherheitsproblemen unterscheidbar bleiben. Typische Funde sind Cloud-Schlüssel im Paket, aktivierter Android-Backup ohne Ausnahmen, zu weit gefasste Berechtigungen sowie Debug-Overlays und Staging-Domains im Produktions-Build. Die Prüfung folgt OWASP ASVS, den OWASP Top 10 und CWE, und der Bericht bewertet für jeden Fund, was ein Angreifer damit realistisch erreichen kann.',
-          'Sie entscheiden, was auf den Tisch kommt: ein GitHub-Link, ein Repository-Archiv, ein Paket-Build oder eine API-Spezifikation genügen, Zugriff auf Ihre Live-Systeme brauchen wir nicht. Die Einrichtung dauert etwa fünf Minuten, danach startet der erste Scan, und der Bericht liegt je nach Umfang meist binnen 72 Stunden vor. Anschließend beheben Ingenieure jeden Fund, während der Retest die Behebung bestätigt und das Portal den Verlauf für Ihr Audit festhält.',
+          'Sie entscheiden, was auf den Tisch kommt: ein GitHub-Link, ein Repository-Archiv, ein Paket-Build oder eine API-Spezifikation genügen, Zugriff auf Ihre Live-Systeme brauchen wir nicht. Die Einrichtung dauert etwa fünf Minuten, danach startet der erste Scan, und der Bericht liegt je nach Umfang meist binnen 72 Stunden vor. Ab Growth schreiben Ingenieure anschließend den Fix in Ihren Code, während der Retest die Behebung bestätigt und das Portal den Verlauf für Ihr Audit festhält.',
         ],
       },
       pipelineH2: 'Vom Build zum belegten Fix in fünf Schritten',
@@ -56,7 +56,7 @@ export const PART: Partial<Record<LandingSlug, { en: ShowcaseDoc; de: ShowcaseDo
     },
     en: {
       h1: 'App Security Audit in Graz for Android and iOS',
-      lede: 'We read the shipped build of your Android or iOS app at source-code level, find keys, network flaws and data flows, and deliver every finding with evidence and a fix.',
+      lede: 'We read the shipped build of your Android or iOS app at source-code level, find keys, network flaws and data flows, and deliver every finding with evidence and fix guidance.',
       capabilitiesH2: 'Services at a glance',
       capabilities: [
         ['Decompile the build', 'The package the store delivers is decompiled and read the way an attacker sees it, manifest, permissions and classes included.'],
@@ -72,7 +72,7 @@ export const PART: Partial<Record<LandingSlug, { en: ShowcaseDoc; de: ShowcaseDo
         p: [
           'A mobile app bundles your own code, third-party libraries and configuration, and the app store ships that package to every phone. For that reason our app security audit reads exactly that package: it decompiles the build and examines source code, dependencies, APIs, configuration and attack surface. SMEs and startups in Graz, Styria, Austria and across the EU get a reliable picture of what the app does today.',
           'Thousands of tests run in parallel, and the results are correlated so that isolated signals stay distinguishable from genuine security problems. Typical findings include cloud keys inside the package, Android backup enabled without exclusions, over-broad permissions, plus debug overlays and staging domains in the production build. The review follows OWASP ASVS, the OWASP Top 10 and CWE, and the report rates what an attacker could realistically achieve with each finding.',
-          'You decide what goes on the table: a GitHub link, a repository archive, a package build or an API specification is enough, and your live systems stay untouched. Setup takes about five minutes, the first scan starts right after, and depending on scope the report usually arrives within 72 hours. Engineers then fix each finding, the retest confirms the result and the portal keeps the history ready for your next audit.',
+          'You decide what goes on the table: a GitHub link, a repository archive, a package build or an API specification is enough, and your live systems stay untouched. Setup takes about five minutes, the first scan starts right after, and depending on scope the report usually arrives within 72 hours. From the Growth plan engineers then write the fix into your code, the retest confirms the result and the portal keeps the history ready for your next audit.',
         ],
       },
       pipelineH2: 'From build to proven fix in five steps',

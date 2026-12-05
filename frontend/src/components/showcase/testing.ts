@@ -4,7 +4,7 @@ export const PART: Partial<Record<LandingSlug, { en: ShowcaseDoc; de: ShowcaseDo
   'penetration-testing': {
     de: {
       h1: 'Penetrationstest in Graz für Web, Apps, APIs und Cloud',
-      lede: 'Wir greifen Ihre Anwendung an, wie es ein echter Angreifer täte, bewerten jeden Fund nach Angriffspfad und Folgen und liefern den Fix binnen 24 Stunden als Änderung an Ihrem Code.',
+      lede: 'Wir greifen Ihre Anwendung an, wie es ein echter Angreifer täte, bewerten jeden Fund nach Angriffspfad und Folgen und liefern ab Growth den Fix binnen 24 Stunden als Änderung an Ihrem Code.',
       capabilitiesH2: 'Leistungen im Überblick',
       capabilities: [
         ['Tausende Tests parallel', 'Agenten prüfen Code, Konfiguration und Netzwerkverhalten Ihrer Anwendung gleichzeitig und decken die Breite der Angriffsfläche ab.'],
@@ -56,7 +56,7 @@ export const PART: Partial<Record<LandingSlug, { en: ShowcaseDoc; de: ShowcaseDo
     },
     en: {
       h1: 'Penetration testing in Graz for web, apps, APIs and cloud',
-      lede: 'We attack your application the way a real intruder would, rate every finding by attack path and impact, and deliver the fix within 24 hours as a change to your code.',
+      lede: 'We attack your application the way a real intruder would, rate every finding by attack path and impact, and, from the Growth plan, deliver the fix within 24 hours as a change to your code.',
       capabilitiesH2: 'Services at a glance',
       capabilities: [
         ['Thousands of tests in parallel', 'Agents probe the code, configuration and network behaviour of your application at the same time and cover the full attack surface.'],
@@ -110,7 +110,7 @@ export const PART: Partial<Record<LandingSlug, { en: ShowcaseDoc; de: ShowcaseDo
   'api-security-testing': {
     de: {
       h1: 'API-Sicherheitstest in Graz für REST und GraphQL',
-      lede: 'Wir prüfen Authentifizierung, Autorisierung und Angriffsfläche Ihrer APIs, weisen jeden Fund mit einem Proof of Concept nach und entwickeln den Fix bis in den Code.',
+      lede: 'Wir prüfen Authentifizierung, Autorisierung und Angriffsfläche Ihrer APIs, weisen jeden Fund mit einem Proof of Concept nach und entwickeln ab Growth den Fix bis in den Code.',
       capabilitiesH2: 'Leistungen im Überblick',
       capabilities: [
         ['Authentifizierung geprüft', 'Wir testen, wie sich Nutzer, Dienste und Tokens bei Ihrer API ausweisen und wo sich dieser Nachweis umgehen lässt.'],
@@ -162,7 +162,7 @@ export const PART: Partial<Record<LandingSlug, { en: ShowcaseDoc; de: ShowcaseDo
     },
     en: {
       h1: 'API security testing in Graz for REST and GraphQL',
-      lede: 'We test authentication, authorization and the attack surface of your APIs, demonstrate every finding with a proof of concept and build the fix down to the code.',
+      lede: 'We test authentication, authorization and the attack surface of your APIs, demonstrate every finding with a proof of concept and, from the Growth plan, build the fix down to the code.',
       capabilitiesH2: 'Services at a glance',
       capabilities: [
         ['Authentication examined', 'We test how users, services and tokens identify themselves to your API and where that proof can be bypassed.'],

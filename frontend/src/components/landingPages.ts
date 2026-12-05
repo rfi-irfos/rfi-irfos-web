@@ -49,7 +49,7 @@ export const LANDING: Record<LandingSlug, Record<LandingLocale, LandingDoc>> = {
       description: 'App security audit from Graz: our agents decompile your shipped Android or iOS build, find hardcoded keys and network flaws and report with evidence.',
       label: 'App Security Audit',
       h1: 'App Security Audit for Android and iOS',
-      lead: 'The Squad examines the shipped build of your Android or iOS app at source-code level: decompiled code, embedded keys, network configuration, third-party SDKs and every data flow that leaves the device. Engineers in Graz turn each finding into a fix down to the code. You receive a written report with the evidence behind every result.',
+      lead: 'The Squad examines the shipped build of your Android or iOS app at source-code level: decompiled code, embedded keys, network configuration, third-party SDKs and every data flow that leaves the device. Every finding carries fix guidance, and from the Growth plan engineers in Graz write the fix into your code. You receive a written report with the evidence behind every result.',
       sections: [
         {
           h2: 'What the audit covers',
@@ -86,7 +86,7 @@ export const LANDING: Record<LandingSlug, Record<LandingLocale, LandingDoc>> = {
         {
           h2: 'How an audit runs',
           p: [
-            'Four steps carry every review. Send: you hand over the material. Examine: one, several or all of our agents work through source, configuration and data flows together. Remediate: engineers turn every finding into a ready-to-apply patch before the report goes out. Evidence: the report documents every step in writing, with the proof for each finding.',
+            'Four steps carry every review. Send: you hand over the material. Examine: one, several or all of our agents work through source, configuration and data flows together. Remediate: every finding carries fix guidance, and from the Growth plan engineers write the fix into your code. Evidence: the report documents every step in writing, with the proof for each finding.',
             'The report checks exploitability, meaning what an attacker could realistically do with a finding, ranks severity with CVSS where applicable, and gives remediation guidance, with concrete fixes down to the affected code from the Growth plan. Testing follows OWASP ASVS, the OWASP Top 10 and CWE. Every report ships with a base knowledge graph that links the findings. Setup takes about five minutes and the first scan can start right after it. A report usually arrives within 72 hours, depending on the scope.',
           ],
         },
@@ -122,7 +122,7 @@ export const LANDING: Record<LandingSlug, Record<LandingLocale, LandingDoc>> = {
       description: 'App-Sicherheitsprüfung aus Graz: Unsere Agenten dekompilieren Ihren Build, finden hartkodierte Schlüssel und Netzwerkfehler. Bericht mit Belegen.',
       label: 'App-Sicherheitsprüfung',
       h1: 'App-Sicherheitsprüfung für Android und iOS',
-      lead: 'The Squad untersucht den ausgelieferten Build Ihrer Android- oder iOS-App auf Quellcode-Ebene: dekompilierter Code, eingebettete Schlüssel, Netzwerkkonfiguration, Drittanbieter-SDKs und jeder Datenfluss, der das Gerät verlässt. Ingenieure in Graz machen aus jedem Befund einen Fix bis in den Code. Sie erhalten einen schriftlichen Bericht mit den Belegen hinter jedem Ergebnis.',
+      lead: 'The Squad untersucht den ausgelieferten Build Ihrer Android- oder iOS-App auf Quellcode-Ebene: dekompilierter Code, eingebettete Schlüssel, Netzwerkkonfiguration, Drittanbieter-SDKs und jeder Datenfluss, der das Gerät verlässt. Jeder Befund kommt mit einer Anleitung zur Behebung, und ab Growth schreiben Ingenieure in Graz den Fix in Ihren Code. Sie erhalten einen schriftlichen Bericht mit den Belegen hinter jedem Ergebnis.',
       sections: [
         {
           h2: 'Was die Prüfung umfasst',
@@ -159,7 +159,7 @@ export const LANDING: Record<LandingSlug, Record<LandingLocale, LandingDoc>> = {
         {
           h2: 'So läuft eine Prüfung ab',
           p: [
-            'Vier Schritte tragen jede Prüfung. Senden: Sie übergeben das Material. Untersuchen: ein, mehrere oder alle unsere Agenten arbeiten gemeinsam durch Quellcode, Konfiguration und Datenflüsse. Beheben: Ingenieure machen aus jedem Befund einen Patch zum direkten Einspielen, bevor der Bericht hinausgeht. Belegen: Der Bericht dokumentiert jeden Schritt schriftlich, mit dem Nachweis zu jedem Befund.',
+            'Vier Schritte tragen jede Prüfung. Senden: Sie übergeben das Material. Untersuchen: ein, mehrere oder alle unsere Agenten arbeiten gemeinsam durch Quellcode, Konfiguration und Datenflüsse. Beheben: Jeder Befund kommt mit einer Anleitung, und ab Growth schreiben Ingenieure den Fix in Ihren Code. Belegen: Der Bericht dokumentiert jeden Schritt schriftlich, mit dem Nachweis zu jedem Befund.',
             'Der Bericht prüft die Ausnutzbarkeit, also was ein Angreifer mit einem Befund realistisch anfangen kann, gewichtet den Schweregrad wo anwendbar mit CVSS und gibt Hinweise zur Behebung, ab dem Growth-Plan mit konkreten Fixes bis in den betroffenen Code. Die Tests folgen OWASP ASVS, den OWASP Top 10 und CWE. Jeder Bericht enthält einen Basis-Knowledge-Graph, der die Befunde verknüpft. Die Einrichtung dauert etwa fünf Minuten, und der erste Scan kann direkt danach starten. Einen Bericht erhalten Sie in der Regel innerhalb von 72 Stunden, je nach Umfang.',
           ],
         },
@@ -237,7 +237,7 @@ export const LANDING: Record<LandingSlug, Record<LandingLocale, LandingDoc>> = {
         {
           h2: 'Who does the work',
           p: [
-            'The Squad is a team of autonomous agents, built and trained in house. They carry out the broad testing across code, dependencies, APIs and configurations, and engineers turn every finding into a fix before the report goes out. The entire pipeline runs on our own server in Graz, so your build never leaves our infrastructure.',
+            'The Squad is a team of autonomous agents, built and trained in house. They carry out the broad testing across code, dependencies, APIs and configurations, every finding carries fix guidance, and from the Growth plan engineers write the fix into your code. The entire pipeline runs on our own server in Graz, so your build never leaves our infrastructure.',
           ],
         },
       ],
@@ -312,7 +312,7 @@ export const LANDING: Record<LandingSlug, Record<LandingLocale, LandingDoc>> = {
         {
           h2: 'Wer die Arbeit macht',
           p: [
-            'The Squad ist ein Team autonomer Agenten, selbst gebaut und trainiert. Sie führen die breite Testarbeit über Code, Abhängigkeiten, APIs und Konfigurationen aus, und Ingenieure machen aus jedem Befund einen Fix, bevor der Bericht hinausgeht. Die komplette Pipeline läuft auf unserem eigenen Server in Graz, Ihr Build verlässt also unsere Infrastruktur nicht.',
+            'The Squad ist ein Team autonomer Agenten, selbst gebaut und trainiert. Sie führen die breite Testarbeit über Code, Abhängigkeiten, APIs und Konfigurationen aus, jeder Befund kommt mit einer Anleitung zur Behebung, und ab Growth schreiben Ingenieure den Fix in Ihren Code. Die komplette Pipeline läuft auf unserem eigenen Server in Graz, Ihr Build verlässt also unsere Infrastruktur nicht.',
           ],
         },
       ],
@@ -357,7 +357,6 @@ export const LANDING: Record<LandingSlug, Record<LandingLocale, LandingDoc>> = {
           h2: 'Why software vendors are in scope',
           p: [
             'The directive demands state-of-the-art risk management, strict incident reporting to national authorities and personal liability for company management. Risk management covers cryptography, access control and supply-chain security (Article 21). Entities in scope must manage the risk of their suppliers, so the questions arrive at software vendors in procurement: what is inside your app, which libraries and versions, which keys, which endpoints?',
-            '(delete this paragraph and its trailing comma)',
           ],
         },
         {
@@ -423,7 +422,6 @@ export const LANDING: Record<LandingSlug, Record<LandingLocale, LandingDoc>> = {
           h2: 'Warum Softwareanbieter betroffen sind',
           p: [
             'Die Richtlinie verlangt Risikomanagement nach dem Stand der Technik, strenge Vorfallsmeldung an nationale Behörden und persönliche Haftung der Geschäftsleitung. Das Risikomanagement umfasst Kryptografie, Zugriffskontrolle und Sicherheit der Lieferkette (Art. 21). Betroffene Einrichtungen müssen das Risiko ihrer Lieferanten steuern, deshalb kommen die Fragen im Einkauf bei Softwareanbietern an: was steckt in Ihrer App, welche Bibliotheken in welchen Versionen, welche Schlüssel, welche Endpunkte?',
-            '(delete this paragraph and its trailing comma)',
           ],
         },
         {
@@ -522,7 +520,7 @@ export const LANDING: Record<LandingSlug, Record<LandingLocale, LandingDoc>> = {
         {
           h2: 'What you receive',
           p: [
-            'A written report with one entry per SDK: name, version, class count, trigger, endpoints and data categories, each with its evidence from the binary. Engineers turn every finding into a fix down to the code. The base knowledge graph that ships with the report links SDKs, endpoints and findings. For teams that need the same view across many apps, the Data offer builds SDK and tracker graphs.',
+            'A written report with one entry per SDK: name, version, class count, trigger, endpoints and data categories, each with its evidence from the binary. Every finding carries fix guidance, and from the Growth plan engineers write the fix into your code. The base knowledge graph that ships with the report links SDKs, endpoints and findings. For teams that need the same view across many apps, the Data offer builds SDK and tracker graphs.',
           ],
         },
       ],
@@ -594,7 +592,7 @@ export const LANDING: Record<LandingSlug, Record<LandingLocale, LandingDoc>> = {
         {
           h2: 'Was Sie erhalten',
           p: [
-            'Einen schriftlichen Bericht mit einem Eintrag je SDK: Name, Version, Klassenzahl, Auslöser, Endpunkte und Datenkategorien, jeweils mit dem Beleg aus dem Binary. Ingenieure machen aus jedem Befund einen Fix bis in den Code. Der Basis-Knowledge-Graph im Bericht verknüpft SDKs, Endpunkte und Befunde. Für Teams, die dieselbe Sicht über viele Apps brauchen, baut das Data-Angebot SDK- und Tracker-Graphen.',
+            'Einen schriftlichen Bericht mit einem Eintrag je SDK: Name, Version, Klassenzahl, Auslöser, Endpunkte und Datenkategorien, jeweils mit dem Beleg aus dem Binary. Jeder Befund kommt mit einer Anleitung zur Behebung, und ab Growth schreiben Ingenieure den Fix in Ihren Code. Der Basis-Knowledge-Graph im Bericht verknüpft SDKs, Endpunkte und Befunde. Für Teams, die dieselbe Sicht über viele Apps brauchen, baut das Data-Angebot SDK- und Tracker-Graphen.',
           ],
         },
       ],
@@ -660,7 +658,7 @@ export const LANDING: Record<LandingSlug, Record<LandingLocale, LandingDoc>> = {
         {
           h2: 'Who does the work',
           p: [
-            'The Squad is a team of autonomous agents that works as one security investigation. Agents built and trained in house decompile the build and test code, dependencies, endpoints and configuration in parallel, and they turn each finding into a fix before the report goes out. The entire pipeline runs on our own server in Graz, so your build and its traffic stay in Europe.',
+            'The Squad is a team of autonomous agents that works as one security investigation. Agents built and trained in house decompile the build and test code, dependencies, endpoints and configuration in parallel, and every finding carries fix guidance, with the fix written into your code from the Growth plan. The entire pipeline runs on our own server in Graz, so your build and its traffic stay in Europe.',
           ],
         },
       ],
@@ -722,7 +720,7 @@ export const LANDING: Record<LandingSlug, Record<LandingLocale, LandingDoc>> = {
         {
           h2: 'Wer die Arbeit macht',
           p: [
-            'The Squad ist ein Team autonomer Agenten, das als eine Sicherheitsuntersuchung arbeitet. Im Haus gebaute und trainierte Agenten dekompilieren den Build und testen Code, Abhängigkeiten, Endpunkte und Konfiguration parallel, und sie machen aus jedem Befund einen Fix, bevor er in den Bericht kommt. Die komplette Pipeline läuft auf unserem eigenen Server in Graz, Ihr Build und sein Datenverkehr bleiben also in Europa.',
+            'The Squad ist ein Team autonomer Agenten, das als eine Sicherheitsuntersuchung arbeitet. Im Haus gebaute und trainierte Agenten dekompilieren den Build und testen Code, Abhängigkeiten, Endpunkte und Konfiguration parallel, und jeder Befund kommt mit einer Anleitung zur Behebung, ab Growth samt Fix in Ihrem Code. Die komplette Pipeline läuft auf unserem eigenen Server in Graz, Ihr Build und sein Datenverkehr bleiben also in Europa.',
           ],
         },
       ],
@@ -1848,15 +1846,15 @@ export const LANDING: Record<LandingSlug, Record<LandingLocale, LandingDoc>> = {
       description: 'AI security testing from Graz: prompt injection, RAG security, agent and MCP access, guardrails and hallucination checks, mapped to OWASP LLM Top 10.',
       label: 'AI & LLM Security Testing',
       h1: 'AI and LLM Security Testing for Applications and Agents',
-      lead: 'Our agents attack your AI application the way an adversary would, from prompt injection to agents with too many rights, and every finding arrives with the fix, down to prompts, permissions and code.',
+      lead: 'Our agents attack your AI application the way an adversary would, from prompt injection to agents with too many rights, and every finding arrives with fix guidance, and from the Growth plan with the fix down to prompts, permissions and code.',
       sections: [],
       evidenceH2: '', evidenceIntro: '', evidence: [],
       startH2: '', startText: [],
       faqH2: 'Questions about AI and LLM security testing',
       faq: [
-        ['How does this compare with Garak, Promptfoo or Lakera?', 'Garak runs inside our own public AI security toolkit, together with nineteen further open-source tools such as Spikee, PromptMap, FuzzyAI, AgentDojo, LLM Guard and Rebuff. Each of them probes one class of weakness, so our agents combine their hits with your architecture: which data sources the model reads, which tools an agent may call and where a person approves an action. A guardrail product such as Lakera filters inputs at runtime, whereas our test shows which attacks get through your setup, including any filter, and delivers the fix.'],
+        ['How does this compare with Garak, Promptfoo or Lakera?', 'Garak runs inside our own public AI security toolkit, together with nineteen further open-source tools such as Spikee, PromptMap, FuzzyAI, AgentDojo, LLM Guard and Rebuff. Each of them probes one class of weakness, so our agents combine their hits with your architecture: which data sources the model reads, which tools an agent may call and where a person approves an action. A guardrail product such as Lakera filters inputs at runtime, whereas our test shows which attacks get through your setup, including any filter, and delivers fix guidance.'],
         ['What do you find that an automated red-teaming tool misses?', 'Attacks that only work in your context: an instruction hidden in a support ticket that an agent later reads, a retrieval index that returns another customer\'s document, or a harmless tool call that becomes dangerous in combination with a second one. Automated probes test the model in isolation, so finding these chains means following data and permissions through the whole application.'],
-        ['How much work stays with our team?', 'Give us a staging copy or a test endpoint, describe the intended behaviour of the assistant or agent, and approve the changes we propose. Mapping, attacks, evidence, the fix down to prompts, permissions and code, and the retest sit with us.'],
+        ['How much work stays with our team?', 'Give us a staging copy or a test endpoint, describe the intended behaviour of the assistant or agent, and approve the changes we propose. Mapping, attacks, evidence, fix guidance (from Growth the fix down to prompts, permissions and code) and the retest sit with us.'],
         ['What is prompt injection?', 'Prompt injection smuggles instructions into text a language model reads. In the direct form a user types them into the chat, and in the indirect form they hide in a web page, an e-mail or a document the model processes later. We test both and show which instructions your model follows.'],
         ['How do you secure AI agents?', 'We map every tool an agent may call, the data it reaches and the actions that need a person\'s approval. Then we test what an injected instruction could make the agent do and narrow its permissions to what the task requires.'],
         ['Do you also test MCP servers?', 'Yes. MCP servers decide which tools and data a model reaches, so we check their authentication, the scope of each tool and whether a manipulated answer from one server can steer actions on another.'],
@@ -1870,15 +1868,15 @@ export const LANDING: Record<LandingSlug, Record<LandingLocale, LandingDoc>> = {
       description: 'AI Security Testing aus Graz: Prompt Injection, RAG Security, Agenten- und MCP-Zugriffe, Guardrails und Halluzinationen, zugeordnet zu OWASP LLM Top 10.',
       label: 'AI & LLM Security Testing',
       h1: 'AI und LLM Security Testing für Anwendungen und Agenten',
-      lead: 'Unsere Agenten greifen Ihre KI-Anwendung so an, wie es ein Angreifer täte, von der Prompt Injection bis zum Agenten mit zu weiten Rechten, und zu jedem Befund erhalten Sie die Behebung bis hinunter zu Prompts, Rechten und Code.',
+      lead: 'Unsere Agenten greifen Ihre KI-Anwendung so an, wie es ein Angreifer täte, von der Prompt Injection bis zum Agenten mit zu weiten Rechten, und zu jedem Befund erhalten Sie eine Anleitung zur Behebung, ab Growth den Fix bis hinunter zu Prompts, Rechten und Code.',
       sections: [],
       evidenceH2: '', evidenceIntro: '', evidence: [],
       startH2: '', startText: [],
       faqH2: 'Fragen zu AI und LLM Security Testing',
       faq: [
-        ['Wie verhält sich das zu Garak, Promptfoo oder Lakera?', 'Garak läuft in unserem eigenen, öffentlichen AI-Security-Toolkit, gemeinsam mit neunzehn weiteren Open-Source-Werkzeugen wie Spikee, PromptMap, FuzzyAI, AgentDojo, LLM Guard und Rebuff. Weil jedes davon eine Klasse von Schwächen abtastet, verbinden unsere Agenten deren Treffer mit Ihrer Architektur: welche Datenquellen das Modell liest, welche Werkzeuge ein Agent aufrufen darf und wo eine Person eine Aktion freigibt. Ein Guardrail-Produkt wie Lakera filtert Eingaben zur Laufzeit, unser Test hingegen zeigt, welche Angriffe Ihren Aufbau samt Filter durchdringen, und liefert die Behebung dazu.'],
+        ['Wie verhält sich das zu Garak, Promptfoo oder Lakera?', 'Garak läuft in unserem eigenen, öffentlichen AI-Security-Toolkit, gemeinsam mit neunzehn weiteren Open-Source-Werkzeugen wie Spikee, PromptMap, FuzzyAI, AgentDojo, LLM Guard und Rebuff. Weil jedes davon eine Klasse von Schwächen abtastet, verbinden unsere Agenten deren Treffer mit Ihrer Architektur: welche Datenquellen das Modell liest, welche Werkzeuge ein Agent aufrufen darf und wo eine Person eine Aktion freigibt. Ein Guardrail-Produkt wie Lakera filtert Eingaben zur Laufzeit, unser Test hingegen zeigt, welche Angriffe Ihren Aufbau samt Filter durchdringen, und liefert die Anleitung zur Behebung dazu.'],
         ['Was findet Ihr Test, das ein automatisches Red-Teaming-Werkzeug übersieht?', 'Angriffe, die nur in Ihrem Zusammenhang funktionieren: eine Anweisung in einem Support-Ticket, die ein Agent später liest, ein Suchindex, der das Dokument eines anderen Kunden zurückgibt, oder ein harmloser Werkzeugaufruf, der erst zusammen mit einem zweiten gefährlich wird. Automatische Proben testen das Modell für sich allein, deshalb verfolgen wir Daten und Berechtigungen durch die gesamte Anwendung, um solche Ketten zu finden.'],
-        ['Wie viel Arbeit bleibt bei unserem Team?', 'Sie geben uns eine Staging-Kopie oder einen Test-Endpunkt, beschreiben das gewünschte Verhalten von Assistent oder Agent und geben die vorgeschlagenen Änderungen frei. Erfassung, Angriffe, Belege, die Behebung bis in Prompts, Rechte und Code sowie der Retest liegen bei uns.'],
+        ['Wie viel Arbeit bleibt bei unserem Team?', 'Sie geben uns eine Staging-Kopie oder einen Test-Endpunkt, beschreiben das gewünschte Verhalten von Assistent oder Agent und geben die vorgeschlagenen Änderungen frei. Erfassung, Angriffe, Belege, die Anleitung zur Behebung (ab Growth der Fix bis in Prompts, Rechte und Code) sowie der Retest liegen bei uns.'],
         ['Was ist Prompt Injection?', 'Bei einer Prompt Injection gelangen Anweisungen in einen Text, den ein Sprachmodell liest. Direkt tippt sie ein Nutzer in den Chat, indirekt stecken sie in einer Webseite, einer E-Mail oder einem Dokument, das das Modell später verarbeitet. Wir testen beide Formen und zeigen, welchen Anweisungen Ihr Modell folgt.'],
         ['Wie sichern Sie KI-Agenten ab?', 'Wir erfassen jedes Werkzeug, das ein Agent aufrufen darf, die Daten, die er erreicht, und die Aktionen, die eine Freigabe durch eine Person brauchen. Danach testen wir, wozu eine eingeschleuste Anweisung den Agenten bringen könnte, und engen seine Rechte auf das ein, was die Aufgabe verlangt.'],
         ['Prüfen Sie auch MCP-Server?', 'Ja. MCP-Server bestimmen, welche Werkzeuge und Daten ein Modell erreicht, deshalb prüfen wir ihre Anmeldung, den Umfang jedes Werkzeugs und ob eine manipulierte Antwort eines Servers Aktionen auf einem anderen steuern kann.'],
@@ -2062,7 +2060,7 @@ export const LANDING: Record<LandingSlug, Record<LandingLocale, LandingDoc>> = {
       description: 'Vanta stays your system of record for SOC 2 and ISO 27001. RFI-IRFOS finds and fixes vulnerabilities in your code and sends the retest proof to Vanta.',
       label: 'RFI-IRFOS + Vanta',
       h1: 'RFI-IRFOS + Vanta: vulnerabilities fixed in code, proof in Vanta',
-      lead: 'Vanta stays your system of record for SOC 2 and ISO 27001 and keeps watching your controls. RFI-IRFOS finds the vulnerabilities in your applications, writes the fix into your code and retests it, and the retest proof arrives in the Vanta document you choose.',
+      lead: 'Vanta stays your system of record for SOC 2 and ISO 27001 and keeps watching your controls. RFI-IRFOS finds the vulnerabilities in your applications, writes the fix into your code from the Growth plan and retests it, and the retest proof arrives in the Vanta document you choose.',
       sections: [
         {
           h2: 'Two layers, one audit',
@@ -2126,7 +2124,7 @@ export const LANDING: Record<LandingSlug, Record<LandingLocale, LandingDoc>> = {
       description: 'Vanta bleibt Ihr System of Record für SOC 2 und ISO 27001. RFI-IRFOS findet und behebt Schwachstellen im Code und liefert den Retest-Beleg an Vanta.',
       label: 'RFI-IRFOS + Vanta',
       h1: 'RFI-IRFOS + Vanta: Schwachstellen im Code behoben, Beleg in Vanta',
-      lead: 'Vanta bleibt Ihr System of Record für SOC 2 und ISO 27001 und überwacht weiterhin Ihre Kontrollen. RFI-IRFOS findet die Schwachstellen in Ihren Anwendungen, schreibt die Behebung in Ihren Code und testet sie erneut, und der Retest-Beleg landet in dem Vanta-Dokument, das Sie auswählen.',
+      lead: 'Vanta bleibt Ihr System of Record für SOC 2 und ISO 27001 und überwacht weiterhin Ihre Kontrollen. RFI-IRFOS findet die Schwachstellen in Ihren Anwendungen, schreibt ab Growth die Behebung in Ihren Code und testet sie erneut, und der Retest-Beleg landet in dem Vanta-Dokument, das Sie auswählen.',
       sections: [
         {
           h2: 'Zwei Ebenen, ein Audit',
