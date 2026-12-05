@@ -8,9 +8,9 @@
    was visible and the card scrolled (Simeon 2026-12-05) */
 html{height:100%}
 body{min-height:100%;display:flex;padding:14px;background:var(--bg);color:var(--text);font:16px/1.55 var(--font);-webkit-font-smoothing:antialiased}
-body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(rgba(5,5,18,.3),rgba(5,5,18,.5)),url(bg.webp) center/cover}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(rgba(3,3,10,.7),rgba(3,3,10,.7)),url(bg.webp) center/cover}
 body::after{content:"";position:fixed;z-index:-1;left:50%;top:50%;width:min(118vmin,760px);aspect-ratio:1013/1058;background:url(star.webp) center/contain no-repeat;opacity:.13;transform:translate(-50%,-50%) rotate(-18deg);pointer-events:none}
-@media(min-aspect-ratio:3/4){body::before{background-image:linear-gradient(rgba(5,5,18,.3),rgba(5,5,18,.5)),url(bg-wide.webp)}}
+@media(min-aspect-ratio:3/4){body::before{background-image:linear-gradient(rgba(3,3,10,.7),rgba(3,3,10,.7)),url(bg-wide.webp)}}
 /* wide screens: the star sits big at the left edge, clear of the card */
 @media(min-width:900px){body::after{left:2vw;width:min(94vh,1100px);transform:translateY(-50%) rotate(-18deg);opacity:.15;filter:blur(14px)}}
 
