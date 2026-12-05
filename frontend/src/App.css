@@ -2059,7 +2059,6 @@ button { cursor: pointer; font-family: inherit; }
 .svc-tap h3 button::after { content: ''; position: absolute; inset: 0; border-radius: 14px; }
 .svc-tap h3 button:focus-visible { outline: none; }
 .svc-tap h3 button:focus-visible::after { outline: 2px solid var(--accent-text); outline-offset: 2px; }
-.svc-tap-corner { position: absolute; top: 12px; right: 12px; color: var(--ib, var(--accent-text)); }
 @media (max-width: 767px) {
   .data-product-grid.svc-tap-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
   .data-product.svc-card.svc-tap { padding: 22px 10px; }

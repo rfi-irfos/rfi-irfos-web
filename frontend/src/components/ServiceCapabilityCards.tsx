@@ -3,7 +3,7 @@
 // carries it for search engines.
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
 import { createPortal } from 'react-dom'
-import { IconArrowUpRight, IconX, type Icon as TablerIcon } from '@tabler/icons-react'
+import { IconX, type Icon as TablerIcon } from '@tabler/icons-react'
 import { Reveal } from './sections/shared'
 import { type TileText } from './serviceDetails'
 
@@ -20,7 +20,6 @@ export function ServiceCapabilityCards({ cards, details, icons, hue, closeLabel 
       <article className="data-product svc-card svc-tap rfi-glass-flat rfi-glass-solid rfi-hover-card" style={hue(i)}>
         <div className="data-icon rfi-ri-box"><Icon size={26} stroke={1.6} /></div>
         <h3><button type="button" aria-haspopup="dialog" onClick={e => { const opener = e.currentTarget; setOpen({ i, opener, from: opener.closest('article')!.getBoundingClientRect() }) }}>{title}</button></h3>
-        <IconArrowUpRight className="svc-tap-corner" size={16} stroke={1.8} aria-hidden />
         <div hidden>{details[i].map((text, n) => <p key={n}>{text}</p>)}</div>
       </article>
     </Reveal> })}</div>
