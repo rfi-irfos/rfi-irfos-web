@@ -220,7 +220,7 @@ export const PART: Partial<Record<LandingSlug, { en: ShowcaseDoc; de: ShowcaseDo
       capabilitiesH2: 'Leistungen im Überblick',
       capabilities: [
         ['Befunde den Kontrollen zuordnen', 'Jeder Befund und jeder Beleg trägt die Kontrolle, zu der er gehört, und liegt bereit, wenn das Audit beginnt.'],
-        ['Dreizehn Rahmenwerke', 'Von NIS2 und ISO 27001 bis DORA und PCI DSS ordnen wir dieselben Belege den jeweiligen Kontrollen zu.'],
+        ['31 Rahmenwerke', 'Von NIS2 und ISO 27001 bis DORA und PCI DSS ordnen wir dieselben Belege den jeweiligen Kontrollen zu.'],
         ['Abdeckung in Prozent', 'Pro Rahmenwerk sehen Sie, wie viele Kontrollen in Ihrer gesamten Organisation schon einen Beleg tragen.'],
         ['Automatisch erfüllt', 'Sind alle Prüfungen grün und die Daten aktuell, setzt das Portal die Kontrolle selbst auf erfüllt, und Ihr Team zeichnet dort, wo es Pflicht ist.'],
         ['Audit-Dokumente und CSV', 'Audit-Dokumente und eine CSV-Ausgabe liefern Ihrer Prüfstelle die Belege in der Form, mit der sie arbeitet.'],
@@ -273,7 +273,7 @@ export const PART: Partial<Record<LandingSlug, { en: ShowcaseDoc; de: ShowcaseDo
       capabilitiesH2: 'Services at a glance',
       capabilities: [
         ['Findings mapped to controls', 'Every finding and every piece of evidence carries the control it belongs to and is ready when the audit starts.'],
-        ['Thirteen frameworks', 'From NIS2 and ISO 27001 to DORA and PCI DSS, the same evidence is mapped to each framework\'s controls.'],
+        ['31 frameworks', 'From NIS2 and ISO 27001 to DORA and PCI DSS, the same evidence is mapped to each framework\'s controls.'],
         ['Coverage in percent', 'For each framework you see how many controls across your whole organisation already carry evidence.'],
         ['Fulfilled automatically', 'When every check is green and the data is current, the portal marks the control as fulfilled, and your team signs off where that is mandatory.'],
         ['Audit documents and CSV', 'Audit documents and a CSV export give your auditor the evidence in the form the auditor works with.'],
