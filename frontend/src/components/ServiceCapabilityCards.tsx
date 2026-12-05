@@ -46,7 +46,11 @@ function Detail({ title, body, detail, Icon, style, from, opener, closeLabel, on
   const leave = useCallback(() => {
     if (closing.current) return
     closing.current = true
-    play('out').finished.then(() => { onDone(); opener.focus({ preventScroll: true }) })
+    let ended = false
+    const end = () => { if (ended) return; ended = true; onDone(); opener.focus({ preventScroll: true }) }
+    // A busy phone can hold an animation back; the timer makes sure the pop-up always goes away.
+    play('out').finished.then(end)
+    window.setTimeout(end, MOTION.duration + 200)
   }, [play, onDone, opener])
 
   // Close goes through history, so the phone's back gesture and the close button share one path.
