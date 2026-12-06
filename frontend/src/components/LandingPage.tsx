@@ -14,7 +14,8 @@ import React, { useEffect } from 'react'
 import { FaqItem } from './FaqItem'
 import { faqPlain } from '../lib/faqText'
 import { upsertJsonLd, breadcrumbJsonLd, faqPageJsonLd, landingServiceJsonLd } from '../lib/structuredData'
-import { landingDoc, localePath, type LandingLocale, type LandingSlug } from './landingPages'
+import { landingDoc, localePath, type LandingLocale, type LandingSlug, type ServiceLandingSlug } from './landingPages'
+import { BuyerGuideBody } from './BuyerGuides'
 import { AREA_FAQ, type AreaFaqId } from './areaFaq'
 import { InitialReviewFlow } from './sections/InitialReviewFlow'
 import { BackToArea } from './sections/ServicesHub'
@@ -29,7 +30,7 @@ import {
   IconCircleCheck, IconBook, IconMessageQuestion, IconBuildingFortress, IconTruckDelivery,
 } from '@tabler/icons-react'
 
-const ICONS: Record<LandingSlug, typeof IconLock> = {
+const ICONS: Record<ServiceLandingSlug, typeof IconLock> = {
   'app-security-audit': IconDeviceMobile, 'gdpr-app-audit': IconLock, 'nis2-software-vendors': IconCertificate, 'app-tracker-sdk-check': IconRadar2,
   'ai-app-privacy-audit': IconRobot, 'managed-soc': IconHeadset, 'compliance-automation': IconListCheck, 'domain-security-test': IconWorldSearch,
   'penetration-testing': IconBug, 'api-security-testing': IconApi, 'cloud-security-assessment': IconCloudLock, 'secure-code-review': IconCode, 'vulnerability-remediation': IconTool, 'it-security-graz': IconMapPin, 'nis2-consulting': IconCertificate,
@@ -52,7 +53,7 @@ const SECONDARY: React.CSSProperties = { display: 'inline-block', marginTop: 28,
 
 
 
-export function LandingBody({ slug, locale, onAsk }: { slug: LandingSlug; locale: LandingLocale; onAsk?: (label: string) => void }) {
+function ServiceLandingBody({ slug, locale, onAsk }: { slug: ServiceLandingSlug; locale: LandingLocale; onAsk?: (label: string) => void }) {
   const d = landingDoc(slug, locale)
   // The lazy chunk can arrive after PublicSite's scroll-to-top on a client-side visit; start every
   // service page at its top once it is actually mounted (unless the URL targets an anchor).
@@ -190,6 +191,11 @@ export function LandingBody({ slug, locale, onAsk }: { slug: LandingSlug; locale
 
     {/* Simeon 29.11.2026: die Service-Seite endet mit "Still have questions?"; das Raster aller Leistungen fiel weg (Footer listet sie). */}
   </div></div>
+}
+
+export function LandingBody({ slug, locale, onAsk }: { slug: LandingSlug; locale: LandingLocale; onAsk?: (label: string) => void }) {
+  if (slug === 'compare' || slug === 'onboarding') return <BuyerGuideBody slug={slug} locale={locale} onAsk={onAsk} />
+  return <ServiceLandingBody slug={slug} locale={locale} onAsk={onAsk} />
 }
 
 // Services hub area pages (Simeon 23.11.2026): six FAQ rows per area, written for the area (components/areaFaq.ts):

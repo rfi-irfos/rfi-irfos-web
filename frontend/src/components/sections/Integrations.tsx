@@ -9,7 +9,7 @@ import { useLocale } from '../../hooks/useLocale'
 import { BRANDS } from './integrationBrandPaths'
 import catalog from '../../content/integrationCatalog.json'
 
-type Item = { key: string; name: string; textOnly?: boolean; img?: [string, number] }
+type Item = { key: string; name: string; textOnly?: boolean; showName?: boolean; img?: [string, number] }
 
 // Catalog id -> band key and display name, where they differ from the catalog row. Everything else in the catalog
 // appears under its catalog name as a plain text name, so a connector added in rfi-soc shows up here after the next sync.
@@ -25,16 +25,22 @@ const BAND: Record<string, [key: string, name: string]> = {
 // Catalog rows that name no product (generic ways in): not shown as a brand.
 const NOT_A_BRAND = new Set(['custom_webhook', 'private_connector'])
 // PNG marks (Suricata, CrowdSec) and the brands whose owners' rules or licence keep them as plain names even though a path exists.
-const IMG: Record<string, [string, number]> = { suricata: ['/brands/suricata.png', 468], crowdsec: ['/brands/crowdsec.png', 396] }
+const IMG: Record<string, [string, number]> = { suricata: ['/brands/suricata.png', 468], crowdsec: ['/brands/crowdsec.png', 396], crowdstrike: ['/brands/crowdstrike.svg', 144] }
 const NAME_ONLY = new Set(['aws', 'azure', 'gcp', 'n8n'])
+const SHOW_NAME = new Set(['crowdstrike'])
 // Not catalog rows, but real: MCP is our own connector (mcp.rfi-irfos.com); Dependabot alerts arrive through the GitHub connector.
-const EXTRA: Item[] = [{ key: 'mcp', name: 'MCP' }, { key: 'dependabot', name: 'Dependabot', textOnly: true }]
+const EXTRA: Item[] = [
+  { key: 'mcp', name: 'MCP' },
+  { key: 'dependabot', name: 'Dependabot', textOnly: true },
+  { key: 'crowdstrike', name: 'CrowdStrike', showName: true },
+]
 
 function buildBand(): Item[] {
-  const all: Item[] = [...catalog.entries.filter(e => !NOT_A_BRAND.has(e.id)).map(e => {
+  const entries = catalog.entries.filter(e => !NOT_A_BRAND.has(e.id))
+  const all: Item[] = [...entries.map(e => {
     const [key, name] = BAND[e.id] ?? [e.id, e.name]
-    return { key, name, img: IMG[key], textOnly: NAME_ONLY.has(key) || !(BRANDS[key] || IMG[key]) }
-  }), ...EXTRA]
+    return { key, name, img: IMG[key], textOnly: NAME_ONLY.has(key) || !(BRANDS[key] || IMG[key]), showName: SHOW_NAME.has(key) }
+  }), ...EXTRA.filter(extra => !entries.some(entry => (BAND[entry.id]?.[0] ?? entry.id) === extra.key)).map(extra => ({ ...extra, img: extra.img ?? IMG[extra.key] }))]
   // Weave marks and plain names evenly so neither clumps (deterministic: catalog order is sorted by id).
   const marks = all.filter(i => !i.textOnly), names = all.filter(i => i.textOnly)
   const out: Item[] = []
@@ -42,6 +48,15 @@ function buildBand(): Item[] {
   while (m < marks.length || n < names.length) {
     const takeMark = n >= names.length || (m < marks.length && m * names.length <= n * marks.length)
     out.push(takeMark ? marks[m++] : names[n++])
+  }
+  // Keep the new customer-side CrowdStrike connector beside CrowdSec and the Azure DevOps mark.
+  const falconIndex = out.findIndex(item => item.key === 'crowdstrike')
+  if (falconIndex >= 0) {
+    const [falcon] = out.splice(falconIndex, 1)
+    const crowdsecIndex = out.findIndex(item => item.key === 'crowdsec')
+    const azureDevOpsIndex = out.findIndex(item => item.key === 'azuredevops')
+    const insertAt = crowdsecIndex >= 0 && azureDevOpsIndex > crowdsecIndex ? azureDevOpsIndex : crowdsecIndex + 1
+    out.splice(insertAt > 0 ? insertAt : out.length, 0, falcon)
   }
   return out
 }
@@ -166,11 +181,11 @@ export function IntegrationsSection() {
       <style>{CSS}</style>
       <div className="rfi-int-wrap">
         <div className="rfi-int-track" style={{ '--n': LOGOS.length } as React.CSSProperties}>
-          {[0, 1, 2].flatMap(copy => LOGOS.map(({ key, name, textOnly, img }) => {
+          {[0, 1, 2].flatMap(copy => LOGOS.map(({ key, name, textOnly, showName, img }) => {
             const b = BRANDS[key]
             const wide = !!b && b.w > 7
             const mark = img ? (
-              <img src={img[0]} alt={name} height={img[1] > 420 ? 17 : 19} width={Math.round((img[1] > 420 ? 17 : 19) * img[1] / 64)} className="rfi-int-img" />
+              <img src={img[0]} alt={showName ? '' : name} height={img[1] > 420 ? 17 : 19} width={Math.round((img[1] > 420 ? 17 : 19) * img[1] / 64)} className="rfi-int-img" />
             ) : textOnly ? null : (
               <svg role="img" aria-label={name} viewBox={b.vb} height={wide ? 15 : H} width={Math.round((wide ? 15 : H) * b.w)} className={wide ? 'rfi-int-wide' : undefined}
                 dangerouslySetInnerHTML={{ __html: `<title>${name}</title>${b.body}` }} />
@@ -179,7 +194,7 @@ export function IntegrationsSection() {
             return (
               <div key={`${copy}-${key}`} className="rfi-int-logo" aria-hidden={copy ? true : undefined} {...(copy ? { 'data-dup': '' } : {})}>
                 {mark}
-                {(textOnly || (b && b.w <= 1.3)) && <span>{name}</span>}
+                {(textOnly || showName || (b && b.w <= 1.3)) && <span>{name}</span>}
               </div>
             )
           }))}

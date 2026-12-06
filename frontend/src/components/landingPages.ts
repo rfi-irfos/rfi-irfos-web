@@ -16,6 +16,7 @@
 // shape, so a fifth page is one more entry here + one slug in App.tsx/prerender.mjs.
 
 export type LandingLocale = 'en' | 'de'
+export type ServiceLandingSlug = Exclude<LandingSlug, 'compare' | 'onboarding'>
 
 export type LandingDoc = {
   /** <title>, <= 60 chars, search term first, brand last. */
@@ -42,7 +43,7 @@ import type { LandingSlug } from './landingSlugs'
 import { LANDING_SLUGS } from './landingSlugs'
 export { LANDING_SLUGS, type LandingSlug } from './landingSlugs'
 
-export const LANDING: Record<LandingSlug, Record<LandingLocale, LandingDoc>> = {
+export const LANDING: Record<ServiceLandingSlug, Record<LandingLocale, LandingDoc>> = {
   'app-security-audit': {
     en: {
       title: 'App Security Audit Graz · Android & iOS · RFI-IRFOS',
@@ -2190,7 +2191,7 @@ export function isLandingSlug(slug: string): slug is LandingSlug {
   return (LANDING_SLUGS as readonly string[]).includes(slug)
 }
 
-export function landingDoc(slug: LandingSlug, locale: LandingLocale): LandingDoc {
+export function landingDoc(slug: ServiceLandingSlug, locale: LandingLocale): LandingDoc {
   return LANDING[slug][locale]
 }
 

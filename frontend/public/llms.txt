@@ -139,6 +139,8 @@ The RFI-IRFOS research association (Research Focus Institute) is the sponsoring 
 - [Team](https://rfi-irfos.com/team/): the people behind RFI-IRFOS.
 - [Security](https://rfi-irfos.com/security/): how to report a finding about RFI-IRFOS itself.
 - [FAQ](https://rfi-irfos.com/faq/): services, portal, connectors, Trust Center, frameworks, data location and setup.
+- [Compare](https://rfi-irfos.com/compare/): buyer guide to endpoint prevention, cross-source monitoring, investigation, remediation, compliance support and how RFI-IRFOS fits alongside other security providers.
+- [Onboarding](https://rfi-irfos.com/onboarding/): how service scope, endpoint coverage, connectors, response authority, incident escalation and evidence are agreed before operations begin.
 - Contact: contact@rfi-irfos.com
 
 ## How RFI-IRFOS compares on getting started

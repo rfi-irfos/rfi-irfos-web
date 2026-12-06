@@ -9,10 +9,9 @@ import { IconShieldCheck, IconShieldLock, IconCertificate, IconHeadset, IconList
 import { IconShieldSearch, IconFileText } from '@tabler/icons-react'
 import { useLocale } from '../../hooks/useLocale'
 import { beacon } from './shared'
-import type { LandingSlug } from '../landingSlugs'
-import type { LandingDoc } from '../landingPages'
+import type { ServiceLandingSlug, LandingDoc } from '../landingPages'
 
-const ICONS: Record<LandingSlug, typeof IconShieldCheck> = {
+const ICONS: Record<ServiceLandingSlug, typeof IconShieldCheck> = {
   'app-security-audit': IconShieldCheck,
   'gdpr-app-audit': IconShieldCheck,
   'nis2-software-vendors': IconCertificate,
@@ -50,17 +49,17 @@ const KEYS = {
 // Simeon 2026-11-10: five pills, not one per landing page. Penetration testing leads (strongest
 // buyer term) and its overlay links on to the app security audit; GDPR, tracker/SDK and AI-app
 // stay as pages in the footer and the sitemap. Every pill keeps its real <a href>, so crawlers see all five pages.
-const PILLS: readonly LandingSlug[] = ['penetration-testing', 'nis2-software-vendors', 'managed-soc', 'compliance-automation', 'domain-security-test']
-const ALSO: Partial<Record<LandingSlug, LandingSlug>> = { 'penetration-testing': 'app-security-audit' }
+const PILLS: readonly ServiceLandingSlug[] = ['penetration-testing', 'nis2-software-vendors', 'managed-soc', 'compliance-automation', 'domain-security-test']
+const ALSO: Partial<Record<ServiceLandingSlug, ServiceLandingSlug>> = { 'penetration-testing': 'app-security-audit' }
 
 export function TopicLinks() {
   const { t, locale } = useLocale()
   const c = t.appPrivacy.topics
   const pre = locale === 'de' ? '/de' : ''
-  const [open, setOpen] = useState<{ slug: LandingSlug; doc: LandingDoc } | null>(null)
+  const [open, setOpen] = useState<{ slug: ServiceLandingSlug; doc: LandingDoc } | null>(null)
 
   // landingPages.ts is ~50 KB of copy; load it on the first click, not with the homepage.
-  const show = async (slug: LandingSlug) => {
+  const show = async (slug: ServiceLandingSlug) => {
     beacon('topic_modal:' + slug)
     const m = await import('../landingPages')
     setOpen({ slug, doc: m.landingDoc(slug, locale) })
@@ -99,7 +98,7 @@ export function TopicLinks() {
   )
 }
 
-export function TopicModal({ slug, doc, href, onClose }: { slug: LandingSlug; doc: LandingDoc; href: string; onClose: () => void }) {
+export function TopicModal({ slug, doc, href, onClose }: { slug: ServiceLandingSlug; doc: LandingDoc; href: string; onClose: () => void }) {
   // Compact on purpose (Simeon + Zabih 2026-11-22): the overlay names the service in a title and a
   // lead, then sends the visitor to the page itself. No scrolling, no sections, no grey boxes. The
   // page is the showcase; the overlay is the signpost.

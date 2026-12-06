@@ -1836,6 +1836,7 @@ export function PublicSite({ initialSection, initialReportSlug, initialDocSlug, 
                     { label: t.footer.groups.company.links.pricing, href: '/access/' },
                     { label: t.footer.groups.company.links.team, href: '/team/' },
                     { label: t.footer.groups.company.links.careers, href: 'mailto:career@rfi-irfos.com' },
+                    { label: t.footer.groups.company.links.onboarding, href: `${servicesPrefix}/onboarding/` },
                     { label: t.footer.groups.company.links.docs, href: 'https://docs.rfi-irfos.com' },
                     // Social profiles (LinkedIn, YouTube, Instagram, Facebook, TikTok, GitHub) live in the
                     // icon row below (Simeon 2026-11-10: "brauchts ja diese extra links nicht"); the back-links
@@ -1860,6 +1861,7 @@ export function PublicSite({ initialSection, initialReportSlug, initialDocSlug, 
                     { label: t.footer.groups.legal.links.datenschutz, href: '/datenschutz/' },
                     { label: t.footer.groups.legal.links.agb, href: '/agb/' },
                     { label: t.footer.groups.legal.links.security, href: '/security/' },
+                    { label: t.footer.groups.legal.links.compare, href: `${servicesPrefix}/compare/` },
                     // Standards left the footer (Simeon 22.11.2026, columns even): all 15 landing pages link it in their text.
                     { label: 'FAQ', href: '/faq/' },
                   ],

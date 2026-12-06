@@ -1134,11 +1134,11 @@ export const DE: Content = {
     groups: {
       legal: {
         heading: 'Rechtliches',
-        links: { impressum: 'Impressum', datenschutz: 'Datenschutzerklärung', agb: 'AGB', security: 'Sicherheitsrichtlinie', standards: 'Standards' },
+        links: { impressum: 'Impressum', datenschutz: 'Datenschutzerklärung', agb: 'AGB', security: 'Sicherheitsrichtlinie', compare: 'Vergleich', standards: 'Standards' },
       },
       company: {
         heading: 'Unternehmen',
-        links: { freeCheck: 'Quick Check', pricing: 'Preise', team: 'Team', careers: 'Karriere', docs: 'Docs', github: 'github.com/rfi-irfos', linkedin: 'LinkedIn', youtube: 'YouTube', instagram: 'Instagram', facebook: 'Facebook', tiktok: 'TikTok' },
+        links: { freeCheck: 'Quick Check', pricing: 'Preise', team: 'Team', careers: 'Karriere', onboarding: 'Onboarding', docs: 'Docs', github: 'github.com/rfi-irfos', linkedin: 'LinkedIn', youtube: 'YouTube', instagram: 'Instagram', facebook: 'Facebook', tiktok: 'TikTok' },
       },
       research: {
         heading: 'Forschung',

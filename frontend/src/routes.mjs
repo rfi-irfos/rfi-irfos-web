@@ -13,7 +13,7 @@ export const SECTION_SLUGS = ['services', 'world-model', 'squad', 'evidence', 'd
 const SERVICE_AREAS = ['monitoring', 'testing', 'code-and-apps', 'ai-security', 'compliance', 'fix-and-harden']
 
 /** Search landing pages, copy in components/landingPages.ts. */
-export const LANDING_SLUGS = /** @type {const} */ (['app-security-audit', 'gdpr-app-audit', 'nis2-software-vendors', 'app-tracker-sdk-check', 'ai-app-privacy-audit', 'managed-soc', 'compliance-automation', 'domain-security-test', 'penetration-testing', 'api-security-testing', 'cloud-security-assessment', 'secure-code-review', 'vulnerability-remediation', 'it-security-graz', 'nis2-consulting', 'ai-llm-security-testing', 'security-architecture-review', 'threat-intelligence', 'vendor-risk-management', 'vanta-remediation'])
+export const LANDING_SLUGS = /** @type {const} */ (['app-security-audit', 'gdpr-app-audit', 'nis2-software-vendors', 'app-tracker-sdk-check', 'ai-app-privacy-audit', 'managed-soc', 'compliance-automation', 'domain-security-test', 'penetration-testing', 'api-security-testing', 'cloud-security-assessment', 'secure-code-review', 'vulnerability-remediation', 'it-security-graz', 'nis2-consulting', 'ai-llm-security-testing', 'security-architecture-review', 'threat-intelligence', 'vendor-risk-management', 'vanta-remediation', 'compare', 'onboarding'])
 export const LANDING_ROUTES = LANDING_SLUGS.map(s => `/${s}`)
 
 /** Routes that render the same page as another one and canonicalize to it. */

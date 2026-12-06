@@ -104,7 +104,7 @@ function Detail({ title, text, Icon, style, from, opener, closeLabel, onDone }: 
       <button ref={closeBtn} type="button" className="svc-modal-close" onClick={close} aria-label={closeLabel}><IconX size={18} stroke={1.8} /></button>
       <div className="data-icon rfi-ri-box"><Icon size={26} stroke={1.6} /></div>
       <h2 id="svc-modal-title">{title}</h2>
-      {text.map((part, n) => <p key={n} className={n === 0 ? 'svc-modal-lead' : undefined}>{part}</p>)}
+      {text.filter((part): part is string => !!part?.trim()).map((part, n) => <p key={n} className={n === 0 ? 'svc-modal-lead' : undefined}>{part}</p>)}
     </div>
   </div>
 }

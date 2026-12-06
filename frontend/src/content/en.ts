@@ -1167,11 +1167,11 @@ export const EN = {
     groups: {
       legal: {
         heading: 'Legal',
-        links: { impressum: 'Legal Notice', datenschutz: 'Privacy Policy', agb: 'Terms', security: 'Security Policy', standards: 'Standards' },
+        links: { impressum: 'Legal Notice', datenschutz: 'Privacy Policy', agb: 'Terms', security: 'Security Policy', compare: 'Compare', standards: 'Standards' },
       },
       company: {
         heading: 'Company',
-        links: { freeCheck: 'Quick Check', pricing: 'Pricing', team: 'Team', careers: 'Careers', docs: 'Docs', github: 'github.com/rfi-irfos', linkedin: 'LinkedIn', youtube: 'YouTube', instagram: 'Instagram', facebook: 'Facebook', tiktok: 'TikTok' },
+        links: { freeCheck: 'Quick Check', pricing: 'Pricing', team: 'Team', careers: 'Careers', onboarding: 'Onboarding', docs: 'Docs', github: 'github.com/rfi-irfos', linkedin: 'LinkedIn', youtube: 'YouTube', instagram: 'Instagram', facebook: 'Facebook', tiktok: 'TikTok' },
       },
       research: {
         heading: 'Research',
