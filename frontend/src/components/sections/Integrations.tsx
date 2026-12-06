@@ -74,11 +74,6 @@ const CSS = `
 /* Desktop-Browser (Simeon 21.11. abends): Logos größer und mittig in den 80px, die der Hero unten frei lässt (Hero.tsx). */
 @media (min-width: 761px) {
   .rfi-int { padding-top: 22px; }
-  /* Keep the desktop heading in the strip's layout. The absolute position above the strip can
-     land outside the visible hero area on shorter viewports. This preserves the strip's start. */
-  .rfi-int:not([data-fill]) { display: flex; flex-direction: column; padding-top: 8px; }
-  .rfi-int:not([data-fill]) .rfi-int-wrap { order: 1; }
-  .rfi-int:not([data-fill]) .rfi-int-line { position: static; order: 0; margin: 0 24px 3px; }
   .rfi-int-wrap { zoom: 1.2; }
   /* zoom macht die Spur 1,2-mal breiter: Dauer mitwachsen lassen, damit das Tempo bleibt (7,1 s x 1,2). */
   .rfi-int-track { animation-duration: calc(var(--n) * 8.52s); }

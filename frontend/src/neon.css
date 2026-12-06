@@ -20,10 +20,10 @@ html:not([data-theme=light], [data-theme=hc]) .irf-hero-base { display: block; p
 /* it reaches the bottom of the first screen (the hero leaves 80px for it) */
 html:not([data-theme=light], [data-theme=hc]) .rfi-int { background: #000 !important; margin-bottom: 0 !important; padding: 0 !important; height: 80px; box-sizing: border-box;
   display: flex; flex-direction: column; justify-content: center; overflow: visible; clip-path: inset(0 0 -16px 0); box-shadow: 0 16px 0 #000 }
-/* Desktop heading stays on the hero background; the black logo strip starts below it. Phones keep the full strip. */
+/* Let the desktop caption sit over the bottom of the hero while the black strip stays logos-only. */
 @media (min-width: 761px) {
   html:not([data-theme=light], [data-theme=hc]) .rfi-int {
-    background: linear-gradient(180deg, transparent 0 30px, #000 30px 100%) !important;
+    clip-path: inset(-28px 0 -16px 0);
   }
 }
 /* glass cards instead of solid black */
