@@ -11,12 +11,17 @@ import { ib2 } from '../lib/iconTone'
 
 type BuyerSlug = 'compare' | 'onboarding'
 type GuideCard = [title: string, summary: string, detail?: string]
-type GuideSection = { heading: string; paragraphs: string[]; cards?: GuideCard[]; cta?: 'access' | 'demo' }
+type EntryPathCard = { title: string; summary: string; cta: string; href: string; icon: number; tag?: string }
+type GuideSection = { heading: string; paragraphs: string[]; cards?: GuideCard[]; entryPath?: EntryPathCard[]; afterCardsHeading?: string; afterCards?: string[]; cta?: 'access' | 'demo' }
 type GuideContent = {
   title: string; description: string; label: string; h1: string; lead: string
   sectionHeading: string; cards: GuideCard[]
   proseHeading: string; prose: string[]
   stepsHeading: string; steps: GuideCard[]
+  entryPath?: EntryPathCard[]
+  adoptionHeading?: string; adoptionCopy?: string[]
+  gettingStartedHeading?: string; gettingStartedSteps?: GuideCard[]
+  gettingStartedCopy?: string[]
   bridgeHeading?: string; bridge?: string[]
   choiceHeading: string; choices: GuideCard[]
   faqHeading: string; faq: [string, string][]
@@ -42,9 +47,9 @@ const GUIDE: Record<BuyerSlug, Record<LandingLocale, GuideContent>> = {
       ],
       proseHeading: 'RFI-IRFOS as technology developer, cybersecurity provider and research organisation',
       prose: [
-        'Technology development: RFI-IRFOS develops and operates cybersecurity technology, including AgentOS, DINGIR, NYX and its research infrastructure. The platform combines agent-based analysis, security telemetry, knowledge graphs and human-led investigation.',
-        'Cybersecurity services: RFI applies this technology through security testing, Managed SOC, security engineering and incident investigation. Managed SOC includes RFI-operated endpoint sensing and prevention. When deployed prevention controls identify active attack activity, they can block or contain it while the human response proceeds under the agreed service scope and SLA.',
-        'Research: RFI-IRFOS conducts applied investigations and produces reproducible results, publications and technical evidence. Research outputs, commercial services and client-specific findings are presented according to their scope and provenance.',
+        'RFI-IRFOS develops cybersecurity technology, delivers security services and conducts applied research. Its technology portfolio includes AgentOS, DINGIR and NYX, supported by proprietary research infrastructure that combines agent-based analysis, security telemetry, knowledge graphs and human investigation. These capabilities are deployed across security testing, Managed SOC, security engineering and incident investigation, giving organisations access to technical assessment, continuous security monitoring and remediation capabilities.',
+        'Through its Managed SOC, RFI operates endpoint sensing and prevention controls that can block or contain detected attack activity while security specialists investigate and coordinate incident response under defined service commitments.',
+        'RFI also conducts independent technical investigations into software security, digital infrastructure and emerging technologies, producing reproducible findings, research publications and technical evidence. This work contributes to the continued development and evaluation of RFI\'s technology, methods and security capabilities.',
       ],
       stepsHeading: 'Compare the work from first signal to verified change',
       steps: [
@@ -52,10 +57,10 @@ const GUIDE: Record<BuyerSlug, Record<LandingLocale, GuideContent>> = {
         ['Investigate and contain', 'Agents connect related signals. An engineer takes over incident response within the agreed one-hour commitment and coordinates containment and communication.', 'The response team validates what happened, identifies affected systems and follows the agreed escalation plan. Immediate blocking or containment may already be performed by an authorized prevention control; the one-hour commitment applies to human incident response, not a guarantee of full resolution.'],
         ['Repair and verify', 'When an incident exposes a code weakness, engineers deliver the agreed remediation and retest it. The one-hour response is not a promise that every incident is fully resolved in one hour.', 'For software findings in scope, remediation can be delivered as a patch or repository change for your team to review. Retesting records whether the change addresses the finding. Delivery timing and any dependencies are governed by the agreed service scope and SLA.'],
       ],
-      bridgeHeading: 'How to compare the operating model',
+      bridgeHeading: 'What to assess when comparing providers',
       bridge: [
-        'Endpoint protection and EDR focus on activity on devices. XDR brings together signals from additional security domains, while MDR adds a team that monitors, investigates and responds. Security testing and vulnerability management address weaknesses in applications and infrastructure; remediation addresses the code or configuration behind a confirmed finding.',
-        'When comparing providers, check which data sources are covered, what permissions and response actions are enabled, who owns incident decisions, whether remediation is included and what evidence your team receives. These details show how the services fit together and where responsibilities remain with your team.',
+        'Endpoint protection and EDR provide visibility into device activity and enable security teams to detect and respond to endpoint threats. XDR extends detection and investigation across multiple security domains, while MDR adds continuous monitoring, threat investigation and managed response by security specialists. Security testing and vulnerability management address weaknesses across applications, infrastructure and configurations. Remediation closes the gap between identifying a vulnerability and correcting its underlying cause through code or configuration changes.',
+        'Evaluating these capabilities requires a closer look at how each provider operates. Organisations should assess the security data sources covered, the depth of available telemetry, integration permissions, enabled prevention and response actions, incident ownership and escalation procedures, and the extent of remediation included in the service. They should also establish what technical evidence, investigation records and reporting are delivered. These factors determine the actual coverage, operational responsibilities and level of control provided by each solution.',
       ],
       choiceHeading: 'Choose by the outcome you need',
       choices: [
@@ -94,9 +99,9 @@ const GUIDE: Record<BuyerSlug, Record<LandingLocale, GuideContent>> = {
       ],
       proseHeading: 'RFI-IRFOS als Technologieentwickler, Sicherheitsanbieter und Forschungsorganisation',
       prose: [
-        'Technologieentwicklung: RFI-IRFOS entwickelt und betreibt Cybersicherheitstechnologie, darunter AgentOS, DINGIR, NYX und eigene Forschungsinfrastruktur. Die Plattform verbindet agentenbasierte Analyse, Sicherheitstelemetrie, Wissensgraphen und menschliche Untersuchung.',
-        'Cybersecurity-Leistungen: RFI setzt diese Technologie in Security Testing, Managed SOC, Security Engineering und Incident-Untersuchungen ein. Zum Managed SOC gehören RFI-eigene Endpoint-Sensorik und Prävention. Erkennt eine aktivierte Präventionskontrolle einen aktiven Angriff, kann sie ihn blockieren oder eindämmen, während die menschliche Incident Response gemäß vereinbartem Leistungsumfang und SLA läuft.',
-        'Forschung: RFI-IRFOS führt angewandte Untersuchungen durch und erstellt reproduzierbare Ergebnisse, Publikationen und technische Nachweise. Forschungsergebnisse, kommerzielle Leistungen und kundenspezifische Befunde werden jeweils mit ihrem Umfang und ihrer Herkunft beschrieben.',
+        'RFI-IRFOS entwickelt Cybersicherheitstechnologie, erbringt Sicherheitsleistungen und betreibt angewandte Forschung. Zum Technologieportfolio gehören AgentOS, DINGIR und NYX, unterstützt durch eine proprietäre Forschungsinfrastruktur, die agentenbasierte Analyse, Sicherheitstelemetrie, Wissensgraphen und menschliche Untersuchung verbindet. Diese Technologien kommen bei Security Testing, Managed SOC, Security Engineering und Incident-Untersuchungen zum Einsatz. So erhalten Organisationen Zugang zu technischer Prüfung, kontinuierlicher Sicherheitsüberwachung und Remediation.',
+        'Im Managed SOC betreibt RFI Endpoint-Sensorik und Präventionskontrollen, die erkannte Angriffsaktivität blockieren oder eindämmen können, während Sicherheitsspezialisten untersuchen und die Incident Response gemäß definierten Leistungszusagen koordinieren.',
+        'RFI führt außerdem unabhängige technische Untersuchungen zu Softwaresicherheit, digitaler Infrastruktur und neuen Technologien durch und erstellt reproduzierbare Befunde, Forschungspublikationen und technische Nachweise. Diese Arbeit trägt dazu bei, RFI-Technologie, Methoden und Sicherheitsleistungen weiterzuentwickeln und zu evaluieren.',
       ],
       stepsHeading: 'Vom ersten Signal bis zur geprüften Änderung vergleichen',
       steps: [
@@ -104,10 +109,10 @@ const GUIDE: Record<BuyerSlug, Record<LandingLocale, GuideContent>> = {
         ['Untersuchen und eindämmen', 'Agenten verbinden zusammenhängende Signale. Ein Ingenieur übernimmt die Incident Response innerhalb der vereinbarten Stunde und koordiniert Eindämmung und Kommunikation.', 'Das Reaktionsteam prüft den Vorfall, identifiziert betroffene Systeme und folgt dem vereinbarten Eskalationsplan. Eine freigegebene Präventionskontrolle kann bereits blockieren oder eindämmen; die Zusage von einer Stunde gilt für die menschliche Incident Response und nicht für eine garantierte vollständige Lösung.'],
         ['Beheben und verifizieren', 'Zeigt ein Vorfall eine Softwareschwachstelle, liefern Ingenieure die vereinbarte Behebung und retesten sie. Die Reaktion binnen einer Stunde bedeutet nicht, dass jeder Vorfall in einer Stunde vollständig gelöst ist.', 'Bei Softwarebefunden im vereinbarten Umfang kann die Behebung als Patch oder Repository-Änderung zur Prüfung bereitgestellt werden. Der Retest dokumentiert, ob die Änderung den Befund adressiert. Lieferzeit und Abhängigkeiten richten sich nach dem vereinbarten Leistungsumfang und SLA.'],
       ],
-      bridgeHeading: 'Worauf es beim Vergleich des Betriebsmodells ankommt',
+      bridgeHeading: 'Worauf Sie beim Anbietervergleich achten sollten',
       bridge: [
-        'Endpoint-Schutz und EDR konzentrieren sich auf Aktivitäten auf Endgeräten. XDR führt Signale aus weiteren Sicherheitsbereichen zusammen; MDR ergänzt ein Team, das überwacht, untersucht und reagiert. Security Testing und Vulnerability Management prüfen Schwachstellen in Anwendungen und Infrastruktur. Remediation behebt den Code oder die Konfiguration hinter einem bestätigten Befund.',
-        'Vergleichen Sie, welche Datenquellen abgedeckt sind, welche Berechtigungen und Reaktionsmaßnahmen gelten, wer Incident-Entscheidungen trifft, ob Remediation enthalten ist und welche Nachweise Ihr Team erhält. So wird klar, wie die Leistungen zusammenarbeiten und welche Verantwortung bei Ihrem Team bleibt.',
+        'Endpoint-Schutz und EDR schaffen Sichtbarkeit über Aktivitäten auf Endgeräten und helfen Sicherheitsteams, Bedrohungen dort zu erkennen und darauf zu reagieren. XDR erweitert Erkennung und Untersuchung auf mehrere Sicherheitsbereiche. MDR ergänzt kontinuierliche Überwachung, Bedrohungsanalysen und eine verwaltete Reaktion durch Sicherheitsspezialisten. Security Testing und Vulnerability Management prüfen Schwachstellen in Anwendungen, Infrastruktur und Konfigurationen. Remediation schließt die Lücke zwischen dem Erkennen einer Schwachstelle und der Behebung ihrer Ursache im Code oder in der Konfiguration.',
+        'Für den Vergleich zählt, wie jeder Anbieter diese Leistungen tatsächlich betreibt. Organisationen sollten prüfen, welche Sicherheitsdatenquellen abgedeckt sind, wie umfangreich die Telemetrie ist, welche Berechtigungen Integrationen erhalten, welche Präventions- und Reaktionsmaßnahmen aktiviert sind, wer für Incidents zuständig ist und wie Eskalationen ablaufen. Ebenso wichtig ist, welche Remediation zum Leistungsumfang gehört und welche technischen Nachweise, Untersuchungsprotokolle und Berichte geliefert werden. Daraus ergeben sich die tatsächliche Abdeckung, die betrieblichen Zuständigkeiten und der Kontrollumfang der jeweiligen Lösung.',
       ],
       choiceHeading: 'Wählen Sie nach dem Ergebnis, das Sie brauchen',
       choices: [
@@ -132,11 +137,33 @@ const GUIDE: Record<BuyerSlug, Record<LandingLocale, GuideContent>> = {
   },
   onboarding: {
     en: {
-      title: 'Security Service Onboarding · RFI-IRFOS',
-      description: 'See how RFI-IRFOS scopes an engagement, connects security sources, begins endpoint protection and monitoring, responds to incidents and documents remediation.',
+      title: 'Get Started with RFI-IRFOS · RFI-IRFOS',
+      description: 'Connect an AI agent, run a free domain check, start a self-service security assessment or scope ongoing security services with RFI-IRFOS.',
       label: 'Onboarding',
-      h1: 'From first conversation to an operating security team',
-      lead: 'Onboarding starts by agreeing what you need protected, which sources and response actions are in scope, and how your team wants to be contacted. We then connect the agreed environment, establish its baseline and start operating the service.',
+      h1: 'Get started with RFI-IRFOS in minutes',
+      lead: 'From your first MCP connection to continuous security operations. Connect an agent, run a free domain check or start a self-service scan. Researcher-reviewed assessments and Managed SOC deployments follow their own review and scope.',
+      entryPath: [
+        { title: 'Connect through MCP', tag: 'Fastest start', summary: 'Connect the hosted RFI endpoint to Claude, Cursor, Codex or another MCP client. Public security tools work without an account; OAuth connects a signed-in user to their customer workspace.', cta: 'Connect your agent', href: '/#agent-connect', icon: 2 },
+        { title: 'Free instant domain check', tag: '€0 · No account', summary: 'Check any public website for certificate, security-header, DNS and email-protection issues. The check is read-only, needs no email and stores no result.', cta: 'Check any website', href: '/?check=any#domain-check', icon: 1 },
+        { title: 'Researcher-reviewed domain check', tag: '€0 · For your domain', summary: 'Submit a domain you own or are authorized to test. A researcher reviews the request and sends an evidence-backed report with attack scenarios and next steps, usually within one business day.', cta: 'Request a domain report', href: '/#domain-check', icon: 4 },
+        { title: 'Start with Starter', tag: '€99 / month', summary: 'Buy online, set up two-factor sign-in, connect your application and start a focused vulnerability hunt. The first scan can be running in about five minutes after payment.', cta: 'Choose a plan', href: '/access/', icon: 3 },
+        { title: 'Expand your coverage', tag: 'Plans and services', summary: 'Growth adds scheduled testing and code-level remediation; Pro adds compliance checks; Business coordinates security across a portfolio. Choose a plan around the applications and evidence you need to manage.', cta: 'Explore plans and services', href: '/access/', icon: 0 },
+        { title: 'Full Managed SOC', tag: 'Continuous operations', summary: 'Deploy RFI endpoint sensing and prevention with the security sources your team selects. The service monitors your agreed environment, blocks or contains detected active attacks, and provides engineer-led incident response under a defined scope and SLA.', cta: 'Explore Managed SOC', href: '/managed-soc/', icon: 5 },
+      ],
+      adoptionHeading: 'From first check to continuous security',
+      adoptionCopy: [
+        'Connect your existing environment to RFI-IRFOS and start with the security capabilities your organisation needs. There is no requirement to replace your existing security stack or deploy every component at once. Start with a security assessment, connect an existing security provider, or arrange a Managed SOC.',
+        'We work with your infrastructure, configure the access and integrations required for the agreed scope, and establish the service boundaries. Add systems, data sources and capabilities as your requirements evolve. Your team retains control over its systems, access permissions and response authority; RFI handles technical setup and operational delivery within the agreed scope.',
+      ],
+      gettingStartedHeading: 'Getting started takes three steps',
+      gettingStartedSteps: [
+        ['Choose your starting point', 'Choose the first thing you want to secure, assess or monitor. Start with an MCP connection, a free instant domain check, a researcher-reviewed domain report or a self-service plan.', 'Connect an agent, run an instant check, request a reviewed domain report or choose a paid plan. Each path starts with one clear action.'],
+        ['Connect or submit', 'Connect an MCP client or application using the access permissions you approve. For a researcher-reviewed assessment, submit a domain your organisation owns or is authorised to test.', 'For a researcher-reviewed check, submit a domain you own or are authorized to test. For a self-service scan, connect the application and grant the access requested by your selected plan.'],
+        ['Use your results and expand', 'Review the result in context, then decide what to do next. Add scheduled testing, code remediation, compliance support or Managed SOC as your needs grow.', 'Move from an initial finding to scheduled testing, compliance evidence, remediation or Managed SOC as your requirements grow. The next step is yours to choose.'],
+      ],
+      gettingStartedCopy: [
+        'Start with the route that fits your immediate need: connect an MCP client, run a free external domain check, request a researcher-reviewed assessment, or choose a self-service plan. For a connection or assessment, provide only the access and scope needed for that service. Review the results, then add testing, remediation, compliance support or Managed SOC as your requirements grow.',
+      ],
       sectionHeading: 'What we set up with your team',
       cards: [
         ['Scope and priorities', 'We identify your critical applications, endpoints, cloud accounts, identities and business priorities, then document which systems are included.', 'The scope record names approved targets, excluded systems and the teams responsible for them. This gives engineers and analysts a shared boundary for deployment, monitoring and response, and provides a clear reference when your environment changes.'],
@@ -146,21 +173,22 @@ const GUIDE: Record<BuyerSlug, Record<LandingLocale, GuideContent>> = {
         ['Evidence and reporting', 'We determine what incident records, remediation history, compliance evidence and customer-facing Trust Center information belong in the portal.', 'The reporting scope defines which records are retained, who can access them and how findings, actions and retests are linked. Approved evidence can support internal reviews, customer questionnaires and Trust Center updates, subject to your plan and configuration.'],
         ['CrowdStrike Falcon telemetry', 'A customer-side adapter retrieves open Falcon alerts and aggregated endpoint status using OAuth2 read-only access.', 'The adapter runs in your environment and forwards minimised security observations to the SOC Portal. Falcon credentials and raw endpoint data stay on your side. The connector does not isolate hosts, contain endpoints or perform write operations; those actions require separately authorized controls.'],
       ],
-      proseHeading: 'A rollout designed around your environment',
+      proseHeading: 'Managed SOC deployment and operational onboarding',
       prose: [
         'Before monitoring starts, we confirm authorized targets, endpoint and source coverage, integrations, escalation contacts, retention needs and any systems that must remain out of scope. The service is configured to the customer environment and the response actions agreed with your team.',
         'We then connect the endpoint sensing and prevention layer and the selected telemetry sources. A baseline period helps us understand normal activity, tune detections and agree which events require immediate containment, an engineer investigation or customer approval. We document the live coverage and any source that is unavailable or still being configured.',
         'Once operational, the service continuously monitors the agreed environment. If active attack behavior is detected, the prevention layer can block or contain it immediately. An engineer takes over incident response within the agreed one-hour commitment, investigates what happened and coordinates next steps. When the incident exposes a code weakness, the Managed SOC includes a remediation change within 24 hours under the agreed scope and SLA.',
       ],
-      stepsHeading: 'The onboarding sequence',
+      stepsHeading: 'The Managed SOC deployment sequence',
       steps: [
         ['Define', 'Set objectives, systems, authorization, boundaries, response actions and escalation contacts.', 'We document what is in scope, what must remain untouched, who owns each system and who can approve response actions. This gives both teams a shared operating plan before any deployment or monitoring begins.'],
         ['Connect', 'Deploy the endpoint component and configure customer-approved integrations with least-privilege access.', 'Each integration is configured with the permissions needed for its agreed function. We verify the connection, confirm the expected data fields and record any source that is unavailable or still awaiting customer setup.'],
         ['Baseline', 'Confirm coverage, expected activity, alert routing and the conditions for automatic containment.', 'The initial operating period establishes what normal activity looks like and whether expected endpoints and data sources are reporting. The team tunes detections and checks that notifications reach the right contacts before steady-state monitoring.'],
-        ['Operate', 'Monitor continuously, block detected active attacks, investigate incidents and communicate with your team.', 'Endpoint prevention can block or contain detected activity immediately when an authorized control and policy allow it. Engineers investigate related events, follow the escalation plan and keep your team informed within the agreed response commitment.'],
+        ['Operate', 'Monitor the agreed environment continuously and block or contain detected active attacks.', 'The service reviews endpoint and connected-source telemetry against the agreed coverage. Endpoint prevention can act immediately when an authorized control and policy identify active attack behavior.'],
+        ['Respond', 'An engineer investigates incidents, coordinates next steps and contacts your team within the agreed response commitment.', 'The one-hour commitment covers human incident response: the engineer assesses the event, identifies affected systems and follows the escalation plan. It does not mean an incident is guaranteed to be fully resolved within one hour.'],
         ['Improve', 'Deliver remediation, retest changes, tune the environment and retain agreed evidence for future reviews.', 'After an incident or assessment, the team tracks agreed remediation and checks changes through retesting. Lessons from operations can inform detection tuning and evidence updates; your team retains approval over code changes and reserved risk decisions.'],
       ],
-      bridgeHeading: 'What happens after onboarding',
+      bridgeHeading: 'After the SOC is live',
       bridge: [
         'Once the agreed sources and endpoint controls are active, monitoring follows the coverage and response plan established with your team. When prevention rules identify active attack behavior, an authorized control can block or contain it while the investigation continues. An engineer takes over incident response within the agreed one-hour commitment and coordinates investigation, escalation and next steps.',
         'If work identifies a software weakness within scope, the Managed SOC delivers the agreed remediation change within 24 hours under the applicable service commitment and SLA. Your team reviews code changes and retains decisions assigned to it in the escalation plan. Reporting and evidence follow the retention and access settings confirmed during onboarding.',
@@ -192,10 +220,32 @@ const GUIDE: Record<BuyerSlug, Record<LandingLocale, GuideContent>> = {
     },
     de: {
       title: 'Onboarding für Sicherheitsleistungen · RFI-IRFOS',
-      description: 'So stimmt RFI-IRFOS Umfang und Integrationen ab, startet Endpoint-Schutz und Überwachung, reagiert auf Vorfälle und dokumentiert Remediation.',
+      description: 'Verbinden Sie einen Agenten, prüfen Sie eine Domain kostenlos oder starten Sie mit einem Self-Service-Sicherheitstest bei RFI-IRFOS.',
       label: 'Onboarding',
-      h1: 'Vom ersten Gespräch zum laufenden Sicherheitsteam',
-      lead: 'Beim Onboarding legen wir gemeinsam fest, was geschützt werden soll, welche Quellen und Reaktionsmaßnahmen dazugehören und wie Ihr Team erreichbar ist. Danach binden wir die vereinbarte Umgebung an, erstellen eine Ausgangsbasis und starten den Dienst.',
+      h1: 'Starten Sie in wenigen Minuten mit RFI-IRFOS',
+      lead: 'Vom ersten MCP-Connect bis zum laufenden Sicherheitsbetrieb: Verbinden Sie einen Agenten, prüfen Sie eine Domain kostenlos oder starten Sie einen Self-Service-Scan. Recherchierte Domain-Berichte und Managed-SOC-Rollouts haben jeweils eigene Prüf- und Abstimmungszeiten.',
+      entryPath: [
+        { title: 'Über MCP verbinden', tag: 'Schnellster Einstieg', summary: 'Verbinden Sie den gehosteten RFI-Endpunkt mit Claude, Cursor, Codex oder einem anderen MCP-Client. Öffentliche Sicherheitstools funktionieren ohne Konto; OAuth verbindet angemeldete Nutzer mit ihrem Kundenbereich.', cta: 'Agent verbinden', href: '/#agent-connect', icon: 2 },
+        { title: 'Kostenloser Domain-Sofortcheck', tag: '€0 · Ohne Konto', summary: 'Prüfen Sie öffentliche Websites auf Zertifikate, Sicherheits-Header, DNS und E-Mail-Schutz. Der Check ist schreibgeschützt, benötigt keine E-Mail-Adresse und speichert kein Ergebnis.', cta: 'Website prüfen', href: '/?check=any#domain-check', icon: 1 },
+        { title: 'Geprüfter Domain-Bericht', tag: '€0 · Für Ihre Domain', summary: 'Reichen Sie eine Domain ein, die Ihnen gehört oder die Sie prüfen lassen dürfen. Ein Researcher prüft die Anfrage und erstellt üblicherweise innerhalb eines Werktags einen evidenzbasierten Bericht mit Angriffsszenarien und nächsten Schritten.', cta: 'Domain-Bericht anfragen', href: '/#domain-check', icon: 4 },
+        { title: 'Mit Starter beginnen', tag: '€99 / Monat', summary: 'Buchen Sie online, richten Sie die Zwei-Faktor-Anmeldung ein, verbinden Sie Ihre Anwendung und starten Sie eine gezielte Schwachstellensuche. Der erste Scan kann etwa fünf Minuten nach der Zahlung laufen.', cta: 'Tarif auswählen', href: '/access/', icon: 3 },
+        { title: 'Abdeckung erweitern', tag: 'Tarife und Leistungen', summary: 'Growth ergänzt geplante Tests und Remediation im Code, Pro ergänzt Compliance-Prüfungen, Business koordiniert Sicherheit über mehrere Systeme. Wählen Sie den Tarif nach den Anwendungen und Nachweisen, die Sie verwalten möchten.', cta: 'Tarife und Leistungen ansehen', href: '/access/', icon: 0 },
+        { title: 'Full Managed SOC', tag: 'Laufender Betrieb', summary: 'RFI-Endpoint-Sensorik und Prävention werden mit den Sicherheitsquellen kombiniert, die Ihr Team auswählt. Der Dienst überwacht die vereinbarte Umgebung, blockiert oder dämmt erkannte Angriffe ein und bietet ingenieurgeführte Incident Response gemäß Umfang und SLA.', cta: 'Managed SOC ansehen', href: '/managed-soc/', icon: 5 },
+      ],
+      adoptionHeading: 'Vom ersten Check zur laufenden Sicherheit',
+      adoptionCopy: [
+        'Verbinden Sie Ihre bestehende Umgebung mit RFI-IRFOS und starten Sie mit den Sicherheitsfunktionen, die Ihre Organisation braucht. Sie müssen weder Ihren bestehenden Sicherheits-Stack ersetzen noch alle Komponenten auf einmal einführen. Beginnen Sie mit einer Sicherheitsprüfung, verbinden Sie einen vorhandenen Sicherheitsanbieter oder stimmen Sie ein Managed SOC ab.',
+        'Wir arbeiten mit Ihrer bestehenden Infrastruktur, richten die erforderlichen Zugriffe und Integrationen ein und dokumentieren den vereinbarten Leistungsumfang. Weitere Systeme, Datenquellen und Funktionen können ergänzt werden, wenn sich Ihre Anforderungen ändern. Ihr Team behält die Kontrolle über Systeme, Berechtigungen und Reaktionsbefugnisse; RFI übernimmt die technische Einrichtung und den Betrieb innerhalb des vereinbarten Umfangs.',
+      ],
+      gettingStartedHeading: 'Der Einstieg erfolgt in drei Schritten',
+      gettingStartedSteps: [
+        ['Einstieg wählen', 'Wählen Sie, was Sie zuerst absichern, prüfen oder überwachen möchten. Starten Sie mit einer MCP-Verbindung, einem kostenlosen Domain-Sofortcheck, einem geprüften Domain-Bericht oder einem Self-Service-Tarif.', 'Verbinden Sie einen Agenten, starten Sie einen Sofortcheck, fragen Sie einen geprüften Domain-Bericht an oder wählen Sie einen kostenpflichtigen Tarif. Jeder Weg beginnt mit einer klaren Aktion.'],
+        ['Verbinden oder einreichen', 'Verbinden Sie einen MCP-Client oder eine Anwendung mit den Berechtigungen, die Sie freigeben. Für eine Prüfung durch Forschende reichen Sie eine Domain ein, die Ihrer Organisation gehört oder die Sie prüfen lassen dürfen.', 'Für einen geprüften Bericht reichen Sie eine Domain ein, die Ihnen gehört oder zu deren Prüfung Sie berechtigt sind. Für einen Self-Service-Scan verbinden Sie Ihre Anwendung und erlauben den Zugriff, den der gewählte Tarif benötigt.'],
+        ['Ergebnisse nutzen und erweitern', 'Ordnen Sie das Ergebnis ein und entscheiden Sie über den nächsten Schritt. Ergänzen Sie geplante Tests, Code-Remediation, Compliance-Unterstützung oder Managed SOC, wenn Ihr Bedarf wächst.', 'Erweitern Sie erste Erkenntnisse um geplante Tests, Compliance-Nachweise, Remediation oder Managed SOC. Sie entscheiden über den nächsten Schritt.'],
+      ],
+      gettingStartedCopy: [
+        'Beginnen Sie mit dem Weg, der zu Ihrem aktuellen Bedarf passt: Verbinden Sie einen MCP-Client, starten Sie einen kostenlosen externen Domain-Check, fragen Sie eine Prüfung durch Forschende an oder wählen Sie einen Self-Service-Tarif. Für Verbindungen und Prüfungen geben Sie nur die Berechtigungen und den Umfang frei, die der jeweilige Dienst benötigt. Prüfen Sie die Ergebnisse und ergänzen Sie Tests, Remediation, Compliance-Unterstützung oder Managed SOC, wenn Ihr Bedarf wächst.',
+      ],
       sectionHeading: 'Was wir gemeinsam mit Ihrem Team einrichten',
       cards: [
         ['Umfang und Prioritäten', 'Wir bestimmen kritische Anwendungen, Endpunkte, Cloud-Konten, Identitäten und Geschäftsziele und halten fest, welche Systeme einbezogen sind.', 'Die Umfangsdokumentation nennt freigegebene Ziele, ausgeschlossene Systeme und zuständige Teams. Damit haben Engineering und Analyse eine gemeinsame Grenze für Bereitstellung, Überwachung und Reaktion sowie eine klare Grundlage, wenn sich Ihre Umgebung ändert.'],
@@ -216,7 +266,8 @@ const GUIDE: Record<BuyerSlug, Record<LandingLocale, GuideContent>> = {
         ['Festlegen', 'Ziele, Systeme, Freigaben, Grenzen, Reaktionsmaßnahmen und Eskalationskontakte bestimmen.', 'Wir dokumentieren den Umfang, unberührte Systeme, Zuständigkeiten und die Personen, die Reaktionsmaßnahmen freigeben. So haben beide Teams einen gemeinsamen Betriebsplan, bevor Bereitstellung oder Überwachung beginnt.'],
         ['Anbinden', 'Endpoint-Komponente bereitstellen und freigegebene Integrationen mit minimalen Berechtigungen konfigurieren.', 'Jede Integration erhält die Berechtigungen, die für ihre vereinbarte Funktion nötig sind. Wir prüfen die Verbindung, bestätigen erwartete Datenfelder und halten Quellen fest, die noch nicht verfügbar sind oder auf Ihre Einrichtung warten.'],
         ['Ausgangsbasis bilden', 'Abdeckung, erwartete Aktivität, Alarmwege und Bedingungen für automatische Eindämmung bestätigen.', 'In der ersten Betriebsphase prüfen wir, ob erwartete Endpunkte und Datenquellen melden, und erfassen normales Verhalten. Das Team stimmt Erkennungen ab und kontrolliert, ob Benachrichtigungen die richtigen Kontakte erreichen, bevor der Regelbetrieb beginnt.'],
-        ['Betreiben', 'Laufend überwachen, erkannte aktive Angriffe blockieren, Vorfälle untersuchen und Ihr Team informieren.', 'Endpoint-Prävention kann erkannte Aktivität sofort blockieren oder eindämmen, wenn eine freigegebene Kontrolle und Richtlinie dies zulassen. Ingenieure untersuchen verbundene Ereignisse, folgen dem Eskalationsplan und informieren Ihr Team gemäß der vereinbarten Reaktionszusage.'],
+        ['Betreiben', 'Die vereinbarte Umgebung laufend überwachen und erkannte aktive Angriffe blockieren oder eindämmen.', 'Der Dienst wertet Endpoint- und Telemetriedaten aus angebundenen Quellen innerhalb der vereinbarten Abdeckung aus. Endpoint-Prävention kann sofort handeln, wenn eine freigegebene Kontrolle und Richtlinie aktives Angriffsverhalten erkennen.'],
+        ['Reagieren', 'Ein Ingenieur untersucht Vorfälle, koordiniert die nächsten Schritte und kontaktiert Ihr Team innerhalb der vereinbarten Reaktionszeit.', 'Die vereinbarte Stunde gilt für die menschliche Incident Response: Der Ingenieur bewertet den Vorfall, identifiziert betroffene Systeme und folgt dem Eskalationsplan. Sie bedeutet keine Garantie, dass jeder Vorfall innerhalb einer Stunde vollständig behoben ist.'],
         ['Verbessern', 'Remediation liefern, Änderungen retesten, Umgebung abstimmen und vereinbarte Nachweise aufbewahren.', 'Nach einem Vorfall oder einer Prüfung verfolgen wir vereinbarte Remediation und prüfen Änderungen durch Retests. Erkenntnisse aus dem Betrieb können Erkennungen und Nachweise verbessern; Ihr Team behält Freigaben für Code-Änderungen und vorbehaltene Risikoentscheidungen.'],
       ],
       bridgeHeading: 'Was nach dem Onboarding passiert',
@@ -261,6 +312,14 @@ const GUIDE_CARD_HUES = ['#36cdb2', '#4f8cf0', '#8f76f2', '#ee6a98', '#f0ad3c', 
   '--hue-border': `color-mix(in srgb, ${ib} 40%, transparent)`,
 }) as CSSProperties)
 
+function localGuideHref(locale: LandingLocale, href: string) {
+  if (!href.startsWith('/')) return href
+  const suffixAt = href.search(/[?#]/)
+  const path = suffixAt < 0 ? href : href.slice(0, suffixAt)
+  const suffix = suffixAt < 0 ? '' : href.slice(suffixAt)
+  return `${localePath(locale, path)}${suffix}`
+}
+
 export function BuyerGuideBody({ slug, locale, onAsk }: { slug: BuyerSlug; locale: LandingLocale; onAsk?: (label: string) => void }) {
   const d = GUIDE[slug][locale]
   const de = locale === 'de'
@@ -275,29 +334,54 @@ export function BuyerGuideBody({ slug, locale, onAsk }: { slug: BuyerSlug; local
     upsertJsonLd('ld-faqpage', faqPageJsonLd(d.faq.map(([q, a]) => [q, faqPlain(a)] as const)))
   }, [d, locale, slug])
 
-  const sections: GuideSection[] = [
+  const compareSections: GuideSection[] = [
     { heading: d.sectionHeading, paragraphs: [], cards: d.cards },
     { heading: d.proseHeading, paragraphs: d.prose, cta: 'access' },
     { heading: d.stepsHeading, paragraphs: [], cards: d.steps },
     ...(d.bridgeHeading ? [{ heading: d.bridgeHeading, paragraphs: d.bridge ?? [], cta: 'demo' as const }] : []),
     { heading: d.choiceHeading, paragraphs: [], cards: d.choices },
   ]
-  return <div className="data-solutions rfi-landing"><div className="data-wrap">
+  const onboardingSections: GuideSection[] = [
+    { heading: '', paragraphs: [], entryPath: d.entryPath ?? [] },
+    { heading: d.adoptionHeading ?? '', paragraphs: d.adoptionCopy ?? [] },
+    { heading: d.gettingStartedHeading ?? '', paragraphs: [], cards: d.gettingStartedSteps ?? [], afterCards: d.gettingStartedCopy ?? [] },
+    { heading: d.sectionHeading, paragraphs: [], cards: d.cards },
+    { heading: d.proseHeading, paragraphs: d.prose, cta: 'access' },
+    { heading: d.stepsHeading, paragraphs: [], cards: d.steps },
+    ...(d.bridgeHeading ? [{ heading: d.bridgeHeading, paragraphs: d.bridge ?? [], cta: 'demo' as const }] : []),
+    { heading: d.choiceHeading, paragraphs: [], cards: d.choices },
+  ]
+  const sections = slug === 'onboarding' ? onboardingSections : compareSections
+  return <div className={`data-solutions rfi-landing buyer-guide-${slug}`}><div className="data-wrap">
     <header className="data-hero">
       <div className="svc-title-row"><Reveal><h1>{d.h1}</h1></Reveal></div>
       <Reveal delay={1}><p className="data-lede">{d.lead}</p></Reveal>
       <Reveal delay={2}><div className="svc-hero-actions">
+        {slug === 'onboarding' ? <>
+          <a href={localePath(locale, '/') + '#agent-connect'} className="svc-secondary"><IconDeviceDesktopAnalytics size={18} stroke={2} aria-hidden />{de ? 'Agent verbinden' : 'Connect your agent'}</a>
+          <a href={localGuideHref(locale, '/?check=any#domain-check')} className="data-cta"><IconRadar size={18} stroke={2} aria-hidden />{de ? 'Kostenlosen Sofort-Check starten' : 'Try the free instant check'} <IconArrowRight size={17} aria-hidden /></a>
+        </> : <>
         <a href={localePath(locale, '/access/')} className="svc-secondary"><IconBook size={18} stroke={2} aria-hidden />{de ? 'Leistungen und Preise' : 'Services and pricing'}</a>
         {onAsk
           ? <button type="button" className="data-cta" onClick={() => onAsk(d.label)}>{slug === 'compare' ? <IconChecklist size={18} stroke={2} aria-hidden /> : <IconMessageQuestion size={18} stroke={2} aria-hidden />}{d.cta} <IconArrowRight size={17} aria-hidden /></button>
           : <a className="data-cta" href={localePath(locale, '/#contact')}>{slug === 'compare' ? <IconChecklist size={18} stroke={2} aria-hidden /> : <IconMessageQuestion size={18} stroke={2} aria-hidden />}{d.cta} <IconArrowRight size={17} aria-hidden /></a>}
+        </>}
       </div></Reveal>
     </header>
 
     {sections.map((section, index) => <section key={section.heading} className="data-section">
-      <Reveal><div className="data-section-head"><h2>{section.heading}</h2>
+      {(section.heading || section.paragraphs.length > 0) && <Reveal><div className="data-section-head">{section.heading && <h2>{section.heading}</h2>}
         {section.paragraphs.map((paragraph, i) => <p key={i}>{paragraph}</p>)}
-      </div></Reveal>
+      </div></Reveal>}
+      {section.entryPath && <ServiceCapabilityCards
+        cards={section.entryPath.map(card => [card.title, card.tag ?? ''])}
+        details={section.entryPath.map(card => [card.summary, ''] as [string, string])}
+        icons={section.entryPath.map(card => ICONS[card.icon % ICONS.length])}
+        hue={i => GUIDE_CARD_HUES[i % GUIDE_CARD_HUES.length]}
+        labels={section.entryPath.map(card => card.tag)}
+        actions={section.entryPath.map(card => ({ label: card.cta, href: localGuideHref(locale, card.href) }))}
+        closeLabel={de ? 'Schließen' : 'Close'}
+      />}
       {section.cards && <ServiceCapabilityCards
         cards={section.cards.map(([title, body]) => [title, body])}
         details={section.cards.map(([, summary, detail]) => [summary, detail ?? ''])}
@@ -305,6 +389,10 @@ export function BuyerGuideBody({ slug, locale, onAsk }: { slug: BuyerSlug; local
         hue={i => GUIDE_CARD_HUES[i % GUIDE_CARD_HUES.length]}
         closeLabel={de ? 'Schließen' : 'Close'}
       />}
+      {section.afterCards && <Reveal><div className="data-section-head buyer-guide-after-cards">
+        {section.afterCardsHeading && <h2>{section.afterCardsHeading}</h2>}
+        {section.afterCards.map((paragraph, i) => <p key={i}>{paragraph}</p>)}
+      </div></Reveal>}
       {section.cta && <Reveal><div className="svc-cta-row">
         {section.cta === 'access'
           ? <a href={localePath(locale, '/access/')} className="data-cta"><IconBook size={18} stroke={2} aria-hidden />{de ? 'Umfang und Preis auf Zugang ansehen' : 'See scope and price on Access'} <span aria-hidden="true">→</span></a>

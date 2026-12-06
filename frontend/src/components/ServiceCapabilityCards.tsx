@@ -7,27 +7,30 @@ import { IconX, type Icon as TablerIcon } from '@tabler/icons-react'
 import { Reveal } from './sections/shared'
 import { type TileText } from './serviceDetails'
 
-type Props = { cards: [string, string][]; details: TileText[]; icons: TablerIcon[]; hue: (i: number) => CSSProperties; closeLabel: string }
+type ModalAction = { label: string; href: string }
+type Props = { cards: [string, string][]; details: TileText[]; icons: TablerIcon[]; hue: (i: number) => CSSProperties; closeLabel: string; labels?: string[]; tileDescriptions?: string[]; actions?: (ModalAction | undefined)[] }
 
 const MOTION = { duration: 320, easing: 'cubic-bezier(.2,.8,.2,1)' }
 const still = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-export function ServiceCapabilityCards({ cards, details, icons, hue, closeLabel }: Props) {
+export function ServiceCapabilityCards({ cards, details, icons, hue, closeLabel, labels = [], tileDescriptions = [], actions = [] }: Props) {
   const [open, setOpen] = useState<{ i: number; from: DOMRect; opener: HTMLElement } | null>(null)
   const done = useCallback(() => setOpen(null), [])
   return <>
     <div className="data-product-grid svc-tap-grid">{cards.map(([title], i) => { const Icon = icons[i % icons.length]; return <Reveal key={title} delay={(i % 3) + 1}>
       <article className="data-product svc-card svc-tap rfi-glass-flat rfi-glass-solid rfi-hover-card" style={hue(i)}>
         <div className="data-icon rfi-ri-box"><Icon size={26} stroke={1.6} /></div>
+        {labels[i] && <span className="svc-card-label">{labels[i]}</span>}
         <h3><button type="button" aria-haspopup="dialog" onClick={e => { const opener = e.currentTarget; setOpen({ i, opener, from: opener.closest('article')!.getBoundingClientRect() }) }}>{title}</button></h3>
+        {tileDescriptions[i] && <p className="svc-card-summary">{tileDescriptions[i]}</p>}
         <div hidden>{details[i].map((text, n) => <p key={n}>{text}</p>)}</div>
       </article>
     </Reveal> })}</div>
-    {open && createPortal(<Detail title={cards[open.i][0]} text={details[open.i]} Icon={icons[open.i % icons.length]} style={hue(open.i)} from={open.from} opener={open.opener} closeLabel={closeLabel} onDone={done} />, document.body)}
+    {open && createPortal(<Detail title={cards[open.i][0]} text={details[open.i]} Icon={icons[open.i % icons.length]} style={hue(open.i)} from={open.from} opener={open.opener} closeLabel={closeLabel} action={actions[open.i]} onDone={done} />, document.body)}
   </>
 }
 
-function Detail({ title, text, Icon, style, from, opener, closeLabel, onDone }: { title: string; text: TileText; Icon: TablerIcon; style: CSSProperties; from: DOMRect; opener: HTMLElement; closeLabel: string; onDone: () => void }) {
+function Detail({ title, text, Icon, style, from, opener, closeLabel, action, onDone }: { title: string; text: TileText; Icon: TablerIcon; style: CSSProperties; from: DOMRect; opener: HTMLElement; closeLabel: string; action?: ModalAction; onDone: () => void }) {
   const veil = useRef<HTMLDivElement>(null)
   const panel = useRef<HTMLDivElement>(null)
   const closeBtn = useRef<HTMLButtonElement>(null)
@@ -105,6 +108,7 @@ function Detail({ title, text, Icon, style, from, opener, closeLabel, onDone }: 
       <div className="data-icon rfi-ri-box"><Icon size={26} stroke={1.6} /></div>
       <h2 id="svc-modal-title">{title}</h2>
       {text.filter((part): part is string => !!part?.trim()).map((part, n) => <p key={n} className={n === 0 ? 'svc-modal-lead' : undefined}>{part}</p>)}
+      {action && <a className="data-cta svc-modal-action" href={action.href}>{action.label}<span aria-hidden="true">→</span></a>}
     </div>
   </div>
 }

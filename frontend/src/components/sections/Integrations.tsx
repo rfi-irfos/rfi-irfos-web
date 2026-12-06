@@ -73,6 +73,7 @@ const CSS = `
 .rfi-int-logo { flex: none; margin: 0 48px; color: var(--text); display: flex; align-items: center; gap: 9px; pointer-events: none; user-select: none; }
 .rfi-int-logo span { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-size: 19px; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap; }
 .rfi-int-logo img { display: block; width: auto; }
+.rfi-int-logo img.rfi-int-crowdstrike { height: 28px; }
 .rfi-int-logo svg { fill: currentColor; }
 /* Simeon 28.11.: quieter grey, sits in the hero just above the strip (desktop); phones keep the line under the strip. */
 .rfi-int:not([data-fill]) { overflow: visible; z-index: 2; }
@@ -85,6 +86,7 @@ const CSS = `
   .rfi-int-logo svg { height: 20px; width: auto; }
   .rfi-int-logo svg.rfi-int-wide { height: 11px; }
   .rfi-int-logo span { font-size: 15px; }
+  .rfi-int-logo img.rfi-int-crowdstrike { height: 23px; }
 }
 /* Desktop-Browser (Simeon 21.11. abends): Logos größer und mittig in den 80px, die der Hero unten frei lässt (Hero.tsx). */
 @media (min-width: 761px) {
@@ -185,7 +187,7 @@ export function IntegrationsSection() {
             const b = BRANDS[key]
             const wide = !!b && b.w > 7
             const mark = img ? (
-              <img src={img[0]} alt={showName ? '' : name} height={img[1] > 420 ? 17 : 19} width={Math.round((img[1] > 420 ? 17 : 19) * img[1] / 64)} className="rfi-int-img" />
+              <img src={img[0]} alt={showName ? '' : name} height={img[1] > 420 ? 17 : 19} width={Math.round((img[1] > 420 ? 17 : 19) * img[1] / 64)} className={`rfi-int-img${key === 'crowdstrike' ? ' rfi-int-crowdstrike' : ''}`} />
             ) : textOnly ? null : (
               <svg role="img" aria-label={name} viewBox={b.vb} height={wide ? 15 : H} width={Math.round((wide ? 15 : H) * b.w)} className={wide ? 'rfi-int-wide' : undefined}
                 dangerouslySetInnerHTML={{ __html: `<title>${name}</title>${b.body}` }} />

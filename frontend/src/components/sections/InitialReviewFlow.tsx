@@ -39,7 +39,9 @@ export function InitialReviewFlow({ variant, wide = false, headed = false }: { v
   // Lighthouse round 33: labels tied to their inputs (screen readers, click-to-focus).
   const fid = useId()
   const mismatch = state === 'mismatch' || (emailTouched && !emailFocus && email.includes('@') && bareHost(domain).includes('.') && !emailMatchesDomain(email, domain))
-  const [mode, setMode] = useState<'own' | 'any'>('own')
+  const [mode, setMode] = useState<'own' | 'any'>(() =>
+    typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('check') === 'any' ? 'any' : 'own'
+  )
   // Stacked (phone): the box glides to the height of the active pane, so the short "any website" pane has no empty block under its button (Zabih 22.11.).
   const anyRef = useRef<HTMLDivElement>(null)
   const ownRef = useRef<HTMLFormElement>(null)
