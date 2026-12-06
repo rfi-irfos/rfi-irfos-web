@@ -8,9 +8,9 @@
 //
 // Content rule (binding): every claim here restates something already published on the
 // site (en.ts/de.ts appPrivacy + pricing + trackRecord copy, LegalPage Standards/FAQ, the
-// public ledger). No new prices, certificates, guarantees or customer names. Prices are
-// only linked (/access/), never repeated. Counts come from auditStats.json at render time
-// (see LandingPage.tsx), not from this file.
+// public ledger). No new prices, certificates, guarantees or customer names. Published plan
+// prices are linked (/access/); the Managed SOC minimum is stated on its service and Access
+// pages. Counts come from auditStats.json at render time (see LandingPage.tsx), not from this file.
 //
 // Plain data on purpose: the renderer in LandingPage.tsx draws every page from the same
 // shape, so a fifth page is one more entry here + one slug in App.tsx/prerender.mjs.
@@ -757,7 +757,7 @@ export const LANDING: Record<ServiceLandingSlug, Record<LandingLocale, LandingDo
   'managed-soc': {
     en: {
       title: 'Managed SOC from Graz, Austria · RFI-IRFOS',
-      description: 'Outsourced security operations center: 24/7 monitoring, incident response within one hour, fixes within 24 hours down to the code. From RFI-IRFOS in Graz.',
+      description: 'Managed SOC from €24,450/year: 24/7 monitoring, incident response within one hour and fixes within 24 hours. From RFI-IRFOS in Graz.',
       label: 'Outsourced SOC',
       h1: 'Managed SOC from Graz: your outsourced security department',
       lead: 'Startups and companies without in-house security capacity hand us their security operations center. Our agents watch your systems around the clock, an engineer takes over every incident within one hour, and we write the fix ourselves within 24 hours, down to the code.',
@@ -787,7 +787,7 @@ export const LANDING: Record<ServiceLandingSlug, Record<LandingLocale, LandingDo
         {
           h2: 'How a SOC engagement starts',
           p: [
-            'Every engagement begins with a look at your public attack surface, so scope and price rest on facts. The Domain Security Test is that first look. Prices depend on scope and are offered in writing.',
+            'Every engagement begins with the Domain Security Test, a read-only look at your public attack surface. Managed SOC starts at €24,450 per year. This is the minimum annual price; the final offer depends on the systems, locations and cloud accounts in scope. We set the exact scope, price and service commitments out in writing.',
           ],
         },
       ],
@@ -811,7 +811,7 @@ export const LANDING: Record<ServiceLandingSlug, Record<LandingLocale, LandingDo
         ['How much work stays with our team?', 'Install the Wazuh agent or connect the sources you already run and name a contact for escalations. Monitoring, triage, investigation, the response plan and the fixes sit with us. Your team answers escalations and nothing else.'],
         ['What is a Managed SOC?', 'A Managed SOC is a security operations center run for you by an external team: the people and tools that watch your systems, detect attacks, investigate alerts and handle incidents. Companies choose it when covering every hour of the week with their own staff would take several hires.'],
         ['Who responds at night, on weekends and on public holidays?', 'A person, at any hour. Agents raise the alert, an engineer takes over the incident and traces the attack path, and the one-hour response applies at 3 a.m. exactly as it does at noon.'],
-        ['What does a Managed SOC cost?', 'The price follows the scope: how many systems, locations and cloud accounts we monitor, and which response times you need. Every engagement starts with the Domain Security Test, a look at your public attack surface, so the offer rests on facts. You then receive a written offer with a fixed monthly price, which covers monitoring, incident response and the fixes.'],
+        ['What does a Managed SOC cost?', 'Managed SOC starts at €24,450 per year. This is the minimum annual price; the final offer depends on the systems, locations and cloud accounts in scope and the agreed service commitments. We begin with the Domain Security Test, then set the exact scope, price and commitments out in a written offer.'],
         ['Does a Managed SOC help with NIS2 reporting?', 'NIS2 and the Austrian NISG 2026 require covered companies to send the authority an early warning within 24 hours of a significant incident, an incident notification within 72 hours and a final report within one month. The Managed SOC supplies what these reports rest on: the detection, a documented incident timeline and the technical analysis. Your company files the reports itself, and our material is prepared so that it can go straight into them. Whether your company falls under NIS2 is the subject of our [NIS2 consulting](/nis2-consulting/).'],
         ['Where is our data processed, and is it used to train AI models?', "On our own server in Graz, Austria, where every customer runs in an instance of their own, separate from all other customers. Wherever language models work on customer content, we use European endpoints only, and your data is never used to train any model, ours or anyone else's."],
         ['Does a Managed SOC replace our IT team?', 'It takes over monitoring, incident response and the technical fixes. Companies without security staff use it as their security function, while companies with an IT team keep their people on daily operations. Decisions about risk and the legal duties under NIS2 remain with your management.'],
@@ -819,7 +819,7 @@ export const LANDING: Record<ServiceLandingSlug, Record<LandingLocale, LandingDo
     },
     de: {
       title: 'Managed SOC aus Graz: ausgelagertes SOC · RFI-IRFOS',
-      description: 'Ausgelagertes Security Operations Center: Überwachung rund um die Uhr, Incident Response binnen einer Stunde, Fix in 24 Stunden bis in den Code. Aus Graz.',
+      description: 'Managed SOC ab 24.450 €/Jahr: Überwachung rund um die Uhr, Reaktion binnen einer Stunde und Fixes binnen 24 Stunden. Aus Graz.',
       label: 'Ausgelagertes SOC',
       h1: 'Managed SOC aus Graz: Ihre ausgelagerte Sicherheitsabteilung',
       lead: 'Startups und Unternehmen ohne eigene Sicherheitskapazität übergeben uns ihr Security Operations Center. Agenten, die nie schlafen, beobachten Ihre Systeme, ein Ingenieur übernimmt jeden Vorfall binnen einer Stunde, und den Fix schreiben wir selbst binnen 24 Stunden, bis in den Code.',
@@ -849,7 +849,7 @@ export const LANDING: Record<ServiceLandingSlug, Record<LandingLocale, LandingDo
         {
           h2: 'Wie ein SOC-Auftrag beginnt',
           p: [
-            'Jeder Auftrag beginnt mit einem Blick auf Ihre öffentliche Angriffsfläche, damit Umfang und Preis auf Fakten ruhen. Dieser erste Blick ist der Domain Security Test. Der Preis richtet sich nach dem Umfang und wird schriftlich angeboten.',
+            'Jeder Auftrag beginnt mit dem Domain Security Test, einem rein lesenden Blick auf Ihre öffentliche Angriffsfläche. Das Managed SOC startet bei 24.450 € pro Jahr. Das ist der Mindestjahrespreis; das konkrete Angebot richtet sich nach den Systemen, Standorten und Cloud-Konten im Umfang. Umfang, Preis und Servicezusagen halten wir schriftlich fest.',
           ],
         },
       ],
@@ -873,7 +873,7 @@ export const LANDING: Record<ServiceLandingSlug, Record<LandingLocale, LandingDo
         ['Wie viel Arbeit bleibt bei unserem Team?', 'Sie installieren den Wazuh-Agenten oder binden die Quellen an, die Sie bereits betreiben, und nennen eine Ansprechperson für Eskalationen. Überwachung, Triage, Untersuchung, Reaktionsplan und Fixes liegen bei uns. Ihr Team beantwortet Eskalationen und sonst nichts.'],
         ['Was ist ein Managed SOC?', 'Ein Managed SOC ist ein Security Operations Center, das ein externes Team für Sie betreibt: Menschen und Werkzeuge, die Ihre Systeme überwachen, Angriffe erkennen, Alarme untersuchen und Vorfälle bearbeiten. Unternehmen entscheiden sich dafür, wenn eine Besetzung rund um die Uhr mit eigenem Personal mehrere Neueinstellungen bräuchte.'],
         ['Wer reagiert nachts, am Wochenende und an Feiertagen?', 'Ein Mensch, zu jeder Stunde. Agenten schlagen Alarm, ein Ingenieur übernimmt den Vorfall und verfolgt den Angriffsweg, und die Reaktion binnen einer Stunde gilt um drei Uhr früh genauso wie zu Mittag.'],
-        ['Was kostet ein Managed SOC?', 'Der Preis richtet sich nach dem Umfang: wie viele Systeme, Standorte und Cloud-Konten wir überwachen und welche Reaktionszeiten Sie brauchen. Jede Zusammenarbeit beginnt mit dem Domain Security Test, einem Blick auf Ihre öffentliche Angriffsfläche, damit das Angebot auf Fakten steht. Danach erhalten Sie ein schriftliches Angebot mit festem Monatspreis, der Überwachung, Reaktion auf Vorfälle und die Behebungen abdeckt.'],
+        ['Was kostet ein Managed SOC?', 'Das Managed SOC startet bei 24.450 € pro Jahr. Das ist der Mindestjahrespreis; das konkrete Angebot richtet sich nach den Systemen, Standorten und Cloud-Konten im Umfang sowie den vereinbarten Servicezusagen. Wir beginnen mit dem Domain Security Test und halten danach Umfang, Preis und Zusagen in einem schriftlichen Angebot fest.'],
         ['Hilft ein Managed SOC bei den NIS2-Meldepflichten?', 'NIS2 und das österreichische NISG 2026 verpflichten betroffene Unternehmen, der Behörde binnen 24 Stunden nach einem erheblichen Vorfall eine Frühwarnung zu schicken, binnen 72 Stunden eine Vorfallsmeldung und binnen eines Monats einen Abschlussbericht. Das Managed SOC liefert, worauf diese Meldungen beruhen: die Erkennung, eine dokumentierte Zeitleiste des Vorfalls und die technische Analyse. Die Meldungen reicht Ihr Unternehmen selbst ein, und unsere Unterlagen sind so aufbereitet, dass sie direkt darin einfließen. Ob Ihr Unternehmen unter NIS2 fällt, klärt unsere [NIS2-Beratung](/de/nis2-consulting/).'],
         ['Wo werden unsere Daten verarbeitet, und dienen sie zum Training von KI-Modellen?', 'Auf unserem eigenen Server in Graz, wo jeder Kunde eine eigene Instanz hat, getrennt von allen anderen Kunden. Wo Sprachmodelle an Kundeninhalten arbeiten, nutzen wir ausschließlich europäische Endpunkte, und Ihre Daten trainieren kein Modell, weder unsere noch die anderer Anbieter.'],
         ['Ersetzt ein Managed SOC unser IT-Team?', 'Es übernimmt Überwachung, Reaktion auf Vorfälle und die technischen Behebungen. Unternehmen ohne Sicherheitspersonal nutzen es als ihre Sicherheitsfunktion, Unternehmen mit IT-Team lassen ihre Leute beim Tagesgeschäft. Entscheidungen über Risiken und die gesetzlichen Pflichten aus NIS2 bleiben bei Ihrer Geschäftsleitung.'],
@@ -1682,7 +1682,7 @@ export const LANDING: Record<ServiceLandingSlug, Record<LandingLocale, LandingDo
         ['Can we meet you in person?', 'Yes. Our team works in Graz, and we hold the first conversation with you at our office or at your premises in Styria. From there the work runs remotely.'],
         ['Do you only work for companies in Graz?', 'Graz is our home, and we serve companies across Austria and the German-speaking region. Reviews run remotely, so distance makes no difference to the process.'],
         ['We have no security staff of our own. Can you still help?', 'Then you are who we work for. We take over testing and remediation, and with the managed SOC a dedicated team acts as your security department.'],
-        ['What does it cost to start?', 'Starter, the entry plan above, is the smallest step. Larger penetration tests and the managed SOC are priced by scope and offered in writing.'],
+        ['What does it cost to start?', 'Starter, the entry plan above, is the smallest step. Larger penetration tests are quoted in writing. Managed SOC starts at €24,450 per year; the final price depends on covered systems, locations, cloud accounts and service commitments, all defined in a written offer.'],
         ['Does NIS2 apply to us?', 'That depends on sector, size and your role in a supply chain. The [NIS2 consulting](/nis2-consulting/) page explains how we work that out with you.'],
       ],
     },
@@ -1728,7 +1728,7 @@ export const LANDING: Record<ServiceLandingSlug, Record<LandingLocale, LandingDo
         ['Können wir Sie persönlich treffen?', 'Ja. Unser Team arbeitet in Graz, und das erste Gespräch führen wir bei uns oder in Ihrem Unternehmen in der Steiermark. Danach läuft die Arbeit aus der Ferne.'],
         ['Arbeiten Sie nur für Unternehmen in Graz?', 'Graz ist unser Sitz, und wir betreuen Unternehmen in ganz Österreich und im deutschsprachigen Raum. Prüfungen laufen aus der Ferne, daher spielt die Entfernung für den Ablauf keine Rolle.'],
         ['Wir haben keine eigenen Sicherheitsleute. Können Sie trotzdem helfen?', 'Dann arbeiten wir für Sie. Wir übernehmen Prüfung und Behebung, und mit dem Managed SOC arbeitet ein festes Team als Ihre Sicherheitsabteilung.'],
-        ['Was kostet der Einstieg?', 'Der kleinste Schritt ist der Plan Starter aus dem Abschnitt oben. Größere Penetrationstests und das Managed SOC bieten wir nach Umfang schriftlich an.'],
+        ['Was kostet der Einstieg?', 'Der kleinste Schritt ist der Plan Starter aus dem Abschnitt oben. Größere Penetrationstests bieten wir schriftlich an. Das Managed SOC startet bei 24.450 € pro Jahr; der Endpreis richtet sich nach Systemen, Standorten, Cloud-Konten und Servicezusagen, die wir im schriftlichen Angebot festhalten.'],
         ['Betrifft uns NIS2?', 'Das hängt von Branche, Größe und Ihrer Rolle in einer Lieferkette ab. Die Seite zur [NIS2-Beratung](/de/nis2-consulting/) erklärt, wie wir das gemeinsam mit Ihnen klären.'],
       ],
     },

@@ -45,6 +45,7 @@ export function ManagedSocModal({ tipForm, setTipForm, tipFormState, submitTip, 
         </button>
         <h2 id="managed-soc-modal-title" style={{ fontSize: 'clamp(1.35rem, 2.2vw, 1.75rem)', margin: sub ? '0 0 6px' : '0 0 22px', lineHeight: 1.15, color: 'var(--text)' }}>{title ?? m.cta}</h2>
         {sub && <p style={{ margin: '0 0 22px', fontSize: 'var(--fs-small)', lineHeight: 'var(--lh-body)', color: 'var(--text2)' }}>{sub}</p>}
+        {!title && <p style={{ margin: sub ? '-12px 0 20px' : '-12px 0 22px', fontSize: 'var(--fs-small)', lineHeight: 'var(--lh-body)', color: 'var(--text2)' }}>{m.price}</p>}
         <form onSubmit={submitTip} style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
           <input type="text" name="botcheck" tabIndex={-1} autoComplete="off" aria-hidden="true"
             value={tipForm.botcheck} onChange={e => setTipForm(p => ({ ...p, botcheck: e.target.value }))}

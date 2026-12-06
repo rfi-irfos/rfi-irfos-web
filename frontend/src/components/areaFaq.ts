@@ -25,7 +25,7 @@ export const AREA_FAQ: Record<AreaFaqId, { en: [string, string][]; de: [string, 
       ],
       [
         "What do we have to do to get a managed SOC running?",
-        "Install the Wazuh agent or connect the sources you already run, and name a contact for escalations. Monitoring, triage, investigation, the response plan and the fixes sit with us. Every engagement begins with the Domain Security Test, a look at your public attack surface, so the written offer with its fixed monthly price rests on facts. See [Managed SOC](/managed-soc/).",
+        "Connect the security sources you already run and name a contact for escalations. Monitoring, triage, investigation, the response plan and the fixes sit with us. Managed SOC starts at €24,450 per year. The final price depends on covered systems, locations, cloud accounts and service commitments; we document the scope, price and SLA in a written offer. See [Managed SOC](/managed-soc/).",
       ],
     ],
     de: [
@@ -51,7 +51,7 @@ export const AREA_FAQ: Record<AreaFaqId, { en: [string, string][]; de: [string, 
       ],
       [
         "Was müssen wir tun, damit ein Managed SOC läuft?",
-        "Installieren Sie den Wazuh-Agenten oder binden Sie die Quellen an, die Sie bereits betreiben, und nennen Sie eine Ansprechperson für Eskalationen. Überwachung, Triage, Untersuchung, Reaktionsplan und Fixes übernehmen wir. Jedes Projekt beginnt mit dem Domain Security Test, einem Blick auf Ihre öffentliche Angriffsfläche, damit das schriftliche Angebot mit festem Monatspreis auf Fakten beruht. Mehr unter [Managed SOC](/managed-soc/).",
+        "Binden Sie die Sicherheitsquellen an, die Sie bereits betreiben, und nennen Sie eine Ansprechperson für Eskalationen. Überwachung, Triage, Untersuchung, Reaktionsplan und Fixes übernehmen wir. Das Managed SOC startet bei 24.450 € pro Jahr. Der Endpreis richtet sich nach den überwachten Systemen, Standorten und Cloud-Konten sowie den Servicezusagen; Umfang, Preis und SLA halten wir in einem schriftlichen Angebot fest. Mehr unter [Managed SOC](/managed-soc/).",
       ],
     ],
   },

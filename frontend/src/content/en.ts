@@ -365,7 +365,7 @@ export const EN = {
     managedSoc: {
       heading: 'Your outsourced security department',
       points: ['Monitoring around the clock, 24/7', 'Response to every incident within 1 hour', 'Fix within 24 hours of a confirmed finding', 'One dedicated team as your security department', 'MSP and multi-tenant setups', 'White-label and agreed SLAs'],
-      price: 'Priced by scope, offered in writing.',
+      price: 'From €24,450/year. Scope, final price and service commitments are agreed in writing.',
       cta: 'Request Managed SOC',
     },
     // Lighthouse round 72: these conditions only appeared on Stripe's page (B2B consent, VAT ID,
@@ -380,7 +380,8 @@ export const EN = {
         ['Can I move to a larger or smaller plan later?', 'Yes. Write to us and we move you up straight away, billing only the difference for the rest of the period. A smaller plan applies from your next billing period.'],
         ['Where is my data processed?', 'On our own server in Graz, Austria. Scans, findings, reports and the documents in your Vault are stored and processed there.'],
         ['How is your website check different from ScamAdviser?', 'ScamAdviser gives online shoppers a trust score that answers one question: can I buy here? Our website check answers another: how well is this site protected? It reads the certificate, security headers, e-mail protection and DNS at the moment you click and lists every check on its own, with the result and the way to fix it, so you see exactly how the verdict comes about. This page sets no cookies and shows no ads, and if the domain is yours, the Quick Check adds an evidence-backed PDF report for \u20ac0.'],
-        ['Can I see results before I buy?', 'Yes. The Quick Check examines one website or application from the outside, read-only, and closes with an evidence-backed PDF report for \u20ac0.'],
+        ['Can I see results before I buy?', 'Yes. The Quick Check examines one website or application from the outside, read-only, and closes with an evidence-backed PDF report for \u20ac0. The [public evidence reports](/evidence/) show how we document findings.'],
+        ['What does the Managed SOC cost?', 'Managed SOC starts at €24,450 per year. This is the minimum annual price; the final offer depends on the systems, locations and cloud accounts in scope and the agreed service commitments. We define the exact scope, price and commitments in a written offer.'],
         ['Is RFI-IRFOS listed as a European alternative to Vanta, Drata and Secureframe?', 'Yes. [European Purpose](https://europeanpurpose.com/category/compliance-automation-software) names us in its 2026 list of European compliance automation software.'],
       ] as [string, string][],
     },
