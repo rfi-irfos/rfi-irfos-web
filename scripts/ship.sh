@@ -8,6 +8,23 @@
 # re-deploy an older already-built image tag.
 set -e; set -o pipefail
 cd "$(dirname "$0")/.."
+BRANCH="$(git symbolic-ref --quiet --short HEAD || true)"
+if [ "$BRANCH" != "master" ]; then
+  echo "refusing to ship: checked out branch is '${BRANCH:-detached}', only master is deployable" >&2
+  exit 1
+fi
+git fetch --quiet origin master
+HEAD_COMMIT="$(git rev-parse HEAD)"
+UPSTREAM_COMMIT="$(git rev-parse refs/remotes/origin/master)"
+if [ "$HEAD_COMMIT" != "$UPSTREAM_COMMIT" ]; then
+  echo "refusing to ship: master is not exactly origin/master (HEAD=$HEAD_COMMIT origin/master=$UPSTREAM_COMMIT)" >&2
+  exit 1
+fi
+if [ -n "$(git status --porcelain --untracked-files=normal)" ]; then
+  echo "refusing to ship: working tree has staged, unstaged, or untracked changes" >&2
+  git status --short >&2
+  exit 1
+fi
 SHA="${1:-$(git rev-parse --short HEAD)}"
 echo "shipping $SHA"
 ssh colony 'pkill -f "[v]ite --host" || true'
