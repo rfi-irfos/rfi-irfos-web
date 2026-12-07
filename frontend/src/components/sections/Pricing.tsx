@@ -72,6 +72,9 @@ function annualPrice(monthlyPrice: string, locale: Locale): string {
   return `€${new Intl.NumberFormat(locale === 'de' ? 'de-AT' : 'en-US').format(annual)}`
 }
 
+// Every tier button reads as a choice: an orange outline on the others, the filled one stays Growth (Simeon 07.12.2026).
+const outlineButton = { background: 'rgba(242,80,31,0.08)', color: 'var(--text)', border: '1.5px solid rgba(242,80,31,0.9)' }
+
 // Unified comparison panel (live direction, fifth pass): the four tiers
 // used to be separate floating cards with gaps between them - flagged as
 // "too disjointed". Rebuilt as one bordered panel with thin internal
@@ -132,9 +135,8 @@ function TierCard({
         type="button"
         onClick={() => onCheckout(billing === 'monthly' ? tier.stripeKey : `${tier.stripeKey}_annual`)}
         style={{
-          background: tier.popular ? 'var(--brand-orange)' : 'transparent',
-          color: tier.popular ? '#fff' : 'var(--text)',
-          border: tier.popular ? 'none' : '1px solid var(--border)',
+          // The filled button gets the same border width, so all five stay equally tall.
+          ...(tier.popular ? { background: 'var(--brand-orange)', color: '#fff', border: '1.5px solid var(--brand-orange)' } : outlineButton),
           padding: '14px 18px', borderRadius: 8, fontWeight: 700, fontSize: 'var(--fs-body)', cursor: 'pointer', marginTop: 6,
         }}>{tier.cta}</button>
     </div>
@@ -160,7 +162,7 @@ function FreeTierCard({ onOpen }: { onOpen: () => void }) {
         ))}
       </ul>
       <button type="button" onClick={onOpen} style={{
-        background: 'transparent', color: 'var(--text)', border: '1px solid var(--border)',
+        ...outlineButton,
         padding: '14px 18px', borderRadius: 8, fontWeight: 700, fontSize: 'var(--fs-body)', cursor: 'pointer', marginTop: 6,
       }}>{f.cta}</button>
     </div>
