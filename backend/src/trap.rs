@@ -17,7 +17,7 @@ use axum::{
     middleware::Next,
     response::{sse::{Event, KeepAlive, Sse}, IntoResponse, Response},
 };
-use futures_util::stream;
+use futures_util::{stream, StreamExt as _};
 use std::{
     collections::HashMap,
     convert::Infallible,
@@ -814,11 +814,11 @@ pub async fn honeypot_stream(State(state): State<crate::AppState>) -> Sse<impl f
     let initial = sqlx::query_scalar::<_, i64>("SELECT n FROM trap_total WHERE id=1")
         .fetch_one(&state.db).await.unwrap_or(0);
     let rx = state.honeypot_tx.subscribe();
-    let s = stream::once(async move { Ok::<Event, Infallible>(Event::default().data(format!("{{\"total\":{initial}"))) })
+    let s = stream::once(async move { Ok::<Event, Infallible>(Event::default().data(format!("{{\"total\":{}}}", initial))) })
         .chain(stream::unfold(rx, |mut rx| async move {
             loop {
                 match rx.recv().await {
-                    Ok(n) => return Some((Ok(Event::default().data(format!("{{\"total\":{n}}"))), rx)),
+                    Ok(n) => return Some((Ok(Event::default().data(format!("{{\"total\":{}}}", n))), rx)),
                     Err(tokio::sync::broadcast::error::RecvError::Lagged(_)) => continue,
                     Err(tokio::sync::broadcast::error::RecvError::Closed) => return None,
                 }
