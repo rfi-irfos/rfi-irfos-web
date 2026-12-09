@@ -345,7 +345,10 @@ export function DomainSafetyPanel({ onNext }: { onNext: () => void }) {
                             return n ? <span key={k} style={{ display: 'inline-flex', alignItems: 'center', gap: 6, padding: '6px 14px', borderRadius: 999, fontSize: 'var(--fs-small)', fontWeight: 600, color: 'var(--text)', background: `color-mix(in srgb, ${COLOR[k]} 16%, transparent)`, boxShadow: `inset 0 0 0 1px color-mix(in srgb, ${COLOR[k]} 45%, transparent)` }}><span aria-hidden style={{ color: COLOR[k], fontWeight: 800 }}>{MARK[k]}</span>{n} {n > 1 ? c.stateMany[k] : c.stateLabel[k]}</span> : null
                           })}
                         </div>
-                        <div style={{ fontSize: 'var(--fs-small)', color: 'var(--text)' }}>{host}{checkedAt ? ` · ${c.checkedAt} ${checkedAt.toLocaleString(c.dateLocale, { dateStyle: 'medium', timeStyle: 'short' })}` : ''}</div>
+                      </div>
+                      <div style={{ flex: '0 1 auto', minWidth: 0, marginLeft: 'auto', display: 'flex', flexDirection: 'column', gap: 6, textAlign: 'right' }}>
+                        <div style={{ fontSize: 26, fontWeight: 800, lineHeight: 1.2, color: 'var(--text)', overflowWrap: 'anywhere' }}>{host}</div>
+                        {checkedAt && <div style={{ fontSize: 'var(--fs-small)', color: 'var(--text2)' }}>{c.checkedAt} {checkedAt.toLocaleString(c.dateLocale, { dateStyle: 'medium', timeStyle: 'short' })}</div>}
                       </div>
                     </div>
                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))', gap: 16 }}>
