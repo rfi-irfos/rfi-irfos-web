@@ -15,10 +15,12 @@ use axum::{
     extract::{Request, State},
     http::{header, HeaderValue, Method, StatusCode},
     middleware::Next,
-    response::{IntoResponse, Response},
+    response::{sse::{Event, KeepAlive, Sse}, IntoResponse, Response},
 };
+use futures_util::stream;
 use std::{
     collections::HashMap,
+    convert::Infallible,
     sync::{Mutex, OnceLock},
     time::{Duration, Instant},
 };
@@ -636,11 +638,13 @@ pub async fn guard(State(state): State<AppState>, req: Request, next: Next) -> R
         if due {
             let (db, ip, m) = (state.db.clone(), ip.clone(), method.to_string());
             let (path_c, ua_c) = (clean(&path, 120), clean(&ua, 80));
+            let tx = state.honeypot_tx.clone();
             tokio::spawn(async move {
                 let geo = geo_lookup(&ip).await;
                 let _ = sqlx::query("INSERT INTO trap_hits (kind,method,path,user_agent,ip,geo,fake,banned) VALUES (?1,?2,?3,?4,?5,?6,0,0)")
                     .bind(format!("wiederholer:{tries}")).bind(&m).bind(&path_c).bind(&ua_c).bind(&ip).bind(&geo)
                     .execute(&db).await;
+                if let Ok(n) = sqlx::query_scalar::<_, i64>("SELECT n FROM trap_total WHERE id=1").fetch_one(&db).await { let _ = tx.send(n); }
                 let ua_show = if ua_c.is_empty() { "(leer)".to_string() } else { ua_c };
                 let body = format!(
                     "◈ {ip}\n⌖ {geo}\n▤ {m} {path_c}\n⚙ {ua_show}\n◷ {tries} Versuche seit der Sperre, Mauer hält"
@@ -686,6 +690,7 @@ pub async fn guard(State(state): State<AppState>, req: Request, next: Next) -> R
 
     // Standortabfrage und Protokoll laufen im Hintergrund, die Antwort an den Angreifer wartet nicht.
     let db = state.db.clone();
+    let honeypot_tx = state.honeypot_tx.clone();
     let m = method.to_string();
     tokio::spawn(async move {
         let (mut kind, mut score, mut banned) = (kind, score, banned);
@@ -705,6 +710,7 @@ pub async fn guard(State(state): State<AppState>, req: Request, next: Next) -> R
         let _ = sqlx::query("INSERT INTO trap_hits (kind,method,path,user_agent,ip,geo,fake,banned) VALUES (?1,?2,?3,?4,?5,?6,?7,?8)")
             .bind(&kind).bind(&m).bind(&path_c).bind(&ua_c).bind(&ip_log).bind(&geo).bind(fake).bind(banned)
             .execute(&db).await;
+        if let Ok(n) = sqlx::query_scalar::<_, i64>("SELECT n FROM trap_total WHERE id=1").fetch_one(&db).await { let _ = honeypot_tx.send(n); }
         let (what, icon) = headline(&kind);
         let ua_show = if ua_c.is_empty() { "(leer)".to_string() } else { ua_c.clone() };
         let card = |lines: &[(&str, String)]| lines.iter().map(|(i, t)| format!("{i} {t}")).collect::<Vec<_>>().join("\n");
@@ -760,12 +766,14 @@ fn enter_castle(state: &AppState, method: &Method, path: &str, query: &str, ua: 
     let (key, message, loud) = step.unwrap_or(("hast", "Klickt schneller als ein Mensch. Fallgatter!", true));
     let (db, m, path_c, ua_c) = (state.db.clone(), method.to_string(), clean(path, 120), clean(ua, 80));
     let ip_log = if ip.is_empty() { "unbekannt".to_string() } else { ip.to_string() };
+    let tx = state.honeypot_tx.clone();
     tracing::warn!("castle {key} {m} {path_c} ip={ip_log}");
     tokio::spawn(async move {
         let geo = geo_lookup(&ip_log).await;
         let _ = sqlx::query("INSERT INTO trap_hits (kind,method,path,user_agent,ip,geo,fake,banned) VALUES (?1,?2,?3,?4,?5,?6,1,?7)")
             .bind(format!("burg:{key}")).bind(&m).bind(&path_c).bind(&ua_c).bind(&ip_log).bind(&geo).bind(banned)
             .execute(&db).await;
+        if let Ok(n) = sqlx::query_scalar::<_, i64>("SELECT n FROM trap_total WHERE id=1").fetch_one(&db).await { let _ = tx.send(n); }
         if allow_ping(format!("{ip_log}|burg:{key}")) || banned {
             let ua_show = if ua_c.is_empty() { "(leer)".to_string() } else { ua_c };
             let body = format!("◎ {message}\n▤ {m} {path_c}\n◈ {ip_log}\n⌖ {geo}\n⚙ {ua_show}");
@@ -798,6 +806,25 @@ pub async fn total_hits(State(state): State<AppState>) -> Response {
             StatusCode::SERVICE_UNAVAILABLE.into_response()
         }
     }
+}
+
+/// `GET /api/stats/honeypot/stream`: SSE-Kanal der live-Zählung.
+/// Schickt beim Verbinden sofort den aktuellen Stand, danach jede neue Zahl.
+pub async fn honeypot_stream(State(state): State<crate::AppState>) -> Sse<impl futures_util::Stream<Item = Result<Event, Infallible>>> {
+    let initial = sqlx::query_scalar::<_, i64>("SELECT n FROM trap_total WHERE id=1")
+        .fetch_one(&state.db).await.unwrap_or(0);
+    let rx = state.honeypot_tx.subscribe();
+    let s = stream::once(async move { Ok::<Event, Infallible>(Event::default().data(format!("{{\"total\":{initial}"))) })
+        .chain(stream::unfold(rx, |mut rx| async move {
+            loop {
+                match rx.recv().await {
+                    Ok(n) => return Some((Ok(Event::default().data(format!("{{\"total\":{n}}"))), rx)),
+                    Err(tokio::sync::broadcast::error::RecvError::Lagged(_)) => continue,
+                    Err(tokio::sync::broadcast::error::RecvError::Closed) => return None,
+                }
+            }
+        }));
+    Sse::new(s).keep_alive(KeepAlive::default())
 }
 
 pub async fn create_table(db: &sqlx::SqlitePool) {

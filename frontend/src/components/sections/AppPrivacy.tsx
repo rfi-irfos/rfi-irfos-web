@@ -16,22 +16,40 @@ import auditStats from '../../content/auditStats.json'
 import { FinishLock } from './FinishLock'
 
 
-// Small, anonymous running totals. They count up on first load and whenever a 30 s poll returns a
-// higher value, without a reload. No figure is shown until the first request succeeds.
+// Small, anonymous running totals. For endpoints that expose a /stream SSE channel the number
+// updates the moment a new hit lands; otherwise falls back to 30 s polling.
 function useLiveTotal(endpoint: string): number | null {
   const [target, setTarget] = useState<number | null>(null)
   const [shown, setShown] = useState<number | null>(null)
   const shownRef = useRef(0)
   useEffect(() => {
     let alive = true
-    const load = () => {
-      if (document.hidden) return
-      fetch(endpoint).then(r => r.ok ? r.json() : null).then(j => { if (alive && j && Number.isFinite(j.total)) setTarget(j.total) }).catch(() => {})
+    let pollTimer = 0
+    let removePollVisibility = () => {}
+
+    const startPolling = () => {
+      const load = () => {
+        if (!alive || document.hidden) return
+        fetch(endpoint).then(r => r.ok ? r.json() : null).then(j => { if (alive && j && Number.isFinite(j?.total)) setTarget(j.total) }).catch(() => {})
+      }
+      load()
+      pollTimer = window.setInterval(load, 30000)
+      const handler = () => load()
+      document.addEventListener('visibilitychange', handler)
+      removePollVisibility = () => document.removeEventListener('visibilitychange', handler)
     }
-    load()
-    const timer = window.setInterval(load, 30000)
-    document.addEventListener('visibilitychange', load)
-    return () => { alive = false; window.clearInterval(timer); document.removeEventListener('visibilitychange', load) }
+
+    const es = new EventSource(endpoint + '/stream')
+    let sseReceived = false
+    es.onmessage = (e: MessageEvent) => {
+      sseReceived = true
+      try { const j = JSON.parse(e.data); if (alive && Number.isFinite(j?.total)) setTarget(j.total) } catch {}
+    }
+    es.onerror = () => {
+      if (!sseReceived) { es.close(); startPolling() }
+    }
+
+    return () => { alive = false; es.close(); window.clearInterval(pollTimer); removePollVisibility() }
   }, [endpoint])
   useEffect(() => {
     if (target === null) return

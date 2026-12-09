@@ -259,6 +259,8 @@ pub struct AppState {
     pub stripe_webhook_secret: String,
     /// Brevo transactional key for the free-check confirmation mail; empty = off.
     pub brevo_api_key: String,
+    /// Push channel for the live honeypot counter (SSE).
+    pub honeypot_tx: tokio::sync::broadcast::Sender<i64>,
 }
 
 #[tokio::main]
@@ -285,6 +287,8 @@ async fn main() {
     trap::create_table(&db).await;
     trap::spawn_retention(db.clone());
 
+    let (honeypot_tx, _) = tokio::sync::broadcast::channel::<i64>(32);
+
     let state = AppState {
         sessions: Default::default(),
         static_dir: static_dir.clone(),
@@ -293,6 +297,7 @@ async fn main() {
         stripe_secret_key: std::env::var("STRIPE_SECRET_KEY").unwrap_or_default(),
         stripe_webhook_secret: std::env::var("STRIPE_WEBHOOK_SECRET").unwrap_or_default(),
         brevo_api_key: std::env::var("BREVO_API_KEY").unwrap_or_default(),
+        honeypot_tx,
     };
 
     if dev_mode {
@@ -311,6 +316,7 @@ async fn main() {
         .route("/api/health/leads", get(notify::lead_health))
         .route("/bergfried", get(trap::tally))
         .route("/api/stats/honeypot", get(trap::total_hits))
+        .route("/api/stats/honeypot/stream", get(trap::honeypot_stream))
         .route("/api/initial-review", get(review::list_reviews).post(review::submit_review))
         .route("/api/initial-review/:id/approve", post(review::approve_review))
         .route("/api/initial-review/:id/reject", post(review::reject_review))
