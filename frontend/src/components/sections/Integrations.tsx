@@ -9,7 +9,8 @@ import { useLocale } from '../../hooks/useLocale'
 import { BRANDS } from './integrationBrandPaths'
 import catalog from '../../content/integrationCatalog.json'
 
-type Item = { key: string; name: string; textOnly?: boolean; showName?: boolean; img?: [string, number] }
+type Item = { key: string; name: string; details: string[]; textOnly?: boolean; showName?: boolean; wordmark?: boolean; img?: [string, number] }
+type ExtraItem = Omit<Item, 'details'>
 
 // Catalog id -> band key and display name, where they differ from the catalog row. Everything else in the catalog
 // appears under its catalog name as a plain text name, so a connector added in rfi-soc shows up here after the next sync.
@@ -22,41 +23,117 @@ const BAND: Record<string, [key: string, name: string]> = {
   nuclei: ['nuclei', 'Nuclei'], opensearch: ['opensearch', 'OpenSearch'], openai: ['openai', 'OpenAI'], anthropic: ['anthropic', 'Anthropic'],
   xai: ['xai', 'xAI'], nvidia_nim: ['nvidianim', 'NVIDIA NIM'],
 }
+// The strip represents vendor integrations, not every module name. Keep a single mark per vendor and
+// keep the exact connector names in the native title/accessible label.
+const GROUPS: Record<string, [key: string, name: string]> = {
+  bitdefender_gravityzone: ['bitdefender', 'Bitdefender GravityZone'],
+  bitdefender_gravityzone_response: ['bitdefender', 'Bitdefender GravityZone'],
+  carbon_black_cloud: ['carbonblack', 'Carbon Black Cloud'],
+  carbon_black_cloud_response: ['carbonblack', 'Carbon Black Cloud'],
+  cisco_secure_endpoint: ['cisco', 'Cisco'],
+  cisco_secure_endpoint_response: ['cisco', 'Cisco'],
+  crowdstrike: ['crowdstrike', 'CrowdStrike'],
+  crowdstrike_response: ['crowdstrike', 'CrowdStrike'],
+  elastic_security: ['elastic', 'Elastic'],
+  elastic_security_response: ['elastic', 'Elastic'],
+  eset_protect: ['eset', 'ESET'],
+  eset_protect_response: ['eset', 'ESET'],
+  claroty_xdome: ['claroty', 'Claroty xDome'],
+  huntress: ['huntress', 'Huntress'],
+  huntress_response: ['huntress', 'Huntress'],
+  microsoft_defender_xdr: ['defender', 'Microsoft Defender'],
+  microsoft_defender_response: ['defender', 'Microsoft Defender'],
+  paloalto_cortex_xdr: ['paloalto', 'Palo Alto'],
+  paloalto_cortex_xdr_response: ['paloalto', 'Palo Alto'],
+  sentinelone: ['sentinelone', 'SentinelOne'],
+  sentinelone_response: ['sentinelone', 'SentinelOne'],
+  servicenow: ['servicenow', 'ServiceNow'],
+  servicenow_ticketing: ['servicenow', 'ServiceNow'],
+  sophos_central: ['sophos', 'Sophos'],
+  sophos_response: ['sophos', 'Sophos'],
+  trend_micro_vision_one: ['trendmicro', 'Trend Micro'],
+  trend_micro_vision_one_response: ['trendmicro', 'Trend Micro'],
+  withsecure_elements: ['withsecure', 'WithSecure'],
+  withsecure_elements_response: ['withsecure', 'WithSecure'],
+  fortiedr: ['fortinet', 'Fortinet'],
+  fortisiem: ['fortinet', 'Fortinet'],
+  trellix_edr: ['trellix', 'Trellix'],
+  trellix_edr_response: ['trellix', 'Trellix'],
+  github: ['github', 'GitHub'],
+  github_issues: ['github', 'GitHub'],
+  gitlab: ['gitlab', 'GitLab'],
+  gitlab_issues: ['gitlab', 'GitLab'],
+  jira_cloud: ['jira', 'Jira'],
+  jira_issues: ['jira', 'Jira'],
+  jira_service_management: ['jira', 'Jira'],
+  pagerduty: ['pagerduty', 'PagerDuty'],
+  pagerduty_incidents: ['pagerduty', 'PagerDuty'],
+  thehive: ['thehive', 'TheHive'],
+  thehive_cases: ['thehive', 'TheHive'],
+}
+const SHORT_NAME: Record<string, string> = {
+  anthropic: 'Anthropic', armis: 'Armis', aws: 'AWS', azure: 'Azure',
+  dependencytrack: 'Dependency-Track', exabeam: 'Exabeam', forescout: 'Forescout',
+  google_secops: 'Google SecOps', google_workspace: 'Google Workspace',
+  microsoft_entra: 'Entra ID', microsoft_intune: 'Intune', microsoft_secure_score: 'Microsoft 365',
+  nvidia_nim: 'NVIDIA NIM', nuclei: 'Nuclei', opensearch: 'OpenSearch',
+  paloalto_cortex_xdr: 'Palo Alto', projectdiscovery_nuclei: 'Nuclei',
+  sumologic_cloud_siem: 'Sumo Logic', tenable: 'Tenable',
+}
 // Catalog rows that name no product (generic ways in): not shown as a brand.
 const NOT_A_BRAND = new Set(['custom_webhook', 'private_connector'])
 // PNG marks (Suricata, CrowdSec) and the brands whose owners' rules or licence keep them as plain names even though a path exists.
-const IMG: Record<string, [string, number]> = { suricata: ['/brands/suricata.png', 468], crowdsec: ['/brands/crowdsec.png', 396], crowdstrike: ['/brands/crowdstrike.svg', 144] }
-const NAME_ONLY = new Set(['aws', 'azure', 'gcp', 'n8n'])
-const SHOW_NAME = new Set(['crowdstrike'])
-// Not catalog rows, but real: MCP is our own connector (mcp.rfi-irfos.com); Dependabot alerts arrive through the GitHub connector.
-const EXTRA: Item[] = [
+const IMG: Record<string, [string, number]> = {
+  suricata: ['/brands/suricata.png', 468], crowdsec: ['/brands/crowdsec.png', 396], crowdstrike: ['/brands/crowdstrike.svg', 144],
+  bitdefender: ['/brands/bitdefender.svg', 64], cisco: ['/brands/cisco.svg', 64], elastic: ['/brands/elastic.svg', 64],
+  cloudflare: ['/brands/cloudflare.svg', 64], fortinet: ['/brands/fortinet.svg', 64], jira: ['/brands/jira.svg', 64],
+  okta: ['/brands/okta.svg', 64], paloalto: ['/brands/paloalto.svg', 64], trendmicro: ['/brands/trendmicro.svg', 64],
+}
+const NAME_ONLY = new Set(['aws', 'azure', 'gcp'])
+const SHOW_NAME = new Set(['crowdstrike', 'bitdefender', 'cisco', 'elastic', 'cloudflare', 'fortinet', 'jira', 'okta', 'paloalto', 'trendmicro'])
+const WORDMARK = new Set(['carbonblack', 'eset', 'claroty'])
+const MONO_LOGO = new Set(['bitdefender', 'cisco', 'elastic', 'cloudflare', 'fortinet', 'jira', 'okta', 'paloalto', 'trendmicro'])
+// Not catalog rows, but real: MCP is our own connector (mcp.rfi-irfos.com).
+const EXTRA: ExtraItem[] = [
   { key: 'mcp', name: 'MCP' },
-  { key: 'dependabot', name: 'Dependabot', textOnly: true },
   { key: 'crowdstrike', name: 'CrowdStrike', showName: true },
 ]
 
 function buildBand(): Item[] {
   const entries = catalog.entries.filter(e => !NOT_A_BRAND.has(e.id))
-  const all: Item[] = [...entries.map(e => {
-    const [key, name] = BAND[e.id] ?? [e.id, e.name]
-    return { key, name, img: IMG[key], textOnly: NAME_ONLY.has(key) || !(BRANDS[key] || IMG[key]), showName: SHOW_NAME.has(key) }
-  }), ...EXTRA.filter(extra => !entries.some(entry => (BAND[entry.id]?.[0] ?? entry.id) === extra.key)).map(extra => ({ ...extra, img: extra.img ?? IMG[extra.key] }))]
-  // Weave marks and plain names evenly so neither clumps (deterministic: catalog order is sorted by id).
+  const grouped = new Map<string, Item>()
+  for (const e of entries) {
+    const [key, name] = GROUPS[e.id] ?? BAND[e.id] ?? [e.id, SHORT_NAME[e.id] ?? e.name]
+    const current = grouped.get(key)
+    if (current) { current.details.push(e.name); continue }
+    grouped.set(key, {
+      key, name, details: [e.name], img: IMG[key], wordmark: WORDMARK.has(key),
+      textOnly: NAME_ONLY.has(key) || !(BRANDS[key] || IMG[key]), showName: SHOW_NAME.has(key),
+    })
+  }
+  const present = new Set(grouped.keys())
+  const all: Item[] = [...grouped.values(), ...EXTRA.filter(extra => !present.has(extra.key)).map(extra => ({ ...extra, details: [extra.name], img: extra.img ?? IMG[extra.key] }))]
+  // Shuffle each lane with a fixed seed, then weave marks and plain names so the strip feels mixed
+  // instead of reading like the connector catalog. The order stays stable between builds.
   const marks = all.filter(i => !i.textOnly), names = all.filter(i => i.textOnly)
+  const shuffle = (items: Item[]) => {
+    const out = [...items]
+    let seed = 0x51f15e
+    for (let i = out.length - 1; i > 0; i--) {
+      seed ^= seed << 13; seed ^= seed >>> 17; seed ^= seed << 5
+      const j = (seed >>> 0) % (i + 1)
+      const item = out[i]
+      out[i] = out[j]
+      out[j] = item
+    }
+    return out
+  }
+  const mixedMarks = shuffle(marks), mixedNames = shuffle(names)
   const out: Item[] = []
   let m = 0, n = 0
-  while (m < marks.length || n < names.length) {
-    const takeMark = n >= names.length || (m < marks.length && m * names.length <= n * marks.length)
-    out.push(takeMark ? marks[m++] : names[n++])
-  }
-  // Keep the new customer-side CrowdStrike connector beside CrowdSec and the Azure DevOps mark.
-  const falconIndex = out.findIndex(item => item.key === 'crowdstrike')
-  if (falconIndex >= 0) {
-    const [falcon] = out.splice(falconIndex, 1)
-    const crowdsecIndex = out.findIndex(item => item.key === 'crowdsec')
-    const azureDevOpsIndex = out.findIndex(item => item.key === 'azuredevops')
-    const insertAt = crowdsecIndex >= 0 && azureDevOpsIndex > crowdsecIndex ? azureDevOpsIndex : crowdsecIndex + 1
-    out.splice(insertAt > 0 ? insertAt : out.length, 0, falcon)
+  while (m < mixedMarks.length || n < mixedNames.length) {
+    const takeMark = n >= mixedNames.length || (m < mixedMarks.length && m * mixedNames.length <= n * mixedMarks.length)
+    out.push(takeMark ? mixedMarks[m++] : mixedNames[n++])
   }
   return out
 }
@@ -72,7 +149,9 @@ const CSS = `
 .rfi-int-track { -webkit-mask-image: none; }
 .rfi-int-logo { flex: none; margin: 0 48px; color: var(--text); display: flex; align-items: center; gap: 9px; pointer-events: none; user-select: none; }
 .rfi-int-logo span { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-size: 19px; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap; }
+.rfi-int-logo span.rfi-int-wordmark { font-weight: 900; letter-spacing: .015em; }
 .rfi-int-logo img { display: block; width: auto; }
+.rfi-int-logo img.rfi-int-mono { width: 24px; height: 24px; }
 .rfi-int-logo img.rfi-int-crowdstrike { height: 28px; }
 .rfi-int-logo svg { fill: currentColor; }
 /* Simeon 28.11.: quieter grey, sits in the hero just above the strip (desktop); phones keep the line under the strip. */
@@ -87,6 +166,7 @@ const CSS = `
   .rfi-int-logo svg.rfi-int-wide { height: 11px; }
   .rfi-int-logo span { font-size: 15px; }
   .rfi-int-logo img.rfi-int-crowdstrike { height: 23px; }
+  .rfi-int-logo img.rfi-int-mono { width: 21px; height: 21px; }
 }
 /* Desktop-Browser (Simeon 21.11. abends): Logos größer und mittig in den 80px, die der Hero unten frei lässt (Hero.tsx). */
 @media (min-width: 761px) {
@@ -183,20 +263,20 @@ export function IntegrationsSection() {
       <style>{CSS}</style>
       <div className="rfi-int-wrap">
         <div className="rfi-int-track" style={{ '--n': LOGOS.length } as React.CSSProperties}>
-          {[0, 1, 2].flatMap(copy => LOGOS.map(({ key, name, textOnly, showName, img }) => {
+          {[0, 1, 2].flatMap(copy => LOGOS.map(({ key, name, details, textOnly, showName, wordmark, img }) => {
             const b = BRANDS[key]
             const wide = !!b && b.w > 7
             const mark = img ? (
-              <img src={img[0]} alt={showName ? '' : name} height={img[1] > 420 ? 17 : 19} width={Math.round((img[1] > 420 ? 17 : 19) * img[1] / 64)} className={`rfi-int-img${key === 'crowdstrike' ? ' rfi-int-crowdstrike' : ''}`} />
+              <img src={img[0]} alt={showName ? '' : name} height={img[1] > 420 ? 17 : 19} width={Math.round((img[1] > 420 ? 17 : 19) * img[1] / 64)} className={`rfi-int-img${key === 'crowdstrike' ? ' rfi-int-crowdstrike' : ''}${MONO_LOGO.has(key) ? ' rfi-int-mono' : ''}`} />
             ) : textOnly ? null : (
               <svg role="img" aria-label={name} viewBox={b.vb} height={wide ? 15 : H} width={Math.round((wide ? 15 : H) * b.w)} className={wide ? 'rfi-int-wide' : undefined}
                 dangerouslySetInnerHTML={{ __html: `<title>${name}</title>${b.body}` }} />
             )
             // Marks without a wordmark of their own get the name beside them.
             return (
-              <div key={`${copy}-${key}`} className="rfi-int-logo" aria-hidden={copy ? true : undefined} {...(copy ? { 'data-dup': '' } : {})}>
+              <div key={`${copy}-${key}`} className="rfi-int-logo" title={details.join(' · ')} aria-label={details.join(' · ')} aria-hidden={copy ? true : undefined} {...(copy ? { 'data-dup': '' } : {})}>
                 {mark}
-                {(textOnly || showName || (b && b.w <= 1.3)) && <span>{name}</span>}
+                {(textOnly || showName || (b && b.w <= 1.3)) && <span className={wordmark ? 'rfi-int-wordmark' : undefined}>{name}</span>}
               </div>
             )
           }))}
