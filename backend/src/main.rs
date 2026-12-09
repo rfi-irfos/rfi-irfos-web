@@ -310,6 +310,7 @@ async fn main() {
         .route("/api/contact", post(contact::submit_contact))
         .route("/api/health/leads", get(notify::lead_health))
         .route("/bergfried", get(trap::tally))
+        .route("/api/stats/honeypot", get(trap::total_hits))
         .route("/api/initial-review", get(review::list_reviews).post(review::submit_review))
         .route("/api/initial-review/:id/approve", post(review::approve_review))
         .route("/api/initial-review/:id/reject", post(review::reject_review))

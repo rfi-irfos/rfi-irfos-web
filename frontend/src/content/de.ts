@@ -146,6 +146,7 @@ export const DE: Content = {
       smaliClasses: 'Smali-Klassen gelesen',
       criticalFindings: 'Kritische Funde entdeckt',
       trackersFound: 'Tracker gefunden',
+      attacksCaught: 'Cyberangriffe gefangen',
       endpointsInvestigated: 'Endpunkte untersucht',
       sdkClasses: 'SDK-Instanzen kartiert',
       domainChecks: 'Domain-Checks gesamt',

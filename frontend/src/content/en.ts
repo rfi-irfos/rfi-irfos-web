@@ -166,6 +166,7 @@ export const EN = {
       smaliClasses: 'Smali classes read',
       criticalFindings: 'Critical findings discovered',
       trackersFound: 'Trackers found',
+      attacksCaught: 'Cyberattacks caught',
       endpointsInvestigated: 'Endpoints investigated',
       sdkClasses: 'SDK instances mapped',
       domainChecks: 'Domain checks processed',

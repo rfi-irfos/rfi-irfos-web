@@ -786,10 +786,43 @@ pub async fn tally(State(state): State<AppState>, req: Request) -> Response {
     crate::castle::tally(lang, row.0, row.1, row.2, row.3)
 }
 
+/// Permanent aggregate count of recorded honeypot hits. The detail log is retained for 30 days;
+/// this single row contains no IP address or other visitor data.
+pub async fn total_hits(State(state): State<AppState>) -> Response {
+    match sqlx::query_scalar::<_, i64>("SELECT n FROM trap_total WHERE id = 1")
+        .fetch_one(&state.db).await
+    {
+        Ok(total) => ([(header::CACHE_CONTROL, "public, max-age=30")], axum::Json(serde_json::json!({ "total": total }))).into_response(),
+        Err(e) => {
+            tracing::warn!("permanent honeypot counter unavailable: {e}");
+            StatusCode::SERVICE_UNAVAILABLE.into_response()
+        }
+    }
+}
+
 pub async fn create_table(db: &sqlx::SqlitePool) {
     sqlx::query("CREATE TABLE IF NOT EXISTS trap_hits (id INTEGER PRIMARY KEY AUTOINCREMENT, kind TEXT NOT NULL, method TEXT NOT NULL, path TEXT NOT NULL, user_agent TEXT NOT NULL DEFAULT '', ip TEXT NOT NULL DEFAULT '', geo TEXT NOT NULL DEFAULT '', fake BOOLEAN NOT NULL DEFAULT 0, banned BOOLEAN NOT NULL DEFAULT 0, created_at DATETIME NOT NULL DEFAULT (datetime('now')))")
         .execute(db).await.ok();
     sqlx::query("CREATE INDEX IF NOT EXISTS idx_trap_created ON trap_hits(created_at)").execute(db).await.ok();
+    // Keep an anonymous one-row total after the detailed hits expire. Seed it from the available
+    // 30-day log once; the trigger then counts every future non-crawler hit atomically.
+    let mut tx = match db.begin().await {
+        Ok(tx) => tx,
+        Err(e) => { tracing::warn!("could not initialize permanent honeypot counter: {e}"); return; }
+    };
+    let initialized = async {
+        sqlx::query("CREATE TABLE IF NOT EXISTS trap_total (id INTEGER PRIMARY KEY CHECK (id = 1), n INTEGER NOT NULL CHECK (n >= 0))")
+            .execute(&mut *tx).await?;
+        sqlx::query("INSERT OR IGNORE INTO trap_total (id, n) SELECT 1, COUNT(*) FROM trap_hits WHERE created_at >= datetime('now','-30 days') AND kind NOT LIKE 'suchmaschine:%'")
+            .execute(&mut *tx).await?;
+        sqlx::query("CREATE TRIGGER IF NOT EXISTS trap_total_after_insert AFTER INSERT ON trap_hits WHEN NEW.kind NOT LIKE 'suchmaschine:%' BEGIN INSERT INTO trap_total (id, n) VALUES (1, 1) ON CONFLICT(id) DO UPDATE SET n = n + 1; END")
+            .execute(&mut *tx).await?;
+        Ok::<(), sqlx::Error>(())
+    }.await;
+    match initialized {
+        Ok(()) => { if let Err(e) = tx.commit().await { tracing::warn!("could not commit permanent honeypot counter: {e}"); } }
+        Err(e) => { tracing::warn!("could not initialize permanent honeypot counter: {e}"); let _ = tx.rollback().await; }
+    }
     // Fly stoppt die Maschine im Leerlauf. Sperren der letzten 24 Stunden kommen aus dem Protokoll zurück.
     if let Ok(rows) = sqlx::query_scalar::<_, String>(
         "SELECT DISTINCT ip FROM trap_hits WHERE banned = 1 AND created_at > datetime('now', '-24 hours')",

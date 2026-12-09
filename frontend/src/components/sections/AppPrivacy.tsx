@@ -12,16 +12,13 @@ import { useLocale } from '../../hooks/useLocale'
 // KPI figures are extracted from AUDIT_HIGHLIGHTS at build time
 // (scripts/extract-audit-stats.mjs) - a direct import here dragged the whole
 // 1.5MB TrackRecord ledger into the entry bundle of every page.
-import corpusStats from '../../content/corpus-stats.json'
 import auditStats from '../../content/auditStats.json'
 import { FinishLock } from './FinishLock'
 
 
-// Running total of domain checks (GET /api/stats/checks): one number, nothing per check is stored.
-// The figure counts up when it first arrives and again whenever a poll (every 30 s while the tab is
-// visible, the server caches the answer for the same time) brings a higher total, so the card ticks
-// along without a reload. No figure at all when the first request fails.
-function useCheckTotal(): number | null {
+// Small, anonymous running totals. They count up on first load and whenever a 30 s poll returns a
+// higher value, without a reload. No figure is shown until the first request succeeds.
+function useLiveTotal(endpoint: string): number | null {
   const [target, setTarget] = useState<number | null>(null)
   const [shown, setShown] = useState<number | null>(null)
   const shownRef = useRef(0)
@@ -29,13 +26,13 @@ function useCheckTotal(): number | null {
     let alive = true
     const load = () => {
       if (document.hidden) return
-      fetch('/api/stats/checks').then(r => r.ok ? r.json() : null).then(j => { if (alive && j && Number.isFinite(j.total)) setTarget(j.total) }).catch(() => {})
+      fetch(endpoint).then(r => r.ok ? r.json() : null).then(j => { if (alive && j && Number.isFinite(j.total)) setTarget(j.total) }).catch(() => {})
     }
     load()
     const timer = window.setInterval(load, 30000)
     document.addEventListener('visibilitychange', load)
     return () => { alive = false; window.clearInterval(timer); document.removeEventListener('visibilitychange', load) }
-  }, [])
+  }, [endpoint])
   useEffect(() => {
     if (target === null) return
     const from = shownRef.current
@@ -127,12 +124,13 @@ export function AppPrivacySection() {
     setFinishReached(false)
     setFlowPhase('hold')
   }
-  const checkTotal = useCheckTotal()
+  const checkTotal = useLiveTotal('/api/stats/checks')
+  const honeypotTotal = useLiveTotal('/api/stats/honeypot')
   const kpis = [
     { n: `${auditStats.appsAudited}+`, label: t.trackRecord.kpis.appsAudited, art: 'apps' as const },
-    { n: `${corpusStats.trackerMentions}+`, label: t.trackRecord.kpis.trackersFound, art: 'bugs' as const },
     { n: `${auditStats.criticalFindings}+`, label: t.trackRecord.kpis.criticalFindings, art: 'shield' as const },
   ]
+  const visibleKpiCount = kpis.length + (honeypotTotal === null ? 0 : 1) + (checkTotal === null ? 0 : 1)
 
   return (
     <section id="app-privacy" style={{ padding: '36px var(--sec-pad-x) 12px' }}>
@@ -259,13 +257,11 @@ export function AppPrivacySection() {
             </div>
           </div>
 
-          {/* Evidence strip (Simeon 28.11.: above the Domain Security Test, so the figures lead into the check): the same three live figures as the ledger KPI row
-            (auditStats.json - build-time extract of AUDIT_HIGHLIGHTS - plus
-            corpus-stats.json), never hand-typed numbers. */}
+          {/* Evidence strip: two build-time research totals and two live database counters. */}
         <div style={{ maxWidth: 1320, margin: '0 auto', width: '100%', textAlign: 'center' }}>
           {/* Glass cards after Simeon's reference (01.11.): icon tile, hairline, figure and label left-aligned.
               Phone stacks them full width, the horizontal card reads better as a row than squeezed in pairs. */}
-          <div className="kpi-grid" style={phone ? { gridTemplateColumns: '1fr' } : checkTotal === null ? { gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', maxWidth: 1000 } : undefined}>
+          <div className="kpi-grid" style={phone ? { gridTemplateColumns: '1fr' } : visibleKpiCount < 4 ? { gridTemplateColumns: `repeat(${visibleKpiCount}, minmax(0, 1fr))`, maxWidth: 1000 } : undefined}>
             {kpis.map((k, i) => (
               <Reveal key={k.label} delay={i}>
                 <div className="kpi-cq"><div className={`kpi-card kpi-card--${i + 1}`}>
@@ -278,6 +274,19 @@ export function AppPrivacySection() {
                 </div></div>
               </Reveal>
             ))}
+            {/* Third figure: permanent anonymous honeypot total, with the former tracker icon retained. */}
+            {honeypotTotal !== null && (
+              <Reveal delay={2}>
+                <div className="kpi-cq"><div className="kpi-card kpi-card--3">
+                  <KpiArt kind="bugs" />
+                  <div className="kpi-card__rule" aria-hidden="true" />
+                  <div style={{ textAlign: 'left', minWidth: 0 }}>
+                    <div className="kpi-card__n">{honeypotTotal.toLocaleString(locale === 'de' ? 'de-AT' : 'en-GB')}+</div>
+                    <div className="kpi-card__label">{t.trackRecord.kpis.attacksCaught}</div>
+                  </div>
+                </div></div>
+              </Reveal>
+            )}
             {/* Fourth figure (Simeon 19.11.): live total of domain checks, in the same row. Icon W3 from the picker. Hidden until the number has loaded. Last on every device now (Simeon 28.11.): it leads into the Domain Security Test below. */}
             {checkTotal !== null && (
               <Reveal delay={3}>
