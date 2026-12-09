@@ -2,14 +2,38 @@
   "source": {
     "repo": "rfi-soc",
     "file": "lib/connector-catalog.ts",
-    "commit": "56c0f65"
+    "commit": "9e6b57b0"
   },
-  "generated": "2026-11-29",
+  "generated": "2026-12-09",
   "entries": [
+    {
+      "id": "aikido",
+      "name": "Aikido Security",
+      "category": "scanners",
+      "status": "live"
+    },
     {
       "id": "anthropic",
       "name": "Anthropic Claude API",
       "category": "ai",
+      "status": "live"
+    },
+    {
+      "id": "armis",
+      "name": "Armis Centrix OT and IoT Security",
+      "category": "siem",
+      "status": "live"
+    },
+    {
+      "id": "asana",
+      "name": "Asana",
+      "category": "tickets",
+      "status": "live"
+    },
+    {
+      "id": "auth0",
+      "name": "Auth0",
+      "category": "identity",
       "status": "live"
     },
     {
@@ -37,6 +61,48 @@
       "status": "live"
     },
     {
+      "id": "bitdefender_gravityzone",
+      "name": "Bitdefender GravityZone EDR/XDR",
+      "category": "siem",
+      "status": "live"
+    },
+    {
+      "id": "bitdefender_gravityzone_response",
+      "name": "Bitdefender GravityZone Endpoint Response",
+      "category": "siem",
+      "status": "live"
+    },
+    {
+      "id": "carbon_black_cloud",
+      "name": "Carbon Black Cloud EDR/XDR",
+      "category": "siem",
+      "status": "live"
+    },
+    {
+      "id": "carbon_black_cloud_response",
+      "name": "Carbon Black Cloud Endpoint Response",
+      "category": "siem",
+      "status": "live"
+    },
+    {
+      "id": "cisco_secure_endpoint",
+      "name": "Cisco Secure Endpoint",
+      "category": "siem",
+      "status": "live"
+    },
+    {
+      "id": "cisco_secure_endpoint_response",
+      "name": "Cisco Secure Endpoint Response",
+      "category": "siem",
+      "status": "live"
+    },
+    {
+      "id": "claroty_xdome",
+      "name": "Claroty xDome OT and IoT Security",
+      "category": "siem",
+      "status": "live"
+    },
+    {
       "id": "cloudflare",
       "name": "Cloudflare",
       "category": "cloud",
@@ -49,9 +115,27 @@
       "status": "live"
     },
     {
+      "id": "crowdstrike",
+      "name": "CrowdStrike Falcon",
+      "category": "siem",
+      "status": "live"
+    },
+    {
+      "id": "crowdstrike_response",
+      "name": "CrowdStrike Falcon Response",
+      "category": "siem",
+      "status": "live"
+    },
+    {
       "id": "custom_webhook",
       "name": "Security event webhook",
       "category": "custom",
+      "status": "live"
+    },
+    {
+      "id": "darktrace",
+      "name": "Darktrace",
+      "category": "siem",
       "status": "live"
     },
     {
@@ -67,10 +151,28 @@
       "status": "live"
     },
     {
+      "id": "devo_siem",
+      "name": "Devo SIEM",
+      "category": "siem",
+      "status": "live"
+    },
+    {
       "id": "drata",
       "name": "Drata",
       "category": "grc",
       "status": "export"
+    },
+    {
+      "id": "elastic_security",
+      "name": "Elastic Security",
+      "category": "siem",
+      "status": "live"
+    },
+    {
+      "id": "elastic_security_response",
+      "name": "Elastic Security Endpoint Response",
+      "category": "siem",
+      "status": "live"
     },
     {
       "id": "elevenlabs",
@@ -79,9 +181,51 @@
       "status": "live"
     },
     {
+      "id": "eset_protect",
+      "name": "ESET PROTECT Indicators",
+      "category": "siem",
+      "status": "live"
+    },
+    {
+      "id": "eset_protect_response",
+      "name": "ESET PROTECT Endpoint Response",
+      "category": "siem",
+      "status": "live"
+    },
+    {
+      "id": "exabeam",
+      "name": "Exabeam Threat Center",
+      "category": "siem",
+      "status": "live"
+    },
+    {
       "id": "falco",
       "name": "Falco",
       "category": "siem",
+      "status": "live"
+    },
+    {
+      "id": "forescout_eyeinspect",
+      "name": "Forescout eyeInspect OT",
+      "category": "siem",
+      "status": "live"
+    },
+    {
+      "id": "fortiedr",
+      "name": "FortiEDR",
+      "category": "siem",
+      "status": "live"
+    },
+    {
+      "id": "fortisiem",
+      "name": "FortiSIEM",
+      "category": "siem",
+      "status": "live"
+    },
+    {
+      "id": "freshservice",
+      "name": "Freshservice",
+      "category": "tickets",
       "status": "live"
     },
     {
@@ -97,15 +241,39 @@
       "status": "live"
     },
     {
+      "id": "github_issues",
+      "name": "GitHub Issues",
+      "category": "tickets",
+      "status": "live"
+    },
+    {
       "id": "gitlab",
       "name": "GitLab",
       "category": "code",
       "status": "live"
     },
     {
+      "id": "gitlab_issues",
+      "name": "GitLab.com Issues",
+      "category": "tickets",
+      "status": "live"
+    },
+    {
+      "id": "google_secops",
+      "name": "Google Security Operations SIEM",
+      "category": "siem",
+      "status": "live"
+    },
+    {
       "id": "google_workspace",
       "name": "Google Workspace",
       "category": "identity",
+      "status": "live"
+    },
+    {
+      "id": "graylog_siem",
+      "name": "Graylog SIEM",
+      "category": "siem",
       "status": "live"
     },
     {
@@ -121,6 +289,30 @@
       "status": "live"
     },
     {
+      "id": "huntress",
+      "name": "Huntress EDR",
+      "category": "siem",
+      "status": "live"
+    },
+    {
+      "id": "huntress_response",
+      "name": "Huntress Endpoint Response",
+      "category": "siem",
+      "status": "live"
+    },
+    {
+      "id": "ibm_qradar",
+      "name": "IBM QRadar SIEM",
+      "category": "siem",
+      "status": "live"
+    },
+    {
+      "id": "iru",
+      "name": "Iru Endpoint Management",
+      "category": "devices",
+      "status": "live"
+    },
+    {
       "id": "jamf",
       "name": "Jamf Pro",
       "category": "devices",
@@ -129,6 +321,18 @@
     {
       "id": "jira_cloud",
       "name": "Jira Cloud",
+      "category": "tickets",
+      "status": "live"
+    },
+    {
+      "id": "jira_issues",
+      "name": "Jira Cloud Issues",
+      "category": "tickets",
+      "status": "live"
+    },
+    {
+      "id": "jira_service_management",
+      "name": "Jira Service Management",
       "category": "tickets",
       "status": "live"
     },
@@ -163,6 +367,30 @@
       "status": "live"
     },
     {
+      "id": "linear",
+      "name": "Linear",
+      "category": "tickets",
+      "status": "live"
+    },
+    {
+      "id": "logrhythm_siem",
+      "name": "LogRhythm SIEM",
+      "category": "siem",
+      "status": "live"
+    },
+    {
+      "id": "microsoft_defender_response",
+      "name": "Microsoft Defender for Endpoint Response",
+      "category": "siem",
+      "status": "live"
+    },
+    {
+      "id": "microsoft_defender_xdr",
+      "name": "Microsoft Defender XDR",
+      "category": "siem",
+      "status": "live"
+    },
+    {
       "id": "microsoft_entra",
       "name": "Microsoft Entra ID",
       "category": "identity",
@@ -181,9 +409,21 @@
       "status": "live"
     },
     {
+      "id": "microsoft_sentinel",
+      "name": "Microsoft Sentinel",
+      "category": "siem",
+      "status": "live"
+    },
+    {
       "id": "n8n",
       "name": "n8n Security Audit",
       "category": "cloud",
+      "status": "live"
+    },
+    {
+      "id": "nozomi_networks",
+      "name": "Nozomi Networks OT Security",
+      "category": "siem",
       "status": "live"
     },
     {
@@ -205,6 +445,12 @@
       "status": "live"
     },
     {
+      "id": "onelogin",
+      "name": "OneLogin",
+      "category": "identity",
+      "status": "live"
+    },
+    {
       "id": "openai",
       "name": "OpenAI API",
       "category": "ai",
@@ -220,6 +466,24 @@
       "id": "pagerduty",
       "name": "PagerDuty",
       "category": "tickets",
+      "status": "live"
+    },
+    {
+      "id": "pagerduty_incidents",
+      "name": "PagerDuty Incident Response",
+      "category": "tickets",
+      "status": "live"
+    },
+    {
+      "id": "paloalto_cortex_xdr",
+      "name": "Palo Alto Cortex XDR",
+      "category": "siem",
+      "status": "live"
+    },
+    {
+      "id": "paloalto_cortex_xdr_response",
+      "name": "Palo Alto Cortex XDR Endpoint Response",
+      "category": "siem",
       "status": "live"
     },
     {
@@ -247,10 +511,52 @@
       "status": "live"
     },
     {
+      "id": "qualys",
+      "name": "Qualys VMDR",
+      "category": "scanners",
+      "status": "live"
+    },
+    {
+      "id": "rapid7",
+      "name": "Rapid7 InsightVM",
+      "category": "scanners",
+      "status": "live"
+    },
+    {
       "id": "scytale",
       "name": "Scytale",
       "category": "grc",
       "status": "export"
+    },
+    {
+      "id": "securonix",
+      "name": "Securonix",
+      "category": "siem",
+      "status": "live"
+    },
+    {
+      "id": "sentinelone",
+      "name": "SentinelOne Singularity",
+      "category": "siem",
+      "status": "live"
+    },
+    {
+      "id": "sentinelone_response",
+      "name": "SentinelOne Endpoint Network Response",
+      "category": "siem",
+      "status": "live"
+    },
+    {
+      "id": "servicenow",
+      "name": "ServiceNow Security Incidents",
+      "category": "siem",
+      "status": "live"
+    },
+    {
+      "id": "servicenow_ticketing",
+      "name": "ServiceNow Ticketing",
+      "category": "tickets",
+      "status": "live"
     },
     {
       "id": "slack",
@@ -271,6 +577,30 @@
       "status": "live"
     },
     {
+      "id": "sophos_central",
+      "name": "Sophos Central",
+      "category": "siem",
+      "status": "live"
+    },
+    {
+      "id": "sophos_response",
+      "name": "Sophos Central Endpoint Response",
+      "category": "siem",
+      "status": "live"
+    },
+    {
+      "id": "splunk",
+      "name": "Splunk Enterprise / Cloud",
+      "category": "siem",
+      "status": "live"
+    },
+    {
+      "id": "sumologic_cloud_siem",
+      "name": "Sumo Logic Cloud SIEM",
+      "category": "siem",
+      "status": "live"
+    },
+    {
       "id": "supabase",
       "name": "Supabase",
       "category": "cloud",
@@ -283,8 +613,50 @@
       "status": "live"
     },
     {
+      "id": "tenable",
+      "name": "Tenable Vulnerability Management",
+      "category": "scanners",
+      "status": "live"
+    },
+    {
       "id": "thehive",
       "name": "TheHive",
+      "category": "siem",
+      "status": "live"
+    },
+    {
+      "id": "thehive_cases",
+      "name": "TheHive Cases",
+      "category": "tickets",
+      "status": "live"
+    },
+    {
+      "id": "trellix_edr",
+      "name": "Trellix EDR",
+      "category": "siem",
+      "status": "live"
+    },
+    {
+      "id": "trellix_edr_response",
+      "name": "Trellix EDR Endpoint Response",
+      "category": "siem",
+      "status": "live"
+    },
+    {
+      "id": "trello",
+      "name": "Trello",
+      "category": "tickets",
+      "status": "live"
+    },
+    {
+      "id": "trend_micro_vision_one",
+      "name": "Trend Micro Vision One",
+      "category": "siem",
+      "status": "live"
+    },
+    {
+      "id": "trend_micro_vision_one_response",
+      "name": "Trend Micro Vision One Endpoint Response",
       "category": "siem",
       "status": "live"
     },
@@ -307,6 +679,24 @@
       "status": "live"
     },
     {
+      "id": "withsecure_elements",
+      "name": "WithSecure Elements EDR",
+      "category": "siem",
+      "status": "live"
+    },
+    {
+      "id": "withsecure_elements_response",
+      "name": "WithSecure Elements Endpoint Response",
+      "category": "siem",
+      "status": "live"
+    },
+    {
+      "id": "wiz",
+      "name": "Wiz",
+      "category": "scanners",
+      "status": "live"
+    },
+    {
       "id": "xai",
       "name": "xAI · Grok API",
       "category": "ai",
@@ -322,6 +712,12 @@
       "id": "zeek",
       "name": "Zeek",
       "category": "siem",
+      "status": "live"
+    },
+    {
+      "id": "zendesk",
+      "name": "Zendesk",
+      "category": "tickets",
       "status": "live"
     }
   ]
