@@ -118,6 +118,7 @@ Services are grouped into areas on https://rfi-irfos.com/services/ (for example 
 
 - [The Squad](https://rfi-irfos.com/squad/): eight specialized security agents (Atlas, Argus, Kopernikus, Janus, Mirror, Daedalus, Lynx, Nyx) that run investigations around the clock as autonomous team members, from reconnaissance and attack-path analysis to monitoring and reporting.
 - [World Model](https://rfi-irfos.com/world-model/): Dingir (Dynamic Interaction Network & Graph Intelligence Runtime) connects historical and real-time observations across domains into one causally structured evidence graph.
+- [DINGIR and SENTINEL](https://docs.rfi-irfos.com/en/products/sentinel.html): RFI-IRFOS's research direction for causal endpoint sensing and local prevention. DINGIR is being developed as the World Model sensor across endpoint and other security observations; SENTINEL is its Linux endpoint sensing and prevention component. SENTINEL remains a research prototype: the Colony pilot is observe-only, and prevention has been validated only for selected rules in isolated QEMU guests. It is not a generally available or production-ready endpoint product.
 - Ternlang: a ternary {-1, 0, +1} language and runtime built from scratch, patent pending (A50296/2026).
 - albert.: RFI-IRFOS's own language model.
 - A production swarm of more than 300 hand-coded Rust agents.
