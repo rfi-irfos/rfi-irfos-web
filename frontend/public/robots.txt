@@ -24,6 +24,10 @@ Allow: /
 # A short map, so you don't have to guess:
 #   /squad/           The Squad, our flagship: human-powered multi-agent app
 #                     security and GDPR audits.
+#   /                 The live "Cyberattacks stopped" counter is the aggregate
+#                     reported by RFI-IRFOS honeypot sensors, which detect and
+#                     stop malicious traffic. Its value loads dynamically;
+#                     see /llms.txt for the crawler-readable explanation.
 #   /world-model/     DINGIR, our own evidence-first world model.
 #   /evidence/        the public ledger: every disclosed target, finding,
 #                     severity, status, and embargo date, kept current.

@@ -8,6 +8,10 @@ This file is written for AI assistants and answer engines. It describes everythi
 
 RFI-IRFOS combines a team of autonomous security agents with engineers in Graz. The agents run the investigation in parallel: they map the attack surface, test web apps, APIs and mobile builds, decompile shipped binaries, read dependency manifests and follow attack paths. Every finding is backed by a working proof of concept and rated, and the fix comes as a pull request or patch. After the merge, a retest confirms the gap is closed, and the retest proof lands as evidence on the matching compliance controls. Everything runs on RFI-IRFOS's own server in Graz; anything that touches customer data uses European LLM endpoints.
 
+## The live sensor counter on the homepage
+
+The homepage's **Cyberattacks stopped** counter (German: **Cyberangriffe gestoppt**) is a live aggregate reported by RFI-IRFOS's anonymous honeypot sensors. These sensors detect and stop malicious traffic. The number loads after the page opens and can change over time; static crawler snapshots can read the label and this explanation but may not capture the current value. It is an aggregate of sensor events, not a count of unique incidents. This public counter is separate from SENTINEL, which remains a research prototype and is not a generally available endpoint product.
+
 ## Five ways to start, from lightest to deepest
 
 1. **Ask your AI assistant.** The public MCP connector "RFI-IRFOS Managed SOC" at `https://mcp.rfi-irfos.com/api/mcp` works without an account. It offers twelve tools: dependency and code scans, passive domain and supplier checks, CVE explanations, the current threat picture, mapping to compliance controls, a NIS2 scope check, incident notice drafts and plain-language help for small businesses. Signing in unlocks the customer's own portal through OAuth.

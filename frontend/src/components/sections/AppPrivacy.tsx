@@ -148,7 +148,7 @@ export function AppPrivacySection() {
     { n: `${auditStats.appsAudited}+`, label: t.trackRecord.kpis.appsAudited, art: 'apps' as const },
     { n: `${auditStats.criticalFindings}+`, label: t.trackRecord.kpis.criticalFindings, art: 'shield' as const },
   ]
-  const visibleKpiCount = kpis.length + (honeypotTotal === null ? 0 : 1) + (checkTotal === null ? 0 : 1)
+  const visibleKpiCount = kpis.length + 1 + (checkTotal === null ? 0 : 1)
 
   return (
     <section id="app-privacy" style={{ padding: '36px var(--sec-pad-x) 12px' }}>
@@ -293,18 +293,17 @@ export function AppPrivacySection() {
               </Reveal>
             ))}
             {/* Third figure: permanent anonymous honeypot total, with the former tracker icon retained. */}
-            {honeypotTotal !== null && (
-              <Reveal delay={2}>
-                <div className="kpi-cq"><div className="kpi-card kpi-card--3">
-                  <KpiArt kind="bugs" />
-                  <div className="kpi-card__rule" aria-hidden="true" />
-                  <div style={{ textAlign: 'left', minWidth: 0 }}>
-                    <div className="kpi-card__n">{honeypotTotal.toLocaleString(locale === 'de' ? 'de-AT' : 'en-GB')}+</div>
-                    <div className="kpi-card__label">{t.trackRecord.kpis.attacksCaught}</div>
-                  </div>
-                </div></div>
-              </Reveal>
-            )}
+            <Reveal delay={2}>
+              <div className="kpi-cq"><div className="kpi-card kpi-card--3">
+                <KpiArt kind="bugs" />
+                <div className="kpi-card__rule" aria-hidden="true" />
+                <div style={{ textAlign: 'left', minWidth: 0 }}>
+                  <div className="kpi-card__n">{honeypotTotal === null ? '—' : `${honeypotTotal.toLocaleString(locale === 'de' ? 'de-AT' : 'en-GB')}+`}</div>
+                  <div className="kpi-card__label">{t.trackRecord.kpis.attacksCaught}</div>
+                  <span className="sr-only">{t.trackRecord.kpisSub.attacksCaught}</span>
+                </div>
+              </div></div>
+            </Reveal>
             {/* Fourth figure (Simeon 19.11.): live total of domain checks, in the same row. Icon W3 from the picker. Hidden until the number has loaded. Last on every device now (Simeon 28.11.): it leads into the Domain Security Test below. */}
             {checkTotal !== null && (
               <Reveal delay={3}>
