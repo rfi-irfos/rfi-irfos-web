@@ -300,7 +300,6 @@ export function AppPrivacySection() {
                 <div style={{ textAlign: 'left', minWidth: 0 }}>
                   <div className="kpi-card__n">{honeypotTotal === null ? '—' : `${honeypotTotal.toLocaleString(locale === 'de' ? 'de-AT' : 'en-GB')}+`}</div>
                   <div className="kpi-card__label">{t.trackRecord.kpis.attacksCaught}</div>
-                  <span className="sr-only">{t.trackRecord.kpisSub.attacksCaught}</span>
                 </div>
               </div></div>
             </Reveal>
