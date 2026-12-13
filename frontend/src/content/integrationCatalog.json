@@ -2,9 +2,9 @@
   "source": {
     "repo": "rfi-soc",
     "file": "lib/connector-catalog.ts",
-    "commit": "9e6b57b0"
+    "commit": "9f9881db"
   },
-  "generated": "2026-12-09",
+  "generated": "2026-12-13",
   "entries": [
     {
       "id": "aikido",
@@ -161,6 +161,12 @@
       "name": "Drata",
       "category": "grc",
       "status": "export"
+    },
+    {
+      "id": "edge_collector",
+      "name": "Edge Collector",
+      "category": "network",
+      "status": "live"
     },
     {
       "id": "elastic_security",

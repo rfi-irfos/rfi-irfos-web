@@ -1,5 +1,5 @@
-// "Integrates with" band under the hero (Simeon 18.11.): one slow row of logos, the line below. Each mark
-// is a tool the customer portal really connects (app/api/v1/integrations) and has a freely usable logo;
+// "Integrates with" band under the hero: logos and names of the platforms the RFI-IRFOS ecosystem integrates with.
+// Catalog entries come from app/api/v1/integrations; MCP clients/agents connect through our shared server.
 // the others appear as plain text names until their owners' brand files are cleared (Simeon 29.11.: the band had fallen
 // behind the connector catalog; it is now built from src/content/integrationCatalog.json, synced from rfi-soc lib/connector-catalog.ts by
 // scripts/sync-integrations.mjs: every live or GRC-export entry is in it. Brand check: ~/scratch/integration-logos/check.md, 29.11.). Marks are recoloured to the text colour; brands whose
@@ -85,17 +85,32 @@ const NOT_A_BRAND = new Set(['custom_webhook', 'private_connector'])
 // PNG marks (Suricata, CrowdSec) and the brands whose owners' rules or licence keep them as plain names even though a path exists.
 const IMG: Record<string, [string, number]> = {
   suricata: ['/brands/suricata.png', 468], crowdsec: ['/brands/crowdsec.png', 396], crowdstrike: ['/brands/crowdstrike.svg', 144],
+  hermes: ['/brands/hermes.svg', 32], openclaw: ['/brands/openclaw.svg', 32],
   bitdefender: ['/brands/bitdefender.svg', 64], cisco: ['/brands/cisco.svg', 64], elastic: ['/brands/elastic.svg', 64],
   cloudflare: ['/brands/cloudflare.svg', 64], fortinet: ['/brands/fortinet.svg', 64], jira: ['/brands/jira.svg', 64],
   okta: ['/brands/okta.svg', 64], paloalto: ['/brands/paloalto.svg', 64], trendmicro: ['/brands/trendmicro.svg', 64],
 }
 const NAME_ONLY = new Set(['aws', 'azure', 'gcp'])
-const SHOW_NAME = new Set(['crowdstrike', 'bitdefender', 'cisco', 'elastic', 'cloudflare', 'fortinet', 'jira', 'okta', 'paloalto', 'trendmicro'])
+const SHOW_NAME = new Set(['crowdstrike', 'bitdefender', 'cisco', 'elastic', 'cloudflare', 'fortinet', 'jira', 'okta', 'paloalto', 'trendmicro', 'hermes', 'openclaw', 'cursor', 'opencode', 'metaai', 'claude-code', 'codex'])
 const WORDMARK = new Set(['carbonblack', 'eset', 'claroty'])
 const MONO_LOGO = new Set(['bitdefender', 'cisco', 'elastic', 'cloudflare', 'fortinet', 'jira', 'okta', 'paloalto', 'trendmicro'])
-// Not catalog rows, but real: MCP is our own connector (mcp.rfi-irfos.com).
+const CLIENT_BRANDS: Record<string, { vb: string; body: string; w: number }> = {
+  'claude-code': BRANDS.anthropic, codex: BRANDS.openai,
+  cursor: { vb: '0 0 24 24', w: 1, body: '<path d="M11.503.131 1.891 5.678a.84.84 0 0 0-.42.726v11.188c0 .3.162.575.42.724l9.609 5.55a1 1 0 0 0 .998 0l9.61-5.55a.84.84 0 0 0 .42-.724V6.404a.84.84 0 0 0-.42-.726L12.497.131a1.01 1.01 0 0 0-.996 0M2.657 6.338h18.55c.263 0 .43.287.297.515L12.23 22.918c-.062.107-.229.064-.229-.06V12.335a.59.59 0 0 0-.295-.51l-9.11-5.257c-.109-.063-.064-.23.061-.23"/>' },
+  opencode: { vb: '0 0 24 24', w: 1, body: '<path d="M22 24H2V0h20zM17 4.8H7v14.4h10z"/>' },
+  metaai: { vb: '0 0 24 24', w: 1, body: '<path d="M10.73.032c-1.333 0-2.032 1.016-2.032 2.285 0 2.223 2.127 4.953 4.318 4.953 1.301 0 2-.953 2-2.254 0-2.254-2.095-4.984-4.286-4.984m8.413 2.984c-1.968 0-3.397 2.73-3.397 4.825 0 1.556.794 3.016 2.254 3.016 2 0 3.365-2.762 3.365-4.794 0-1.523-.762-3.047-2.222-3.047M4.857 4.159c-1.968 0-3.778 1.016-3.778 2.54 0 1.65 2.16 2.793 4.254 2.793 1.873 0 3.778-.92 3.778-2.508 0-1.682-2.159-2.825-4.254-2.825m-.222 6.476C2.413 10.635 0 13.175 0 15.397c0 1.301.825 2.159 2.095 2.159 2.19 0 4.603-2.508 4.603-4.794 0-1.27-.761-2.127-2.063-2.127m16.667.698c-2.223 0-5.016 1.62-5.016 3.651 0 1.238 1.047 2.19 2.698 2.19 2.159 0 5.016-1.587 5.016-3.682 0-1.302-1.08-2.159-2.698-2.159M7.619 16c-1.524 0-2.38 1.746-2.38 3.429 0 2.063 1.269 4.54 3.047 4.54 1.524 0 2.38-1.81 2.38-3.461C10.667 18.57 9.46 16 7.62 16m6.571 1.016c-1.333 0-2.476.667-2.476 2.032 0 2.095 2.667 4.063 4.92 4.063 1.366 0 2.54-.73 2.54-2.063 0-2.032-2.698-4.032-4.984-4.032"/>' },
+}
+// Additional ecosystem integrations that use RFI-IRFOS's MCP server.
 const EXTRA: ExtraItem[] = [
   { key: 'mcp', name: 'MCP' },
+  { key: 'claude-code', name: 'Claude Code' },
+  { key: 'codex', name: 'Codex' },
+  { key: 'cursor', name: 'Cursor' },
+  { key: 'vscode', name: 'VS Code', textOnly: true },
+  { key: 'hermes', name: 'Hermes · Nous Research' },
+  { key: 'opencode', name: 'OpenCode' },
+  { key: 'openclaw', name: 'OpenClaw' },
+  { key: 'metaai', name: 'Muse' },
   { key: 'crowdstrike', name: 'CrowdStrike', showName: true },
 ]
 
@@ -108,7 +123,7 @@ function buildBand(): Item[] {
     if (current) { current.details.push(e.name); continue }
     grouped.set(key, {
       key, name, details: [e.name], img: IMG[key], wordmark: WORDMARK.has(key),
-      textOnly: NAME_ONLY.has(key) || !(BRANDS[key] || IMG[key]), showName: SHOW_NAME.has(key),
+      textOnly: NAME_ONLY.has(key) || !(BRANDS[key] || CLIENT_BRANDS[key] || IMG[key]), showName: SHOW_NAME.has(key),
     })
   }
   const present = new Set(grouped.keys())
@@ -264,7 +279,7 @@ export function IntegrationsSection() {
       <div className="rfi-int-wrap">
         <div className="rfi-int-track" style={{ '--n': LOGOS.length } as React.CSSProperties}>
           {[0, 1, 2].flatMap(copy => LOGOS.map(({ key, name, details, textOnly, showName, wordmark, img }) => {
-            const b = BRANDS[key]
+            const b = BRANDS[key] ?? CLIENT_BRANDS[key]
             const wide = !!b && b.w > 7
             const mark = img ? (
               <img src={img[0]} alt={showName ? '' : name} height={img[1] > 420 ? 17 : 19} width={Math.round((img[1] > 420 ? 17 : 19) * img[1] / 64)} className={`rfi-int-img${key === 'crowdstrike' ? ' rfi-int-crowdstrike' : ''}${MONO_LOGO.has(key) ? ' rfi-int-mono' : ''}`} />
