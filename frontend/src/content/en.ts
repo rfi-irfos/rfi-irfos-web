@@ -272,7 +272,7 @@ export const EN = {
         { title: "Exploitability analysis", text: "Findings verified against what an attacker could realistically do." },
         { title: "Engineered remediation", text: "Concrete fixes developed down to the affected code, with ready-to-apply changes where possible. Included from the Growth plan." },
         { title: "Standards-informed methodology", text: "Testing based on OWASP ASVS, OWASP Top 10 and CWE, with CVSS severity ratings." },
-        { title: "Graz-based processing", text: "Your investigation is handled by our team in Graz, Austria, and your project data is stored on our own server in Graz. Our office and that server run on 100 % electricity from renewable energy (a green power contract with Energie Steiermark, at a deliberate premium)." },
+        { title: "Graz-based processing", text: "Your investigation is handled by our team in Graz, Austria, and your project data is stored on our own server in Graz. Our office and that server run on green power from Styria, 100 % from renewable energy (a contract with Energie Steiermark, at a deliberate premium)." },
       ],
     },
     topics: { label: 'What we examine:', close: 'Close', startCheck: 'Start the Quick Check', fullPage: 'Open the full page' },

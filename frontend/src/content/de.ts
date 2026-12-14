@@ -248,7 +248,7 @@ export const DE: Content = {
         { title: "Ausnutzbarkeitsanalyse", text: "Funde daran verifiziert, was ein Angreifer realistisch damit anfangen kann." },
         { title: "Fix bis in den Code", text: "Konkrete Fixes bis in den betroffenen Code, wo möglich als direkt anwendbare Änderungen. Ab dem Growth-Plan." },
         { title: "Normbasierte Methodik", text: "Prüfung auf Basis von OWASP ASVS, OWASP Top 10 und CWE, mit Schweregraden nach CVSS." },
-        { title: "Verarbeitung in Graz", text: "Ihre Untersuchung liegt bei unserem Team in Graz, Österreich, und Ihre Projektdaten werden auf unserem eigenen Server in Graz gespeichert. Unser Büro und dieser Server laufen mit 100 % Strom aus erneuerbaren Energien (Ökostrom-Vertrag mit Energie Steiermark, bewusst zum höheren Preis)." },
+        { title: "Verarbeitung in Graz", text: "Ihre Untersuchung liegt bei unserem Team in Graz, Österreich, und Ihre Projektdaten werden auf unserem eigenen Server in Graz gespeichert. Unser Büro und dieser Server laufen mit Ökostrom aus der Steiermark, zu 100 % aus erneuerbaren Energien (Vertrag mit Energie Steiermark, bewusst zum höheren Preis)." },
       ],
     },
     topics: { label: 'Was wir prüfen:', close: 'Schließen', startCheck: 'Quick Check starten', fullPage: 'Ganze Seite öffnen' },
