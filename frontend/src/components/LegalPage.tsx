@@ -154,8 +154,8 @@ const FAQ_ITEMS: [string, string, string, string][] = [
     'Your team can keep working the way it does today. Our agents work on our side, orchestrated by the Agent OS on our own server in Graz, and your team works with people and files: findings in the portal, patch files you review and merge, and reports.',
     'Ihr Team arbeitet so weiter wie bisher. Unsere Agenten arbeiten auf unserer Seite, gesteuert vom Agent OS auf unserem eigenen Server in Graz, und Ihr Team arbeitet mit Menschen und Dateien: Funde im Portal, Patch-Dateien, die Sie prüfen und übernehmen, und Berichte.'],
   ['Which AI providers process my data?', 'Welche KI-Anbieter verarbeiten meine Daten?',
-    'Language models are reached through the gateway OpenRouter, which is listed as a processor in our [privacy policy](/datenschutz/). Your data is never used to train any model, and our [Terms](/agb/) say so in section 5.',
-    'Sprachmodelle erreichen wir über das Gateway OpenRouter, das als Auftragsverarbeiter in unserer [Datenschutzerklärung](/datenschutz/) steht. Ihre Daten werden nie zum Training eines Modells verwendet, und unsere [AGB](/agb/) halten das in Abschnitt 5 fest.'],
+    'For customer projects we use OpenRouter exclusively, through its EU endpoint. Behind it, Mistral AI (France) and Inceptron (Sweden) operate the language models, and all three are named in our [privacy policy](/datenschutz/). Your data is never used to train any model, and our [Terms](/agb/) say so in section 5.',
+    'Für Kundenprojekte nutzen wir ausschließlich OpenRouter, und zwar über dessen EU-Endpunkt. Dahinter betreiben Mistral AI (Frankreich) und Inceptron (Schweden) die Sprachmodelle, alle drei sind in unserer [Datenschutzerklärung](/datenschutz/) genannt. Ihre Daten werden nie zum Training eines Modells verwendet, und unsere [AGB](/agb/) halten das in Abschnitt 5 fest.'],
   ['Can I exclude AI processing from my engagement?', 'Kann ich die KI-Verarbeitung für meinen Auftrag ausschließen?',
     'Yes, per engagement. Then only our deterministic tools run, scanners such as Semgrep, Gitleaks and Trivy, and our specialists do the triage and the fixes. The exclusion is agreed in the written scope of the engagement, see section 2 of the [Terms](/agb/).',
     'Ja, pro Auftrag. Dann laufen nur unsere deterministischen Werkzeuge, Scanner wie Semgrep, Gitleaks und Trivy, und unsere Fachleute übernehmen Triage und Behebung. Den Ausschluss vereinbaren wir im schriftlichen Leistungsumfang des Auftrags, siehe Abschnitt 2 der [AGB](/agb/).'],
@@ -668,7 +668,7 @@ function Datenschutz() {
 function DatenschutzEN() {
   return <>
     <h1 style={H1}>Privacy Policy</h1>
-    <p style={{ ...P, fontSize: 'var(--fs-label)', color: 'var(--text2)' }}>Pursuant to the GDPR (EU) 2016/679 &middot; Last updated: November 2026</p>
+    <p style={{ ...P, fontSize: 'var(--fs-label)', color: 'var(--text2)' }}>Pursuant to the GDPR (EU) 2016/679 &middot; Last updated: December 2026</p>
 
     <p style={P}>
       This page has every section a privacy policy is supposed to have. We just refuse to pad any of them with the vague language that usually fills them, because we spend our working hours pointing out exactly that vague language in other people's apps. So: full sections, plain claims, and where a claim is checkable, we tell you how to check it.
@@ -717,7 +717,9 @@ function DatenschutzEN() {
       <strong style={{ color: '#e8e8f0' }}>Cloudflare, Inc.</strong> — secure connection (Cloudflare Tunnel) between visitors and our server in Graz; the traffic passes through Cloudflare's network. Data processing on the basis of the EU-US Data Privacy Framework and Standard Contractual Clauses.<br />
       <strong style={{ color: '#e8e8f0' }}>Quad9 Foundation (Zürich, Switzerland)</strong> — public DNS resolver that answers the lookups of the website check; it receives the domain name you enter, together with the address of our server.<br />
       <strong style={{ color: '#e8e8f0' }}>Brevo (Sendinblue SAS, Paris, France)</strong> — sends the confirmation email after a Quick Check request and the internal copy of every contact and Quick Check request to our inbox. Processing within the EU.<br />
-      <strong style={{ color: '#e8e8f0' }}>OpenRouter</strong> — gateway that routes our requests to language models for customer engagements. Customer data is never used to train any model.<br />
+      <strong style={{ color: '#e8e8f0' }}>OpenRouter</strong> — gateway that routes our requests to language models for customer engagements. We reach it exclusively through its EU endpoint. Customer data is never used to train any model.<br />
+      <strong style={{ color: '#e8e8f0' }}>Mistral AI SAS (Paris, France)</strong> — language model provider behind the EU endpoint of OpenRouter. Processing within the EU.<br />
+      <strong style={{ color: '#e8e8f0' }}>Inceptron AB (Lund, Sweden)</strong> — language model provider behind the EU endpoint of OpenRouter. Processing within the EU.<br />
       <strong style={{ color: '#e8e8f0' }}>Google Ireland Limited (Gordon House, Barrow Street, Dublin 4, Ireland)</strong> receives the uploaded ad click ids for ad measurement. Google acts as a separate controller under the Google Ads Controller-Controller Data Protection Terms; any transfer to Google LLC in the USA relies on the EU-US Data Privacy Framework.
     </p>
 
@@ -791,7 +793,7 @@ function DatenschutzEN() {
 function DatenschutzDE() {
   return <>
     <h1 style={H1}>Datenschutzerklärung</h1>
-    <p style={{ ...P, fontSize: 'var(--fs-label)', color: 'var(--text2)' }}>Gemäß DSGVO (EU) 2016/679 &middot; Letzte Aktualisierung: November 2026</p>
+    <p style={{ ...P, fontSize: 'var(--fs-label)', color: 'var(--text2)' }}>Gemäß DSGVO (EU) 2016/679 &middot; Letzte Aktualisierung: Dezember 2026</p>
 
     <p style={P}>
       Diese Seite hat jeden Abschnitt, den eine Datenschutzerklärung haben soll. Wir weigern uns nur, sie mit der vagen Formulierung aufzublähen, die sie normalerweise füllt, weil wir unsere Arbeitszeit damit verbringen, genau diese vage Formulierung in fremden Apps aufzuzeigen. Also: vollständige Abschnitte, klare Aussagen, und wo eine Aussage nachprüfbar ist, sagen wir Ihnen, wie.
@@ -840,7 +842,9 @@ function DatenschutzDE() {
       <strong style={{ color: '#e8e8f0' }}>Cloudflare, Inc.</strong> — sichere Verbindung (Cloudflare Tunnel) zwischen Besuchern und unserem Server in Graz; der Datenverkehr läuft über das Netz von Cloudflare. Verarbeitung auf Grundlage des EU-US Data Privacy Framework und von Standardvertragsklauseln.<br />
       <strong style={{ color: '#e8e8f0' }}>Quad9 Foundation (Zürich, Schweiz)</strong> — öffentlicher DNS-Auflöser, der die Abfragen des Website-Checks beantwortet; er erhält den eingegebenen Domainnamen zusammen mit der Adresse unseres Servers.<br />
       <strong style={{ color: '#e8e8f0' }}>Brevo (Sendinblue SAS, Paris, Frankreich)</strong> — versendet die Bestätigungsmail nach einer Quick-Check-Anfrage und die interne Kopie jeder Kontakt- und Quick-Check-Anfrage in unser Postfach. Verarbeitung innerhalb der EU.<br />
-      <strong style={{ color: '#e8e8f0' }}>OpenRouter</strong> — Gateway, das unsere Anfragen für Kundenaufträge an Sprachmodelle weiterleitet. Kundendaten werden nie zum Training eines Modells verwendet.<br />
+      <strong style={{ color: '#e8e8f0' }}>OpenRouter</strong> — Gateway, das unsere Anfragen für Kundenaufträge an Sprachmodelle weiterleitet. Wir erreichen es ausschließlich über den EU-Endpunkt. Kundendaten werden nie zum Training eines Modells verwendet.<br />
+      <strong style={{ color: '#e8e8f0' }}>Mistral AI SAS (Paris, Frankreich)</strong> — Anbieter von Sprachmodellen hinter dem EU-Endpunkt von OpenRouter. Verarbeitung innerhalb der EU.<br />
+      <strong style={{ color: '#e8e8f0' }}>Inceptron AB (Lund, Schweden)</strong> — Anbieter von Sprachmodellen hinter dem EU-Endpunkt von OpenRouter. Verarbeitung innerhalb der EU.<br />
       <strong style={{ color: '#e8e8f0' }}>Google Ireland Limited (Gordon House, Barrow Street, Dublin 4, Irland)</strong> erhält die hochgeladenen Klick-Kennungen zur Anzeigenmessung. Google handelt dabei als eigener Verantwortlicher nach den Google Ads Controller-Controller Data Protection Terms; eine Übermittlung an Google LLC in den USA stützt sich auf das EU-US Data Privacy Framework.
     </p>
 
