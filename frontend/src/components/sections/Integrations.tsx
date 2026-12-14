@@ -95,12 +95,13 @@ const IMG: Record<string, [string, number]> = {
 }
 // Logos, die nicht ins Quadrat der Mono-Marken passen: eigene Höhe je Marke (CSS), Breite folgt dem Seitenverhältnis.
 const IMG_CLASS: Record<string, string> = { crowdstrike: 'rfi-int-crowdstrike', cisco: 'rfi-int-cisco', hermes: 'rfi-int-hermes', openclaw: 'rfi-int-openclaw' }
-const NAME_ONLY = new Set(['aws', 'azure', 'gcp'])
-const SHOW_NAME = new Set(['crowdstrike', 'bitdefender', 'elastic', 'cloudflare', 'fortinet', 'jira', 'okta', 'paloalto', 'trendmicro', 'hermes', 'openclaw', 'cursor', 'opencode', 'metaai', 'claude-code', 'codex'])
+const SHOW_NAME = new Set(['crowdstrike', 'bitdefender', 'elastic', 'cloudflare', 'fortinet', 'jira', 'okta', 'paloalto', 'trendmicro', 'hermes', 'openclaw', 'cursor', 'opencode', 'metaai', 'claude-code', 'codex', 'asana', 'auth0', 'graylog_siem', 'linear', 'personio', 'qualys', 'slack', 'snyk', 'trello', 'vscode', 'xai', 'zap', 'gcp', 'zendesk'])
 const WORDMARK = new Set(['carbonblack', 'eset', 'claroty'])
 const MONO_LOGO = new Set(['bitdefender', 'elastic', 'cloudflare', 'fortinet', 'jira', 'okta', 'paloalto', 'trendmicro'])
 const CLIENT_BRANDS: Record<string, { vb: string; body: string; w: number }> = {
-  'claude-code': BRANDS.anthropic, codex: BRANDS.openai,
+  // Claude Code zeigt sein eigenes Terminal-Maskottchen (Pixeltier) statt der Anthropic-Wortmarke; Zuschnitt auf die belegte Fläche (y 5 bis 20).
+  'claude-code': { vb: '0 5 24 15', w: 1.6, body: '<path fill="currentColor" fill-rule="evenodd" d="M20.998 10.949H24v3.102h-3v3.028h-1.487V20H18v-2.921h-1.487V20H15v-2.921H9V20H7.488v-2.921H6V20H4.487v-2.921H3V14.05H0V10.95h3V5h17.998v5.949zM6 10.949h1.488V8.102H6v2.847zm10.51 0H18V8.102h-1.49v2.847z"/>' },
+  codex: BRANDS.openai,
   cursor: { vb: '0 0 24 24', w: 1, body: '<path d="M11.503.131 1.891 5.678a.84.84 0 0 0-.42.726v11.188c0 .3.162.575.42.724l9.609 5.55a1 1 0 0 0 .998 0l9.61-5.55a.84.84 0 0 0 .42-.724V6.404a.84.84 0 0 0-.42-.726L12.497.131a1.01 1.01 0 0 0-.996 0M2.657 6.338h18.55c.263 0 .43.287.297.515L12.23 22.918c-.062.107-.229.064-.229-.06V12.335a.59.59 0 0 0-.295-.51l-9.11-5.257c-.109-.063-.064-.23.061-.23"/>' },
   opencode: { vb: '0 0 24 24', w: 1, body: '<path d="M22 24H2V0h20zM17 4.8H7v14.4h10z"/>' },
   metaai: { vb: '0 0 24 24', w: 1, body: '<path d="M10.73.032c-1.333 0-2.032 1.016-2.032 2.285 0 2.223 2.127 4.953 4.318 4.953 1.301 0 2-.953 2-2.254 0-2.254-2.095-4.984-4.286-4.984m8.413 2.984c-1.968 0-3.397 2.73-3.397 4.825 0 1.556.794 3.016 2.254 3.016 2 0 3.365-2.762 3.365-4.794 0-1.523-.762-3.047-2.222-3.047M4.857 4.159c-1.968 0-3.778 1.016-3.778 2.54 0 1.65 2.16 2.793 4.254 2.793 1.873 0 3.778-.92 3.778-2.508 0-1.682-2.159-2.825-4.254-2.825m-.222 6.476C2.413 10.635 0 13.175 0 15.397c0 1.301.825 2.159 2.095 2.159 2.19 0 4.603-2.508 4.603-4.794 0-1.27-.761-2.127-2.063-2.127m16.667.698c-2.223 0-5.016 1.62-5.016 3.651 0 1.238 1.047 2.19 2.698 2.19 2.159 0 5.016-1.587 5.016-3.682 0-1.302-1.08-2.159-2.698-2.159M7.619 16c-1.524 0-2.38 1.746-2.38 3.429 0 2.063 1.269 4.54 3.047 4.54 1.524 0 2.38-1.81 2.38-3.461C10.667 18.57 9.46 16 7.62 16m6.571 1.016c-1.333 0-2.476.667-2.476 2.032 0 2.095 2.667 4.063 4.92 4.063 1.366 0 2.54-.73 2.54-2.063 0-2.032-2.698-4.032-4.984-4.032"/>' },
@@ -111,7 +112,7 @@ const EXTRA: ExtraItem[] = [
   { key: 'claude-code', name: 'Claude Code' },
   { key: 'codex', name: 'Codex' },
   { key: 'cursor', name: 'Cursor' },
-  { key: 'vscode', name: 'VS Code', textOnly: true },
+  { key: 'vscode', name: 'VS Code' },
   { key: 'hermes', name: 'Hermes Agent', details: ['Hermes Agent', 'Nous Research'] },
   { key: 'opencode', name: 'OpenCode' },
   { key: 'openclaw', name: 'OpenClaw' },
@@ -128,7 +129,7 @@ function buildBand(): Item[] {
     if (current) { current.details.push(e.name); continue }
     grouped.set(key, {
       key, name, details: [e.name], img: IMG[key], wordmark: WORDMARK.has(key),
-      textOnly: NAME_ONLY.has(key) || !(BRANDS[key] || CLIENT_BRANDS[key] || IMG[key]), showName: SHOW_NAME.has(key),
+      textOnly: !(BRANDS[key] || CLIENT_BRANDS[key] || IMG[key]), showName: SHOW_NAME.has(key),
     })
   }
   const present = new Set(grouped.keys())
@@ -174,7 +175,12 @@ const CSS = `
 .rfi-int-logo img.rfi-int-mono { width: 24px; height: 24px; }
 .rfi-int-logo img.rfi-int-crowdstrike { height: 28px; }
 .rfi-int-logo img.rfi-int-cisco { height: 32px; }
-.rfi-int-logo img.rfi-int-hermes { height: 36px; }
+.rfi-int-logo img.rfi-int-hermes { height: 36px; filter: brightness(0) invert(1); }
+/* Hermes liegt in Farbe vor (Flügel in Blau und Hellgrau), im dunklen Theme wird er wie alle Marken einfarbig weiß.
+   Die übrigen Bild-Logos sind reinweiße Dateien und stünden im hellen Theme weiß auf weiß: dort alle schwarz (OpenClaw siehe unten). */
+[data-theme="light"] .rfi-int-logo img:not(.rfi-int-openclaw) { filter: brightness(0); }
+/* OpenClaw ist selbst weiß gezeichnet (dunkle Augen); im hellen Theme invertiert: schwarzer Hummer, helle Augen. */
+[data-theme="light"] .rfi-int-logo img.rfi-int-openclaw { filter: invert(1); }
 .rfi-int-logo img.rfi-int-openclaw { height: 26px; }
 .rfi-int-logo svg { fill: currentColor; }
 /* Simeon 28.11.: quieter grey, sits in the hero just above the strip (desktop); phones keep the line under the strip. */
