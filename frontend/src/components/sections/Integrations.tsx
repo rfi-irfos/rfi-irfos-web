@@ -10,15 +10,15 @@ import { BRANDS } from './integrationBrandPaths'
 import catalog from '../../content/integrationCatalog.json'
 
 type Item = { key: string; name: string; details: string[]; textOnly?: boolean; showName?: boolean; wordmark?: boolean; img?: [string, number] }
-type ExtraItem = Omit<Item, 'details'>
+type ExtraItem = Omit<Item, 'details'> & { details?: string[] }
 
 // Catalog id -> band key and display name, where they differ from the catalog row. Everything else in the catalog
 // appears under its catalog name as a plain text name, so a connector added in rfi-soc shows up here after the next sync.
 const BAND: Record<string, [key: string, name: string]> = {
   aws: ['aws', 'AWS'], gcp: ['gcp', 'Google Cloud'], kubernetes: ['k8s', 'Kubernetes'], n8n: ['n8n', 'n8n'],
-  okta: ['okta', 'Okta'], jumpcloud: ['jumpcloud', 'JumpCloud'], microsoft_entra: ['entra', 'Microsoft Entra ID'],
+  okta: ['okta', 'Okta'], jumpcloud: ['jumpcloud', 'JumpCloud'], microsoft_entra: ['entra', 'Entra ID'],
   google_workspace: ['googleworkspace', 'Google Workspace'], microsoft_secure_score: ['m365', 'Microsoft 365'],
-  jira_cloud: ['jira', 'Jira'], azure_devops: ['azuredevops', 'Azure DevOps'], microsoft_intune: ['intune', 'Microsoft Intune'],
+  jira_cloud: ['jira', 'Jira'], azure_devops: ['azuredevops', 'Azure DevOps'], microsoft_intune: ['intune', 'Intune'],
   jamf: ['jamf', 'Jamf'], dependencytrack: ['dependencytrack', 'Dependency-Track'], greenbone: ['greenbone', 'Greenbone'],
   nuclei: ['nuclei', 'Nuclei'], opensearch: ['opensearch', 'OpenSearch'], openai: ['openai', 'OpenAI'], anthropic: ['anthropic', 'Anthropic'],
   xai: ['xai', 'xAI'], nvidia_nim: ['nvidianim', 'NVIDIA NIM'],
@@ -26,10 +26,10 @@ const BAND: Record<string, [key: string, name: string]> = {
 // The strip represents vendor integrations, not every module name. Keep a single mark per vendor and
 // keep the exact connector names in the native title/accessible label.
 const GROUPS: Record<string, [key: string, name: string]> = {
-  bitdefender_gravityzone: ['bitdefender', 'Bitdefender GravityZone'],
-  bitdefender_gravityzone_response: ['bitdefender', 'Bitdefender GravityZone'],
-  carbon_black_cloud: ['carbonblack', 'Carbon Black Cloud'],
-  carbon_black_cloud_response: ['carbonblack', 'Carbon Black Cloud'],
+  bitdefender_gravityzone: ['bitdefender', 'Bitdefender'],
+  bitdefender_gravityzone_response: ['bitdefender', 'Bitdefender'],
+  carbon_black_cloud: ['carbonblack', 'Carbon Black'],
+  carbon_black_cloud_response: ['carbonblack', 'Carbon Black'],
   cisco_secure_endpoint: ['cisco', 'Cisco'],
   cisco_secure_endpoint_response: ['cisco', 'Cisco'],
   crowdstrike: ['crowdstrike', 'CrowdStrike'],
@@ -38,7 +38,7 @@ const GROUPS: Record<string, [key: string, name: string]> = {
   elastic_security_response: ['elastic', 'Elastic'],
   eset_protect: ['eset', 'ESET'],
   eset_protect_response: ['eset', 'ESET'],
-  claroty_xdome: ['claroty', 'Claroty xDome'],
+  claroty_xdome: ['claroty', 'Claroty'],
   huntress: ['huntress', 'Huntress'],
   huntress_response: ['huntress', 'Huntress'],
   microsoft_defender_xdr: ['defender', 'Microsoft Defender'],
@@ -79,21 +79,26 @@ const SHORT_NAME: Record<string, string> = {
   nvidia_nim: 'NVIDIA NIM', nuclei: 'Nuclei', opensearch: 'OpenSearch',
   paloalto_cortex_xdr: 'Palo Alto', projectdiscovery_nuclei: 'Nuclei',
   sumologic_cloud_siem: 'Sumo Logic', tenable: 'Tenable',
+  aikido: 'Aikido', logrhythm_siem: 'LogRhythm', iru: 'Iru', splunk: 'Splunk', qualys: 'Qualys', rapid7: 'Rapid7',
+  graylog_siem: 'Graylog', devo_siem: 'Devo', ibm_qradar: 'QRadar', forescout_eyeinspect: 'Forescout',
+  nozomi_networks: 'Nozomi', zap: 'ZAP',
 }
 // Catalog rows that name no product (generic ways in): not shown as a brand.
 const NOT_A_BRAND = new Set(['custom_webhook', 'private_connector'])
 // PNG marks (Suricata, CrowdSec) and the brands whose owners' rules or licence keep them as plain names even though a path exists.
 const IMG: Record<string, [string, number]> = {
   suricata: ['/brands/suricata.png', 468], crowdsec: ['/brands/crowdsec.png', 396], crowdstrike: ['/brands/crowdstrike.svg', 144],
-  hermes: ['/brands/hermes.svg', 32], openclaw: ['/brands/openclaw.svg', 32],
-  bitdefender: ['/brands/bitdefender.svg', 64], cisco: ['/brands/cisco.svg', 64], elastic: ['/brands/elastic.svg', 64],
+  hermes: ['/brands/hermes.svg', 32], openclaw: ['/brands/openclaw.svg', 64],
+  bitdefender: ['/brands/bitdefender.svg', 64], cisco: ['/brands/cisco.svg', 118], elastic: ['/brands/elastic.svg', 64],
   cloudflare: ['/brands/cloudflare.svg', 64], fortinet: ['/brands/fortinet.svg', 64], jira: ['/brands/jira.svg', 64],
   okta: ['/brands/okta.svg', 64], paloalto: ['/brands/paloalto.svg', 64], trendmicro: ['/brands/trendmicro.svg', 64],
 }
+// Logos, die nicht ins Quadrat der Mono-Marken passen: eigene Höhe je Marke (CSS), Breite folgt dem Seitenverhältnis.
+const IMG_CLASS: Record<string, string> = { crowdstrike: 'rfi-int-crowdstrike', cisco: 'rfi-int-cisco', hermes: 'rfi-int-hermes', openclaw: 'rfi-int-openclaw' }
 const NAME_ONLY = new Set(['aws', 'azure', 'gcp'])
-const SHOW_NAME = new Set(['crowdstrike', 'bitdefender', 'cisco', 'elastic', 'cloudflare', 'fortinet', 'jira', 'okta', 'paloalto', 'trendmicro', 'hermes', 'openclaw', 'cursor', 'opencode', 'metaai', 'claude-code', 'codex'])
+const SHOW_NAME = new Set(['crowdstrike', 'bitdefender', 'elastic', 'cloudflare', 'fortinet', 'jira', 'okta', 'paloalto', 'trendmicro', 'hermes', 'openclaw', 'cursor', 'opencode', 'metaai', 'claude-code', 'codex'])
 const WORDMARK = new Set(['carbonblack', 'eset', 'claroty'])
-const MONO_LOGO = new Set(['bitdefender', 'cisco', 'elastic', 'cloudflare', 'fortinet', 'jira', 'okta', 'paloalto', 'trendmicro'])
+const MONO_LOGO = new Set(['bitdefender', 'elastic', 'cloudflare', 'fortinet', 'jira', 'okta', 'paloalto', 'trendmicro'])
 const CLIENT_BRANDS: Record<string, { vb: string; body: string; w: number }> = {
   'claude-code': BRANDS.anthropic, codex: BRANDS.openai,
   cursor: { vb: '0 0 24 24', w: 1, body: '<path d="M11.503.131 1.891 5.678a.84.84 0 0 0-.42.726v11.188c0 .3.162.575.42.724l9.609 5.55a1 1 0 0 0 .998 0l9.61-5.55a.84.84 0 0 0 .42-.724V6.404a.84.84 0 0 0-.42-.726L12.497.131a1.01 1.01 0 0 0-.996 0M2.657 6.338h18.55c.263 0 .43.287.297.515L12.23 22.918c-.062.107-.229.064-.229-.06V12.335a.59.59 0 0 0-.295-.51l-9.11-5.257c-.109-.063-.064-.23.061-.23"/>' },
@@ -107,7 +112,7 @@ const EXTRA: ExtraItem[] = [
   { key: 'codex', name: 'Codex' },
   { key: 'cursor', name: 'Cursor' },
   { key: 'vscode', name: 'VS Code', textOnly: true },
-  { key: 'hermes', name: 'Hermes · Nous Research' },
+  { key: 'hermes', name: 'Hermes Agent', details: ['Hermes Agent', 'Nous Research'] },
   { key: 'opencode', name: 'OpenCode' },
   { key: 'openclaw', name: 'OpenClaw' },
   { key: 'metaai', name: 'Muse' },
@@ -127,7 +132,7 @@ function buildBand(): Item[] {
     })
   }
   const present = new Set(grouped.keys())
-  const all: Item[] = [...grouped.values(), ...EXTRA.filter(extra => !present.has(extra.key)).map(extra => ({ ...extra, details: [extra.name], img: extra.img ?? IMG[extra.key] }))]
+  const all: Item[] = [...grouped.values(), ...EXTRA.filter(extra => !present.has(extra.key)).map(extra => ({ ...extra, details: extra.details ?? [extra.name], img: extra.img ?? IMG[extra.key], showName: extra.showName ?? SHOW_NAME.has(extra.key) }))]
   // Shuffle each lane with a fixed seed, then weave marks and plain names so the strip feels mixed
   // instead of reading like the connector catalog. The order stays stable between builds.
   const marks = all.filter(i => !i.textOnly), names = all.filter(i => i.textOnly)
@@ -168,6 +173,9 @@ const CSS = `
 .rfi-int-logo img { display: block; width: auto; }
 .rfi-int-logo img.rfi-int-mono { width: 24px; height: 24px; }
 .rfi-int-logo img.rfi-int-crowdstrike { height: 28px; }
+.rfi-int-logo img.rfi-int-cisco { height: 32px; }
+.rfi-int-logo img.rfi-int-hermes { height: 36px; }
+.rfi-int-logo img.rfi-int-openclaw { height: 26px; }
 .rfi-int-logo svg { fill: currentColor; }
 /* Simeon 28.11.: quieter grey, sits in the hero just above the strip (desktop); phones keep the line under the strip. */
 .rfi-int:not([data-fill]) { overflow: visible; z-index: 2; }
@@ -181,6 +189,9 @@ const CSS = `
   .rfi-int-logo svg.rfi-int-wide { height: 11px; }
   .rfi-int-logo span { font-size: 15px; }
   .rfi-int-logo img.rfi-int-crowdstrike { height: 23px; }
+  .rfi-int-logo img.rfi-int-cisco { height: 27px; }
+  .rfi-int-logo img.rfi-int-hermes { height: 30px; }
+  .rfi-int-logo img.rfi-int-openclaw { height: 22px; }
   .rfi-int-logo img.rfi-int-mono { width: 21px; height: 21px; }
 }
 /* Desktop-Browser (Simeon 21.11. abends): Logos größer und mittig in den 80px, die der Hero unten frei lässt (Hero.tsx). */
@@ -282,7 +293,7 @@ export function IntegrationsSection() {
             const b = BRANDS[key] ?? CLIENT_BRANDS[key]
             const wide = !!b && b.w > 7
             const mark = img ? (
-              <img src={img[0]} alt={showName ? '' : name} height={img[1] > 420 ? 17 : 19} width={Math.round((img[1] > 420 ? 17 : 19) * img[1] / 64)} className={`rfi-int-img${key === 'crowdstrike' ? ' rfi-int-crowdstrike' : ''}${MONO_LOGO.has(key) ? ' rfi-int-mono' : ''}`} />
+              <img src={img[0]} alt={showName ? '' : name} height={img[1] > 420 ? 17 : 19} width={Math.round((img[1] > 420 ? 17 : 19) * img[1] / 64)} className={`rfi-int-img${IMG_CLASS[key] ? ` ${IMG_CLASS[key]}` : ''}${MONO_LOGO.has(key) ? ' rfi-int-mono' : ''}`} />
             ) : textOnly ? null : (
               <svg role="img" aria-label={name} viewBox={b.vb} height={wide ? 15 : H} width={Math.round((wide ? 15 : H) * b.w)} className={wide ? 'rfi-int-wide' : undefined}
                 dangerouslySetInnerHTML={{ __html: `<title>${name}</title>${b.body}` }} />
