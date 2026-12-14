@@ -95,7 +95,7 @@ const IMG: Record<string, [string, number]> = {
 }
 // Logos, die nicht ins Quadrat der Mono-Marken passen: eigene Höhe je Marke (CSS), Breite folgt dem Seitenverhältnis.
 const IMG_CLASS: Record<string, string> = { crowdstrike: 'rfi-int-crowdstrike', cisco: 'rfi-int-cisco', hermes: 'rfi-int-hermes', openclaw: 'rfi-int-openclaw' }
-const SHOW_NAME = new Set(['crowdstrike', 'bitdefender', 'elastic', 'cloudflare', 'fortinet', 'jira', 'okta', 'paloalto', 'trendmicro', 'hermes', 'openclaw', 'cursor', 'opencode', 'metaai', 'claude-code', 'codex', 'asana', 'auth0', 'graylog_siem', 'linear', 'personio', 'qualys', 'slack', 'snyk', 'trello', 'vscode', 'xai', 'zap', 'gcp', 'zendesk'])
+const SHOW_NAME = new Set(['crowdstrike', 'bitdefender', 'elastic', 'cloudflare', 'fortinet', 'jira', 'okta', 'paloalto', 'trendmicro', 'hermes', 'openclaw', 'cursor', 'opencode', 'metaai', 'claude-code', 'codex', 'asana', 'auth0', 'graylog_siem', 'linear', 'personio', 'qualys', 'slack', 'snyk', 'trello', 'vscode', 'xai', 'zap', 'gcp', 'zendesk', 'aikido', 'azuredevops', 'sentinelone', 'tenable', 'defender', 'entra', 'intune', 'm365', 'microsoft_sentinel'])
 const WORDMARK = new Set(['carbonblack', 'eset', 'claroty'])
 const MONO_LOGO = new Set(['bitdefender', 'elastic', 'cloudflare', 'fortinet', 'jira', 'okta', 'paloalto', 'trendmicro'])
 const CLIENT_BRANDS: Record<string, { vb: string; body: string; w: number }> = {
