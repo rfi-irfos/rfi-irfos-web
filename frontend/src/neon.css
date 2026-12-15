@@ -7,18 +7,18 @@ html:not([data-theme=light], [data-theme=hc]) #root, html:not([data-theme=light]
 /* The picture: a fixed layer behind everything, dimmed by a flat veil, zooming with the scroll position
    (browsers without scroll timelines show it still). */
 html:not([data-theme=light], [data-theme=hc]) body::before { content: ''; position: fixed; inset: 0; min-height: 100lvh; z-index: -3; pointer-events: none;
-  background: linear-gradient(rgba(3,3,10,.68), rgba(3,3,10,.68)), url(/bg-neon-wide.webp?v=7) 100% center / cover; transform-origin: 100% 18%;
-  --neon-base: 1.06; transform: scale(var(--neon-base)); will-change: transform; backface-visibility: hidden }
+  background: linear-gradient(rgba(3,3,10,.3), rgba(3,3,10,.3)), url(/login/bg.webp) center / cover; transform-origin: 50% 40%;
+  --neon-base: 1; transform: scale(var(--neon-base)); will-change: transform; backface-visibility: hidden }
 /* A subtle translucent glass layer above the background image, while page content remains in front. */
 html:not([data-theme=light], [data-theme=hc]) body::after { content: ''; position: fixed; inset: 0; z-index: -2; pointer-events: none;
   background: linear-gradient(145deg, rgba(255,255,255,.06), rgba(255,255,255,.012) 38%, rgba(12,10,26,.075) 72%, rgba(255,255,255,.03));
   -webkit-backdrop-filter: blur(5px) saturate(1.12); backdrop-filter: blur(5px) saturate(1.12);
   border: 1px solid rgba(255,255,255,.045); box-shadow: inset 0 1px 0 rgba(255,255,255,.07), inset 0 0 90px rgba(255,255,255,.012); box-sizing: border-box }
-@media (max-width: 767px) { html:not([data-theme=light], [data-theme=hc]) body::before { --neon-base: 1; background-image: linear-gradient(rgba(3,3,10,.65), rgba(3,3,10,.65)), url(/bg-neon.webp?v=7) } }
+@media (max-width: 767px) { html:not([data-theme=light], [data-theme=hc]) body::before { --neon-base: 1; background-image: linear-gradient(rgba(3,3,10,.3), rgba(3,3,10,.3)), url(/login/bg.webp) } }
 /* wide screens start zoomed in: uncropped, the bright edges read like stage spotlights on short pages */
 @keyframes neon-zoom { from { transform: scale(var(--neon-base)) } to { transform: scale(calc(var(--neon-base) * 1.2)) } }
 @supports (animation-timeline: scroll()) { @media (prefers-reduced-motion: no-preference) { html:not([data-theme=light], [data-theme=hc]) body::before { animation: neon-zoom both; animation-timeline: scroll(root); animation-range: 0% 100%; animation-timing-function: cubic-bezier(.16,1,.3,1) } } }
-/* the hero keeps its own solid base under slideshow and graph */
+/* the hero keeps its own solid base and picture slideshow (Simeon 15.12.2026), the customer-zone background starts below it */
 .irf-hero-base { display: none }
 html:not([data-theme=light], [data-theme=hc]) .irf-hero-base { display: block; position: absolute; inset: 0; z-index: -3; background: #05070e }
 /* the logo strip stays black, the new background starts below it */
@@ -80,3 +80,22 @@ html:not([data-theme=light], [data-theme=hc]) .rfi-nav-menu a > span:first-child
 /* World Model comparison switch: track like the cards, the chosen button solid enough to read as a button */
 html:not([data-theme=light], [data-theme=hc]) .wm-cmp-seg { background: rgba(13,13,30,.62) !important }
 html:not([data-theme=light], [data-theme=hc]) .wm-cmp-thumb { background: linear-gradient(200deg, rgba(255,255,255,.18), rgba(255,255,255,.05) 42%, rgba(255,255,255,.09)), color-mix(in srgb, var(--accent) 16%, rgba(13,13,30,.88)) !important }
+
+/* Quiet icons (Simeon 15.12.2026, "too much colour"): the two-tone icon is the only colour. The glass box behind it
+   (.rfi-ri-box, everywhere on the site: services, research, data solutions, landing pages) loses fill, border, shadow
+   and blur, and the colour wash behind the service cards goes too. Both tones of the icon stay as they are. */
+html:not([data-theme=light], [data-theme=hc]) .rfi-ri-box,
+html:not([data-theme=light], [data-theme=hc]) .svc-tile .data-icon.rfi-ri-box,
+html:not([data-theme=light], [data-theme=hc]) :is(.rfi-icon-tile, .rfi-hover-card, .svc-tile):hover .rfi-ri-box {
+  background: none !important; border: 0 !important; box-shadow: none !important;
+  -webkit-backdrop-filter: none !important; backdrop-filter: none !important }
+html:not([data-theme=light], [data-theme=hc]) .rfi-ri-box::after { display: none !important }
+/* the plain glass tiles (scope list, Squad agents, Initial Review, privacy page) get the same treatment;
+   the coloured "pop" tiles (partners) keep their fill */
+html:not([data-theme=light], [data-theme=hc]) .rfi-glass-icon:not(.rfi-icon-pop) {
+  background: none !important; border: 0 !important; box-shadow: none !important;
+  -webkit-backdrop-filter: none !important; backdrop-filter: none !important }
+html:not([data-theme=light], [data-theme=hc]) .rfi-glass-icon:not(.rfi-icon-pop)::before { display: none !important }
+html:not([data-theme=light], [data-theme=hc]) .svc-tile::before { background: none !important }
+/* without the box the symbol carries the tile, so the big service icons get a little more size */
+html:not([data-theme=light], [data-theme=hc]) .svc-tile .data-icon.rfi-ri-box svg { width: 56px; height: 56px }

@@ -88,8 +88,8 @@ const NOT_A_BRAND = new Set(['custom_webhook', 'private_connector'])
 // PNG marks (Suricata, CrowdSec) and the brands whose owners' rules or licence keep them as plain names even though a path exists.
 const IMG: Record<string, [string, number]> = {
   suricata: ['/brands/suricata.png', 468], crowdsec: ['/brands/crowdsec.png', 396], crowdstrike: ['/brands/crowdstrike.svg', 144],
-  hermes: ['/brands/hermes.svg', 32], openclaw: ['/brands/openclaw.svg', 64],
-  bitdefender: ['/brands/bitdefender.svg', 64], cisco: ['/brands/cisco.svg', 118], elastic: ['/brands/elastic.svg', 64],
+  hermes: ['/brands/hermes.svg', 32], openclaw: ['/brands/openclaw.svg?v=2', 64],
+  bitdefender: ['/brands/bitdefender.svg', 64], cisco: ['/brands/cisco.svg?v=2', 118], elastic: ['/brands/elastic.svg', 64],
   cloudflare: ['/brands/cloudflare.svg', 64], fortinet: ['/brands/fortinet.svg', 64], jira: ['/brands/jira.svg', 64],
   okta: ['/brands/okta.svg', 64], paloalto: ['/brands/paloalto.svg', 64], trendmicro: ['/brands/trendmicro.svg', 64],
 }
@@ -160,7 +160,27 @@ function buildBand(): Item[] {
 }
 const LOGOS = buildBand()
 
-const H = 26
+// Mark sizes, normalised by eye against the plain-text names (cap height about 13px) so no logo reads bigger or smaller than
+// its neighbours (Simeon 15.12.2026). Three kinds: a symbol with its name beside it (H), a mark that carries its own
+// lettering next to a symbol (own height per brand), and pure lettering that fills its whole box, which needs far less
+// height than the others because every letter is as tall as the box (height by length: the longer, the smaller).
+const H = 22
+const WORDMARK_H_DEFAULT = 22
+const WORDMARK_H: Record<string, number> = { gitlab: 21, openai: 24, codex: 24, opensearch: 22, pinecone: 23, thehive: 25 }
+const PURE_LETTERS = new Set(['vanta', 'splunk', 'eset', 'bamboohr', 'jumpcloud', 'servicenow', 'sophos', 'trellix', 'wazuh', 'onelogin',
+  'logrhythm_siem', 'sumologic_cloud_siem', 'darktrace', 'withsecure', 'wiz', 'hibob', 'googleworkspace'])
+const lettersH = (w: number) => (w >= 6 ? 14 : w >= 4.5 ? 15 : 17)
+// Lower-case lettering leaves the top of its box empty (no capitals), so it reads smaller at the same height and gets a bonus.
+const LOWER_CASE = new Set(['splunk', 'bamboohr', 'jumpcloud', 'servicenow', 'onelogin', 'logrhythm_siem', 'sumologic_cloud_siem', 'hibob', 'googleworkspace', 'wazuh', 'wiz'])
+const PNG_H: Record<string, number> = { suricata: 14, crowdsec: 15 }
+const FIXED_H: Record<string, number> = { logrhythm_siem: 21, googleworkspace: 19, bamboohr: 19 }
+const markHeight = (key: string, w: number) => {
+  if (FIXED_H[key]) return FIXED_H[key]
+  if (w <= 1.3) return H
+  const lower = LOWER_CASE.has(key) ? 3 : 0
+  if (w > 7) return 15 + (lower ? 2 : 0)
+  return PURE_LETTERS.has(key) ? lettersH(w) + lower : (WORDMARK_H[key] ?? WORDMARK_H_DEFAULT)
+}
 const CSS = `
 .rfi-int { padding: 30px 0 0; margin-bottom: -14px; overflow: hidden; position: relative; background: transparent; }
 .rfi-int-track { display: flex; width: max-content; align-items: center; animation: rfi-int-left calc(var(--n) * 7.1s) linear infinite; /* 7,1 s je Eintrag: 376 s bei 53, früher 220 s bei 31 */
@@ -298,10 +318,12 @@ export function IntegrationsSection() {
           {[0, 1, 2].flatMap(copy => LOGOS.map(({ key, name, details, textOnly, showName, wordmark, img }) => {
             const b = BRANDS[key] ?? CLIENT_BRANDS[key]
             const wide = !!b && b.w > 7
+            const sh = b ? markHeight(key, b.w) : H
+            const ih = PNG_H[key] ?? (img && img[1] > 420 ? 17 : 19)
             const mark = img ? (
-              <img src={img[0]} alt={showName ? '' : name} height={img[1] > 420 ? 17 : 19} width={Math.round((img[1] > 420 ? 17 : 19) * img[1] / 64)} className={`rfi-int-img${IMG_CLASS[key] ? ` ${IMG_CLASS[key]}` : ''}${MONO_LOGO.has(key) ? ' rfi-int-mono' : ''}`} />
+              <img src={img[0]} alt={showName ? '' : name} height={ih} width={Math.round(ih * img[1] / 64)} className={`rfi-int-img${IMG_CLASS[key] ? ` ${IMG_CLASS[key]}` : ''}${MONO_LOGO.has(key) ? ' rfi-int-mono' : ''}`} />
             ) : textOnly ? null : (
-              <svg role="img" aria-label={name} viewBox={b.vb} height={wide ? 15 : H} width={Math.round((wide ? 15 : H) * b.w)} className={wide ? 'rfi-int-wide' : undefined}
+              <svg role="img" aria-label={name} viewBox={b.vb} height={sh} width={Math.round(sh * b.w)} className={wide ? 'rfi-int-wide' : undefined}
                 dangerouslySetInnerHTML={{ __html: `<title>${name}</title>${b.body}` }} />
             )
             // Marks without a wordmark of their own get the name beside them.
