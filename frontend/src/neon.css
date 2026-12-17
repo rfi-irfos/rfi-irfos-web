@@ -31,9 +31,14 @@ html:not([data-theme=light], [data-theme=hc]) .rfi-int { background: #000 !impor
     clip-path: inset(-28px 0 -16px 0);
   }
 }
+/* One see-through glass for every card on the page (Simeon 17.12.2026: "the entire page", no dark blue):
+   a light veil over a faint dark tint, the page picture shows through, the blur keeps the lettering readable. */
+html:not([data-theme=light], [data-theme=hc]) {
+  --glass-card-bg: linear-gradient(150deg, rgba(255,255,255,.11), rgba(255,255,255,.03) 48%, rgba(255,255,255,.06)), rgba(8,8,20,.18);
+  --glass-card-line: rgba(255,255,255,.2) }
 /* glass cards instead of solid black */
 html:not([data-theme=light], [data-theme=hc]) :is(.fx-panel, .irf-card-glow.irf-dlt-band, .agent-connect .had, #agent-connect .had) {
-  background: rgba(13,13,30,.62) !important; border: 1px solid rgba(255,255,255,.16) !important;
+  background: var(--glass-card-bg) !important; border: 1px solid var(--glass-card-line) !important;
   -webkit-backdrop-filter: blur(22px) saturate(1.35); backdrop-filter: blur(22px) saturate(1.35);
   box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 24px 60px rgba(0,0,0,.4) !important }
 /* surfaces inside a glass card: a light veil */
@@ -47,16 +52,22 @@ html:not([data-theme=light], [data-theme=hc]) .rfi-topic-row a {
 html:not([data-theme=light], [data-theme=hc]) .rfi-topic-row a, html:not([data-theme=light], [data-theme=hc]) .rfi-topic-row a * { color: #fff !important }
 /* subpages: grey and carbon cards become glass */
 html:not([data-theme=light], [data-theme=hc]) :is(.fx-tiers, .fx-soc, .svc-tile, .svc-ask, .svc-board, .wm-card:not(.wm-modal), .wm-section-box, .wm-statband, .sq-overview-frame) {
-  background: rgba(13,13,30,.62) !important; border-color: rgba(255,255,255,.16) !important;
+  background: var(--glass-card-bg) !important; border-color: var(--glass-card-line) !important;
   -webkit-backdrop-filter: blur(22px) saturate(1.35); backdrop-filter: blur(22px) saturate(1.35);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 18px 44px rgba(0,0,0,.34) !important }
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.2), 0 18px 44px rgba(0,0,0,.3) !important }
 html:not([data-theme=light], [data-theme=hc]) :is(.sq-agent-row:not(.sq-agent-row--active), .sq-spec-panel, .wm-compare-card:not(.wm-compare-card--wm), .wm-cmp-visual, .wm-chaincard, .svc-board-col, .svc-kpis li) {
   background: rgba(255,255,255,.055) !important; border-color: rgba(255,255,255,.12) !important }
 /* service detail pages: grey cards and pipeline modules */
 html:not([data-theme=light], [data-theme=hc]) :is(.svc-card, .data-product, .data-pipeline-module, .svc-control-tile, .data-dataset-grid > article, .data-agent-grid article, .data-start-grid article, .data-quality, .buyer-guide-card) {
-  background: rgba(13,13,30,.62) !important; border-color: rgba(255,255,255,.16) !important;
+  background: var(--glass-card-bg) !important; border-color: var(--glass-card-line) !important;
   -webkit-backdrop-filter: blur(22px) saturate(1.35); backdrop-filter: blur(22px) saturate(1.35);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 18px 44px rgba(0,0,0,.34) !important }
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.2), 0 18px 44px rgba(0,0,0,.3) !important }
+/* every other card that carried the dark solid plate from index.css (Proof, Research library, landing page bands and cards):
+   the same glass, with the same exceptions as the plate rule there (cookie banner, modals stay opaque) */
+html:not([data-theme=light], [data-theme=hc]) .rfi-glass-flat.rfi-glass-solid:not(.fx-panel):not(.fx-row):not(.fx-tile):not(.rfi-cookie-plate) {
+  background: var(--glass-card-bg) !important; border-color: var(--glass-card-line) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(1.35); backdrop-filter: blur(22px) saturate(1.35);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.2), 0 18px 44px rgba(0,0,0,.3) !important }
 /* dropdowns under the navigation */
 html:not([data-theme=light], [data-theme=hc]) .rfi-nav-menu { background: rgba(16,16,36,.74) !important; border-color: rgba(255,255,255,.18) !important;
   -webkit-backdrop-filter: blur(26px) saturate(1.5) !important; backdrop-filter: blur(26px) saturate(1.5) !important;
@@ -68,34 +79,18 @@ html:not([data-theme=light], [data-theme=hc]) .irf-step-dot { background: linear
 html:not([data-theme=light], [data-theme=hc]) .irf-step-dot[data-on=true] { background: linear-gradient(180deg, rgba(255,255,255,.22), rgba(255,255,255,0) 55%), color-mix(in srgb, var(--accent-text) 24%, #10142a) !important;
   border-color: color-mix(in srgb, var(--accent-text) 70%, transparent) !important; color: #fff !important }
 /* phones: the same translucent cards without live blur, so scrolling stays fluid */
-@media (max-width: 767px) { html:not([data-theme=light], [data-theme=hc]) :is(.fx-panel, .irf-card-glow.irf-dlt-band, .agent-connect .had, #agent-connect .had, .fx-tiers, .fx-soc, .svc-tile, .svc-ask, .svc-board, .wm-card:not(.wm-modal):not(.wm-early), .wm-section-box, .wm-statband, .sq-overview-frame, .svc-card, .data-product, .data-pipeline-module, .svc-control-tile, .data-dataset-grid > article, .data-agent-grid article, .data-start-grid article, .data-quality, .buyer-guide-card, .rfi-topic-row a) { -webkit-backdrop-filter: none !important; backdrop-filter: none !important } }
+@media (max-width: 767px) { html:not([data-theme=light], [data-theme=hc]) :is(.fx-panel, .irf-card-glow.irf-dlt-band, .agent-connect .had, #agent-connect .had, .fx-tiers, .fx-soc, .svc-tile, .svc-ask, .svc-board, .wm-card:not(.wm-modal):not(.wm-early), .wm-section-box, .wm-statband, .sq-overview-frame, .svc-card, .data-product, .data-pipeline-module, .svc-control-tile, .data-dataset-grid > article, .data-agent-grid article, .data-start-grid article, .data-quality, .buyer-guide-card, .rfi-card-quiet, .rfi-landing-band, .rfi-topic-row a) { -webkit-backdrop-filter: none !important; backdrop-filter: none !important } }
 @media (prefers-reduced-transparency: reduce) { html:not([data-theme=light], [data-theme=hc]) :is(.fx-panel, .irf-card-glow.irf-dlt-band, .agent-connect .had, #agent-connect .had, .fx-tiers, .fx-soc, .svc-tile, .svc-ask, .svc-board, .wm-card:not(.wm-modal):not(.wm-early), .wm-section-box, .wm-statband, .sq-overview-frame, .svc-card, .data-product, .data-pipeline-module, .svc-control-tile, .data-dataset-grid > article, .data-agent-grid article, .data-start-grid article, .data-quality, .buyer-guide-card, .rfi-topic-row a, .rfi-nav-menu) { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background: #12122a !important } }
 
-/* one glass density everywhere: the boxes that were see-through get the same dark base as the cards */
-html:not([data-theme=light], [data-theme=hc]) .irf-formbox { background-color: rgba(13,13,30,.62) !important;
+/* one glass density everywhere: the boxes that were see-through get the same tint as the cards */
+html:not([data-theme=light], [data-theme=hc]) .irf-formbox { background-color: rgba(8,8,20,.18) !important;
   background-image: linear-gradient(color-mix(in srgb, var(--accent-text) 6%, transparent), color-mix(in srgb, var(--accent-text) 6%, transparent)) !important }
-html:not([data-theme=light], [data-theme=hc]) .fx-evidence.irf-evidence-band { background: rgba(13,13,30,.62) !important }
+html:not([data-theme=light], [data-theme=hc]) .fx-evidence.irf-evidence-band { background: var(--glass-card-bg) !important }
 /* icons in the navigation dropdowns: white */
 html:not([data-theme=light], [data-theme=hc]) .rfi-nav-menu a > span:first-child { color: #fff !important }
 /* World Model comparison switch: track like the cards, the chosen button solid enough to read as a button */
-html:not([data-theme=light], [data-theme=hc]) .wm-cmp-seg { background: rgba(13,13,30,.62) !important }
+html:not([data-theme=light], [data-theme=hc]) .wm-cmp-seg { background: var(--glass-card-bg) !important }
 html:not([data-theme=light], [data-theme=hc]) .wm-cmp-thumb { background: linear-gradient(200deg, rgba(255,255,255,.18), rgba(255,255,255,.05) 42%, rgba(255,255,255,.09)), color-mix(in srgb, var(--accent) 16%, rgba(13,13,30,.88)) !important }
 
-/* Quiet icons (Simeon 15.12.2026, "too much colour"): the two-tone icon is the only colour. The glass box behind it
-   (.rfi-ri-box, everywhere on the site: services, research, data solutions, landing pages) loses fill, border, shadow
-   and blur, and the colour wash behind the service cards goes too. Both tones of the icon stay as they are. */
-html:not([data-theme=light], [data-theme=hc]) .rfi-ri-box,
-html:not([data-theme=light], [data-theme=hc]) .svc-tile .data-icon.rfi-ri-box,
-html:not([data-theme=light], [data-theme=hc]) :is(.rfi-icon-tile, .rfi-hover-card, .svc-tile):hover .rfi-ri-box {
-  background: none !important; border: 0 !important; box-shadow: none !important;
-  -webkit-backdrop-filter: none !important; backdrop-filter: none !important }
-html:not([data-theme=light], [data-theme=hc]) .rfi-ri-box::after { display: none !important }
-/* the plain glass tiles (scope list, Squad agents, Initial Review, privacy page) get the same treatment;
-   the coloured "pop" tiles (partners) keep their fill */
-html:not([data-theme=light], [data-theme=hc]) .rfi-glass-icon:not(.rfi-icon-pop) {
-  background: none !important; border: 0 !important; box-shadow: none !important;
-  -webkit-backdrop-filter: none !important; backdrop-filter: none !important }
-html:not([data-theme=light], [data-theme=hc]) .rfi-glass-icon:not(.rfi-icon-pop)::before { display: none !important }
-html:not([data-theme=light], [data-theme=hc]) .svc-tile::before { background: none !important }
-/* without the box the symbol carries the tile, so the big service icons get a little more size */
-html:not([data-theme=light], [data-theme=hc]) .svc-tile .data-icon.rfi-ri-box svg { width: 56px; height: 56px }
+/* Glass icon boxes (.rfi-ri-box, .rfi-glass-icon) stay as defined in index.css, on every page.
+   Simeon took the "quiet icons" experiment of 15.12.2026 back on 17.12.2026: the boxes return everywhere. */
