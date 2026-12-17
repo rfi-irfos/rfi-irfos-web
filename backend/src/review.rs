@@ -481,6 +481,7 @@ mod tests {
             stripe_secret_key: String::new(),
             stripe_webhook_secret: String::new(),
             brevo_api_key: String::new(),
+            honeypot_tx: tokio::sync::broadcast::channel::<i64>(32).0,
         }
     }
 
