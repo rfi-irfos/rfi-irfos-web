@@ -1722,9 +1722,7 @@ button { cursor: pointer; font-family: inherit; }
 .svc-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 22px; }
 .svc-grid > * { flex: 0 1 calc((100% - 44px) / 3); min-width: 260px; }
 .svc-tile { position: relative; isolation: isolate; overflow: hidden; height: 100%; min-height: 0; padding: 26px 24px 24px; border-radius: 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; text-align: center; color: var(--text); text-decoration: none; transition: transform .5s cubic-bezier(.22,1,.36,1); }
-.svc-tile::before { content: ''; position: absolute; inset: 0; z-index: -1; background: radial-gradient(140% 110% at 50% 0%, color-mix(in srgb, var(--ib) 15%, transparent), color-mix(in srgb, var(--ib) 6%, transparent) 70%, color-mix(in srgb, var(--ib) 4%, transparent)); opacity: .75; transition: opacity .5s ease; }
 .svc-tile:hover { transform: translateY(-4px); }
-.svc-tile:hover::before { opacity: 1; }
 .svc-tile .data-icon { width: 88px; height: 88px; margin: 0; border-radius: 22px; }
 .svc-tile .data-icon.rfi-ri-box svg { width: 44px; height: 44px; }
 /* Punchier glass app icons (Simeon 27.11.2026): stays the shared glass box (translucent, blurred, two-tone glyph),
