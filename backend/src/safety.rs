@@ -522,14 +522,32 @@ async fn area_tls(host: &str, ips: &[IpAddr]) -> AreaResult {
 
 // ───────────────────────── headers ─────────────────────────
 
+/// Next hop of an HTTPS redirect as (host, path and query). Only HTTPS targets on the default port are followed.
+/// The path must travel with the host: sites that send `/` to `/en` or `/de/` (very common for multilingual sites)
+/// would otherwise be asked for `/` again and again and end up reported as "HTTPS is not reachable".
+fn redirect_target(cur: &str, path: &str, location: &str) -> Option<(String, String)> {
+    let url = reqwest::Url::parse(&format!("https://{cur}{path}")).ok()?.join(location).ok()?;
+    if url.scheme() != "https" || url.port().is_some() {
+        return None;
+    }
+    let host = parse_host(url.host_str()?).ok()?;
+    let mut next_path = url.path().to_string();
+    if let Some(q) = url.query() {
+        next_path.push('?');
+        next_path.push_str(q);
+    }
+    Some((host, next_path))
+}
+
 async fn area_headers(host: &str, first_ips: &[IpAddr]) -> AreaResult {
     let mut cur = host.to_string();
+    let mut path = String::from("/");
     let mut ips = first_ips.to_vec();
     for _ in 0..4 {
         let mut answer = None;
         for cand in ordered(&ips) {
             let Ok(client) = http_client(&cur, cand, 443) else { continue };
-            if let Ok(resp) = client.get(format!("https://{cur}/")).send().await {
+            if let Ok(resp) = client.get(format!("https://{cur}{path}")).send().await {
                 answer = Some(resp);
                 break;
             }
@@ -540,17 +558,13 @@ async fn area_headers(host: &str, first_ips: &[IpAddr]) -> AreaResult {
                 .headers()
                 .get("location")
                 .and_then(|v| v.to_str().ok())
-                .and_then(|l| reqwest::Url::parse(&format!("https://{cur}/")).ok()?.join(l).ok());
-            if let Some(url) = next {
-                let same_origin_https = url.scheme() == "https" && url.port().is_none();
-                if same_origin_https {
-                    if let Some(h) = url.host_str().and_then(|h| parse_host(h).ok()) {
-                        if let Ok(new_ips) = resolve_public(&h).await {
-                            cur = h;
-                            ips = new_ips;
-                            continue;
-                        }
-                    }
+                .and_then(|l| redirect_target(&cur, &path, l));
+            if let Some((h, p)) = next {
+                if let Ok(new_ips) = resolve_public(&h).await {
+                    cur = h;
+                    path = p;
+                    ips = new_ips;
+                    continue;
                 }
             }
         }
@@ -734,6 +748,24 @@ mod tests {
 
     fn ip(s: &str) -> IpAddr {
         s.parse().unwrap()
+    }
+
+    #[test]
+    fn redirect_target_keeps_the_path() {
+        // CDN-hosted sites: `/` answers 301 with `location: /en`
+        assert_eq!(redirect_target("www.example.com", "/", "/en"), Some(("www.example.com".into(), "/en".into())));
+        // relative location is resolved against the current path, the query is kept
+        assert_eq!(redirect_target("www.example.com", "/de/", "start?a=1"), Some(("www.example.com".into(), "/de/start?a=1".into())));
+        // other host over HTTPS, host is normalised like everywhere else
+        assert_eq!(redirect_target("example.com", "/", "https://WWW.Example.com/de/"), Some(("www.example.com".into(), "/de/".into())));
+    }
+
+    #[test]
+    fn redirect_target_refuses_downgrades_ports_and_internal_hosts() {
+        assert_eq!(redirect_target("example.com", "/", "http://example.com/"), None);
+        assert_eq!(redirect_target("example.com", "/", "https://example.com:8443/"), None);
+        assert_eq!(redirect_target("example.com", "/", "https://169.254.169.254/latest"), None);
+        assert_eq!(redirect_target("example.com", "/", "https://printer.local/"), None);
     }
 
     #[test]
