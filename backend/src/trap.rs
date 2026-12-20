@@ -649,7 +649,7 @@ pub async fn guard(State(state): State<AppState>, req: Request, next: Next) -> R
                 let body = format!(
                     "◈ {ip}\n⌖ {geo}\n▤ {m} {path_c}\n⚙ {ua_show}\n◷ {tries} Versuche seit der Sperre, Mauer hält"
                 );
-                ping_ntfy("♜ Bergfried: Wiederholer an der Mauer".to_string(), body, "bergfried", "default").await;
+                ping_ntfy("♜ Bergfried: Wiederholer an der Mauer".to_string(), body, "bergfried", "low").await;
             });
         }
         return plain(403, BERGFRIED);
@@ -731,7 +731,7 @@ pub async fn guard(State(state): State<AppState>, req: Request, next: Next) -> R
             }
             rows.push(("❝", format!("Spruch: {said}")));
             rows.push(("◐", format!("{score} von {BAN_SCORE} Punkten, dann Sperre")));
-            ping_ntfy(format!("{icon} Honeypot: {what}"), card(&rows), "honeypot", "high").await;
+            ping_ntfy(format!("{icon} Honeypot: {what}"), card(&rows), "honeypot", "low").await;
         }
         if banned {
             let body = card(&[
@@ -744,7 +744,7 @@ pub async fn guard(State(state): State<AppState>, req: Request, next: Next) -> R
                 ("◷", format!("Gesperrt für {BAN_HOURS} Stunden ({score} Punkte)")),
                 ("↺", "Aufheben: IP in TRAP_ALLOW_IPS oder Zeile in trap_hits mit banned=1 löschen".to_string()),
             ]);
-            ping_ntfy("♜ Bergfried: IP ausgesperrt".to_string(), body, "bergfried", "urgent").await;
+            ping_ntfy("♜ Bergfried: IP ausgesperrt".to_string(), body, "bergfried", "low").await;
         }
     });
     response
@@ -763,7 +763,7 @@ fn enter_castle(state: &AppState, method: &Method, path: &str, query: &str, ua: 
     let banned = known && (rushed || page == castle::Page::Certificate) && add_score(ip, BAN_SCORE).1;
     let step = castle::milestone(&page, path);
     if step.is_none() && !banned { return response; }
-    let (key, message, loud) = step.unwrap_or(("hast", "Klickt schneller als ein Mensch. Fallgatter!", true));
+    let (key, message, _loud) = step.unwrap_or(("hast", "Klickt schneller als ein Mensch. Fallgatter!", true));
     let (db, m, path_c, ua_c) = (state.db.clone(), method.to_string(), clean(path, 120), clean(ua, 80));
     let ip_log = if ip.is_empty() { "unbekannt".to_string() } else { ip.to_string() };
     let tx = state.honeypot_tx.clone();
@@ -777,7 +777,7 @@ fn enter_castle(state: &AppState, method: &Method, path: &str, query: &str, ua: 
         if allow_ping(format!("{ip_log}|burg:{key}")) || banned {
             let ua_show = if ua_c.is_empty() { "(leer)".to_string() } else { ua_c };
             let body = format!("◎ {message}\n▤ {m} {path_c}\n◈ {ip_log}\n⌖ {geo}\n⚙ {ua_show}");
-            ping_ntfy(format!("♜ Burg: {message}"), body, "european_castle", if loud { "high" } else { "default" }).await;
+            ping_ntfy(format!("♜ Burg: {message}"), body, "european_castle", "low").await;
         }
     });
     response
