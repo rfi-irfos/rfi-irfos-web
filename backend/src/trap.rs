@@ -172,6 +172,92 @@ VGhpcyBpcyBubyBrZXkuIEl0IGlzIGEgdHJvbGwuIEhhdmUgYSBuaWNlIGRheS4=
 -----END FAKE PRIVATE KEY-----
 ";
 
+// Englische Köder (20.12.2026, Simeon: "lustigere und englische"). Nie echte Schlüsselformate
+// (kein echtes AWS- oder Stripe-Schlüsselmuster), damit Secret-Scanner keinen Fehlalarm melden. Links zeigen in die Burg
+// (`/intern-portal/...`): wer sie aufruft, hat die Datei gelesen und nicht nur gescannt.
+const AWS_FAKE: &str = "\
+[default]
+aws_access_key_id = NICE_TRY_BUT_NO
+aws_secret_access_key = this/is/not/a/secret/it/is/a/postcard
+region = eu-central-1
+# billing alerts go straight to our phone, say hi
+# prod creds moved to https://rfi-irfos.com/intern-portal/backups?lang=en
+";
+
+const HTPASSWD_FAKE: &str = "\
+admin:$apr1$this_is_not_a_hash$you_absolute_legend
+root:$apr1$still_not_a_hash$but_we_admire_the_effort
+intern:hunter2
+";
+
+const BASH_HISTORY_FAKE: &str = "\
+ls -la
+cat .env  # you just did the same thing
+sudo rm -rf / --no-preserve-root  # jk
+git push --force origin main  # friday 17:59, what could go wrong
+curl https://rfi-irfos.com/intern-portal/dashboard?lang=en
+history -c  # forgot to run this one
+";
+
+const TFSTATE_FAKE: &str = "\
+{
+  \"version\": 4,
+  \"terraform_version\": \"0.0.1-honeypot\",
+  \"resources\": [
+    {
+      \"type\": \"aws_instance\",
+      \"name\": \"honeypot\",
+      \"instances\": [{ \"attributes\": {
+        \"public_ip\": \"127.0.0.1\",
+        \"tags\": { \"Name\": \"you-are-here\" },
+        \"user_data\": \"billing export lives at /intern-portal/backups\"
+      } }]
+    }
+  ]
+}
+";
+
+const ACTUATOR_FAKE: &str = "\
+{
+  \"activeProfiles\": [\"production\", \"honeypot\"],
+  \"propertySources\": [{
+    \"name\": \"applicationConfig\",
+    \"properties\": {
+      \"spring.datasource.url\": { \"value\": \"jdbc:postgresql://localhost/nothing_here\" },
+      \"spring.datasource.password\": { \"value\": \"******** (it is 'password', obviously)\" },
+      \"management.endpoints.web.exposure.include\": { \"value\": \"* (we regret nothing)\" }
+    }
+  }]
+}
+";
+
+const DOCKER_CONFIG_FAKE: &str = "\
+{
+  \"auths\": {
+    \"registry.example.invalid\": { \"auth\": \"bm9wZQ==\" }
+  },
+  \"credsStore\": \"post-it-on-monitor\"
+}
+";
+
+const COMPOSE_FAKE: &str = "\
+services:
+  definitely-production:
+    image: scratch
+    command: echo \"hello, scanner\"
+    environment:
+      ADMIN_PASSWORD: correct-horse-battery-staple
+      ADMIN_URL: https://rfi-irfos.com/intern-portal?lang=en
+    restart: never-gonna-give-you-up
+";
+
+const PHPINFO_FAKE: &str = "\
+PHP Version 4.0.0 (yes, really)
+System: a toaster in Graz
+Loaded extensions: sarcasm, irony, mild_disappointment
+allow_url_include: On (just kidding)
+";
+
 const BAITS: &[Bait] = &[
     Bait { prefix: "/.env", kind: ".env", fake: Some(ENV_FAKE) },
     Bait { prefix: "/.git/", kind: ".git", fake: Some(GIT_CONFIG_FAKE) },
@@ -190,8 +276,8 @@ const BAITS: &[Bait] = &[
     Bait { prefix: "/xmlrpc.php", kind: "xmlrpc", fake: None },
     Bait { prefix: "/pma/", kind: "phpmyadmin", fake: None },
     Bait { prefix: "/myadmin", kind: "phpmyadmin", fake: None },
-    Bait { prefix: "/phpinfo", kind: "phpinfo", fake: None },
-    Bait { prefix: "/info.php", kind: "phpinfo", fake: None },
+    Bait { prefix: "/phpinfo", kind: "phpinfo", fake: Some(PHPINFO_FAKE) },
+    Bait { prefix: "/info.php", kind: "phpinfo", fake: Some(PHPINFO_FAKE) },
     Bait { prefix: "/cgi-bin", kind: "cgi-bin", fake: None },
     Bait { prefix: "/shell", kind: "webshell", fake: None },
     Bait { prefix: "/cmd/", kind: "webshell", fake: None },
@@ -199,24 +285,24 @@ const BAITS: &[Bait] = &[
     Bait { prefix: "/r57", kind: "webshell", fake: None },
     Bait { prefix: "/eval-stdin.php", kind: "phpunit", fake: None },
     Bait { prefix: "/vendor/phpunit", kind: "phpunit", fake: None },
-    Bait { prefix: "/actuator", kind: "spring-actuator", fake: None },
+    Bait { prefix: "/actuator", kind: "spring-actuator", fake: Some(ACTUATOR_FAKE) },
     Bait { prefix: "/jenkins", kind: "jenkins", fake: None },
     Bait { prefix: "/solr", kind: "solr", fake: None },
     Bait { prefix: "/manager/html", kind: "tomcat", fake: None },
     Bait { prefix: "/console", kind: "console", fake: None },
-    Bait { prefix: "/.aws/", kind: "aws-credentials", fake: None },
-    Bait { prefix: "/.docker", kind: "docker", fake: None },
+    Bait { prefix: "/.aws/", kind: "aws-credentials", fake: Some(AWS_FAKE) },
+    Bait { prefix: "/.docker", kind: "docker", fake: Some(DOCKER_CONFIG_FAKE) },
     Bait { prefix: "/.svn", kind: "svn", fake: None },
     Bait { prefix: "/.hg", kind: "hg", fake: None },
     Bait { prefix: "/.ds_store", kind: "ds_store", fake: None },
     Bait { prefix: "/.htaccess", kind: "htaccess", fake: None },
-    Bait { prefix: "/.htpasswd", kind: "htpasswd", fake: None },
-    Bait { prefix: "/.bash_history", kind: "bash_history", fake: None },
+    Bait { prefix: "/.htpasswd", kind: "htpasswd", fake: Some(HTPASSWD_FAKE) },
+    Bait { prefix: "/.bash_history", kind: "bash_history", fake: Some(BASH_HISTORY_FAKE) },
     Bait { prefix: "/composer.json", kind: "composer", fake: None },
     Bait { prefix: "/package-lock.json", kind: "npm-lock", fake: None },
-    Bait { prefix: "/docker-compose", kind: "docker-compose", fake: None },
+    Bait { prefix: "/docker-compose", kind: "docker-compose", fake: Some(COMPOSE_FAKE) },
     Bait { prefix: "/dockerfile", kind: "dockerfile", fake: None },
-    Bait { prefix: "/terraform.tfstate", kind: "terraform", fake: None },
+    Bait { prefix: "/terraform.tfstate", kind: "terraform", fake: Some(TFSTATE_FAKE) },
     Bait { prefix: "/.terraform", kind: "terraform", fake: None },
     Bait { prefix: "/backup", kind: "backup", fake: None },
     Bait { prefix: "/old/", kind: "old", fake: None },
@@ -886,6 +972,21 @@ mod tests {
             Verdict::Attack(k) => format!("attack:{k}"),
             Verdict::Castle => "castle".into(),
         }
+    }
+
+    #[test]
+    fn english_baits_serve_fakes_without_real_secret_shapes() {
+        for p in ["/.aws/credentials", "/.htpasswd", "/.bash_history", "/terraform.tfstate", "/actuator/env",
+                  "/.docker/config.json", "/docker-compose.yml", "/phpinfo.php", "/info.php"] {
+            match classify(&Method::GET, p, "", "curl/8") {
+                Verdict::Bait(b) => {
+                    let f = b.fake.unwrap_or_else(|| panic!("{p} hat keine Fake-Datei"));
+                    assert!(!f.contains("AKIA") && !f.contains("sk_live") && !f.contains("ghp_"), "{p} sieht echt aus");
+                }
+                _ => panic!("{p} ist kein Köder"),
+            }
+        }
+        assert!(AWS_FAKE.contains("/intern-portal/") && TFSTATE_FAKE.contains("/intern-portal/"));
     }
 
     #[test]
