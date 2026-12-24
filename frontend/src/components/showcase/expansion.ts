@@ -21,7 +21,7 @@ const CONTROL_EN = [
 export const PART: Partial<Record<LandingSlug, { en: ShowcaseDoc; de: ShowcaseDoc }>> = {
   'ai-llm-security-testing': {
     de: {
-      h1: 'AI und LLM Security Testing für Anwendungen und Agenten',
+      h1: 'LLM-Pentest für KI-Anwendungen und Agenten',
       lede: 'Unser eigenes, öffentliches AI-Security-Toolkit bündelt zwanzig Angriffswerkzeuge von Garak bis AgentDojo, und unsere Agenten setzen sie gegen Ihre KI-Anwendung so ein, wie es ein Angreifer täte, von der Prompt Injection bis zum Agenten mit zu weiten Rechten, mit einer Anleitung zur Behebung je Befund und ab Growth dem Fix im Code.',
       capabilitiesH2: 'Leistungen im Überblick',
       capabilities: [
@@ -67,7 +67,7 @@ export const PART: Partial<Record<LandingSlug, { en: ShowcaseDoc; de: ShowcaseDo
       ],
     },
     en: {
-      h1: 'AI and LLM Security Testing for Applications and Agents',
+      h1: 'LLM Penetration Testing for AI Applications and Agents',
       lede: 'Our own public AI security toolkit bundles twenty attack tools from Garak to AgentDojo, and our agents turn them on your AI application the way an adversary would, from prompt injection to agents with too many rights, with fix guidance for every finding and, from the Growth plan, the fix in your code.',
       capabilitiesH2: 'Services at a glance',
       capabilities: [
@@ -162,7 +162,7 @@ export const PART: Partial<Record<LandingSlug, { en: ShowcaseDoc; de: ShowcaseDo
       ],
     },
     en: {
-      h1: 'Security Architecture and Resilience Review',
+      h1: 'Security Architecture Review and Resilience Assessment',
       lede: 'We examine how your systems fit together and what happens when one part fails or falls to an attacker, and we test the answer under controlled faults.',
       capabilitiesH2: 'Services at a glance',
       capabilities: [
@@ -306,7 +306,7 @@ export const PART: Partial<Record<LandingSlug, { en: ShowcaseDoc; de: ShowcaseDo
 
   'vendor-risk-management': {
     de: {
-      h1: 'Vendor Risk Management und Sicherheitsfragebögen',
+      h1: 'Vendor Risk Management: Lieferanten prüfen, Fragebögen beantworten',
       lede: 'Ihre Lieferanten, Softwareanbieter und Cloud-Dienste tragen einen Teil Ihres Risikos. Wir prüfen sie vor der Unterschrift, reihen sie nach Auswirkung und behalten ihre Angriffsfläche im Blick.',
       capabilitiesH2: 'Leistungen im Überblick',
       capabilities: [

@@ -1,5 +1,7 @@
 # Checks the wording of every search landing page (frontend/src/components/landingPages.ts), EN and DE.
 # Run from the repo root or from frontend/: python3 ../scripts/check-landing-copy.py (or scripts/check-landing-copy.py).
+# 19 of the 20 pages show the h1 and lede of components/showcase/*.ts at the top; the h1 and lead in landingPages.ts
+# are rendered only for managed-soc. This check therefore compares the title with the h1 that is really shown.
 # Errors fail the run (exit 1): banned wording, ASCII umlauts, title/description length, duplicates, title equal to h1.
 # Warnings only report: description outside the 120 to 155 target, a time promise without its definition nearby.
 import re, pathlib, sys, collections
@@ -27,6 +29,15 @@ PROMISE = re.compile(r'within 24 hours|within one hour|binnen 24 Stunden|binnen 
 DEFINITION = re.compile(r'pull request|patch|merge request|case|Fall übernommen|contained|eingedämmt', re.I)
 STR = re.compile(r"'((?:[^'\\]|\\.)*)'")
 FIELD = {k: re.compile(r"\n      %s: '((?:[^'\\]|\\.)*)'," % k) for k in ('title', 'description', 'label', 'h1', 'lead')}
+
+SHOW = {}
+for f in sorted((root / 'frontend/src/components/showcase').glob('*.ts')):
+    txt = f.read_text(encoding='utf-8')
+    st = [(m.start(), m.group(1)) for m in re.finditer(r"^  '?([a-z0-9-]+)'?: \{\s*$", txt, re.M)]
+    for j, (a, slug) in enumerate(st):
+        blk = txt[a: st[j + 1][0] if j + 1 < len(st) else len(txt)]
+        SHOW[slug] = {'h1': [x.replace("\\'", "'") for x in re.findall(r"\bh1: '((?:[^'\\]|\\.)*)'", blk)],
+                      'lede': [x.replace("\\'", "'") for x in re.findall(r"\blede: '((?:[^'\\]|\\.)*)'", blk)]}
 
 errors, warns = [], []
 def err(slug, lang, field, msg): errors.append(f'{slug} {lang} {field}: {msg}')
@@ -56,9 +67,10 @@ for i, (s, slug) in enumerate(starts):
             if n > 160 or n < 70: err(slug, lang, 'description', f'{n} chars, allowed 70 to 160')
             elif n > 155 or n < 120: warn(slug, lang, 'description', f'{n} chars, target 120 to 155')
             descs[(lang, f['description'])].append(slug)
-        if f.get('title') and f.get('h1') and f['title'].split(' · ')[0].strip().lower() == f['h1'].strip().lower():
-            err(slug, lang, 'title', 'identical to h1 (title and h1 must say different things)')
-        for k in ('lead', 'description'):
+        shown = SHOW.get(slug, {}).get('h1') or ([f['h1']] if f.get('h1') else [])
+        if f.get('title') and any(f['title'].split(' · ')[0].strip().lower() == h.strip().lower() for h in shown):
+            err(slug, lang, 'title', 'identical to the h1 that is shown (title and h1 must say different things)')
+        for k in ('description',) if slug in SHOW else ('lead', 'description'):
             if 'RFI-IRFOS' in f.get(k, ''): warn(slug, lang, k, 'firm name in running text')
         for lit in map(unesc, STR.findall(body)):
             for pat in BANNED + (ASCII_UMLAUT_DE if lang == 'de' else []) + (APP_AUDIT_BANNED if slug in APP_AUDIT_PAGES else []):
@@ -66,6 +78,15 @@ for i, (s, slug) in enumerate(starts):
                     err(slug, lang, 'text', f'banned {pat!r} in: {lit[:70]}')
             if re.search(CONTRAST[lang], lit, re.I): warn(slug, lang, 'text', f'"not X but Y" pattern in: {lit[:70]}')
             if PROMISE.search(lit) and not DEFINITION.search(lit): warn(slug, lang, 'text', f'time promise without definition in: {lit[:70]}')
+
+for slug, d in SHOW.items():
+    for kind in ('h1', 'lede'):
+        for lit in d[kind]:
+            for pat in BANNED + ASCII_UMLAUT_DE:
+                if re.search(pat, lit, re.I) and ('showcase-' + slug, 'x', pat) not in ACCEPTED and not (pat in ASCII_UMLAUT_DE and re.search(r'[A-Za-z]', lit) and not re.search(r'[äöüß]|\b(Wir|Ihre?|und|für)\b', lit)):
+                    err(slug, 'showcase', kind, f'banned {pat!r} in: {lit[:70]}')
+            if kind == 'lede' and 'RFI-IRFOS' in lit: warn(slug, 'showcase', kind, 'firm name in running text')
+    if len(d['h1']) != 2 or len(d['lede']) != 2: err(slug, 'showcase', 'structure', f"expected 2 h1 and 2 lede, found {len(d['h1'])} and {len(d['lede'])}")
 
 for kind, table in (('title', titles), ('description', descs)):
     for (lang, value), slugs in table.items():
