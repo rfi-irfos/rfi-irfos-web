@@ -4,9 +4,11 @@ import './index.css'
 import App from './App.tsx'
 import './neon.css'
 import { installAdClickCarry } from './lib/adClick'
+import { installEntryTouch } from './lib/entryTouch'
 import { startTwoToneIcons } from './lib/twoToneIcons'
 
 installAdClickCarry()
+installEntryTouch()
 
 // After a deploy, a tab that was already open still holds the old entry bundle, whose lazy chunks
 // (LandingBody, LegalPage) no longer exist on the server. Clicking a service page then fails to load

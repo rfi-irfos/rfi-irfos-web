@@ -157,9 +157,10 @@ export const EN = {
     seoDescription: 'Public ledger of evidence-based GDPR and security audit reports on Android apps: trackers, SDKs, permissions, hardcoded keys, pre-consent tracking.',
     paragraph: 'This is our own research: we investigate publicly distributed Android and iOS apps, decompile them, follow their code and data flows, and trace every connection to the servers they reach. Hundreds of agents work through each app and join the technical evidence into one picture. We publish the results independently, while the results for paying clients stay private unless they approve.',
     follow: { feed: 'Atom feed', servicesLabel: 'Want the same scrutiny for your own product?', audit: 'App Security Audit', review: 'Secure Code Review', soc: 'Managed SOC', faq: 'FAQ' },
-    offer: { title: 'And your app?', text: 'We run the same examination on your product, on commission.', audit: 'App Security Audit', gdpr: 'GDPR App Audit', ai: 'AI App Privacy Audit' },
+    offer: { title: 'And your app?', text: 'We run the same examination on your product, on commission.', audit: 'App Security Audit', gdpr: 'GDPR App Audit', ai: 'AI App Privacy Audit', tracker: 'Tracker & SDK Check' },
     focusBanner: (names: string) => `Showing the report for ${names}.`,
     showFullLedger: 'Show the full ledger',
+    reportIndex: 'All reports as a list',
     securityBridgeCta: 'This is what a security engagement encompasses →',
     kpis: {
       appsAudited: 'Mobile apps audited',

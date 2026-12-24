@@ -61,6 +61,19 @@ pub fn event_name(section: &str) -> String {
     section.chars().filter(|c| !c.is_control()).take(80).collect::<String>().trim().to_string()
 }
 
+/// Path of the first page of a visit (24.12.2026), sent with every funnel event so a Quick Check or a
+/// lead can be tied to the page the search result opened. Only a site path is accepted: it must start
+/// with one slash, has no query or fragment and no control characters, and is cut at 120 characters.
+/// Anything else (a full URL, "//host", text) is stored as an empty string. It carries no identifier,
+/// the same kind of value as the `path` column.
+pub fn clean_landing(raw: &str) -> String {
+    let path = raw.split(['?', '#']).next().unwrap_or("");
+    if !path.starts_with('/') || path.starts_with("//") || path.chars().any(|c| c.is_control() || c.is_whitespace() || c == '\\') {
+        return String::new();
+    }
+    path.chars().take(120).collect()
+}
+
 /// Lighthouse reads only its own web_visits (Postgres on the Colony). Since the pixel moved to
 /// this domain on 2026-08-21 nothing reached it any more. A push mirror (14.11.2026, a few hours)
 /// lost hits whenever Lighthouse was down and stamped them with the arrival time, so Lighthouse now
@@ -87,15 +100,15 @@ pub async fn export(State(state): State<AppState>, headers: HeaderMap, Query(m):
     if !authorized(&headers, &token) { return StatusCode::UNAUTHORIZED.into_response(); }
     let after: i64 = q(&m, "after").parse().unwrap_or(0);
     let limit: i64 = q(&m, "limit").parse().unwrap_or(2000).clamp(1, 5000);
-    let rows = sqlx::query_as::<_, (i64, String, String, String, String, String, String, String, String)>(
-        "SELECT id,path,source,referrer,utm_source,utm_medium,utm_campaign,event,created_at FROM web_visits WHERE id > ?1 ORDER BY id LIMIT ?2"
+    let rows = sqlx::query_as::<_, (i64, String, String, String, String, String, String, String, String, String)>(
+        "SELECT id,path,source,referrer,utm_source,utm_medium,utm_campaign,event,created_at,landing FROM web_visits WHERE id > ?1 ORDER BY id LIMIT ?2"
     ).bind(after).bind(limit).fetch_all(&state.db).await;
     match rows {
         Ok(rows) => {
             let max_id = rows.last().map(|r| r.0).unwrap_or(after);
             let items: Vec<Value> = rows.into_iter().map(|r| json!({
                 "id": r.0, "path": r.1, "source": r.2, "referrer": r.3, "utm_source": r.4,
-                "utm_medium": r.5, "utm_campaign": r.6, "event": r.7, "created_at": r.8,
+                "utm_medium": r.5, "utm_campaign": r.6, "event": r.7, "created_at": r.8, "landing": r.9,
             })).collect();
             ([(header::CACHE_CONTROL, "no-store")], Json(json!({ "max_id": max_id, "rows": items }))).into_response()
         }
@@ -106,12 +119,12 @@ pub async fn export(State(state): State<AppState>, headers: HeaderMap, Query(m):
     }
 }
 
-pub(crate) async fn record(state: &AppState, path: &str, referrer: &str, utm_source: &str, utm_medium: &str, utm_campaign: &str, visitor: &str, event: &str) {
+pub(crate) async fn record(state: &AppState, path: &str, referrer: &str, utm_source: &str, utm_medium: &str, utm_campaign: &str, visitor: &str, event: &str, landing: &str) {
     let source = derive_source(utm_source, referrer);
     let _ = sqlx::query(
-        "INSERT INTO web_visits (path,source,referrer,utm_source,utm_medium,utm_campaign,visitor,event) VALUES (?1,?2,?3,?4,?5,?6,?7,?8)"
+        "INSERT INTO web_visits (path,source,referrer,utm_source,utm_medium,utm_campaign,visitor,event,landing) VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9)"
     )
-    .bind(path).bind(&source).bind(referrer).bind(utm_source).bind(utm_medium).bind(utm_campaign).bind(visitor).bind(event)
+    .bind(path).bind(&source).bind(referrer).bind(utm_source).bind(utm_medium).bind(utm_campaign).bind(visitor).bind(event).bind(clean_landing(landing))
     .execute(&state.db).await;
 }
 
@@ -121,7 +134,7 @@ fn q<'a>(m: &'a HashMap<String, String>, k: &str) -> &'a str {
 
 /// GET /api/track/pixel.gif — 1x1 transparent GIF beacon, no auth required.
 pub async fn pixel(State(state): State<AppState>, headers: HeaderMap, Query(m): Query<HashMap<String, String>>) -> Response {
-    if !is_automated(ua(&headers)) { record(&state, q(&m, "p"), q(&m, "r"), q(&m, "utm_source"), q(&m, "utm_medium"), q(&m, "utm_campaign"), q(&m, "v"), "").await; }
+    if !is_automated(ua(&headers)) { record(&state, q(&m, "p"), q(&m, "r"), q(&m, "utm_source"), q(&m, "utm_medium"), q(&m, "utm_campaign"), q(&m, "v"), "", "").await; }
     const GIF: [u8; 43] = [
         0x47,0x49,0x46,0x38,0x39,0x61,0x01,0x00,0x01,0x00,0x80,0x00,0x00,0x00,0x00,0x00,
         0xff,0xff,0xff,0x21,0xf9,0x04,0x01,0x00,0x00,0x00,0x00,0x2c,0x00,0x00,0x00,0x00,
@@ -141,13 +154,13 @@ pub async fn beacon(State(state): State<AppState>, headers: HeaderMap, Json(b): 
         return StatusCode::NO_CONTENT;
     }
     let g = |k: &str| b.get(k).and_then(|v| v.as_str()).unwrap_or("");
-    record(&state, g("path"), g("referrer"), g("utm_source"), g("utm_medium"), g("utm_campaign"), g("visitor"), &event_name(g("section"))).await;
+    record(&state, g("path"), g("referrer"), g("utm_source"), g("utm_medium"), g("utm_campaign"), g("visitor"), &event_name(g("section")), g("landing")).await;
     StatusCode::NO_CONTENT
 }
 
 #[cfg(test)]
 mod tests {
-    use super::{authorized, event_name, is_automated};
+    use super::{authorized, clean_landing, event_name, is_automated};
     use axum::http::{header, HeaderMap, HeaderValue};
 
     #[test]
@@ -178,5 +191,19 @@ mod tests {
         assert_eq!(event_name(""), "");
         assert_eq!(event_name("  access \n"), "access");
         assert_eq!(event_name(&"x".repeat(200)).len(), 80);
+    }
+
+    #[test]
+    fn landing_is_a_plain_site_path_or_nothing() {
+        assert_eq!(clean_landing("/managed-soc/"), "/managed-soc/");
+        assert_eq!(clean_landing("/evidence/geizhals/?utm_source=x#top"), "/evidence/geizhals/");
+        assert_eq!(clean_landing("/de/it-security-graz/"), "/de/it-security-graz/");
+        assert_eq!(clean_landing(""), "");
+        assert_eq!(clean_landing("https://evil.example/x"), "");
+        assert_eq!(clean_landing("//evil.example/x"), "");
+        assert_eq!(clean_landing("managed-soc"), "");
+        assert_eq!(clean_landing("/a b"), "");
+        assert_eq!(clean_landing("/a\nb"), "");
+        assert_eq!(clean_landing(&format!("/{}", "x".repeat(300))).len(), 120);
     }
 }

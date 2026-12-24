@@ -161,6 +161,8 @@ try {
 // ---------------------------------------------------------------------------------------------
 const DUPE_ALLOWLIST = ['/data-solutions/', '/standards/', '/de/data-solutions/', '/de/standards/']
 const warnings = []
+const HTML_BYTES_FAIL = 1_500_000
+const HTML_BYTES_WARN = 1_000_000
 const ALIAS_ROUTES = new Set(Object.keys(CANONICAL_ALIAS).map(r => `${r}/`))
 
 async function* walk(dir) {
@@ -180,6 +182,13 @@ for await (const file of walk(DIST)) {
   const rel = file.slice(DIST.length).replace(/\\/g, '/').replace(/^\/?/, '/').replace(/index\.html$/, '')
   const route = rel || '/'
   const html = await readFile(file, 'utf8')
+  // Size budget (24.12.2026): Googlebot crawls the first 2 MB of an HTML response, counted on the
+  // uncompressed bytes (Google's crawler documentation). /evidence/ and /de/evidence/ were 2.8 and
+  // 3.0 MB, so 725 KB and 901 KB lay behind the cut. Hard stop at 1.5 MB leaves a 0.5 MB reserve,
+  // 1 MB is the target and shows up as a warning.
+  const htmlBytes = Buffer.byteLength(html, 'utf8')
+  if (htmlBytes > HTML_BYTES_FAIL) errors.push(`${route}: HTML is ${(htmlBytes / 1e6).toFixed(2)} MB uncompressed (> ${HTML_BYTES_FAIL / 1e6} MB, Googlebot reads only the first 2 MB)`)
+  else if (htmlBytes > HTML_BYTES_WARN) warnings.push(`${route}: HTML is ${(htmlBytes / 1e6).toFixed(2)} MB uncompressed (> ${HTML_BYTES_WARN / 1e6} MB target)`)
   if (/<meta[^>]+name="robots"[^>]+noindex/i.test(html) || ALIAS_ROUTES.has(route)) continue
   scanned++
   const lang = html.match(/<html[^>]*\blang="([^"]*)"/)?.[1] ?? 'en'
@@ -197,8 +206,12 @@ for await (const file of walk(DIST)) {
   const desc = decode(html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? '')
   if (!desc) errors.push(`${route}: missing/empty meta description`)
   if (!/<link rel="canonical" href="[^"]+"/.test(html)) errors.push(`${route}: missing canonical`)
-  if (title.length > 70) warnings.push(`${route}: title ${title.length} chars (> 70): "${title}"`)
-  if (desc.length > 170) warnings.push(`${route}: description ${desc.length} chars (> 170)`)
+  // Search-result lengths (24.12.2026 plan): title 25 to 60, description 70 to 160 characters. Warnings in
+  // the technical ship, because the landing pages that exceed them are rewritten in the copy ship.
+  if (title.length > 60) warnings.push(`${route}: title ${title.length} chars (> 60): "${title}"`)
+  else if (title && title.length < 25) warnings.push(`${route}: title ${title.length} chars (< 25): "${title}"`)
+  if (desc.length > 160) warnings.push(`${route}: description ${desc.length} chars (> 160)`)
+  else if (desc && desc.length < 70) warnings.push(`${route}: description ${desc.length} chars (< 70)`)
   if (title) { const k = `${lang}|${title}`; seenTitle.set(k, [...(seenTitle.get(k) ?? []), route]) }
   const h1s = [...html.matchAll(/<h1[\s>][\s\S]*?<\/h1>/g)].map(m => decode(m[0]))
   if (h1s.length !== 1) errors.push(`${route}: ${h1s.length} h1 elements, expected exactly 1${h1s.length ? ` (${h1s.map(h => `"${h}"`).join(' | ')})` : ''}`)

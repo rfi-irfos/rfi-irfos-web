@@ -880,6 +880,11 @@ export const REPORT_META_BY_SLUG: Record<string, ReportMeta> = (() => {
   return out
 })()
 
+/** Rows the prerender writes into the /evidence/ catalog (see rowCap in TrackRecordSection). */
+const PRERENDER_ROWS = 60
+/** One entry per report page, name = the organisations the report covers (a shared PDF lists several). */
+const REPORT_INDEX: [slug: string, name: string][] = Object.entries(REPORT_META_BY_SLUG).map(([slug, m]) => [slug, m.targets.join(', ')])
+
 
 type StatuteCitation = { law: string; article?: string; kind: 'fact' | 'reference'; note: string; source: string }
 
@@ -2799,6 +2804,14 @@ export function TrackRecordSection({
   // Die Reihenfolge aendert sich innerhalb einer Minute praktisch nie; die Ticker-Texte laufen
   // separat in ledgerClock.tsx.
   const sortNow = useMemo(() => Math.floor(Date.now() / 60000) * 60000, [])
+  // Googlebot reads only the first 2 MB of an HTML response, counted uncompressed (Google's crawler
+  // documentation, checked 24.12.2026). The prerendered catalog was 2.8 MB (EN) and 3.0 MB (DE), so
+  // about 725 KB of it, including 255 links, lay behind the cut. The prerender (navigator.webdriver,
+  // same marker as shared.tsx and App.tsx) therefore writes the first PRERENDER_ROWS rows only; the
+  // link index below carries every report as a plain <a href>, and a real browser (createRoot replaces
+  // the snapshot without hydration) renders the whole table as before.
+  const rowCap = typeof navigator !== 'undefined' && navigator.webdriver && !focusTargets && !searchQuery.trim() && !activeStatus && !activeSev
+    ? PRERENDER_ROWS : undefined
   // Top padding matched to Data Solutions' .data-hero (56px) - live feedback
   // 2026-09-13: Access/Evidence/Data Solutions each had a different gap
   // under the floating nav pill; they should all read the same.
@@ -3079,7 +3092,7 @@ export function TrackRecordSection({
               if (sortBy === 'sev') return (SEV_ORDER[x.sev] ?? 9) - (SEV_ORDER[y.sev] ?? 9)
               if (sortBy === 'status') return (STATUS_ORDER[x.status] ?? 9) - (STATUS_ORDER[y.status] ?? 9)
               return 0
-            }).map((a, i) => {
+            }).slice(0, rowCap).map((a, i) => {
               const sm = STATUS_META[a.status] ?? STATUS_META['WAITING']
               const meta = AUDIT_META[a.target]
               const disclosureTs = meta ? new Date(meta.disclosure).getTime() : new Date('2026-09-19').getTime()
@@ -3243,9 +3256,12 @@ export function TrackRecordSection({
         {focusTargets && (() => {
           const url = AUDIT_META[focusTargets[0]]?.reportUrl
           const ai = !!url && AI_REPORT_SLUGS.has(reportSlug(url))
+          // The reports are tracker and SDK findings first, so every non-AI report also points at the check
+          // that lists them for the visitor's own app (the AI privacy audit already covers SDKs).
           const links = [
             ['/app-security-audit/', t.trackRecord.offer.audit],
             ai ? ['/ai-app-privacy-audit/', t.trackRecord.offer.ai] : ['/gdpr-app-audit/', t.trackRecord.offer.gdpr],
+            ...(ai ? [] : [['/app-tracker-sdk-check/', t.trackRecord.offer.tracker]]),
           ]
           return (
             <div style={{ margin: '28px auto 0', maxWidth: 760, textAlign: 'center' }}>
@@ -3267,6 +3283,16 @@ export function TrackRecordSection({
         })()}
 
         {!focusTargets && <>
+        {/* Every report as one plain link, so the 323 report pages stay reachable from this page even
+            though the prerendered table is capped (see rowCap). Collapsed, so the page keeps its look. */}
+        <details style={{ marginTop: 20, fontSize: 'var(--fs-small)', color: 'var(--text2)' }}>
+          <summary style={{ cursor: 'pointer', color: 'var(--accent-text)', fontWeight: 700 }}>{t.trackRecord.reportIndex}</summary>
+          <ul style={{ listStyle: 'none', margin: '12px 0 0', padding: 0, display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: '6px 16px' }}>
+            {REPORT_INDEX.map(([slug, name]) => (
+              <li key={slug}><a href={`/evidence/${slug}/`} style={{ color: 'var(--text2)', textDecoration: 'none' }}>{name}</a></li>
+            ))}
+          </ul>
+        </details>
         {AUDIT_REPO_PUBLIC && (
           <p style={{ marginTop: 16, textAlign: 'center', fontSize: 'var(--fs-small)' }}>
             <a href="https://github.com/rfi-irfos/android-security-audit-2026" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--text3)', textDecoration: 'none' }}>github.com/rfi-irfos/android-security-audit-2026</a>

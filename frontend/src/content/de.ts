@@ -137,9 +137,10 @@ export const DE: Content = {
     seoDescription: 'Öffentliches Verzeichnis evidenzbasierter DSGVO- und Sicherheitsberichte zu Android-Apps: Tracker, SDKs, Berechtigungen, hartkodierte Schlüssel.',
     paragraph: 'Das ist unsere eigene Forschung: Wir untersuchen öffentlich verbreitete Android- und iOS-Apps, dekompilieren sie, verfolgen ihren Code und ihre Datenflüsse und jede Verbindung bis zu den Servern, die sie erreichen. Hunderte Agenten arbeiten jede App durch und fügen die technischen Belege zu einem Gesamtbild zusammen. Wir veröffentlichen die Ergebnisse unabhängig, und die Ergebnisse zahlender Kunden bleiben privat, sofern diese nicht zustimmen.',
     follow: { feed: 'Atom-Feed', servicesLabel: 'Sie möchten dieselbe Prüfung für Ihr eigenes Produkt?', audit: 'App Security Audit', review: 'Secure Code Review', soc: 'Managed SOC', faq: 'FAQ' },
-    offer: { title: 'Und Ihre App?', text: 'Dieselbe Untersuchung führen wir im Auftrag an Ihrem Produkt durch.', audit: 'App Security Audit', gdpr: 'DSGVO-App-Audit', ai: 'KI-App-Datenschutz-Audit' },
+    offer: { title: 'Und Ihre App?', text: 'Dieselbe Untersuchung führen wir im Auftrag an Ihrem Produkt durch.', audit: 'App Security Audit', gdpr: 'DSGVO-App-Audit', ai: 'KI-App-Datenschutz-Audit', tracker: 'Tracker- & SDK-Check' },
     focusBanner: (names: string) => `Angezeigt wird der Report zu ${names}.`,
     showFullLedger: 'Gesamtes Ledger anzeigen',
+    reportIndex: 'Alle Berichte als Liste',
     securityBridgeCta: 'Das umfasst ein Security-Auftrag →',
     kpis: {
       appsAudited: 'Mobile Apps geprüft',

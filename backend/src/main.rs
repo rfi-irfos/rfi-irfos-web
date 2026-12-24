@@ -279,6 +279,9 @@ async fn main() {
     // Round 66: funnel event name; fails harmlessly once the column exists.
     sqlx::query("ALTER TABLE web_visits ADD COLUMN event TEXT NOT NULL DEFAULT ''")
         .execute(&db).await.ok();
+    // 24.12.2026: first page of the visit, so a lead can be tied to the search landing page; fails harmlessly once the column exists.
+    sqlx::query("ALTER TABLE web_visits ADD COLUMN landing TEXT NOT NULL DEFAULT ''")
+        .execute(&db).await.ok();
     sqlx::query("CREATE INDEX IF NOT EXISTS idx_wv_created ON web_visits(created_at)")
         .execute(&db).await.ok();
     sqlx::query("CREATE INDEX IF NOT EXISTS idx_wv_source ON web_visits(source, created_at)")

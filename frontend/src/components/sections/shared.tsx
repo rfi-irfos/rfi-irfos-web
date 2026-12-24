@@ -13,6 +13,7 @@ export function linkPhrase(text: string, phrase: string, href: string): ReactNod
   return <>{text.slice(0, i)}<a href={href} className="rfi-inline-link">{phrase}</a>{text.slice(i + phrase.length)}</>
 }
 import { useLocale } from '../../hooks/useLocale'
+import { entryTouch } from '../../lib/entryTouch'
 
 // Was the literal '#00f5c4'. In dark, --accent IS #00f5c4, so this is a zero-diff
 // change to the primary theme, while light (#009e7a) and high-contrast (#ffd400)
@@ -973,6 +974,7 @@ export function beacon(section: string, extra?: Record<string, string>) {
     site: 'rfi-irfos',
     section,
     ...attributionParams(),
+    ...entryTouch(),
     ...extra,
   }
   // keepalive (Lighthouse round 26, 2026-10-31): offer_attempt fires right before the

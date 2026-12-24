@@ -284,10 +284,17 @@ function ProofCarousel({ entries, onOpen }: { entries: ProofEntry[]; onOpen: (ur
   )
 }
 
+const PRERENDER_CARDS = 24
+
 export function ProofSection({ setReportModal }: { setReportModal: (url: string) => void }) {
   const { t, locale } = useLocale()
-  const entries = getProofEntries(locale)
-  if (entries.length === 0) return null // nothing published yet - section simply doesn't render, no empty-state placeholder needed
+  const all = getProofEntries(locale)
+  if (all.length === 0) return null // nothing published yet - section simply doesn't render, no empty-state placeholder needed
+  // 24.12.2026: this highlight reel lists every report (323 cards, about 3 KB each, newest first), which alone
+  // was about 960 KB of the evidence page's HTML. Googlebot reads only the first 2 MB of a page, so the
+  // prerender keeps the freshest cards; every report stays one plain link away in the report index and the
+  // ledger of the same page. A real browser still gets the full carousel.
+  const entries = typeof navigator !== 'undefined' && navigator.webdriver ? all.slice(0, PRERENDER_CARDS) : all
   return (
     <section id="proof" style={{ padding: '0 var(--sec-pad-x) 72px' }}>
       <div style={{ maxWidth: 1320, margin: '0 auto' }}>

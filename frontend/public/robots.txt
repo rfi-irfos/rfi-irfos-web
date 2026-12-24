@@ -78,8 +78,10 @@ Allow: /
 #   /access/          plans from EUR 99 a month include portal access.
 # The homepage itself covers the 8 research domains this institute works
 # across and how to submit a finding or request an audit.
-# /track-record/, /pricing/, /datasets/, /research/, and /submit/ are older
+# /track-record/, /pricing/, /datasets/, and /submit/ are older
 # URLs kept live for existing links/bookmarks; each now points its canonical
 # tag at the current page above that actually carries the content.
+# /research/ is the research library and its own indexable page (sitemap.xml lists it
+# together with every /research/<slug>/ document).
 
 Sitemap: https://rfi-irfos.com/sitemap.xml

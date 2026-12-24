@@ -60,7 +60,7 @@ export const SERVICE_GROUP_IDS = SERVICE_GROUPS.map(g => g.id) as readonly Servi
 
 export const HUB_COPY = {
   en: {
-    title: 'Services',
+    title: 'Security services for software and AI',
     intro: 'Six areas, from round-the-clock monitoring to the evidence an auditor asks for, all carried out by our own agents while your team keeps its tools. Pick the area that matches your question and go one level deeper.',
     cta: 'See scope, delivery and price on Access',
     // Simeon 28.11.2026: the AI stays on our side, written into every area page (no stand-alone block on the hub).
@@ -87,7 +87,7 @@ export const HUB_COPY = {
     },
   },
   de: {
-    title: 'Leistungen',
+    title: 'Leistungen für die Sicherheit von Software und KI',
     intro: 'Sechs Bereiche, von der Überwachung rund um die Uhr bis zu den Nachweisen, die Prüfer verlangen, und unsere eigenen Agenten erledigen die Arbeit, während Ihr Team bei seinen Werkzeugen bleibt. Wählen Sie den Bereich, der zu Ihrer Frage passt, und gehen Sie eine Ebene tiefer.',
     cta: 'Umfang, Lieferzeit und Preis auf Access ansehen',
     aiTitle: 'Holen Sie uns in Ihren Ablauf, die KI bleibt bei uns',

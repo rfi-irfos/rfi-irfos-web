@@ -286,7 +286,7 @@ pub async fn webhook(
             if !tier.is_empty() {
                 let section = format!("offer_paid:{}", tier);
                 // Lighthouse pulls web_visits (/api/track/export), so click, attempt and paid land in one table.
-                crate::track::record(&state, "/access/", "", "", "", "", "", &crate::track::event_name(&section)).await;
+                crate::track::record(&state, "/access/", "", "", "", "", "", &crate::track::event_name(&section), "").await;
             }
         }
         "payment_intent.payment_failed" => {
