@@ -348,7 +348,7 @@ export const LANDING: Record<ServiceLandingSlug, Record<LandingLocale, LandingDo
 
   'nis2-software-vendors': {
     en: {
-      title: 'NIS2 for Software Vendors in Austria · RFI-IRFOS',
+      title: 'NIS2 Compliance for Software Vendors in Austria · RFI-IRFOS',
       description: 'NIS2 and Austria’s NISG 2026 for software vendors: we turn supply-chain and risk duties into technical evidence about the code, keys and SDKs you ship.',
       label: 'NIS2 for Software Vendors',
       h1: 'NIS2 and NISG 2026 for Software Vendors',
@@ -883,7 +883,7 @@ export const LANDING: Record<ServiceLandingSlug, Record<LandingLocale, LandingDo
   'compliance-automation': {
     en: {
       title: 'Compliance Automation: NIS2, ISO 27001, SOC 2 · RFI-IRFOS',
-      description: 'Remove manual work for up to 90% of your compliance tasks: continuous evidence mapped to NIS2, ISO 27001 and SOC 2 controls, plus a branded Trust Center.',
+      description: 'Compliance automation for NIS2, ISO 27001 and SOC 2: manual work removed for up to 90% of compliance tasks, evidence mapped to controls and a Trust Center.',
       label: 'Compliance Automation',
       h1: 'Compliance Automation for NIS2, ISO 27001 and SOC 2',
       lead: 'Automate compliance and stay audit-ready. Findings and evidence from our continuous reviews are mapped to the controls of NIS2, ISO 27001 and SOC 2, so your auditor receives them sorted by control and your team saves manual work on up to 90% of its compliance tasks. Ten more frameworks follow the same method, from DORA to HIPAA.',
@@ -968,7 +968,7 @@ export const LANDING: Record<ServiceLandingSlug, Record<LandingLocale, LandingDo
     },
     de: {
       title: 'Compliance-Automatisierung: NIS2, ISO 27001 · RFI-IRFOS',
-      description: 'Bis zu 90 % weniger manuelle Arbeit bei Compliance-Aufgaben: laufende Nachweise zu NIS2, ISO 27001 und SOC 2 und ein Trust Center im eigenen Auftritt.',
+      description: 'Compliance-Automatisierung für NIS2, ISO 27001 und SOC 2: bis zu 90 % weniger manuelle Arbeit, laufende Nachweise und ein Trust Center im eigenen Auftritt.',
       label: 'Compliance-Automatisierung',
       h1: 'Compliance-Automatisierung für NIS2, ISO 27001 und SOC 2',
       lead: 'Compliance automatisieren und prüfbereit bleiben. Befunde und Belege aus unseren laufenden Prüfungen werden den Kontrollen von NIS2, ISO 27001 und SOC 2 zugeordnet, sodass Ihre Prüfstelle sie nach Kontrollen sortiert erhält und Ihr Team bei bis zu 90 % seiner Compliance-Aufgaben manuelle Arbeit spart. Zehn weitere Rahmenwerke folgen derselben Methode, von DORA bis HIPAA.',
@@ -1057,7 +1057,7 @@ export const LANDING: Record<ServiceLandingSlug, Record<LandingLocale, LandingDo
       title: 'Domain Security Test: DNS, TLS, E-Mail · RFI-IRFOS',
       description: 'External, read-only test of your domain: DNS, certificates, e-mail protection and security headers. Written report with CVSS ratings and next steps.',
       label: 'Domain Security Test',
-      h1: 'Domain Security Test for your domain',
+      h1: 'Domain Security Test: DNS, Certificates and E-Mail Protection',
       lead: 'Find out what your security tools might be missing. We test your domain from the outside, read-only, with no login and no payloads. Every finding enters a written report with its risk and the next step.',
       sections: [
         {
@@ -1114,7 +1114,7 @@ export const LANDING: Record<ServiceLandingSlug, Record<LandingLocale, LandingDo
       title: 'Domain Security Test: DNS, TLS und E-Mail prüfen · RFI-IRFOS',
       description: 'Externer, lesender Test Ihrer Domain: DNS, Zertifikate, E-Mail-Schutz und Security-Header. Schriftlicher Bericht mit CVSS-Bewertung und nächsten Schritten.',
       label: 'Domain Security Test',
-      h1: 'Domain Security Test für Ihre Domain',
+      h1: 'Domain Security Test: DNS, Zertifikate und E-Mail-Schutz',
       lead: 'Finden Sie heraus, was Ihre Sicherheitswerkzeuge übersehen könnten. Wir testen Ihre Domain von außen, ausschließlich lesend, ohne Login und ohne Payloads. Jeder Befund steht mit seinem Risiko und dem nächsten Schritt im schriftlichen Bericht.',
       sections: [
         {
@@ -1350,7 +1350,7 @@ export const LANDING: Record<ServiceLandingSlug, Record<LandingLocale, LandingDo
   },
   'cloud-security-assessment': {
     en: {
-      title: 'Cloud Security Assessment for AWS and Azure · RFI-IRFOS',
+      title: 'Cloud Security Assessment Services: AWS & Azure · RFI-IRFOS',
       description: 'Cloud security assessment for AWS and Azure: misconfigurations, chained attack paths and the external attack surface, each finding with its fix.',
       label: 'Cloud Security Assessment',
       h1: 'Cloud Security Assessment for AWS and Azure',
@@ -1394,7 +1394,7 @@ export const LANDING: Record<ServiceLandingSlug, Record<LandingLocale, LandingDo
       ],
     },
     de: {
-      title: 'Cloud-Sicherheitsprüfung für AWS und Azure · RFI-IRFOS',
+      title: 'Cloud Security Assessment für AWS und Azure · RFI-IRFOS',
       description: 'Cloud-Sicherheitsprüfung für AWS und Azure: Fehlkonfigurationen, verkettete Angriffspfade und externe Angriffsfläche, jeder Fund mit Fix.',
       label: 'Cloud-Sicherheitsprüfung',
       h1: 'Cloud-Sicherheitsprüfung für AWS und Azure',
@@ -1843,11 +1843,11 @@ export const LANDING: Record<ServiceLandingSlug, Record<LandingLocale, LandingDo
   },
   'ai-llm-security-testing': {
     en: {
-      title: 'AI and LLM Security Testing, Prompt Injection · RFI-IRFOS',
-      description: 'AI security testing from Graz: prompt injection, RAG security, agent and MCP access, guardrails and hallucination checks, mapped to OWASP LLM Top 10.',
+      title: 'LLM Pentest: Prompt Injection & OWASP LLM Top 10 · RFI-IRFOS',
+      description: 'LLM penetration testing from Graz: prompt injection, RAG security, agent and MCP access, guardrails, findings mapped to OWASP LLM Top 10 and MITRE ATLAS.',
       label: 'AI & LLM Security Testing',
-      h1: 'AI and LLM Security Testing for Applications and Agents',
-      lead: 'Our agents attack your AI application the way an adversary would, from prompt injection to agents with too many rights, and every finding arrives with fix guidance, and from the Growth plan with the fix down to prompts, permissions and code.',
+      h1: 'LLM Penetration Testing for AI Applications and Agents',
+      lead: 'Our agents attack your AI application the way an adversary would, from prompt injection to agents with too many rights. Every finding is mapped to the OWASP Top 10 for LLM Applications and arrives with fix guidance, and from the Growth plan with the fix down to prompts, permissions and code.',
       sections: [],
       evidenceH2: '', evidenceIntro: '', evidence: [],
       startH2: '', startText: [],
@@ -1865,11 +1865,11 @@ export const LANDING: Record<ServiceLandingSlug, Record<LandingLocale, LandingDo
       ],
     },
     de: {
-      title: 'AI und LLM Security Testing, Prompt Injection · RFI-IRFOS',
-      description: 'AI Security Testing aus Graz: Prompt Injection, RAG Security, Agenten- und MCP-Zugriffe, Guardrails und Halluzinationen, zugeordnet zu OWASP LLM Top 10.',
+      title: 'LLM-Pentest: Prompt Injection & OWASP LLM Top 10 · RFI-IRFOS',
+      description: 'LLM-Pentest aus Graz: Prompt Injection, RAG Security, Agenten- und MCP-Zugriffe und Guardrails, Befunde zugeordnet zu OWASP LLM Top 10 und MITRE ATLAS.',
       label: 'AI & LLM Security Testing',
-      h1: 'AI und LLM Security Testing für Anwendungen und Agenten',
-      lead: 'Unsere Agenten greifen Ihre KI-Anwendung so an, wie es ein Angreifer täte, von der Prompt Injection bis zum Agenten mit zu weiten Rechten, und zu jedem Befund erhalten Sie eine Anleitung zur Behebung, ab Growth den Fix bis hinunter zu Prompts, Rechten und Code.',
+      h1: 'LLM-Pentest für KI-Anwendungen und Agenten',
+      lead: 'Unsere Agenten greifen Ihre KI-Anwendung so an, wie es ein Angreifer täte, von der Prompt Injection bis zum Agenten mit zu weiten Rechten. Jeder Befund wird den OWASP Top 10 für LLM-Anwendungen zugeordnet und kommt mit einer Anleitung zur Behebung, ab Growth mit dem Fix bis hinunter zu Prompts, Rechten und Code.',
       sections: [],
       evidenceH2: '', evidenceIntro: '', evidence: [],
       startH2: '', startText: [],
@@ -1892,7 +1892,7 @@ export const LANDING: Record<ServiceLandingSlug, Record<LandingLocale, LandingDo
       title: 'Security Architecture Review, Resilience Tested · RFI-IRFOS',
       description: 'Security architecture review from Graz: we map how your systems really run and test failover and recovery with controlled fault injection.',
       label: 'Architecture & Resilience Review',
-      h1: 'Security Architecture and Resilience Review',
+      h1: 'Security Architecture Review and Resilience Assessment',
       lead: 'We map how your systems really run, show where one failed or breached component brings the operation down, and test the answer with controlled faults. You receive measured recovery times and prioritised recommendations.',
       sections: [],
       evidenceH2: '', evidenceIntro: '', evidence: [],
@@ -2021,7 +2021,7 @@ export const LANDING: Record<ServiceLandingSlug, Record<LandingLocale, LandingDo
       title: 'Vendor Risk Management und Sicherheitsfragebögen · RFI-IRFOS',
       description: 'Vendor Risk Management aus Graz: Due Diligence, Scoring und laufende Beobachtung Ihrer Lieferanten, dazu ein Trust Center für Kundenfragebögen.',
       label: 'Vendor Risk Management',
-      h1: 'Vendor Risk Management und Sicherheitsfragebögen',
+      h1: 'Vendor Risk Management: Lieferanten prüfen und Sicherheitsfragebögen beantworten',
       lead: 'Ihre Lieferanten, Softwareanbieter und Cloud-Dienste tragen einen Teil Ihres Risikos. Wir prüfen sie vor der Unterschrift, reihen sie nach Auswirkung und überwachen ihre Angriffsfläche laufend, und ein Trust Center im eigenen Auftritt beantwortet die Sicherheitsfragen Ihrer eigenen Kunden, bevor sie gestellt werden.',
       sections: [
         {
@@ -2061,7 +2061,7 @@ export const LANDING: Record<ServiceLandingSlug, Record<LandingLocale, LandingDo
       description: 'Vanta stays your system of record for SOC 2 and ISO 27001. RFI-IRFOS finds and fixes vulnerabilities in your code and sends the retest proof to Vanta.',
       label: 'RFI-IRFOS + Vanta',
       h1: 'RFI-IRFOS + Vanta: vulnerabilities fixed in code, proof in Vanta',
-      lead: 'Vanta stays your system of record for SOC 2 and ISO 27001 and keeps watching your controls. RFI-IRFOS finds the vulnerabilities in your applications, writes the fix into your code from the Growth plan and retests it, and the retest proof arrives in the Vanta document you choose.',
+      lead: 'Vanta stays your system of record for SOC 2 and ISO 27001 and keeps watching your controls. We find the vulnerabilities in your applications, write the fix into your code from the Growth plan and retest it, and the retest proof arrives in the Vanta document you choose.',
       sections: [
         {
           h2: 'Two layers, one audit',
@@ -2125,7 +2125,7 @@ export const LANDING: Record<ServiceLandingSlug, Record<LandingLocale, LandingDo
       description: 'Vanta bleibt Ihr System of Record für SOC 2 und ISO 27001. RFI-IRFOS findet und behebt Schwachstellen im Code und liefert den Retest-Beleg an Vanta.',
       label: 'RFI-IRFOS + Vanta',
       h1: 'RFI-IRFOS + Vanta: Schwachstellen im Code behoben, Beleg in Vanta',
-      lead: 'Vanta bleibt Ihr System of Record für SOC 2 und ISO 27001 und überwacht weiterhin Ihre Kontrollen. RFI-IRFOS findet die Schwachstellen in Ihren Anwendungen, schreibt ab Growth die Behebung in Ihren Code und testet sie erneut, und der Retest-Beleg landet in dem Vanta-Dokument, das Sie auswählen.',
+      lead: 'Vanta bleibt Ihr System of Record für SOC 2 und ISO 27001 und überwacht weiterhin Ihre Kontrollen. Wir finden die Schwachstellen in Ihren Anwendungen, schreiben ab Growth die Behebung in Ihren Code und testen sie erneut, und der Retest-Beleg landet in dem Vanta-Dokument, das Sie auswählen.',
       sections: [
         {
           h2: 'Zwei Ebenen, ein Audit',

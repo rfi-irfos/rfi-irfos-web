@@ -9,6 +9,7 @@ check(){ local name=$1 dir=$2; shift 2
 (cd frontend && npm ci --no-audit --no-fund) >"$t/npm" 2>&1 || { echo "FAIL npm ci"; tail -n 20 "$t/npm"; exit 1; }
 (cd frontend && npx playwright install chromium) >/dev/null 2>&1 || true
 check typecheck frontend npx tsc --noEmit
+check landing-copy . python3 scripts/check-landing-copy.py
 # eslint: 52 alte Fehler (react-refresh/only-export-components), deshalb vorerst nur Warnung statt Rot.
 if (cd frontend && npx eslint . >"$t/lint" 2>&1); then echo "PASS eslint"; else echo "WARN eslint $(grep -oE '[0-9]+ problems? \([0-9]+ errors?' "$t/lint" | head -1)"; fi
 # Full production build incl. prerender of every route and the check-dist-seo gate, on a CI-only port.
