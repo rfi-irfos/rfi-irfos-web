@@ -60,7 +60,7 @@ export const PART: Partial<Record<LandingSlug, { en: ShowcaseDoc; de: ShowcaseDo
       ],
       controlH2: 'Data location and control',
       control: CONTROL_EN,
-      audienceH2: 'Who it fits',
+      audienceH2: 'Who does it fit?',
       audience: [
         ['Teams on Vanta', 'You run SOC 2 or ISO 27001 in Vanta and ship web, mobile or API software.'],
         ['Companies facing an audit', 'Your auditor wants proof that vulnerabilities were fixed and retested.'],
@@ -106,7 +106,7 @@ export const PART: Partial<Record<LandingSlug, { en: ShowcaseDoc; de: ShowcaseDo
       ],
       controlH2: 'Datenort und Kontrolle',
       control: CONTROL_DE,
-      audienceH2: 'Für wen es passt',
+      audienceH2: 'Für wen passt es?',
       audience: [
         ['Teams auf Vanta', 'Sie führen SOC 2 oder ISO 27001 in Vanta und liefern Web-, Mobile- oder API-Software aus.'],
         ['Unternehmen vor dem Audit', 'Ihre Prüfstelle verlangt den Nachweis, dass Schwachstellen behoben und erneut getestet wurden.'],

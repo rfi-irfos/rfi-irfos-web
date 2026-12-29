@@ -34,6 +34,7 @@ export type ShowcaseDoc = {
   board: { column: string; cards: [severity: 'critical' | 'high' | 'medium' | 'low', title: string, where: string][] }[]
   controlH2: string
   control: string[]
+  /** Asked and answered as the first FAQ row (Simeon 29.12.2026). */
   audienceH2: string
   audience: [title: string, body: string][]
 }
@@ -90,7 +91,7 @@ export const SHOWCASE: Partial<Record<LandingSlug, { en: ShowcaseDoc; de: Showca
         'Rollen für Admin, Engineer, Analyst und Auditor, Anmeldung mit 2FA',
         'KI-Assistenten arbeiten über MCP in den Rechten, die Sie freigeben',
       ],
-      audienceH2: 'Für wen sich der Dienst lohnt',
+      audienceH2: 'Für wen lohnt sich der Dienst?',
       audience: [
         ['Startups im Enterprise-Vertrieb', 'Sicherheitsfragebögen großer Kunden beantworten Sie mit Belegen direkt aus dem Portal.'],
         ['Wachsende Unternehmen', 'Ihre Sicherheitsabteilung steht ab dem ersten Tag, und eigene Stellen planen Sie in Ruhe.'],
@@ -143,7 +144,7 @@ export const SHOWCASE: Partial<Record<LandingSlug, { en: ShowcaseDoc; de: Showca
         'Roles for admin, engineer, analyst and auditor, sign-in with 2FA',
         'AI assistants work over MCP within the permissions you grant',
       ],
-      audienceH2: 'Who the service is for',
+      audienceH2: 'Who is the service for?',
       audience: [
         ['Startups selling to enterprises', 'Answer security questionnaires from large customers with evidence straight from the portal.'],
         ['Growing companies', 'Your security department is in place from day one, and you plan your own hires calmly.'],

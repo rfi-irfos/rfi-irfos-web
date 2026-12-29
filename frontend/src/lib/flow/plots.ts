@@ -33,6 +33,12 @@ const PLOTS = {
     seq(17).forEach(i => ln(seq(61).map(j => { const w = j / 60 * TAU, r = (22 + i * 13) * (1 + .14 * Math.sin(w * 2 + .6 + i * .05) + .08 * Math.sin(w * 3 + t * .15 + i * .1)); return [r * Math.cos(w) * .9 + 12, r * Math.sin(w)] }), (i % 4 ? .25 : .7) * sm(u * 2 - i * .05), i < 4 ? S : T, i % 4 ? 1.1 : 1.8))
     dt(12, 0, 5, u, S); const r = t * .4 % 1; rg(12, 0, 20 + r * 200, .7 * (1 - r) * u, S); const k = sm(u * 3 - 1); ln([[42, -36], [120, -214]], .8 * k, S); tx(say('Schwelle', 'Threshold'), 128, -218, 20, k, S)
   },
+  // Zugang zum Weltmodell: viele Ströme laufen in einen Kern, von dort geordnet in die eigenen Abläufe
+  feeds(u: number, t: number) {
+    seq(13).forEach(i => { const y = -204 + i * 34, k = sm(u * 2.4 - i * .06), a: Pt = [-262, y], b: Pt = [-30, y * .2]; bz(a, b, T, (i % 3 ? .3 : .6) * k, 1.4, k); dt(-262, y, 3.4, .9 * k); if (u >= 1) { const f = (t * .16 + rnd(i)) % 1; dt(mix(a[0], b[0], f), mix(a[1], b[1], sm(f)), 3.6, Math.sin(f * Math.PI), S) } })
+    const k = sm(u * 2.4 - .8); dt(-8, 0, 66, k, BG); seq(4).forEach(i => rg(-8, 0, 46 + i * 7, (.9 - i * .2) * k, S, i ? 1.2 : 2.6)); seq(3).forEach(i => rr(-30, -24 + i * 17, 44, 12, k, T, .3, 4))
+    ;['API', say('Datenfeed', 'Data feed')].forEach((n, i) => { const y = -84 + i * 168, f = sm(u * 3 - 1.4 - i * .25), a: Pt = [60, y * .22], b: Pt = [124, y]; bz(a, b, O, f, 2.2, f); rr(124, y - 36, 146, 72, f, O, .07, 14); tx(n, 197, y + 8, 23, f, T, 'center'); if (u >= 1) run(a, b, t, i) })
+  },
   net(u: number, t: number) {
     LINKS.forEach(([a, b, i]) => ln([a, b], .32 * sm(u * 2 - i / 64), T, 1))
     WAY.slice(1).forEach((k, i) => { const a = NET[WAY[i]], b = NET[k]; bz(a, b, O, 1, 2.4, sm(u * 5 - i)); if (u * 5 > i + 1) run(a, b, t, i) })

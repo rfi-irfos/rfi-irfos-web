@@ -47,7 +47,7 @@ export const PART: Partial<Record<LandingSlug, { en: ShowcaseDoc; de: ShowcaseDo
         'Rollen für Admin, Engineer, Analyst und Auditor, Anmeldung mit 2FA',
         'Der Fix kommt als Vorschlag, Ihr Team entscheidet über jeden Merge',
       ],
-      audienceH2: 'Für wen sich die Prüfung lohnt',
+      audienceH2: 'Für wen lohnt sich die Prüfung?',
       audience: [
         ['Softwarehersteller und SaaS-Teams', 'Ihre Kunden erhalten einen Bericht, der zeigt, dass Ihr Code gelesen und jede Behebung nachgetestet wurde.'],
         ['Startups vor dem Enterprise-Vertrieb', 'Sicherheitsfragebögen beantworten Sie mit CVSS-Bewertung, Beleg und Retest aus dem Portal.'],
@@ -99,7 +99,7 @@ export const PART: Partial<Record<LandingSlug, { en: ShowcaseDoc; de: ShowcaseDo
         'Roles for admin, engineer, analyst and auditor, sign-in with 2FA',
         'The fix arrives as a proposal, and your team decides on every merge',
       ],
-      audienceH2: 'Who the review is for',
+      audienceH2: 'Who is the review for?',
       audience: [
         ['Software vendors and SaaS teams', 'Your customers receive a report showing that your code was read and every fix was retested.'],
         ['Startups heading into enterprise sales', 'Answer security questionnaires with a CVSS rating, evidence and retest from the portal.'],
@@ -153,7 +153,7 @@ export const PART: Partial<Record<LandingSlug, { en: ShowcaseDoc; de: ShowcaseDo
         'Rollen für Admin, Engineer, Analyst und Auditor, Anmeldung mit 2FA',
         'KI-Assistenten arbeiten über MCP in den Rechten, die Sie freigeben',
       ],
-      audienceH2: 'Für wen sich der Dienst lohnt',
+      audienceH2: 'Für wen lohnt sich der Dienst?',
       audience: [
         ['Teams mit Scanner-Rückstand', 'Lange Listen aus Scannern werden zu einer geordneten Reihe von Fixes, die Ihre Entwickler abarbeiten.'],
         ['Unternehmen nach einem Pentest', 'Der Bericht liegt vor, doch im Sprint fehlt die Zeit, und wir übernehmen die Umsetzung.'],
@@ -205,7 +205,7 @@ export const PART: Partial<Record<LandingSlug, { en: ShowcaseDoc; de: ShowcaseDo
         'Roles for admin, engineer, analyst and auditor, sign-in with 2FA',
         'AI assistants work over MCP within the permissions you grant',
       ],
-      audienceH2: 'Who the service is for',
+      audienceH2: 'Who is the service for?',
       audience: [
         ['Teams with a scanner backlog', 'Long scanner lists turn into an ordered series of fixes your developers work through.'],
         ['Companies after a pentest', 'The report is in, the sprint has no room, and we take over the implementation.'],
@@ -259,7 +259,7 @@ export const PART: Partial<Record<LandingSlug, { en: ShowcaseDoc; de: ShowcaseDo
         'Rollen für Admin, Engineer, Analyst und Auditor, Anmeldung mit 2FA',
         'Geprüft wird die öffentlich erreichbare Angriffsfläche einer Domain',
       ],
-      audienceH2: 'Für wen sich der Check lohnt',
+      audienceH2: 'Für wen lohnt sich der Check?',
       audience: [
         ['Startups vor dem Enterprise-Vertrieb', 'Ein Bericht zu DNS, TLS und E-Mail beantwortet die ersten Fragen im Sicherheitsfragebogen.'],
         ['KMU mit kleinem IT-Team', 'Sie sehen in einem Bericht, was von außen auffällt, und legen die nächsten Schritte fest.'],
@@ -311,7 +311,7 @@ export const PART: Partial<Record<LandingSlug, { en: ShowcaseDoc; de: ShowcaseDo
         'Roles for admin, engineer, analyst and auditor, sign-in with 2FA',
         'The test covers the publicly reachable attack surface of one domain',
       ],
-      audienceH2: 'Who the check is for',
+      audienceH2: 'Who is the check for?',
       audience: [
         ['Startups heading into enterprise sales', 'A report on DNS, TLS and e-mail answers the first questions on a security questionnaire.'],
         ['SMEs with a small IT team', 'You see in one report what stands out from the outside and set the next steps.'],

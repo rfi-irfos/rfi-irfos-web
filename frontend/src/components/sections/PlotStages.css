@@ -24,7 +24,7 @@
 @media (min-width: 900px) and (max-height: 760px) { .plt-chains { padding: 76px 0 16px; } .plt-chains .wm-section-head > p { display: none; } .plt-chains .wm-section-head { margin-bottom: 12px; } }
 
 /* Kennzahlen unter den Ketten: dieselben Kacheln wie an den Stationen, Ziffern rollen wie auf der Startseite */
-.plt-kpis.irf-nums { grid-template-columns: repeat(6, auto); justify-content: space-between; gap: 40px 24px; padding: 16px 0 56px; }
+.plt-kpis.irf-nums { grid-template-columns: repeat(6, auto); justify-content: space-between; gap: 40px 24px; margin: calc(-20px - 14.6vh) auto -24px; padding: 0; }
 @media (min-width: 900px) and (max-width: 1180px) { .plt-kpis.irf-nums { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .plt-node.plt-node--still { position: relative; margin: 0; transform: none; }
 .plt-kpis.irf-nums strong { font-size: clamp(30px, 2.3vw, 38px); }
@@ -45,6 +45,13 @@
 .plt-card canvas { flex: 1; min-height: 0; margin-bottom: 20px; }
 .plt-card h3 { margin: 0 0 8px; font-size: clamp(26px, 2.1vw, 36px); line-height: 1.15; letter-spacing: -.015em; color: var(--text); }
 .plt-card p { margin: 0; font-size: 18px; line-height: 1.5; color: var(--text); }
+
+/* ---------- Zugang zu API und Datenfeeds: so breit und kräftig wie die Karten darüber ---------- */
+.plt-access { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 7fr); gap: 56px; align-items: center; min-height: 480px; padding: 48px 56px 48px 72px; box-sizing: border-box; border-radius: 26px; background: color-mix(in srgb, var(--text) 5%, #16161b); border: 1px solid color-mix(in srgb, var(--text) 17%, transparent); }
+.plt-access h2 { margin: 0 0 20px; font-size: clamp(34px, 3vw, 54px); font-weight: 900; line-height: 1.08; letter-spacing: -.02em; text-wrap: balance; color: var(--text); }
+.plt-access p { margin: 0 0 36px; font-size: 21px; line-height: 1.5; text-wrap: pretty; color: var(--text); } .plt-access .wm-btn-primary { min-height: 56px; padding: 0 36px; font-size: 18px; border-radius: 28px; }
+.plt-access canvas { display: block; width: 100%; height: 384px; }
+@media (max-width: 900px) { .plt-access { grid-template-columns: minmax(0, 1fr); gap: 24px; min-height: 0; padding: 32px 24px 24px; } .plt-access h2 { font-size: 30px; margin-bottom: 12px; } .plt-access p { font-size: 18px; margin-bottom: 24px; } .plt-access canvas { height: 240px; } }
 
 /* ---------- Kopf der Serviceseiten: Titel, Text, Knöpfe; danach kommen die Karten nacheinander weich herein ---------- */
 .rfi-landing .data-hero.svc-split { padding-bottom: 0; margin-bottom: -48px; }
@@ -104,6 +111,7 @@
 .data-section .plt-read h2 { position: sticky; top: 140px; text-align: left; font-size: clamp(32px, 2.9vw, 52px); letter-spacing: -.02em; line-height: 1.1; text-wrap: balance; }
 .plt-read p { margin: 0 0 32px; font-size: clamp(22px, 1.55vw, 27px); font-weight: 600; line-height: 1.45; letter-spacing: -.005em; color: var(--text); text-wrap: pretty; }
 .plt-read .plt-w { opacity: clamp(.22, (var(--t, 0) * 1.3 * var(--n) - var(--w)) / 6, 1); } .plt-read .svc-cta-row { justify-content: flex-start; margin-top: 8px; }
+.plt-read .svc-more p { font-size: 19px; font-weight: 500; line-height: 1.6; margin-bottom: 24px; }
 
 /* ---------- Pipeline: Module untereinander, das Rohr dazwischen wandert wie im Original nach rechts ---------- */
 .plt-pipe { list-style: none; max-width: 1080px; margin: 0 auto; padding: 8px 0 24px; display: grid; gap: 56px; }
@@ -121,9 +129,6 @@
 .plt-bento canvas { display: block; width: 100%; flex: 1; min-height: 0; } .plt-bento article:nth-child(4n+1) > *, .plt-bento article:nth-child(4n) > * { flex: 1 1 0; min-width: 0; height: 100%; } .plt-bento article:nth-child(4n+1) > p, .plt-bento article:nth-child(4n) > p { height: auto; font-size: 30px; }
 
 /* ---------- Große Zeilen ---------- */
-.plt-rows > div { display: grid; grid-template-columns: 92px minmax(0, 6fr) minmax(0, 5fr); gap: 40px; align-items: center; padding: 40px 0; border-top: 1px solid color-mix(in srgb, var(--text) 16%, transparent); } .plt-rows > div:first-child { border-top: 0; }
-.plt-rows > div > * { opacity: clamp(.25, var(--t, 0) * 2.4 - .6, 1); } .plt-rows > div > h3 { transform: translateX(calc((1 - min(var(--t, 0) * 1.5, 1)) * 48px)); }
-.plt-rows h3 { margin: 0; font-size: clamp(28px, 2.3vw, 40px); line-height: 1.12; letter-spacing: -.02em; color: var(--text); text-wrap: balance; } .plt-rows p { margin: 0; font-size: 20px; line-height: 1.5; color: var(--text); text-wrap: pretty; }
 
 /* ---------- Eintauchen: die Zeichnung zieht an den linken Rand, der Text schreibt sich daneben ---------- */
 .plt-dive { position: fixed; inset: 0; z-index: 10000; overflow: hidden; color: var(--text); }
@@ -144,7 +149,6 @@
   .plt-read { grid-template-columns: minmax(0, 1fr); gap: 24px; } .data-section .plt-read h2 { position: static; font-size: 30px; } .plt-read p { font-size: 20px; margin-bottom: 24px; }
   .plt-pipe { gap: 40px; } .plt-pipe > li { grid-template-columns: 62px minmax(0, 1fr); gap: 20px; padding: 20px; border-radius: 20px; } .plt-pipe h3 { font-size: 21px; } .plt-pipe p { font-size: 16px; line-height: 1.45; } .plt-pipe > li + li::before, .plt-pipe > li + li::after { height: 40px; width: 50px; left: calc(var(--i) * 17%); }
   .plt-bento { grid-template-columns: minmax(0, 1fr); gap: 16px; } .plt-bento article:nth-child(n) { grid-column: auto; flex-direction: column; align-items: stretch; height: 330px; padding: 24px; gap: 16px; border-radius: 24px; } .plt-bento article:nth-child(n) > p { flex: none; font-size: 21px; } .plt-bento article:nth-child(n) > canvas { flex: 1; height: auto; min-height: 0; }
-  .plt-rows > div { grid-template-columns: 62px minmax(0, 1fr); column-gap: 20px; row-gap: 12px; padding: 28px 0; } .plt-rows h3 { font-size: 24px; } .plt-rows p { grid-column: 1 / -1; font-size: 17px; }
   .plt-dive { overflow-y: auto; overscroll-behavior: contain; } .plt-dive__ground { position: fixed; } .plt-dive figure { position: relative; width: 100%; height: 42svh; padding: calc(56px + var(--sat, 0px)) 16px 0; } .plt-dive__text { position: relative; left: 0; right: 0; padding: 24px 24px calc(48px + var(--sab, 0px)); overflow: visible; } .plt-dive h2 { font-size: 30px; margin-bottom: 16px; } .plt-dive h2 + p { font-size: 19px; } .plt-dive p { font-size: 17px; } .plt-dive__back { position: fixed; top: calc(12px + var(--sat, 0px)); right: 16px; height: 44px; }
   .plt-chains { padding: var(--top) 0 var(--bot); }
   .plt-chains__area { width: auto; margin: 0 var(--sec-pad-x); align-self: stretch; }
@@ -152,7 +156,7 @@
   .plt-step::before { content: ''; position: absolute; right: calc(100% + 12px); top: 50%; width: 20px; height: 1px; background: currentColor; opacity: .45; }
   .plt-node { width: 62px; height: 62px; margin: -31px 0 0 -31px; border-radius: 19px; } .plt-node svg { width: 34px; height: 34px; } .plt-node b { width: 23px; height: 23px; font-size: 12px; right: -7px; top: -7px; }
   .plt-step { left: 112px; right: 0; width: auto; top: 0; text-align: left; font-size: 18px; transform: translateY(calc(var(--y, 0px) - 50%)); }
-  .plt-kpis.irf-nums { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 12px; padding: 24px 0 48px; } .plt-kpis.irf-nums strong { font-size: min(8vw, 34px); } .plt-kpis .irf-num > span { font-size: min(3.9vw, 16px); }
+  .plt-kpis.irf-nums { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 12px; margin: 0; padding: 16px 0 0; } .plt-kpis.irf-nums strong { font-size: min(8vw, 34px); } .plt-kpis .irf-num > span { font-size: min(3.9vw, 16px); }
   .plt-deck__head { top: var(--top); } .plt-deck__head h2 { font-size: 27px; } .plt-deck__head p { font-size: 15px; margin-top: 6px; white-space: nowrap; }
   .plt-deck__cards { inset: calc(var(--top) + 100px) 0 var(--bot); }
   .plt-card { width: calc(100% - 2 * var(--sec-pad-x)); padding: 14px 20px 22px; border-radius: 20px; }
@@ -176,4 +180,4 @@
 .irf-stations i { position: absolute; left: 0; width: 1px; height: 1px; scroll-snap-align: start; scroll-snap-stop: always; scroll-margin-top: -72px; }
 .irf-stations i[data-off] { scroll-snap-align: none; }
 html[data-stations]:not([data-typing]) { scroll-snap-type: y mandatory; }
-@media (max-width: 900px) { .plt-rows h3, .plt-read h2 { hyphens: auto; overflow-wrap: break-word; } }
+@media (max-width: 900px) { .plt-read h2 { hyphens: auto; overflow-wrap: break-word; } }

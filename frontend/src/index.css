@@ -1205,7 +1205,7 @@ svg .k3 { color: #5aa9ff; }
 }
 
 /* Managed SOC request pop-up (Simeon 18.11.2026). */
-.rfi-req-overlay { position: fixed; inset: 0; z-index: 1200; display: flex; align-items: center; justify-content: center; padding: 20px; overflow-y: auto;
+.rfi-req-overlay { position: fixed; inset: 0; z-index: 10100; display: flex; align-items: center; justify-content: center; padding: 20px; overflow-y: auto;
   background: rgba(4,5,8,0.72); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); animation: rfi-req-fade .25s ease both; }
 .rfi-req-panel { position: relative; width: 100%; max-width: 520px; margin: auto; box-sizing: border-box; padding: 34px 32px 30px; border-radius: 20px;
   box-shadow: 0 40px 100px rgba(0,0,0,0.7), 0 0 90px -20px rgba(0,245,196,0.25); animation: rfi-req-rise .4s cubic-bezier(.2,.7,.2,1) both; }

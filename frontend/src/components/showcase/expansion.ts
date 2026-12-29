@@ -59,7 +59,7 @@ export const PART: Partial<Record<LandingSlug, { en: ShowcaseDoc; de: ShowcaseDo
       ],
       controlH2: 'Datenort und Kontrolle',
       control: CONTROL_DE,
-      audienceH2: 'Für wen sich der Test lohnt',
+      audienceH2: 'Für wen lohnt sich der Test?',
       audience: [
         ['Teams mit KI-Funktionen im Produkt', 'Chat, Suche oder Assistent gehen erst live, wenn bekannt ist, welche Eingaben sie umlenken.'],
         ['Unternehmen mit eigenen Agenten', 'Agenten mit Zugriff auf Mail, Tickets oder Daten bekommen Rechte, die zu ihrer Aufgabe passen.'],
@@ -105,7 +105,7 @@ export const PART: Partial<Record<LandingSlug, { en: ShowcaseDoc; de: ShowcaseDo
       ],
       controlH2: 'Data location and control',
       control: CONTROL_EN,
-      audienceH2: 'Who the test is for',
+      audienceH2: 'Who is the test for?',
       audience: [
         ['Teams shipping AI features', 'Chat, search or an assistant go live once you know which inputs can redirect them.'],
         ['Companies running their own agents', 'Agents with access to mail, tickets or data receive rights that fit their task.'],
@@ -154,7 +154,7 @@ export const PART: Partial<Record<LandingSlug, { en: ShowcaseDoc; de: ShowcaseDo
       ],
       controlH2: 'Datenort und Kontrolle',
       control: CONTROL_DE,
-      audienceH2: 'Für wen sich das Review lohnt',
+      audienceH2: 'Für wen lohnt sich das Review?',
       audience: [
         ['Wachsende Plattformen', 'Die Architektur aus der Gründungszeit trägt den nächsten Wachstumsschritt, weil ihre Engstellen bekannt sind.'],
         ['Regulierte Unternehmen', 'NIS2 und DORA verlangen Belege für Wiederanlauf und Kontinuität, die das Review liefert.'],
@@ -200,7 +200,7 @@ export const PART: Partial<Record<LandingSlug, { en: ShowcaseDoc; de: ShowcaseDo
       ],
       controlH2: 'Data location and control',
       control: CONTROL_EN,
-      audienceH2: 'Who the review is for',
+      audienceH2: 'Who is the review for?',
       audience: [
         ['Growing platforms', 'The architecture from the early days carries the next growth step, because its bottlenecks are known.'],
         ['Regulated companies', 'NIS2 and DORA ask for evidence of recovery and continuity, and the review supplies it.'],
@@ -249,7 +249,7 @@ export const PART: Partial<Record<LandingSlug, { en: ShowcaseDoc; de: ShowcaseDo
       ],
       controlH2: 'Datenort und Kontrolle',
       control: CONTROL_DE,
-      audienceH2: 'Für wen sich der Dienst lohnt',
+      audienceH2: 'Für wen lohnt sich der Dienst?',
       audience: [
         ['Unternehmen ohne eigenes Analystenteam', 'Sie erhalten die Warnungen, die zählen, ohne selbst Feeds lesen zu müssen.'],
         ['Kritische Branchen', 'Energie, Gesundheit, Finanzen und Industrie sehen Kampagnen früh, die gezielt auf sie zielen.'],
@@ -295,7 +295,7 @@ export const PART: Partial<Record<LandingSlug, { en: ShowcaseDoc; de: ShowcaseDo
       ],
       controlH2: 'Data location and control',
       control: CONTROL_EN,
-      audienceH2: 'Who the service is for',
+      audienceH2: 'Who is the service for?',
       audience: [
         ['Companies without an analyst team', 'You receive the warnings that matter and leave the feeds to us.'],
         ['Critical sectors', 'Energy, health, finance and industry see campaigns aimed at them early.'],
@@ -344,7 +344,7 @@ export const PART: Partial<Record<LandingSlug, { en: ShowcaseDoc; de: ShowcaseDo
       ],
       controlH2: 'Datenort und Kontrolle',
       control: CONTROL_DE,
-      audienceH2: 'Für wen sich der Dienst lohnt',
+      audienceH2: 'Für wen lohnt sich der Dienst?',
       audience: [
         ['Unternehmen unter NIS2', 'Die Sicherheit der Lieferkette ist Pflicht, und die Bewertungen liefern den Nachweis dafür.'],
         ['Einkauf und Compliance', 'Neue Anbieter durchlaufen eine Prüfung, bevor Verträge unterschrieben werden.'],
@@ -390,7 +390,7 @@ export const PART: Partial<Record<LandingSlug, { en: ShowcaseDoc; de: ShowcaseDo
       ],
       controlH2: 'Data location and control',
       control: CONTROL_EN,
-      audienceH2: 'Who the service is for',
+      audienceH2: 'Who is the service for?',
       audience: [
         ['Companies under NIS2', 'Supply chain security is mandatory, and the ratings provide the evidence for it.'],
         ['Procurement and compliance', 'New vendors pass a review before contracts are signed.'],

@@ -47,7 +47,7 @@ export const PART: Partial<Record<LandingSlug, { en: ShowcaseDoc; de: ShowcaseDo
         'Rollen für Admin, Engineer, Analyst und Auditor, Anmeldung mit 2FA',
         'KI-Assistenten arbeiten über MCP in den Rechten, die Sie freigeben',
       ],
-      audienceH2: 'Für wen sich der Test lohnt',
+      audienceH2: 'Für wen lohnt sich der Test?',
       audience: [
         ['SaaS-Unternehmen und Startups', 'Vor dem Launch oder dem nächsten Enterprise-Deal zeigen Sie Kunden einen belegten Bericht zu Ihrer Anwendung.'],
         ['Softwareanbieter', 'Neue Releases, APIs und mobile Apps prüfen Sie, bevor sie bei Ihren Kunden laufen.'],
@@ -99,7 +99,7 @@ export const PART: Partial<Record<LandingSlug, { en: ShowcaseDoc; de: ShowcaseDo
         'Roles for admin, engineer, analyst and auditor, sign-in with 2FA',
         'AI assistants work over MCP within the permissions you grant',
       ],
-      audienceH2: 'Who the test is for',
+      audienceH2: 'Who is the test for?',
       audience: [
         ['SaaS companies and startups', 'Before a launch or the next enterprise deal, you show customers an evidence-backed report on your application.'],
         ['Software vendors', 'You check new releases, APIs and mobile apps before they run at your customers.'],
@@ -153,7 +153,7 @@ export const PART: Partial<Record<LandingSlug, { en: ShowcaseDoc; de: ShowcaseDo
         'Rollen für Admin, Engineer, Analyst und Auditor, Anmeldung mit 2FA',
         'KI-Assistenten arbeiten über MCP in den Rechten, die Sie freigeben',
       ],
-      audienceH2: 'Für wen sich die Prüfung lohnt',
+      audienceH2: 'Für wen lohnt sich die Prüfung?',
       audience: [
         ['SaaS-Anbieter mit öffentlicher API', 'Ihre Kunden und Partner bauen auf Ihre Schnittstelle, also sichern Sie sie vor dem nächsten Release ab.'],
         ['Mobile Apps mit Backend', 'Die API hinter Ihrer App ist die Tür zu den Daten Ihrer Nutzer und verdient einen eigenen Test.'],
@@ -205,7 +205,7 @@ export const PART: Partial<Record<LandingSlug, { en: ShowcaseDoc; de: ShowcaseDo
         'Roles for admin, engineer, analyst and auditor, sign-in with 2FA',
         'AI assistants work over MCP within the permissions you grant',
       ],
-      audienceH2: 'Who the assessment is for',
+      audienceH2: 'Who is the assessment for?',
       audience: [
         ['SaaS providers with a public API', 'Your customers and partners build on your interface, so you secure it before the next release.'],
         ['Mobile apps with a backend', 'The API behind your app is the door to your users\' data and deserves a test of its own.'],
@@ -259,7 +259,7 @@ export const PART: Partial<Record<LandingSlug, { en: ShowcaseDoc; de: ShowcaseDo
         'Rollen für Admin, Engineer, Analyst und Auditor, Anmeldung mit 2FA',
         'KI-Assistenten arbeiten über MCP in den Rechten, die Sie freigeben',
       ],
-      audienceH2: 'Für wen sich die Prüfung lohnt',
+      audienceH2: 'Für wen lohnt sich die Prüfung?',
       audience: [
         ['Teams mit schnell wachsender Cloud', 'Neue Konten und Dienste entstehen schneller, als sie jemand prüft, und diese Lücke schließen Sie hier.'],
         ['SaaS-Unternehmen auf AWS oder Azure', 'Sie belegen Kunden und Auditoren, dass Ihre Umgebung geprüft und abgesichert ist.'],
@@ -311,7 +311,7 @@ export const PART: Partial<Record<LandingSlug, { en: ShowcaseDoc; de: ShowcaseDo
         'Roles for admin, engineer, analyst and auditor, sign-in with 2FA',
         'AI assistants work over MCP within the permissions you grant',
       ],
-      audienceH2: 'Who the assessment is for',
+      audienceH2: 'Who is the assessment for?',
       audience: [
         ['Teams with a fast-growing cloud', 'New accounts and services appear faster than anyone reviews them, and this assessment closes that gap.'],
         ['SaaS companies on AWS or Azure', 'You show customers and auditors that your environment has been examined and secured.'],

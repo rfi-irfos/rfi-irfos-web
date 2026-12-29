@@ -3,20 +3,21 @@
 // carries it for search engines.
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
 import { createPortal } from 'react-dom'
-import { IconArrowLeft, IconPlus, IconX, type Icon as TablerIcon } from '@tabler/icons-react'
+import { IconArrowLeft, IconMessageCircle, IconPlus, IconX, type Icon as TablerIcon } from '@tabler/icons-react'
 import { Reveal } from './sections/shared'
 import { CardRow, DiveArt, Words } from './sections/PlotStages'
 import type { PlotName } from '../lib/flow/plots'
 import { type TileText } from './serviceDetails'
 
 type ModalAction = { label: string; href: string }
-type Props = { cards: [string, string][]; details: TileText[]; icons: TablerIcon[]; hue: (i: number) => CSSProperties; closeLabel: string; labels?: string[]; tileDescriptions?: string[]; actions?: (ModalAction | undefined)[]; deck?: { title: string; plots: PlotName[]; more: string; back: string } }
+type Talk = { label: string; open: (topic: string) => void }
+type Props = { cards: [string, string][]; details: TileText[]; icons: TablerIcon[]; hue: (i: number) => CSSProperties; closeLabel: string; labels?: string[]; tileDescriptions?: string[]; actions?: (ModalAction | undefined)[]; talk?: Talk; deck?: { title: string; plots: PlotName[]; more: string; back: string } }
 
 const MOTION = { duration: 320, easing: 'cubic-bezier(.2,.8,.2,1)' }
 const DIVE = { duration: 900, easing: 'cubic-bezier(.45,.05,.1,1)' }
 const still = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-export function ServiceCapabilityCards({ cards, details, icons, hue, closeLabel, labels = [], tileDescriptions = [], actions = [], deck }: Props) {
+export function ServiceCapabilityCards({ cards, details, icons, hue, closeLabel, labels = [], tileDescriptions = [], actions = [], talk, deck }: Props) {
   const [open, setOpen] = useState<{ i: number; from: DOMRect; opener: HTMLElement } | null>(null)
   const done = useCallback(() => setOpen(null), [])
   const show = (i: number, opener: HTMLElement) => setOpen({ i, opener, from: (deck ? opener.closest('article')!.querySelector('canvas')! : opener.closest('article')!).getBoundingClientRect() })
@@ -31,11 +32,11 @@ export function ServiceCapabilityCards({ cards, details, icons, hue, closeLabel,
         <div hidden>{details[i].map((text, n) => <p key={n}>{text}</p>)}</div>
       </article>
     </Reveal> })}</div>}
-    {open && createPortal(<Detail title={cards[open.i][0]} text={details[open.i]} Icon={icons[open.i % icons.length]} style={hue(open.i)} from={open.from} opener={open.opener} closeLabel={deck?.back ?? closeLabel} plot={deck?.plots[open.i]} action={actions[open.i]} onDone={done} />, document.body)}
+    {open && createPortal(<Detail talk={talk} title={cards[open.i][0]} text={details[open.i]} Icon={icons[open.i % icons.length]} style={hue(open.i)} from={open.from} opener={open.opener} closeLabel={deck?.back ?? closeLabel} plot={deck?.plots[open.i]} action={actions[open.i]} onDone={done} />, document.body)}
   </>
 }
 
-function Detail({ title, text, Icon, style, from, opener, closeLabel, plot, action, onDone }: { title: string; text: TileText; Icon: TablerIcon; style: CSSProperties; from: DOMRect; opener: HTMLElement; closeLabel: string; plot?: PlotName; action?: ModalAction; onDone: () => void }) {
+function Detail({ title, text, Icon, style, from, opener, closeLabel, plot, action, talk, onDone }: { title: string; text: TileText; Icon: TablerIcon; style: CSSProperties; from: DOMRect; opener: HTMLElement; closeLabel: string; plot?: PlotName; action?: ModalAction; talk?: Talk; onDone: () => void }) {
   const veil = useRef<HTMLDivElement>(null)
   const panel = useRef<HTMLDivElement>(null)
   const closeBtn = useRef<HTMLButtonElement>(null)
@@ -111,8 +112,12 @@ function Detail({ title, text, Icon, style, from, opener, closeLabel, plot, acti
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      if (document.querySelector('.rfi-req-overlay')) return // the enquiry window on top has the keyboard
       if (e.key === 'Escape') close()
-      if (e.key === 'Tab') { e.preventDefault(); closeBtn.current?.focus() }
+      if (e.key !== 'Tab') return
+      const stops = [...panel.current!.querySelectorAll<HTMLElement>('a, button')], at = stops.indexOf(document.activeElement as HTMLElement)
+      e.preventDefault()
+      stops[(at + (e.shiftKey ? stops.length - 1 : 1) + (at < 0 && e.shiftKey ? 1 : 0)) % stops.length].focus()
     }
     window.addEventListener('keydown', onKey)
     window.addEventListener('popstate', leave)
@@ -127,6 +132,7 @@ function Detail({ title, text, Icon, style, from, opener, closeLabel, plot, acti
       <h2 id="svc-modal-title">{title}</h2>
       {parts.map((part, n) => <p key={n}><Words text={part} from={parts.slice(0, n).join(' ').split(' ').length} /></p>)}
       {action && <a className="data-cta" href={action.href}>{action.label}<span aria-hidden="true">→</span></a>}
+      {talk && <button type="button" className="data-cta" onClick={() => talk.open(title)}><IconMessageCircle size={18} stroke={2} aria-hidden />{talk.label}</button>}
     </div>
     <button ref={closeBtn} type="button" className="plt-dive__back" onClick={close}><IconArrowLeft size={20} stroke={2} aria-hidden />{closeLabel}</button>
   </div>
@@ -139,6 +145,7 @@ function Detail({ title, text, Icon, style, from, opener, closeLabel, plot, acti
       <h2 id="svc-modal-title">{title}</h2>
       {parts.map((part, n) => <p key={n} className={n === 0 ? 'svc-modal-lead' : undefined}>{part}</p>)}
       {action && <a className="data-cta svc-modal-action" href={action.href}>{action.label}<span aria-hidden="true">→</span></a>}
+      {talk && <button type="button" className="data-cta svc-modal-action" onClick={() => talk.open(title)}><IconMessageCircle size={18} stroke={2} aria-hidden />{talk.label}</button>}
     </div>
   </div>
 }

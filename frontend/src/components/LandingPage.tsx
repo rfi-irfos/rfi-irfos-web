@@ -10,7 +10,7 @@
 // from App.css and are shared with DataSolutions.tsx on purpose: one look for every
 // product page. Body text stays at full contrast: these pages carry the offer itself, and
 // important information must not sit in grey text (binding style rule).
-import React, { useEffect } from 'react'
+import React, { useEffect, useMemo } from 'react'
 import { FaqItem } from './FaqItem'
 import { faqPlain } from '../lib/faqText'
 import { upsertJsonLd, breadcrumbJsonLd, faqPageJsonLd, landingServiceJsonLd } from '../lib/structuredData'
@@ -55,6 +55,9 @@ const SECONDARY: React.CSSProperties = { display: 'inline-block', marginTop: 28,
 
 function ServiceLandingBody({ slug, locale, onAsk }: { slug: ServiceLandingSlug; locale: LandingLocale; onAsk?: (label: string) => void }) {
   const d = landingDoc(slug, locale)
+  const showcase = SHOWCASE[slug]?.[locale]
+  // Who the service is for opens the FAQ (Simeon 29.12.2026: one row instead of a section of its own).
+  const faq = useMemo<[string, string][]>(() => showcase ? [[showcase.audienceH2, showcase.audience.map(([who, why]) => `${who}: ${why}`).join('\n')], ...d.faq] : d.faq, [showcase, d])
   // The lazy chunk can arrive after PublicSite's scroll-to-top on a client-side visit; start every
   // service page at its top once it is actually mounted (unless the URL targets an anchor).
   useEffect(() => { if (!window.location.hash) window.scrollTo(0, 0) }, [slug])
@@ -69,9 +72,9 @@ function ServiceLandingBody({ slug, locale, onAsk }: { slug: ServiceLandingSlug;
     document.querySelector('meta[name="twitter:title"]')?.setAttribute('content', d.title)
     document.querySelector('meta[name="twitter:description"]')?.setAttribute('content', d.description)
     upsertJsonLd('ld-breadcrumb', breadcrumbJsonLd(d.label, localePath(locale, `/${slug}`)))
-    upsertJsonLd('ld-faqpage', faqPageJsonLd(d.faq.map(([q, a]) => [q, faqPlain(a)] as const)))
+    upsertJsonLd('ld-faqpage', faqPageJsonLd(faq.map(([q, a]) => [q, faqPlain(a)] as const)))
     upsertJsonLd('ld-landing-service', landingServiceJsonLd(slug, d.label, d.description, locale))
-  }, [slug, locale, d])
+  }, [slug, locale, d, faq])
   const fill = (s: string) => s.replace('{apps}', String(auditStats.appsAudited)).replace('{critical}', String(auditStats.criticalFindings))
   const de = locale === 'de'
     const Icon = ICONS[slug]
@@ -91,11 +94,10 @@ function ServiceLandingBody({ slug, locale, onAsk }: { slug: ServiceLandingSlug;
     if (last?.kind === 'text') last.rows.push({ h2: sec.h2, p: sec.p })
     else blocks.push({ kind: 'text', rows: [{ h2: sec.h2, p: sec.p }] })
   }
-  const showcase = SHOWCASE[slug]?.[locale]
   const toCheck = (e: React.MouseEvent) => { e.preventDefault(); document.getElementById('domain-check')?.scrollIntoView({ behavior: 'smooth', block: 'start' }) }
 
   return <div className="data-solutions rfi-landing"><div className="data-wrap">
-    {showcase ? <><ShowcaseTop doc={showcase} locale={locale} slug={slug} onTalk={onAsk ? () => onAsk(d.label) : undefined} /></> : <>
+    {showcase ? <><ShowcaseTop doc={showcase} locale={locale} slug={slug} onTalk={onAsk ? topic => onAsk(topic ? `${d.label}: ${topic}` : d.label) : undefined} /></> : <>
     <header className="data-hero">
       <Reveal><div className="data-icon rfi-ri-box"><Icon size={30} stroke={1.6} /></div></Reveal>
       <div className="svc-title-row"><Reveal><h1>{d.h1}</h1></Reveal><BackToArea slug={slug} locale={locale} /></div>
@@ -172,7 +174,7 @@ function ServiceLandingBody({ slug, locale, onAsk }: { slug: ServiceLandingSlug;
       {/* Simeon 2026-11-22: the FAQ is an accordion list, followed by a "still have questions" card that opens the
           enquiry pop-up (one more lead point per service page). The answers stay in the DOM for search engines. */}
       <div className="svc-faq">
-        {d.faq.map(([q, a], i) => <Reveal key={q} delay={(i % 2) + 1}>
+        {faq.map(([q, a], i) => <Reveal key={q} delay={(i % 2) + 1}>
           <FaqItem q={q} a={a} id={`faq-${i}`} />
         </Reveal>)}
       </div>

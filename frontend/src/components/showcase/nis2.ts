@@ -47,7 +47,7 @@ export const PART: Partial<Record<LandingSlug, { en: ShowcaseDoc; de: ShowcaseDo
         'Rollen für Admin, Engineer, Analyst und Auditor, Anmeldung mit 2FA',
         'KI-Assistenten arbeiten über MCP in den Rechten, die Sie freigeben',
       ],
-      audienceH2: 'Für wen sich der Dienst lohnt',
+      audienceH2: 'Für wen lohnt sich der Dienst?',
       audience: [
         ['Softwarehäuser und SaaS-Anbieter', 'Fragebögen aus dem Einkauf Ihrer Kunden beantworten Sie mit Fakten aus Ihrem Code.'],
         ['Startups im Enterprise-Vertrieb', 'Wenn ein Großkunde nach Lieferkette und Schlüsseln fragt, liegt die Antwort im Portal bereit.'],
@@ -99,7 +99,7 @@ export const PART: Partial<Record<LandingSlug, { en: ShowcaseDoc; de: ShowcaseDo
         'Roles for admin, engineer, analyst and auditor, sign-in with 2FA',
         'AI assistants work over MCP within the permissions you grant',
       ],
-      audienceH2: 'Who the service is for',
+      audienceH2: 'Who is the service for?',
       audience: [
         ['Software houses and SaaS providers', 'You answer procurement questionnaires from your customers with facts taken from your own code.'],
         ['Startups selling to enterprises', 'When a large customer asks about supply chain and keys, the answer is waiting in the portal.'],
@@ -153,7 +153,7 @@ export const PART: Partial<Record<LandingSlug, { en: ShowcaseDoc; de: ShowcaseDo
         'Rollen für Admin, Engineer, Analyst und Auditor, Anmeldung mit 2FA',
         'KI-Assistenten arbeiten über MCP in den Rechten, die Sie freigeben',
       ],
-      audienceH2: 'Für wen sich die Beratung lohnt',
+      audienceH2: 'Für wen lohnt sich die Beratung?',
       audience: [
         ['Geschäftsführung', 'Sie behalten Ihre Pflichten nach Art. 20 im Blick und haben zu jeder Maßnahme einen Beleg zur Hand.'],
         ['IT-Leitung im Mittelstand', 'Sie bekommen eine klare Liste, welche Systeme und Lieferanten zuerst Aufmerksamkeit brauchen.'],
@@ -205,7 +205,7 @@ export const PART: Partial<Record<LandingSlug, { en: ShowcaseDoc; de: ShowcaseDo
         'Roles for admin, engineer, analyst and auditor, sign-in with 2FA',
         'AI assistants work over MCP within the permissions you grant',
       ],
-      audienceH2: 'Who the service is for',
+      audienceH2: 'Who is the service for?',
       audience: [
         ['Management', 'You keep your Article 20 duties in view and have a record at hand for every measure.'],
         ['IT leads in mid-sized firms', 'You get a clear list of which systems and suppliers need attention first.'],
@@ -260,7 +260,7 @@ export const PART: Partial<Record<LandingSlug, { en: ShowcaseDoc; de: ShowcaseDo
         'Rollen für Admin, Engineer, Analyst und Auditor, Anmeldung mit 2FA',
         'KI-Assistenten arbeiten über MCP in den Rechten, die Sie freigeben',
       ],
-      audienceH2: 'Für wen sich der Dienst lohnt',
+      audienceH2: 'Für wen lohnt sich der Dienst?',
       audience: [
         ['Unternehmen vor einer Zertifizierung', 'Ihre Prüfstelle erhält die Belege geordnet nach Kontrollen und beginnt ohne Rückfragen mit der Prüfung.'],
         ['SaaS-Anbieter und Startups', 'Sicherheitsfragebögen großer Kunden beantworten Sie mit Nachweisen aus dem Portal.'],
@@ -313,7 +313,7 @@ export const PART: Partial<Record<LandingSlug, { en: ShowcaseDoc; de: ShowcaseDo
         'Roles for admin, engineer, analyst and auditor, sign-in with 2FA',
         'AI assistants work over MCP within the permissions you grant',
       ],
-      audienceH2: 'Who the service is for',
+      audienceH2: 'Who is the service for?',
       audience: [
         ['Companies heading for certification', 'Your auditor receives evidence ordered by control and starts the audit with fewer follow-up questions.'],
         ['SaaS providers and startups', 'You answer large customers\' security questionnaires with proof from the portal.'],
@@ -367,7 +367,7 @@ export const PART: Partial<Record<LandingSlug, { en: ShowcaseDoc; de: ShowcaseDo
         'Rollen für Admin, Engineer, Analyst und Auditor, Anmeldung mit 2FA',
         'KI-Assistenten arbeiten über MCP in den Rechten, die Sie freigeben',
       ],
-      audienceH2: 'Für wen sich der Dienst lohnt',
+      audienceH2: 'Für wen lohnt sich der Dienst?',
       audience: [
         ['Unternehmen ohne Sicherheitsabteilung', 'Wir übernehmen Prüfung und Behebung, und mit dem Managed SOC arbeitet ein festes Team für Sie.'],
         ['KMU und Startups in der Region', 'Sie starten mit einem einzelnen Test und erweitern den Umfang, wenn Ihr Unternehmen wächst.'],
@@ -419,7 +419,7 @@ export const PART: Partial<Record<LandingSlug, { en: ShowcaseDoc; de: ShowcaseDo
         'Roles for admin, engineer, analyst and auditor, sign-in with 2FA',
         'AI assistants work over MCP within the permissions you grant',
       ],
-      audienceH2: 'Who the service is for',
+      audienceH2: 'Who is the service for?',
       audience: [
         ['Companies without a security department', 'We take over testing and remediation, and with the managed SOC a dedicated team works for you.'],
         ['SMEs and startups in the region', 'You begin with a single test and widen the scope as your company grows.'],

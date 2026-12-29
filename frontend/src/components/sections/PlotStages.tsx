@@ -186,13 +186,6 @@ export function Bento({ items }: { items: { text: string; plot: PlotName }[] }) 
   return <div ref={ref} className="plt-bento">{items.map(f => <article key={f.text} data-scene><p>{f.text}</p><CardArt name={f.plot} /></article>)}</div>
 }
 
-/* ---------- Große Zeilen: Titel links, Erklärung rechts ---------- */
-export function BigRows({ items }: { items: { title: string; text: string; icon: ReactNode }[] }) {
-  const ref = useRef<HTMLDivElement>(null)
-  useScrub(ref, 'view')
-  return <div ref={ref} className="plt-rows">{items.map(f => <div key={f.title} data-scene><Node>{f.icon}</Node><h3>{f.title}</h3><p>{f.text}</p></div>)}</div>
-}
-
 /* ---------- Zeichnung beim Eintauchen: steht sofort fertig da und bewegt sich weiter ---------- */
 export function DiveArt({ name }: { name: PlotName }) {
   const ref = useRef<HTMLCanvasElement>(null)

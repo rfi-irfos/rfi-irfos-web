@@ -17,7 +17,7 @@ import { FaqItem } from '../FaqItem'
 import { upsertJsonLd, faqPageJsonLd } from '../../lib/structuredData'
 import { faqPlain } from '../../lib/faqText'
 import { Reveal, OUTPUT_TAG_HUES, pageZoom, FilmPanel, useMobile } from './shared'
-import { DeckStage, FlowStage } from './PlotStages'
+import { DeckStage, FlowStage, DiveArt } from './PlotStages'
 import { NumbersRow } from './ScrollFx'
 import { useRails } from '../../hooks/useRails'
 import { useLocale } from '../../hooks/useLocale'
@@ -358,13 +358,15 @@ function EarlyAccessCard({ onRequest }: { onRequest: () => void }) {
     return () => { document.getElementById('ld-faqpage')?.remove() }
   }, [e.faq])
   return (
-    <div className="wm-wrap wm-early-narrow">
+    <div className="wm-wrap plt-ask">
       <Reveal>
-        <div className="wm-early wm-card">
-          <div className="wm-compare-icon wm-early-icon"><IconKey size={22} stroke={1.7} /></div>
-          <h3>{e.heading}</h3>
-          <p>{e.sub}</p>
-          <button type="button" className="wm-btn-primary wm-early-cta" data-testid="early-access-request" onClick={onRequest}>{e.cta}</button>
+        <div className="plt-access">
+          <div>
+            <h2>{e.heading}</h2>
+            <p>{e.sub}</p>
+            <button type="button" className="wm-btn-primary" data-testid="early-access-request" onClick={onRequest}>{e.cta}</button>
+          </div>
+          <DiveArt name="feeds" />
         </div>
       </Reveal>
       <Reveal><h2 className="wm-faq-head">{e.faqHeading}</h2></Reveal>
@@ -386,7 +388,7 @@ export function WorldModelSection({ onRequestEarlyAccess }: { onRequestEarlyAcce
   const rails = useRails(useMobile(900))
   const example = usePickedChains()[0]
   const head = <Reveal><div className="wm-section-head wm-section-head--gapped"><h2>{w.reasoningIntro.heading}</h2><p>{w.reasoningIntro.sub}</p></div></Reveal>
-  const scrollToApi = () => document.querySelector('.wm-early')?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+  const scrollToApi = () => document.querySelector('.plt-access')?.scrollIntoView({ behavior: 'smooth', block: 'center' })
   return (
     <div className="wm">
       <section className="wm-section"><HeroBlock onApiRequest={scrollToApi} /></section>

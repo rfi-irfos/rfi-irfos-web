@@ -47,7 +47,7 @@ export const PART: Partial<Record<LandingSlug, { en: ShowcaseDoc; de: ShowcaseDo
         'Rollen für Admin, Engineer, Analyst und Auditor, Anmeldung mit 2FA',
         'KI-Assistenten arbeiten über MCP in den Rechten, die Sie freigeben',
       ],
-      audienceH2: 'Für wen sich die Prüfung lohnt',
+      audienceH2: 'Für wen lohnt sich die Prüfung?',
       audience: [
         ['Teams vor dem Release', 'Sie erfahren vor der Veröffentlichung, welche Schlüssel und Einstellungen im Build stecken.'],
         ['Startups im Enterprise-Vertrieb', 'Große Kunden fragen nach Belegen, und der Bericht liefert sie mit Fundstelle und Fix.'],
@@ -99,7 +99,7 @@ export const PART: Partial<Record<LandingSlug, { en: ShowcaseDoc; de: ShowcaseDo
         'Roles for admin, engineer, analyst and auditor, sign-in with 2FA',
         'AI assistants work over MCP within the permissions you grant',
       ],
-      audienceH2: 'Who the review is for',
+      audienceH2: 'Who is the review for?',
       audience: [
         ['Teams before a release', 'You learn before publishing which keys and settings sit inside the build.'],
         ['Startups selling to enterprises', 'Large customers ask for proof, and the report supplies it with location and fix.'],
@@ -153,7 +153,7 @@ export const PART: Partial<Record<LandingSlug, { en: ShowcaseDoc; de: ShowcaseDo
         'Rollen für Admin, Engineer, Analyst und Auditor, Anmeldung mit 2FA',
         'Eine Kontrolle als erfüllt bestätigt in der Compliance-Ansicht nur ein Mensch',
       ],
-      audienceH2: 'Für wen sich die Prüfung lohnt',
+      audienceH2: 'Für wen lohnt sich die Prüfung?',
       audience: [
         ['Datenschutzverantwortliche', 'Sie erhalten Belege aus dem Build und können Verzeichnis und Einwilligungstext damit abgleichen.'],
         ['App-Anbieter in mehreren Ländern', 'Ein gemeinsamer Build wird einmal geprüft, nationale Besonderheiten stehen als Hinweise im Bericht.'],
@@ -205,7 +205,7 @@ export const PART: Partial<Record<LandingSlug, { en: ShowcaseDoc; de: ShowcaseDo
         'Roles for admin, engineer, analyst and auditor, sign-in with 2FA',
         'Only a human can confirm a control as fulfilled in the compliance view',
       ],
-      audienceH2: 'Who the review is for',
+      audienceH2: 'Who is the review for?',
       audience: [
         ['Data protection officers', 'You receive evidence from the build to compare against your records and consent text.'],
         ['App providers in several countries', 'One shared build is reviewed once, and national particulars appear as notes in the report.'],
@@ -259,7 +259,7 @@ export const PART: Partial<Record<LandingSlug, { en: ShowcaseDoc; de: ShowcaseDo
         'Rollen für Admin, Engineer, Analyst und Auditor, Anmeldung mit 2FA',
         'Berichte als PDF im Vault, jede Änderung im Activity Log',
       ],
-      audienceH2: 'Für wen sich der Check lohnt',
+      audienceH2: 'Für wen lohnt sich der Check?',
       audience: [
         ['Produktteams', 'Sie sehen vor dem Release, welche Bibliotheken neu im Build sind und was sie senden.'],
         ['Datenschutz und Recht', 'Ihre Verzeichnisse und Einwilligungstexte stützen sich auf eine belegte Liste aller SDKs.'],
@@ -311,7 +311,7 @@ export const PART: Partial<Record<LandingSlug, { en: ShowcaseDoc; de: ShowcaseDo
         'Roles for admin, engineer, analyst and auditor, sign-in with 2FA',
         'Reports as PDF in the vault, every change in the activity log',
       ],
-      audienceH2: 'Who the check is for',
+      audienceH2: 'Who is the check for?',
       audience: [
         ['Product teams', 'Before a release you see which libraries are new in the build and what they send.'],
         ['Privacy and legal', 'Your records and consent texts rest on an evidenced list of every SDK.'],
@@ -365,7 +365,7 @@ export const PART: Partial<Record<LandingSlug, { en: ShowcaseDoc; de: ShowcaseDo
         'Rollen für Admin, Engineer, Analyst und Auditor, Anmeldung mit 2FA',
         'KI-Assistenten arbeiten über MCP in den Rechten, die Sie freigeben',
       ],
-      audienceH2: 'Für wen sich die Prüfung lohnt',
+      audienceH2: 'Für wen lohnt sich die Prüfung?',
       audience: [
         ['Anbieter von Chatbots und Companions', 'Sie erfahren, was Ihre App mit Gesprächen tut, bevor es eine Aufsichtsbehörde fragt.'],
         ['Unternehmen mit KI-Assistenten', 'Berechtigungen, Datenflüsse und Speicherorte Ihres Assistenten liegen belegt auf dem Tisch.'],
@@ -417,7 +417,7 @@ export const PART: Partial<Record<LandingSlug, { en: ShowcaseDoc; de: ShowcaseDo
         'Roles for admin, engineer, analyst and auditor, sign-in with 2FA',
         'AI assistants work over MCP within the permissions you grant',
       ],
-      audienceH2: 'Who the review is for',
+      audienceH2: 'Who is the review for?',
       audience: [
         ['Chatbot and companion providers', 'You learn what your app does with conversations before a regulator asks.'],
         ['Companies with AI assistants', 'Permissions, data flows and storage locations of your assistant lie on the table with evidence.'],

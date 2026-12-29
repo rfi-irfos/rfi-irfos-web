@@ -2,6 +2,7 @@
 // scrolled down to the contact form. It uses the page's own form state and submit handler (PublicSite.tsx), so the CRM relay,
 // the honeypot and the lead beacon are the same as for the contact form below.
 import { useEffect, useRef } from 'react'
+import { createPortal } from 'react-dom'
 import { useLocale } from '../../hooks/useLocale'
 import { FormStateIcon, TEAL } from './shared'
 import { Field, INPUT, type TipForm } from './Submit'
@@ -20,24 +21,28 @@ export function ManagedSocModal({ tipForm, setTipForm, tipFormState, submitTip, 
   const f = t.submit.form
   const m = t.pricing.managedSoc
   const firstRef = useRef<HTMLInputElement>(null)
+  // The page passes a new onClose on every keystroke. The ref keeps the effects below from running again and pulling the focus back to the name field.
+  const close = useRef(onClose)
+  useEffect(() => { close.current = onClose }, [onClose])
 
   useEffect(() => {
     const prevOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
     firstRef.current?.focus()
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose() }
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') close.current() }
     window.addEventListener('keydown', onKey)
     return () => { window.removeEventListener('keydown', onKey); document.body.style.overflow = prevOverflow }
-  }, [onClose])
+  }, [])
 
   // Once the request is sent the pop-up closes itself after a moment, long enough to read the confirmation on the button.
   useEffect(() => {
     if (tipFormState !== 'ok') return
-    const id = window.setTimeout(onClose, 2200)
+    const id = window.setTimeout(() => close.current(), 2200)
     return () => window.clearTimeout(id)
-  }, [tipFormState, onClose])
+  }, [tipFormState])
 
-  return (
+  // On the body, so the window also opens above the zoomed-in detail view
+  return createPortal(
     <div className="rfi-req-overlay" onMouseDown={e => { if (e.target === e.currentTarget) onClose() }} data-testid={testId}>
       <div className="rfi-req-panel fx-panel" role="dialog" aria-modal="true" aria-labelledby="managed-soc-modal-title">
         <button type="button" className="rfi-req-close" onClick={onClose} aria-label={t.login.close} title={t.login.close}>
@@ -81,6 +86,7 @@ export function ManagedSocModal({ tipForm, setTipForm, tipFormState, submitTip, 
           )}
         </form>
       </div>
-    </div>
+    </div>,
+    document.body,
   )
 }
