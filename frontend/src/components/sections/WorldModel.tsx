@@ -9,16 +9,17 @@
 // causality-chain presence here now, not a preview of something bigger.
 import { useEffect, useRef, useState, type CSSProperties, type MouseEvent as ReactMouseEvent } from 'react'
 import {
-  IconActivity, IconAlertTriangle, IconBolt, IconBroadcast, IconBug, IconBuildingSkyscraper, IconChartLine,
-  IconCircleCheck, IconCloudRain, IconFlame, IconFlask,
-  IconMountain, IconRoute, IconShieldLock, IconShip, IconSnowflake, IconTrain,
-  IconX,
+  IconActivity, IconAlertTriangle, IconBolt, IconBuildingSkyscraper, IconChartLine, IconCloudRain, IconFlask, IconMountain, IconRoute, IconShieldLock, IconShip, IconSnowflake, IconArrowsSplit, IconBuildingFactory2, IconBuildingWarehouse, IconContainer, IconPlant2, IconChartCandle, IconShoppingCart, IconTrendingUp,
 } from '@tabler/icons-react'
 import { IconUsersGroup, IconKey, IconMessageQuestion } from '@tabler/icons-react'
+import { IconHourglassHigh as KpiHistory, IconHeartbeat as KpiLive, IconWorld as KpiGraph, IconTopologyStar3 as KpiEdges, IconBroadcast as KpiStreams, IconCategory2 as KpiDomains } from '@tabler/icons-react'
 import { FaqItem } from '../FaqItem'
 import { upsertJsonLd, faqPageJsonLd } from '../../lib/structuredData'
 import { faqPlain } from '../../lib/faqText'
-import { Reveal, OUTPUT_TAG_HUES, pageZoom, FilmPanel } from './shared'
+import { Reveal, OUTPUT_TAG_HUES, pageZoom, FilmPanel, useMobile } from './shared'
+import { DeckStage, FlowStage } from './PlotStages'
+import { NumbersRow } from './ScrollFx'
+import { useRails } from '../../hooks/useRails'
 import { useLocale } from '../../hooks/useLocale'
 import { localeHref } from '../../lib/localeHref'
 // Stable URL (Lighthouse R88), see Squad.tsx: the watch page /world-model/film/ links the same file.
@@ -44,146 +45,6 @@ function useSpotlight<T extends HTMLElement>() {
   return { ref, onMouseMove }
 }
 
-type FeedEntry = { id: string; kind: string; title: string; time: string; detail?: string }
-
-// Each category gets its own icon AND its own color (live feedback: uniform
-// teal icons "read as one thing" - a scanning eye needs color to tell seismic
-// from maritime from infrastructure at a glance, the way a real ops feed does).
-// security/cyber/fire added 2026-09-01, ANOMALY/HUB/PREDICTION/CHANGE removed
-// same day - the relay first shipped bi_api's /reasoning/feed (graph-internal
-// entries like "SANCTIONED:NK-RKmRD2fUstkjpbfmxVoNg4 --SANCTIONED_UNDER?->
-// PROGRAM:US-RUSHAR"), which read as pure jargon (live feedback: "das sagt
-// mir genau gar nichts... war eig besser als beim livestream globale
-// echtzeitwarnungen drinnen standen nich das reasoning"). worldmodel_feed_
-// relay.py now reads world_model/datasets/live/{earthquakes,weather_events,
-// conflicts,cyber_attacks,fires} directly instead - real event data with a
-// place name and a magnitude, not a graph node ID.
-const FEED_META: Record<string, { icon: typeof IconActivity; color: string }> = {
-  seismic:        { icon: IconActivity,   color: '#ff6b5e' },
-  weather:        { icon: IconCloudRain,  color: '#ffa94d' },
-  maritime:       { icon: IconShip,       color: '#4dabf7' },
-  infrastructure: { icon: IconTrain,      color: '#94a3b8' },
-  model:          { icon: IconBroadcast,  color: 'var(--accent)' },
-  security:       { icon: IconShieldLock, color: '#c77dff' },
-  cyber:          { icon: IconBug,        color: '#ff6b5e' },
-  fire:           { icon: IconFlame,      color: '#ff922b' },
-}
-
-// Illustrative fallback, shown only when GET /api/worldmodel-feed is unreachable
-// (e.g. plain `vite dev` with no backend/proxy running) or hasn't shipped real
-// entries yet. The live-status dot and heading both switch to an explicit
-// "example data" state whenever this path is the one actually rendering, so a
-// visitor is never shown a placeholder disguised as a live feed.
-// Enough rows to fill the column next to the six chain cards; the panel clips whatever does not fit.
-const FEED_DISPLAY_COUNT = 14
-
-const FEED_FALLBACK: FeedEntry[] = [
-  { id: 'ex-1', kind: 'seismic', title: 'M4.8 aftershock, Sumatra region', time: '07:24 UTC', detail: 'Aftershock probability updated continuously via the Omori-Utsu model against the USGS earthquake feed.' },
-  { id: 'ex-2', kind: 'weather', title: 'Heavy rainfall system, Southeast Asia', time: '07:18 UTC', detail: 'Precipitation intensity cross-checked against the affected region\'s historical flood threshold.' },
-  { id: 'ex-3', kind: 'maritime', title: 'Vessel reroute, Strait of Hormuz', time: '07:16 UTC', detail: 'AIS position change flagged against the shipping-lane baseline for this route.' },
-  { id: 'ex-4', kind: 'infrastructure', title: 'Rail delay cluster, DB network', time: '07:11 UTC', detail: 'Multiple correlated delays on the same line segment within a short window.' },
-  { id: 'ex-5', kind: 'model', title: 'Checkpoint evaluated, AUC 0.769', time: '06:58 UTC', detail: 'Nightly retraining run scored against the held-out validation split before acceptance.' },
-  { id: 'ex-6', kind: 'fire', title: 'Wildfire perimeter grows, Attica', time: '06:51 UTC', detail: 'Satellite hotspot count compared with the burn perimeter from the previous pass.' },
-  { id: 'ex-7', kind: 'cyber', title: 'Ransomware advisory, port operator', time: '06:44 UTC', detail: 'Public advisory linked to the terminal systems it names and the routes they serve.' },
-  { id: 'ex-8', kind: 'maritime', title: 'Anchorage queue rises, Rotterdam', time: '06:37 UTC', detail: 'Vessels waiting offshore counted against the seasonal queue baseline.' },
-  { id: 'ex-9', kind: 'weather', title: 'Heat alert issued, Po Valley', time: '06:29 UTC', detail: 'Forecast peak temperature compared with the regional grid-load record.' },
-  { id: 'ex-10', kind: 'seismic', title: 'M5.1 earthquake, central Chile', time: '06:21 UTC', detail: 'Event matched to nearby ports, mines and power lines within the shaking radius.' },
-  { id: 'ex-11', kind: 'infrastructure', title: 'Grid frequency dip, Iberia', time: '06:14 UTC', detail: 'Frequency trace compared with the load-shedding thresholds of the operator.' },
-  { id: 'ex-12', kind: 'security', title: 'Route risk raised, Red Sea', time: '06:02 UTC', detail: 'Incident reports aggregated against the insured-route classification.' },
-]
-
-function FeedDetailModal({ entry, meta, kindLabel, onClose }: {
-  entry: FeedEntry; meta: { icon: typeof IconActivity; color: string }; kindLabel: string; onClose: () => void
-}) {
-  const Icon = meta.icon
-  useEffect(() => {
-    const onKey = (ev: KeyboardEvent) => { if (ev.key === 'Escape') onClose() }
-    document.addEventListener('keydown', onKey)
-    return () => document.removeEventListener('keydown', onKey)
-  }, [onClose])
-  // Deliberately scoped to the Live-Feed card itself, not the viewport (live
-  // feedback 2026-08-31: a full-viewport-centered modal "wasn't as sleek" as
-  // one contained inside the panel it was opened from) - .wm-panel is
-  // position:relative, this is position:absolute filling that box exactly.
-  return (
-    <div className="wm-modal-backdrop" onClick={onClose}>
-      <div className="wm-modal wm-card" onClick={ev => ev.stopPropagation()}>
-        <button type="button" className="wm-modal-close" onClick={onClose} aria-label="Close"><IconX size={18} /></button>
-        <div className="wm-feed-icon wm-modal-icon" style={{ color: meta.color, borderColor: `color-mix(in srgb, ${meta.color} 40%, transparent)` }}><Icon size={22} stroke={1.7} /></div>
-        <span className="wm-feed-tag">{kindLabel}</span>
-        <h3 className="wm-modal-title">{entry.title}</h3>
-        <div className="wm-feed-time">{entry.time}</div>
-        {entry.detail && <p className="wm-modal-detail">{entry.detail}</p>}
-      </div>
-    </div>
-  )
-}
-
-function LiveFeedWidget() {
-  const { t } = useLocale()
-  const w = t.worldModel
-  const [entries, setEntries] = useState<FeedEntry[] | null>(null)
-  const [live, setLive] = useState(false)
-  const [openId, setOpenId] = useState<string | null>(null)
-
-  useEffect(() => {
-    let cancelled = false
-    fetch('/api/worldmodel-feed')
-      .then(res => { if (!res.ok) throw new Error(String(res.status)); return res.json() })
-      // A successful, empty array (e.g. right after a backend restart, before
-      // the relay's next 5-minute tick lands) is still "live" - it's a real,
-      // reachable response, just momentarily empty. Only a thrown error
-      // (network failure or non-2xx below) means "not reachable".
-      .then((data: FeedEntry[]) => { if (!cancelled && Array.isArray(data)) { setEntries(data); setLive(true) } })
-      .catch(() => { if (!cancelled) { setEntries(FEED_FALLBACK); setLive(false) } })
-    return () => { cancelled = true }
-  }, [])
-
-  // Capped display (live feedback 2026-09-13): the relay posts up to 25 real
-  // entries, but the panel was designed around the 5-item fallback list -
-  // showing all 25 turns it into a dense, constantly-scrolling list next to
-  // the calmer 5-row chains panel. Slice to the newest FEED_DISPLAY_COUNT
-  // instead of the full batch; ingestion/storage still keeps all of them.
-  const rows = (entries ?? FEED_FALLBACK).slice(0, FEED_DISPLAY_COUNT)
-  const openEntry = rows.find(r => r.id === openId) ?? null
-
-  return (
-    <div className="wm-panel-col">
-    <div className="wm-panel wm-card">
-      <div className="wm-chain-list wm-feed-list">
-      {rows.length === 0 && <p style={{ color: 'var(--text2)', fontSize: 'var(--fs-small)' }}>{w.liveFeed.empty}</p>}
-      {rows.map(entry => {
-        const meta = FEED_META[entry.kind] ?? FEED_META.model
-        const Icon = meta.icon
-        const kindLabel = w.liveFeed.kinds[entry.kind] ?? entry.kind
-        return (
-          <div key={entry.id} className="wm-feed-item">
-          <button type="button" className="wm-feed-row" onClick={() => setOpenId(entry.id)}>
-            <div className="wm-feed-icon" style={{ color: meta.color, borderColor: `color-mix(in srgb, ${meta.color} 40%, transparent)` }}><Icon size={17} stroke={1.7} /></div>
-            <div className="wm-feed-body">
-              <div className="wm-feed-title">{entry.title}</div>
-              <div className="wm-feed-time">{entry.time}</div>
-            </div>
-            <span className="wm-feed-tag">{kindLabel}</span>
-            {live && <span className="wm-feed-new"><IconCircleCheck size={11} />{w.liveFeed.newBadge}</span>}
-          </button>
-          </div>
-        )
-      })}
-      </div>
-      {openEntry && (
-        <FeedDetailModal
-          entry={openEntry}
-          meta={FEED_META[openEntry.kind] ?? FEED_META.model}
-          kindLabel={w.liveFeed.kinds[openEntry.kind] ?? openEntry.kind}
-          onClose={() => setOpenId(null)}
-        />
-      )}
-    </div>
-    </div>
-  )
-}
-
 // Only the icon keys actually used by the five curated chains shown here
 // (content/*.ts `causalChains.chains[i].icon`) - not the full ~150-key dict
 // CausalChains.tsx owns, since only these five are ever rendered on this page.
@@ -192,20 +53,28 @@ const CHAIN_ICONS: Record<string, typeof IconActivity> = {
   snowflake: IconSnowflake, shield: IconShieldLock, ship: IconShip, bolt: IconBolt,
 }
 // Six of the 20 register chains, trigger plus five traced steps each (Simeon 2026-12-01: deeper chains, a sixth card, one colour per card).
-const CHAIN_STEPS = 6
+// Drei Stufen je Kette (Simeon 29.12.2026): Auslöser, Weitergabe, Folge. Zahlen sind Stellen in nodes, 0 ist der Titel.
+const CHAIN_STEPS: Record<string, number[]> = { snowflake: [1, 4, 5] }, STEPS_DEFAULT = [1, 3, 5]
+const chainSteps = (ch: { icon: string; nodes: readonly string[] }) => (CHAIN_STEPS[ch.icon] ?? STEPS_DEFAULT).map(i => ch.nodes[i])
 const CHAIN_PICK = [0, 1, 3, 4, 8, 9]
 
+// The scrolling version follows one example all the way (Simeon 29.12.2026): the earthquake, trigger plus eight stations of its register chain.
+const EXAMPLE: [node: number, Icon: typeof IconActivity][] = [[0, IconActivity], [1, IconBuildingWarehouse], [3, IconArrowsSplit], [5, IconContainer], [7, IconTrendingUp], [8, IconPlant2], [9, IconBuildingFactory2], [13, IconChartCandle], [16, IconShoppingCart]]
+
+function usePickedChains() {
+  const all = useLocale().t.causalChains.chains ?? []
+  return CHAIN_PICK.map(i => all[i]).filter(Boolean)
+}
+
 function ChainsPreview() {
-  const { t } = useLocale()
-  const all = t.causalChains.chains ?? []
-  const chains = CHAIN_PICK.map(i => all[i]).filter(Boolean)
+  const chains = usePickedChains()
   return (
     <div className="wm-panel-col">
     <div className="wm-panel wm-card">
       <div className="wm-chaincards">
       {chains.map((chain, ci) => {
         const ChainIcon = CHAIN_ICONS[chain.icon] ?? IconActivity
-        const steps = chain.nodes.slice(1, CHAIN_STEPS)
+        const steps = chainSteps(chain)
         return (
           <div key={chain.title} className="wm-chaincard" style={{ ['--cc' as string]: `var(--ic-${ci + 1})` }}>
             <div className="wm-chaincard-head"><span className="wm-chaincard-ic"><ChainIcon size={15} stroke={1.8} /></span>{chain.nodes[0]}</div>
@@ -257,6 +126,7 @@ function HeroBlock({ onApiRequest }: { onApiRequest: () => void }) {
 
 // One soft colour per KPI visualizer (tokens --ic-N, index.css), so the six cards read as six different things.
 const STAT_IC = [1, 3, 2, 4, 5, 6]
+const KPI_ICONS = [KpiHistory, KpiLive, KpiGraph, KpiEdges, KpiStreams, KpiDomains]
 
 type LiveStats = { nodes: number; edges: number; live_observations: number; live_streams: number; as_of: string }
 
@@ -275,7 +145,7 @@ function useLiveStats(): LiveStats | null {
   return stats
 }
 
-function StatsRow() {
+function StatsRow({ moving = false }: { moving?: boolean }) {
   const { t, locale } = useLocale()
   const live = useLiveStats()
   const base = t.worldModel.stats
@@ -288,6 +158,7 @@ function StatsRow() {
     s.streams = { ...base.streams, value: nf.format(live.live_streams) }
   }
   const keys: (keyof typeof s)[] = ['historical', 'live', 'nodes', 'edges', 'streams', 'domains']
+  if (moving) return <NumbersRow className="plt-kpis" items={keys.map((key, i) => { const Icon = KPI_ICONS[i]; return { n: s[key].value, label: s[key].label, icon: <div className="plt-node plt-node--still" aria-hidden="true"><i><Icon stroke={1.6} /></i><Icon stroke={1.6} /></div> } })} />
   return (
     <Reveal>
       <div className="wm-statband wm-statband--k1">
@@ -443,6 +314,7 @@ function ComparisonBlock({ onTalk }: { onTalk: () => void }) {
   )
 }
 
+const USE_CASE_PLOTS = ['contour', 'net', 'market', 'radar', 'fit', 'matrix'] as const
 const USE_CASE_IB = [4, 1, 8, 2, 7, 5]
 const USE_CASE_ICONS = [IconAlertTriangle, IconRoute, IconChartLine, IconShieldLock, IconFlask, IconBuildingSkyscraper]
 
@@ -511,11 +383,22 @@ function EarlyAccessCard({ onRequest }: { onRequest: () => void }) {
 export function WorldModelSection({ onRequestEarlyAccess }: { onRequestEarlyAccess: () => void }) {
   const { t } = useLocale()
   const w = t.worldModel
+  const rails = useRails(useMobile(900))
+  const example = usePickedChains()[0]
+  const head = <Reveal><div className="wm-section-head wm-section-head--gapped"><h2>{w.reasoningIntro.heading}</h2><p>{w.reasoningIntro.sub}</p></div></Reveal>
   const scrollToApi = () => document.querySelector('.wm-early')?.scrollIntoView({ behavior: 'smooth', block: 'center' })
   return (
     <div className="wm">
       <section className="wm-section"><HeroBlock onApiRequest={scrollToApi} /></section>
       <section id="wm-comparison" className="wm-section"><ComparisonBlock onTalk={onRequestEarlyAccess} /></section>
+      {/* Animated since 29.12.2026 (Simeon's picks K1 and N2); the calm version below stays for reduced motion and the prerender. */}
+      {rails ? <>
+        <section id="wm-reasoning" className="wm-section">
+          <FlowStage head={head} steps={EXAMPLE.map(([n, Icon]) => ({ text: example.nodes[n], icon: <Icon stroke={2} aria-hidden /> }))} />
+          <div className="wm-wrap"><StatsRow moving /></div>
+        </section>
+        <section className="wm-section"><DeckStage id="wm-usecases" title={w.useCases.heading} sub={w.useCases.sub} cards={w.useCases.cards.map((c, i) => ({ title: c.title, text: `${c.body} ${c.body2}`, plot: USE_CASE_PLOTS[i] }))} /></section>
+      </> : <>
       <section id="wm-reasoning" className="wm-section">
         <div className="wm-wrap">
           {/* Reverted 2026-09-13 (Simeon, second look): boxing the heading
@@ -524,13 +407,7 @@ export function WorldModelSection({ onRequestEarlyAccess }: { onRequestEarlyAcce
               section head on this page (and Squad's) now sits bare on the
               page background - only the actual content grid gets the framed
               .wm-section-box. */}
-          <Reveal>
-            <div className="wm-section-head wm-section-head--gapped">
-              <h2>{w.reasoningIntro.heading}</h2>
-              <p>{w.reasoningIntro.sub}</p>
-            </div>
-          </Reveal>
-          <StatsRow />
+          {head}
           <div className="wm-section-box">
             <div className="wm-split">
               {/* Same two-tier contrast as the comparison box (live feedback
@@ -539,12 +416,13 @@ export function WorldModelSection({ onRequestEarlyAccess }: { onRequestEarlyAcce
                   --bg box around it is what makes --wm-surface read as blue
                   by contrast, not the card colour itself). */}
               <Reveal><ChainsPreview /></Reveal>
-              <Reveal delay={1}><LiveFeedWidget /></Reveal>
             </div>
           </div>
+          <StatsRow />
         </div>
       </section>
       <section className="wm-section"><UseCasesGrid /></section>
+      </>}
       <section className="wm-section wm-section--last"><EarlyAccessCard onRequest={onRequestEarlyAccess} /></section>
     </div>
   )

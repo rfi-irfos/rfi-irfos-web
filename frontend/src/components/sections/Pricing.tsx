@@ -42,8 +42,8 @@ import { Reveal, useMobile } from './shared'
 import { FaqItem } from '../FaqItem'
 import { useLocale, type Locale } from '../../hooks/useLocale'
 import { InitialReviewFlow } from './InitialReviewFlow'
+import { SocClock } from './PlotStages'
 import { useRef, useState } from 'react'
-import { IconRadar, IconBolt, IconCode, IconUsers, IconStack2, IconCertificate, IconListCheck, IconLayoutDashboard } from '@tabler/icons-react'
 import { IconLogin, IconHeartRateMonitor } from '@tabler/icons-react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { IconBulb, IconShieldLock, IconDatabase, IconTrendingUp, IconTerminal2 } from '@tabler/icons-react'
@@ -347,11 +347,8 @@ export function PricingSection({
                   for teams without in-house capacity, 24/7 monitoring, 1 h incident
                   response, fix within 24 h. Merged with the former Enterprise band
                   (custom surfaces, MSP, multi-tenant, white-label, SLAs) the same day. */}
-              <div id="pricing-managed-soc" className="fx-soc" style={{ scrollMarginTop: 84, marginTop: 14, border: '1px solid var(--border)', borderRadius: 16, padding: tablet ? '28px 22px' : '36px 36px', display: 'grid', gridTemplateColumns: tablet ? '1fr' : 'minmax(0, 0.8fr) minmax(0, 1.2fr)', gap: tablet ? 22 : 40, alignItems: 'center' }}>
-                <div>
-                  <h2 style={{ fontSize: 'clamp(1.5rem, 2.4vw, 2rem)', color: 'var(--text)', margin: '0 0 20px', lineHeight: 1.15 }}>{t.pricing.managedSoc.heading}</h2>
-                  <p style={{ fontSize: 'var(--fs-body)', color: 'var(--text2)', lineHeight: 1.5, margin: '-8px 0 18px' }}>{t.pricing.managedSoc.price}</p>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 16, flexWrap: 'wrap' }}>
+              <div id="pricing-managed-soc" className="fx-soc" style={{ scrollMarginTop: 84, marginTop: 14, border: '1px solid var(--border)', borderRadius: 16, padding: tablet ? '24px 20px' : '28px 40px' }}>
+                <SocClock points={t.pricing.managedSoc.points} actions={<>
                     {/* Simeon 18.11.: a visitor who looks for the customer portal gets the window with sign-in and access here as well. */}
                     <button type="button" onClick={onOpenLogin} aria-haspopup="dialog" data-testid="managed-soc-sign-in" className="btn-frost" style={{ padding: '12px 22px', borderRadius: 8, fontWeight: 700, fontSize: 'var(--fs-body)', whiteSpace: 'nowrap', cursor: 'pointer' }}>
                       <IconLogin size={18} stroke={2} aria-hidden />{t.login.requestPortalAccess}
@@ -359,19 +356,10 @@ export function PricingSection({
                     <button type="button" className="fx-cta-glass" onClick={() => onSelectTier('Managed SOC')} style={{ padding: '12px 22px', borderRadius: 10, fontWeight: 700, fontSize: 'var(--fs-body)', cursor: 'pointer', whiteSpace: 'nowrap' }}>
                       <IconHeartRateMonitor size={18} stroke={2} aria-hidden />{t.pricing.managedSoc.cta}
                     </button>
-                  </div>
-                </div>
-                <div style={{ display: 'grid', gridTemplateColumns: tablet ? '1fr' : '1fr 1fr', gap: 12 }}>
-                  {t.pricing.managedSoc.points.map((pt, i) => {
-                    const Icon = [IconRadar, IconBolt, IconCode, IconUsers, IconStack2, IconCertificate, IconListCheck, IconLayoutDashboard][i] ?? IconRadar
-                    return (
-                      <div key={pt} className="fx-tile fx-tile--static" style={{ ['--tile-hue' as string]: 'var(--accent-text)', padding: '16px 16px', borderRadius: 14, display: 'flex', gap: 12, alignItems: 'flex-start' }}>
-                        <Icon size={22} stroke={1.6} style={{ color: 'var(--accent-text)', flexShrink: 0, marginTop: 1 }} />
-                        <span style={{ fontSize: 'var(--fs-small)', color: 'var(--text)', fontWeight: 600, lineHeight: 1.4 }}>{pt}</span>
-                      </div>
-                    )
-                  })}
-                </div>
+                </>}>
+                  <h2>{t.pricing.managedSoc.heading}</h2>
+                  <p style={{ fontSize: 'var(--fs-body)', color: 'var(--text)', lineHeight: 1.5, margin: 0 }}>{t.pricing.managedSoc.price}</p>
+                </SocClock>
               </div>
           </Reveal>
 

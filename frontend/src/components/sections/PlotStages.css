@@ -1,0 +1,179 @@
+/* Bewegte Abschnitte der Unterseiten. Schienen und Bühnen kommen aus ScrollFx.css. */
+.irf-rail.plt-rail { margin: 0; }
+.plt-rail canvas, .plt-soc canvas { display: block; width: 100%; }
+
+/* ---------- Ablauf als Strang ---------- */
+.plt-chains { display: flex; flex-direction: column; padding: 92px 0 36px; box-sizing: border-box; }
+.plt-chains .wm-section-head { margin: 0 auto 20px; }
+.plt-chains__area { position: relative; flex: 1; min-height: 0; margin-top: 14px; }
+.plt-chains__area > canvas { position: absolute; inset: 0; height: 100%; }
+.plt-flowhead { width: min(1320px, calc(100% - 2 * var(--sec-pad-x))); margin-inline: auto; } .plt-flowhead .data-section-head { margin-bottom: 0; }
+.plt-flow { list-style: none; margin: 0; padding: 0; }
+/* Station: Platz (--x, --y) und Sichtbarkeit (--k) setzt die Zeichnung, damit Icon und Text mit dem Fluss treiben */
+.plt-flow > li { visibility: hidden; opacity: var(--k, 0); }
+.plt-node { position: absolute; left: 0; top: 0; width: 92px; height: 92px; margin: -46px 0 0 -46px; box-sizing: border-box; display: grid; place-items: center; border-radius: 26px; color: #fff; transform: translate(var(--x, 0), var(--y, 0));
+  background: linear-gradient(155deg, #4a4a54, #212128 46%, #131318); border: 1px solid rgba(255,255,255,.2); border-top-color: rgba(255,255,255,.6);
+  box-shadow: inset 0 2px 0 rgba(255,255,255,.2), inset 0 -10px 18px rgba(0,0,0,.45), 0 4px 0 color-mix(in srgb, rgb(var(--sc, 242,100,58)) 68%, #000), 0 7px 0 color-mix(in srgb, rgb(var(--sc, 242,100,58)) 36%, #000), 0 26px 30px -8px rgba(0,0,0,.85); }
+/* Zwei Ebenen: oranges Relief dahinter, helles Zeichen davor */
+.plt-node > * { grid-area: 1 / 1; } .plt-node > i { transform: translate(4px, 5px); }
+.plt-node svg { width: 48px; height: 48px; display: block; } .plt-node > svg { filter: drop-shadow(0 2px 1px rgba(0,0,0,.7)); }
+.plt-node i { color: rgb(var(--sc, 242,100,58)); } .plt-node i svg { fill: color-mix(in srgb, currentColor 34%, transparent); stroke-width: 2.6; }
+.plt-node b { position: absolute; right: -9px; top: -9px; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; background: rgb(var(--sc, 242,100,58)); color: #0b0b10; font-size: 15px; font-weight: 700; box-shadow: 0 3px 6px rgba(0,0,0,.6); }
+.plt-step { position: absolute; left: 0; top: 71%; width: min(560px, 31%); transform: translateX(calc(var(--x, 0px) - 50%)); text-align: center; font-size: clamp(17px, 1.3vw, 22px); font-weight: 600; line-height: 1.25; text-wrap: balance; color: var(--text); }
+.plt-flow > li:first-child .plt-step { color: var(--brand-orange); font-size: clamp(22px, 1.8vw, 30px); }
+@media (min-width: 900px) and (max-height: 760px) { .plt-chains { padding: 76px 0 16px; } .plt-chains .wm-section-head > p { display: none; } .plt-chains .wm-section-head { margin-bottom: 12px; } }
+
+/* Kennzahlen unter den Ketten: dieselben Kacheln wie an den Stationen, Ziffern rollen wie auf der Startseite */
+.plt-kpis.irf-nums { grid-template-columns: repeat(6, auto); justify-content: space-between; gap: 40px 24px; padding: 16px 0 56px; }
+@media (min-width: 900px) and (max-width: 1180px) { .plt-kpis.irf-nums { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.plt-node.plt-node--still { position: relative; margin: 0; transform: none; }
+.plt-kpis.irf-nums strong { font-size: clamp(30px, 2.3vw, 38px); }
+/* Bis zu zehn Stellen: schneller rollen, damit auch die letzte Ziffer ankommt */
+.plt-kpis .irf-digit > span { transform: translateY(calc(clamp(0, var(--t, 0) * 4 - .3 - var(--j) * .12, 1) * var(--n) * -1em)); }
+.plt-kpis .irf-num { opacity: clamp(0, var(--t, 0) * 5 - var(--i) * .12, 1); transform: translateY(calc((1 - min(var(--t, 0) * 1.8, 1)) * (48px + var(--i) * 16px))); }
+.plt-kpis .irf-num__art { margin-bottom: 24px; }
+.plt-kpis .irf-num > span { font-size: 17px; font-weight: 600; white-space: nowrap; }
+
+
+/* ---------- Karten fahren quer ---------- */
+.plt-deck__head { position: absolute; top: 96px; left: 0; right: 0; text-align: center; padding: 0 var(--sec-pad-x); }
+.plt-deck__head h2 { margin: 0; font-size: var(--fs-h2); font-weight: 900; line-height: var(--lh-tight); color: var(--text); }
+.plt-deck__head p { margin: 10px 0 0; font-size: var(--fs-lead); color: var(--text); }
+.plt-deck__cards { position: absolute; inset: 206px 0 50px; }
+.plt-card { position: absolute; top: 0; bottom: 0; left: 50%; width: min(820px, 62%); max-height: 740px; margin: auto 0; box-sizing: border-box; display: flex; flex-direction: column; padding: 26px 40px 34px; border-radius: 26px; background: color-mix(in srgb, var(--text) 5%, #16161b); border: 1px solid color-mix(in srgb, var(--text) 17%, transparent);
+  transform: translateX(calc(-50% + var(--d, 3) * 107%)); opacity: calc(1 - min(var(--ad, 3) * .72, .8)); will-change: transform, opacity; }
+.plt-card canvas { flex: 1; min-height: 0; margin-bottom: 20px; }
+.plt-card h3 { margin: 0 0 8px; font-size: clamp(26px, 2.1vw, 36px); line-height: 1.15; letter-spacing: -.015em; color: var(--text); }
+.plt-card p { margin: 0; font-size: 18px; line-height: 1.5; color: var(--text); }
+
+/* ---------- Kopf der Serviceseiten: Titel, Text, Knöpfe; danach kommen die Karten nacheinander weich herein ---------- */
+.rfi-landing .data-hero.svc-split { padding-bottom: 0; margin-bottom: -48px; }
+@media (min-width: 1101px) {
+  .rfi-landing .data-hero.svc-split { position: relative; display: block; text-align: left; padding: 56px 96px 72px 0; margin-bottom: 0; }
+  .svc-split .svc-title-row { position: static; justify-content: flex-start; } .data-hero.svc-split h1 { text-align: left; text-wrap: balance; }
+  .svc-split .data-lede { margin-inline: 0; } .svc-split .svc-hero-actions { justify-content: flex-start; }
+  .svc-split .svc-back.svc-secondary { top: 56px; transform: none; } .svc-split .svc-back.svc-secondary:hover { transform: translateY(-1px); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .svc-split h1, .svc-split .data-lede, .svc-split .svc-hero-actions, .plt-tap { animation: plt-in 1.1s cubic-bezier(.22, .7, .2, 1) backwards; }
+  .svc-split .data-lede { animation-delay: .12s; } .svc-split .svc-hero-actions { animation-delay: .24s; } .svc-split .svc-back { animation: plt-write 1.1s ease .24s backwards; }
+  .plt-tap { animation-duration: 1.3s; animation-delay: calc(.36s + min(var(--i), 4) * .14s); }
+}
+@keyframes plt-in { from { opacity: 0; translate: 0 40px; } }
+/* Der Abschnitt läuft über die ganze Fensterbreite, auch innerhalb des Seitenrasters (die Seite steht auf zoom .9) */
+.plt-full { width: calc(100vw / .9); margin-inline: calc(50% - 50vw / .9); }
+
+.svc-ask .plt-node--still { flex: none; width: 64px; height: 64px; border-radius: 20px; } .svc-ask .plt-node--still svg { width: 34px; height: 34px; }
+
+/* ---------- Bereichskarten ---------- */
+.plt-tile { display: block; width: 100%; height: 264px; }
+.svc-tile.svc-tile--plot { padding: 24px 18px 26px; gap: 18px; }
+.svc-tile.svc-tile--plot h2 { font-size: min(clamp(20px, 1.6vw, 26px), 6.6cqi); }
+
+/* ---------- Managed SOC ---------- */
+.plt-soc { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 40px; align-items: center; }
+.plt-soc canvas { height: 300px; }
+.plt-soc h2 { margin: 0 0 8px; font-size: 30px; line-height: 1.15; letter-spacing: -.02em; color: var(--text); text-wrap: balance; }
+.plt-soc ul { list-style: none; margin: 16px 0 20px; padding: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; }
+.plt-soc__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
+.plt-soc li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 12px; align-items: center; padding: 10px 0; border-top: 1px solid color-mix(in srgb, var(--text) 14%, transparent); font-size: 16px; line-height: 1.35; color: var(--text); transition: color .4s ease; }
+.plt-soc li svg { width: 22px; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.plt-soc li circle { fill: var(--accent-text); stroke: var(--accent-text); stroke-width: 1.4; transition: fill .4s ease; }
+.plt-soc li path { stroke: #0b0b10; stroke-width: 2.4; stroke-dasharray: 1; stroke-dashoffset: 0; transition: stroke-dashoffset .4s ease .1s; }
+.plt-soc li[data-wait] circle { fill: transparent; } .plt-soc li[data-wait] path { stroke-dashoffset: 1; opacity: 0; }
+
+/* ---------- Serviceseiten: Kartenreihe ---------- */
+.plt-tap { position: absolute; top: 0; left: 0; box-sizing: border-box; display: flex; flex-direction: column; padding: 32px 32px 24px; border-radius: 28px; background: #1c1c21; border: 1px solid color-mix(in srgb, var(--text) 10%, transparent); transition: background-color .25s ease; will-change: transform; }
+.plt-tap:hover { background: #232329; }
+.plt-tap h3 { margin: 0 0 8px; font-size: 28px; line-height: 1.15; letter-spacing: -.015em; color: var(--text); text-wrap: balance; }
+.plt-tap p { margin: 0; font-size: 17px; line-height: 1.45; color: var(--text); text-wrap: pretty; }
+.plt-tap[data-away] canvas { visibility: hidden; }
+.plt-tap canvas { flex: 1; min-height: 0; margin-top: 20px; }
+/* Der Knopf deckt mit ::after die ganze Karte ab */
+.plt-more { flex: none; align-self: flex-end; width: 44px; height: 44px; margin-top: 8px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: color-mix(in srgb, var(--text) 14%, transparent); color: var(--text); cursor: pointer; transition: background-color .25s ease, color .25s ease; }
+.plt-more::after { content: ''; position: absolute; inset: 0; border-radius: 28px; } .plt-tap:hover .plt-more { background: var(--text); color: #131318; } .plt-more:focus-visible { outline: none; } .plt-more:focus-visible::after { outline: 2px solid var(--accent-text); outline-offset: -4px; }
+@media (min-width: 900px) {
+  /* Weg = Breite aller Karten minus Seitenraster; pro Bildpunkt quer wird ein Bildpunkt gescrollt */
+  .irf-rail.plt-row { --cw: 420px; --step: 444px; --wide: calc(100vw / .9); --col: min(1320px, var(--wide) - 2 * var(--sec-pad-x)); --way: max(0px, var(--n) * var(--step) - 24px - var(--col)); --h: min(600px, var(--vh) - 140px); height: calc(var(--vh) + var(--way)); }
+  .plt-row .irf-stage { top: calc((var(--vh) - var(--h)) / 2 + 28px); height: var(--h); }
+  .plt-tap { width: var(--cw); height: 100%; left: calc((var(--wide) - var(--col)) / 2); transform: translate3d(calc(var(--i) * var(--step) - (var(--i) - var(--d, var(--i))) / (var(--n) - 1) * var(--way)), 0, 0); }
+}
+
+/* ---------- Mitlesen: jedes Wort wird hell, sobald sein Absatz weit genug im Bild ist ---------- */
+.plt-read { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 72px; align-items: start; padding: 24px 0; }
+.data-section .plt-read h2 { position: sticky; top: 140px; text-align: left; font-size: clamp(32px, 2.9vw, 52px); letter-spacing: -.02em; line-height: 1.1; text-wrap: balance; }
+.plt-read p { margin: 0 0 32px; font-size: clamp(22px, 1.55vw, 27px); font-weight: 600; line-height: 1.45; letter-spacing: -.005em; color: var(--text); text-wrap: pretty; }
+.plt-read .plt-w { opacity: clamp(.22, (var(--t, 0) * 1.3 * var(--n) - var(--w)) / 6, 1); } .plt-read .svc-cta-row { justify-content: flex-start; margin-top: 8px; }
+
+/* ---------- Pipeline: Module untereinander, das Rohr dazwischen wandert wie im Original nach rechts ---------- */
+.plt-pipe { list-style: none; max-width: 1080px; margin: 0 auto; padding: 8px 0 24px; display: grid; gap: 56px; }
+.plt-pipe > li { --on: clamp(0, var(--t, 0) * 2.2 - 1, 1); position: relative; display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 32px; align-items: center; padding: 28px 40px 28px 36px; border-radius: 24px; background: #1c1c21; border: 1px solid color-mix(in srgb, var(--text) 10%, transparent); }
+.plt-pipe > li > * { opacity: calc(.35 + .65 * var(--on)); } .plt-pipe > li > div { transform: translateX(calc((1 - var(--on)) * 16px)); }
+.plt-pipe h3 { margin: 0 0 6px; font-size: 28px; line-height: 1.2; letter-spacing: -.015em; color: var(--text); } .plt-pipe p { margin: 0; font-size: 18px; line-height: 1.5; color: var(--text); text-wrap: pretty; }
+.plt-pipe > li + li::before, .plt-pipe > li + li::after { content: ''; position: absolute; left: calc(var(--i) * 19% + 3%); bottom: 100%; height: 56px; width: 74px; background: repeating-linear-gradient(90deg, currentColor 0 2px, transparent 2px 8px); color: color-mix(in srgb, var(--text) 24%, transparent); }
+.plt-pipe > li + li::after { color: var(--brand-orange); clip-path: inset(0 0 calc((1 - clamp(0, var(--t, 0) * 2.4 - .5, 1)) * 100%) 0); }
+
+/* ---------- Vier Felder mit Zeichnung ---------- */
+.plt-bento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; }
+.plt-bento article { grid-column: span 5; height: 400px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px; padding: 32px; border-radius: 28px; background: #1c1c21; border: 1px solid color-mix(in srgb, var(--text) 10%, transparent); transform: translateY(calc((1 - min(var(--t, 0) * 1.6, 1)) * 64px)); opacity: min(var(--t, 0) * 1.6, 1); }
+.plt-bento article:nth-child(4n+1), .plt-bento article:nth-child(4n) { grid-column: span 7; flex-direction: row; align-items: center; gap: 32px; }
+.plt-bento p { margin: 0; font-size: 24px; font-weight: 700; line-height: 1.25; letter-spacing: -.01em; color: var(--text); text-wrap: balance; }
+.plt-bento canvas { display: block; width: 100%; flex: 1; min-height: 0; } .plt-bento article:nth-child(4n+1) > *, .plt-bento article:nth-child(4n) > * { flex: 1 1 0; min-width: 0; height: 100%; } .plt-bento article:nth-child(4n+1) > p, .plt-bento article:nth-child(4n) > p { height: auto; font-size: 30px; }
+
+/* ---------- Große Zeilen ---------- */
+.plt-rows > div { display: grid; grid-template-columns: 92px minmax(0, 6fr) minmax(0, 5fr); gap: 40px; align-items: center; padding: 40px 0; border-top: 1px solid color-mix(in srgb, var(--text) 16%, transparent); } .plt-rows > div:first-child { border-top: 0; }
+.plt-rows > div > * { opacity: clamp(.25, var(--t, 0) * 2.4 - .6, 1); } .plt-rows > div > h3 { transform: translateX(calc((1 - min(var(--t, 0) * 1.5, 1)) * 48px)); }
+.plt-rows h3 { margin: 0; font-size: clamp(28px, 2.3vw, 40px); line-height: 1.12; letter-spacing: -.02em; color: var(--text); text-wrap: balance; } .plt-rows p { margin: 0; font-size: 20px; line-height: 1.5; color: var(--text); text-wrap: pretty; }
+
+/* ---------- Eintauchen: die Zeichnung zieht an den linken Rand, der Text schreibt sich daneben ---------- */
+.plt-dive { position: fixed; inset: 0; z-index: 10000; overflow: hidden; color: var(--text); }
+.plt-dive__ground { position: absolute; inset: 0; background: #101014; }
+.plt-dive figure { position: absolute; margin: 0; left: 0; top: 0; width: 50%; height: 100%; padding: 6vh 0 6vh 3%; box-sizing: border-box; } .plt-dive canvas { display: block; width: 100%; height: 100%; }
+.plt-dive__text { position: absolute; left: 55%; right: max(5%, calc(50% - 860px)); top: 0; bottom: 0; display: flex; flex-direction: column; padding: 112px 0 48px; box-sizing: border-box; overflow-y: auto; overscroll-behavior: contain; transition: opacity .2s ease; } .plt-dive[data-out] .plt-dive__text, .plt-dive[data-out] .plt-dive__back { opacity: 0; }
+.plt-dive__text::before, .plt-dive__text::after { content: ''; margin: auto; }
+.plt-dive h2 { margin: 0 0 24px; font-size: clamp(34px, 3.2vw, 58px); font-weight: 900; line-height: 1.08; letter-spacing: -.02em; text-wrap: balance; animation: plt-write .5s ease .3s both; }
+.plt-dive p { margin: 0 0 20px; max-width: 62ch; font-size: 18px; line-height: 1.6; text-wrap: pretty; } .plt-dive h2 + p { font-size: 22px; font-weight: 600; line-height: 1.45; }
+.plt-dive .plt-w { animation: plt-write .35s ease calc(.45s + var(--w) * 14ms) both; } .plt-dive .data-cta { align-self: flex-start; animation: plt-write .5s ease 1.6s both; }
+.plt-dive__back { position: absolute; top: 32px; right: 40px; display: flex; align-items: center; gap: 8px; height: 48px; padding: 0 20px; border-radius: 24px; border: 1px solid color-mix(in srgb, var(--text) 26%, transparent); background: #1c1c21; color: var(--text); font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; transition: opacity .2s ease, border-color .2s ease; animation: plt-write .4s ease .3s backwards; } .plt-dive__back:hover { border-color: var(--text); }
+@keyframes plt-write { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .plt-dive * { animation: none !important; } }
+
+@media (max-width: 899.98px) {
+  .irf-rail.plt-rail { margin: 0; }
+  .plt-tap { top: var(--top); bottom: var(--bot); left: var(--sec-pad-x); right: var(--sec-pad-x); max-height: 580px; margin: auto 0; padding: 24px 22px 18px; border-radius: 24px; transform: translate3d(calc(var(--d, 3) * (100% + 12px)), 0, 0); } .plt-tap h3 { font-size: 25px; } .plt-tap p { font-size: 16px; } .plt-more::after { border-radius: 24px; }
+  .plt-read { grid-template-columns: minmax(0, 1fr); gap: 24px; } .data-section .plt-read h2 { position: static; font-size: 30px; } .plt-read p { font-size: 20px; margin-bottom: 24px; }
+  .plt-pipe { gap: 40px; } .plt-pipe > li { grid-template-columns: 62px minmax(0, 1fr); gap: 20px; padding: 20px; border-radius: 20px; } .plt-pipe h3 { font-size: 21px; } .plt-pipe p { font-size: 16px; line-height: 1.45; } .plt-pipe > li + li::before, .plt-pipe > li + li::after { height: 40px; width: 50px; left: calc(var(--i) * 17%); }
+  .plt-bento { grid-template-columns: minmax(0, 1fr); gap: 16px; } .plt-bento article:nth-child(n) { grid-column: auto; flex-direction: column; align-items: stretch; height: 330px; padding: 24px; gap: 16px; border-radius: 24px; } .plt-bento article:nth-child(n) > p { flex: none; font-size: 21px; } .plt-bento article:nth-child(n) > canvas { flex: 1; height: auto; min-height: 0; }
+  .plt-rows > div { grid-template-columns: 62px minmax(0, 1fr); column-gap: 20px; row-gap: 12px; padding: 28px 0; } .plt-rows h3 { font-size: 24px; } .plt-rows p { grid-column: 1 / -1; font-size: 17px; }
+  .plt-dive { overflow-y: auto; overscroll-behavior: contain; } .plt-dive__ground { position: fixed; } .plt-dive figure { position: relative; width: 100%; height: 42svh; padding: calc(56px + var(--sat, 0px)) 16px 0; } .plt-dive__text { position: relative; left: 0; right: 0; padding: 24px 24px calc(48px + var(--sab, 0px)); overflow: visible; } .plt-dive h2 { font-size: 30px; margin-bottom: 16px; } .plt-dive h2 + p { font-size: 19px; } .plt-dive p { font-size: 17px; } .plt-dive__back { position: fixed; top: calc(12px + var(--sat, 0px)); right: 16px; height: 44px; }
+  .plt-chains { padding: var(--top) 0 var(--bot); }
+  .plt-chains__area { width: auto; margin: 0 var(--sec-pad-x); align-self: stretch; }
+  .plt-flow { position: absolute; inset: 0; }
+  .plt-step::before { content: ''; position: absolute; right: calc(100% + 12px); top: 50%; width: 20px; height: 1px; background: currentColor; opacity: .45; }
+  .plt-node { width: 62px; height: 62px; margin: -31px 0 0 -31px; border-radius: 19px; } .plt-node svg { width: 34px; height: 34px; } .plt-node b { width: 23px; height: 23px; font-size: 12px; right: -7px; top: -7px; }
+  .plt-step { left: 112px; right: 0; width: auto; top: 0; text-align: left; font-size: 18px; transform: translateY(calc(var(--y, 0px) - 50%)); }
+  .plt-kpis.irf-nums { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 12px; padding: 24px 0 48px; } .plt-kpis.irf-nums strong { font-size: min(8vw, 34px); } .plt-kpis .irf-num > span { font-size: min(3.9vw, 16px); }
+  .plt-deck__head { top: var(--top); } .plt-deck__head h2 { font-size: 27px; } .plt-deck__head p { font-size: 15px; margin-top: 6px; white-space: nowrap; }
+  .plt-deck__cards { inset: calc(var(--top) + 100px) 0 var(--bot); }
+  .plt-card { width: calc(100% - 2 * var(--sec-pad-x)); padding: 14px 20px 22px; border-radius: 20px; }
+  .plt-card canvas { margin-bottom: 12px; }
+  .plt-card h3 { font-size: 24px; } .plt-card p { font-size: 16px; line-height: 1.45; }
+  .plt-tile { height: 220px; }
+  .plt-soc { grid-template-columns: minmax(0, 1fr); gap: 0; } .plt-soc > div { display: contents; } .plt-soc h2 { font-size: 26px; } .plt-soc canvas { height: 230px; margin-top: 20px; order: 1; } .plt-soc ul { grid-template-columns: minmax(0, 1fr); order: 2; } .plt-soc__actions { order: 3; }
+}
+
+/* ---------- Leistungsübersicht: alle sechs Bereiche in einem Bild ---------- */
+.svc-hub__cta { display: flex; justify-content: center; margin-top: 24px; }
+@media (min-width: 1101px) {
+  .svc-hub--all .data-hero { padding-block: 32px 24px; } .svc-hub--all .data-lede { max-width: 860px; }
+  .svc-hub--all .svc-section { padding-block: 0 24px; }
+  .svc-hub--all .svc-tile { padding: 16px 24px 20px; gap: 8px; }
+  .svc-hub--all .plt-tile { height: clamp(112px, calc((100vh / .9 - 536px) / 2), 264px); }
+}
+
+/* ---------- Handy: Haltepunkte, ein Wisch geht eine Stufe weiter (useStations.ts) ---------- */
+.irf-stations { position: absolute; top: 0; left: 0; width: 1px; height: 0; pointer-events: none; }
+.irf-stations i { position: absolute; left: 0; width: 1px; height: 1px; scroll-snap-align: start; scroll-snap-stop: always; scroll-margin-top: -72px; }
+.irf-stations i[data-off] { scroll-snap-align: none; }
+html[data-stations]:not([data-typing]) { scroll-snap-type: y mandatory; }
+@media (max-width: 900px) { .plt-rows h3, .plt-read h2 { hyphens: auto; overflow-wrap: break-word; } }

@@ -32,7 +32,7 @@ export function ProcessRails({ c }: { c: Content['appPrivacy'] }) {
           {c.steps.map((s, i) => (
             <article key={s.title} data-scene className="irf-act">
               <div className="irf-act__text">
-                <span className="irf-act__no">{i + 1}</span>
+                <span className="irf-act__no">0{i + 1}</span>
                 <h3><Words text={s.title} /></h3>
                 <p>{s.text}</p>
               </div>
@@ -74,11 +74,11 @@ export function ProcessRails({ c }: { c: Content['appPrivacy'] }) {
   )
 }
 
-export function NumbersRow({ items }: { items: { n: string; label: string; icon: ReactNode }[] }) {
+export function NumbersRow({ items, className = '' }: { items: { n: string; label: string; icon: ReactNode }[]; className?: string }) {
   const ref = useRef<HTMLDivElement>(null)
   useScrub(ref, 'view')
   return (
-    <div ref={ref} className="irf-nums" data-flow="stream">
+    <div ref={ref} className={`irf-nums ${className}`} data-flow={className ? undefined : 'stream'}>
       {items.map((k, i) => (
         <div key={i} data-scene className="irf-num" style={{ '--i': i } as CSSProperties}>
           <div className="irf-num__art">{k.icon}</div>

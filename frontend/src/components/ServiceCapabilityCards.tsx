@@ -3,48 +3,56 @@
 // carries it for search engines.
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
 import { createPortal } from 'react-dom'
-import { IconX, type Icon as TablerIcon } from '@tabler/icons-react'
+import { IconArrowLeft, IconPlus, IconX, type Icon as TablerIcon } from '@tabler/icons-react'
 import { Reveal } from './sections/shared'
+import { CardRow, DiveArt, Words } from './sections/PlotStages'
+import type { PlotName } from '../lib/flow/plots'
 import { type TileText } from './serviceDetails'
 
 type ModalAction = { label: string; href: string }
-type Props = { cards: [string, string][]; details: TileText[]; icons: TablerIcon[]; hue: (i: number) => CSSProperties; closeLabel: string; labels?: string[]; tileDescriptions?: string[]; actions?: (ModalAction | undefined)[] }
+type Props = { cards: [string, string][]; details: TileText[]; icons: TablerIcon[]; hue: (i: number) => CSSProperties; closeLabel: string; labels?: string[]; tileDescriptions?: string[]; actions?: (ModalAction | undefined)[]; deck?: { title: string; plots: PlotName[]; more: string; back: string } }
 
 const MOTION = { duration: 320, easing: 'cubic-bezier(.2,.8,.2,1)' }
+const DIVE = { duration: 900, easing: 'cubic-bezier(.45,.05,.1,1)' }
 const still = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-export function ServiceCapabilityCards({ cards, details, icons, hue, closeLabel, labels = [], tileDescriptions = [], actions = [] }: Props) {
+export function ServiceCapabilityCards({ cards, details, icons, hue, closeLabel, labels = [], tileDescriptions = [], actions = [], deck }: Props) {
   const [open, setOpen] = useState<{ i: number; from: DOMRect; opener: HTMLElement } | null>(null)
   const done = useCallback(() => setOpen(null), [])
+  const show = (i: number, opener: HTMLElement) => setOpen({ i, opener, from: (deck ? opener.closest('article')!.querySelector('canvas')! : opener.closest('article')!).getBoundingClientRect() })
   return <>
-    <div className="data-product-grid svc-tap-grid">{cards.map(([title], i) => { const Icon = icons[i % icons.length]; return <Reveal key={title} delay={(i % 3) + 1}>
+    {deck ? <CardRow title={deck.title} cards={cards.map(([title, text], i) => ({ title, text, plot: deck.plots[i], foot: <><button type="button" className="plt-more" aria-haspopup="dialog" aria-label={`${deck.more}: ${title}`} onClick={e => show(i, e.currentTarget)}><IconPlus size={22} stroke={2} aria-hidden /></button><div hidden>{details[i].map((part, n) => <p key={n}>{part}</p>)}</div></> }))} />
+    : <div className="data-product-grid svc-tap-grid">{cards.map(([title], i) => { const Icon = icons[i % icons.length]; return <Reveal key={title} delay={(i % 3) + 1}>
       <article className="data-product svc-card svc-tap rfi-glass-flat rfi-glass-solid rfi-hover-card" style={hue(i)}>
         <div className="data-icon rfi-ri-box"><Icon size={26} stroke={1.6} /></div>
         {labels[i] && <span className="svc-card-label">{labels[i]}</span>}
-        <h3><button type="button" aria-haspopup="dialog" onClick={e => { const opener = e.currentTarget; setOpen({ i, opener, from: opener.closest('article')!.getBoundingClientRect() }) }}>{title}</button></h3>
+        <h3><button type="button" aria-haspopup="dialog" onClick={e => show(i, e.currentTarget)}>{title}</button></h3>
         {tileDescriptions[i] && <p className="svc-card-summary">{tileDescriptions[i]}</p>}
         <div hidden>{details[i].map((text, n) => <p key={n}>{text}</p>)}</div>
       </article>
-    </Reveal> })}</div>
-    {open && createPortal(<Detail title={cards[open.i][0]} text={details[open.i]} Icon={icons[open.i % icons.length]} style={hue(open.i)} from={open.from} opener={open.opener} closeLabel={closeLabel} action={actions[open.i]} onDone={done} />, document.body)}
+    </Reveal> })}</div>}
+    {open && createPortal(<Detail title={cards[open.i][0]} text={details[open.i]} Icon={icons[open.i % icons.length]} style={hue(open.i)} from={open.from} opener={open.opener} closeLabel={deck?.back ?? closeLabel} plot={deck?.plots[open.i]} action={actions[open.i]} onDone={done} />, document.body)}
   </>
 }
 
-function Detail({ title, text, Icon, style, from, opener, closeLabel, action, onDone }: { title: string; text: TileText; Icon: TablerIcon; style: CSSProperties; from: DOMRect; opener: HTMLElement; closeLabel: string; action?: ModalAction; onDone: () => void }) {
+function Detail({ title, text, Icon, style, from, opener, closeLabel, plot, action, onDone }: { title: string; text: TileText; Icon: TablerIcon; style: CSSProperties; from: DOMRect; opener: HTMLElement; closeLabel: string; plot?: PlotName; action?: ModalAction; onDone: () => void }) {
   const veil = useRef<HTMLDivElement>(null)
   const panel = useRef<HTMLDivElement>(null)
   const closeBtn = useRef<HTMLButtonElement>(null)
   const closing = useRef(false)
 
-  // Only transform and opacity move: the panel grows out of the tile and returns into it.
+  const motion = plot ? DIVE : MOTION, parts = text.filter((part): part is string => !!part?.trim())
+
+  // Only transform and opacity move: the panel (or the drawing, when diving in) grows out of the tile and returns into it.
   const play = useCallback((direction: 'in' | 'out') => {
-    const el = panel.current!, to = el.getBoundingClientRect()
+    const el = plot ? panel.current!.querySelector('figure')! : panel.current!, to = el.getBoundingClientRect(), k = to.width / el.offsetWidth || 1
     const dx = from.left + from.width / 2 - (to.left + to.width / 2), dy = from.top + from.height / 2 - (to.top + to.height / 2)
-    const frames = [{ opacity: 0, transform: `translate(${dx}px, ${dy}px) scale(${Math.max(0.4, from.width / to.width * 0.8)})` }, { opacity: 1, transform: 'none' }]
-    const timing: KeyframeAnimationOptions = { ...MOTION, duration: still() ? 0 : MOTION.duration, fill: 'both', direction: direction === 'in' ? 'normal' : 'reverse' }
+    const frames = [{ opacity: 0, transform: `translate(${dx / k}px, ${dy / k}px) scale(${plot ? from.width / to.width : Math.max(0.4, from.width / to.width * 0.8)})` }, { opacity: 1, transform: 'none' }]
+    if (plot) frames[0].opacity = 1
+    const timing: KeyframeAnimationOptions = { ...motion, duration: still() ? 0 : direction === 'out' && plot ? 460 : motion.duration, fill: 'both', direction: direction === 'in' ? 'normal' : 'reverse' }
     veil.current!.animate([{ opacity: 0 }, { opacity: 1 }], timing)
     return el.animate(frames, timing)
-  }, [from])
+  }, [from, plot, motion])
 
   const leave = useCallback(() => {
     if (closing.current) return
@@ -52,9 +60,10 @@ function Detail({ title, text, Icon, style, from, opener, closeLabel, action, on
     let ended = false
     const end = () => { if (ended) return; ended = true; onDone(); opener.focus({ preventScroll: true }) }
     // A busy phone can hold an animation back; the timer makes sure the pop-up always goes away.
+    panel.current!.toggleAttribute('data-out', true)
     play('out').finished.then(end)
-    window.setTimeout(end, MOTION.duration + 200)
-  }, [play, onDone, opener])
+    window.setTimeout(end, motion.duration + 200)
+  }, [motion, play, onDone, opener])
 
   // Close goes through history, so the phone's back gesture and the close button share one path.
   const close = useCallback(() => { if (history.state?.svcDetail) history.back(); else leave() }, [leave])
@@ -62,6 +71,7 @@ function Detail({ title, text, Icon, style, from, opener, closeLabel, action, on
   // The pop-up never scrolls: the type gets smaller until the whole text fits the screen.
   useLayoutEffect(() => {
     const el = panel.current!
+    if (plot) return
     const fit = () => {
       let size = 16
       el.style.setProperty('--svc-fs', `${size}px`)
@@ -75,7 +85,7 @@ function Detail({ title, text, Icon, style, from, opener, closeLabel, action, on
     document.fonts.ready.then(fit)
     window.addEventListener('resize', fit)
     return () => window.removeEventListener('resize', fit)
-  }, [])
+  }, [plot])
 
   useEffect(() => {
     const root = document.documentElement, bar = window.innerWidth - root.clientWidth
@@ -91,6 +101,14 @@ function Detail({ title, text, Icon, style, from, opener, closeLabel, action, on
     closeBtn.current?.focus({ preventScroll: true })
   }, [play])
 
+  // The drawing leaves its card for as long as it is shown large.
+  useEffect(() => {
+    const small = plot && opener.closest('article')
+    if (!small) return
+    small.setAttribute('data-away', '')
+    return () => small.removeAttribute('data-away')
+  }, [plot, opener])
+
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') close()
@@ -101,13 +119,25 @@ function Detail({ title, text, Icon, style, from, opener, closeLabel, action, on
     return () => { window.removeEventListener('keydown', onKey); window.removeEventListener('popstate', leave) }
   }, [close, leave])
 
+  // Diving in (Simeon 29.12.2026): the drawing moves out of its card to the left edge, the text writes itself beside it.
+  if (plot) return <div ref={panel} className="plt-dive" role="dialog" aria-modal="true" aria-labelledby="svc-modal-title">
+    <div ref={veil} className="plt-dive__ground" />
+    <figure><DiveArt name={plot} /></figure>
+    <div className="plt-dive__text">
+      <h2 id="svc-modal-title">{title}</h2>
+      {parts.map((part, n) => <p key={n}><Words text={part} from={parts.slice(0, n).join(' ').split(' ').length} /></p>)}
+      {action && <a className="data-cta" href={action.href}>{action.label}<span aria-hidden="true">→</span></a>}
+    </div>
+    <button ref={closeBtn} type="button" className="plt-dive__back" onClick={close}><IconArrowLeft size={20} stroke={2} aria-hidden />{closeLabel}</button>
+  </div>
+
   return <div className="svc-modal" onClick={close}>
     <div ref={veil} className="svc-modal-veil" />
     <div ref={panel} className="svc-modal-panel" role="dialog" aria-modal="true" aria-labelledby="svc-modal-title" style={style} onClick={e => e.stopPropagation()}>
       <button ref={closeBtn} type="button" className="svc-modal-close" onClick={close} aria-label={closeLabel}><IconX size={18} stroke={1.8} /></button>
       <div className="data-icon rfi-ri-box"><Icon size={26} stroke={1.6} /></div>
       <h2 id="svc-modal-title">{title}</h2>
-      {text.filter((part): part is string => !!part?.trim()).map((part, n) => <p key={n} className={n === 0 ? 'svc-modal-lead' : undefined}>{part}</p>)}
+      {parts.map((part, n) => <p key={n} className={n === 0 ? 'svc-modal-lead' : undefined}>{part}</p>)}
       {action && <a className="data-cta svc-modal-action" href={action.href}>{action.label}<span aria-hidden="true">→</span></a>}
     </div>
   </div>

@@ -23,7 +23,7 @@ function emailMatchesDomain(email: string, domain: string): boolean {
 // from email+consent across two steps. Same /api/initial-review contract,
 // unchanged on the backend.
 // `wide`: full-width band with the intro left and the form right, for the homepage block.
-// headed: the page shows the title and lead above the widget (homepage, Simeon 28.11.), so the widget shows a short title instead and leaves out the lead.
+// headed: the page shows the title and lead above the widget (homepage, Simeon 28.11.), so the widget leaves both out.
 export function InitialReviewFlow({ variant, wide = false, headed = false, slim = false }: { variant: 'embedded' | 'modal'; wide?: boolean; headed?: boolean; slim?: boolean }) {
   const { t, locale } = useLocale()
   const c = t.initialReview
@@ -155,7 +155,7 @@ export function InitialReviewFlow({ variant, wide = false, headed = false, slim 
                 <path d="M18.500 21l1.800 1.800 3.200-3.400" />
               </svg>
             </span>
-            {!slim && <div className={wide ? 'irf-dlt-title' : undefined} style={{ fontWeight: 700, fontSize: wide ? 23 : 'var(--fs-lead)', lineHeight: 1.15, color: 'var(--text)' }}>{headed ? c.headedTitle : c.introTitle}</div>}
+            {!headed && <div className={wide ? 'irf-dlt-title' : undefined} style={{ fontWeight: 700, fontSize: wide ? 23 : 'var(--fs-lead)', lineHeight: 1.15, color: 'var(--text)' }}>{c.introTitle}</div>}
           </div>
           {badge}
         </div>

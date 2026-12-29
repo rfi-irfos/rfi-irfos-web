@@ -224,12 +224,12 @@ export const DE: Content = {
 
   appPrivacy: {
     steps: [
-      { title: 'Sie geben Zugang', text: 'Zeigen Sie uns Ihre Codebasis mit Lesezugriff: ein GitHub- oder GitLab-Repository, ein Archiv, einen Build, eine API-Spezifikation oder eine Staging-Umgebung.' },
-      { title: 'Wir untersuchen', text: 'Unsere selbst gebauten Agenten führen Tausende parallele Tests über Code, Abhängigkeiten, APIs, Endpunkte, Zertifikate, Konfigurationen und Datenflüsse aus.' },
-      { title: 'Wir prüfen', text: 'Jeder Fund wird nach seinem Risiko für Ihr Geschäft bewertet, und sein Angriffspfad ist mit Nachweis und lauffähigem PoC belegt.' },
-      { title: 'Wir beheben', text: 'Wir entwickeln den Fix bis in den Code, wo möglich direkt anwendbar, und Ihr Dashboard im Kundenportal hält jeden Schritt nachvollziehbar.' },
+      { title: 'Zugang und Kontext', text: 'Die Untersuchung wird auf Basis eines kontrollierten Lesezugriffs eingerichtet. Als Ausgangspunkt dienen GitHub- und GitLab-Repositories, Codearchive, Builds, API-Spezifikationen oder Staging-Umgebungen.' },
+      { title: 'Parallele Untersuchung', text: 'Ein eigens entwickelter Schwarm spezialisierter Agenten untersucht Ihre Codebasis und die damit verbundenen technischen Komponenten. Tausende Prüfungen erfassen Code, Abhängigkeiten, APIs, Endpunkte, Zertifikate, Konfigurationen und Datenflüsse.' },
+      { title: 'Evidenzbasierte Verifikation', text: 'Technische Auffälligkeiten werden zu konkreten Befunden ausgearbeitet, reproduziert und hinsichtlich ihrer Auswirkungen bewertet. Jeder verifizierte Befund enthält einen nachvollziehbaren Angriffspfad, technische Nachweise und, wo möglich, einen ausführbaren Proof of Concept.' },
+      { title: 'Technische Behebung', text: 'Die Ergebnisse werden bis auf Codeebene weitergeführt. Daraus entstehen konkrete Korrekturen, die sich, wo möglich, direkt in die Codebasis übernehmen lassen. Befunde, Nachweise und Änderungen bleiben im Kundenportal dokumentiert und nachvollziehbar.' },
     ],
-    howLabel: 'So läuft es ab',
+    howLabel: 'Anatomie einer Untersuchung',
     testHeading: 'Domain Security Test',
     testSub: 'Stellen Sie Ihre Domain auf den Prüfstand. Reichen Sie sie für eine erste externe Sicherheitsbewertung Ihrer öffentlich erreichbaren Angriffsfläche ein.',
     scopeLabel: 'Das prüfen wir',
@@ -256,7 +256,6 @@ export const DE: Content = {
 
   initialReview: {
     badge: 'Quick Check',
-    headedTitle: 'Prüfung nur lesend',
     introTitle: 'Domain-Sicherheitstest',
     introSubtitle: 'Finden Sie heraus, was Ihre Security-Tools übersehen könnten.',
     introShort: ['Ein Researcher meldet sich innerhalb eines Werktags. Danach erhalten Sie einen kurzen Report mit Funden, Risiken und nächsten Schritten.', 'Geprüft werden unter anderem Zertifikat, Sicherheits-Header, SPF, DMARC und DNSSEC.'],
@@ -871,7 +870,7 @@ export const DE: Content = {
     stats: {
       historical: { label: 'Historische Beobachtungen', value: '3.334.419', sub: 'bis 55.500 v. Chr. zurück' },
       live: { label: 'Live-Beobachtungen', value: '46.512.948', sub: 'kumulativ aus allen Streams' },
-      nodes: { label: 'Weltgraph', value: '183.974', sub: 'Orte, Systeme und Ereignisse' },
+      nodes: { label: 'Weltgraph-Knoten', value: '183.974', sub: 'Orte, Systeme und Ereignisse' },
       edges: { label: 'Weltgraph-Kanten', value: '774.240', sub: 'kausale und relationale Verknüpfungen' },
       streams: { label: 'Live-Streams', value: '27', sub: 'speisen gerade neue Daten ein' },
       domains: { label: 'Domänen', value: '20+', sub: 'von Erdbeben bis Märkten' },
@@ -890,20 +889,11 @@ export const DE: Content = {
     },
     reasoningIntro: {
       heading: 'Wie DINGIR schlussfolgert',
-      sub: 'Nachvollziehbare Kausalketten und die Live-Ereignisse, die sie speisen, nebeneinander.',
+      sub: 'Nachvollziehbare Kausalketten, vom Auslöser bis zur Wirkung.',
     },
     chainsPreview: {
       heading: 'Einblicke in Dingirs Denkweise',
       viewMore: 'Alle 20 Kausalketten ansehen',
-    },
-    liveFeed: {
-      heading: 'Live-Feed',
-      newBadge: 'neu', viewAll: 'Alle Live-Ereignisse anzeigen',
-      empty: 'Keine Live-Ereignisse im aktuellen Zeitfenster.',
-      kinds: {
-        seismic: 'Seismisch', weather: 'Wetter', maritime: 'Maritim', infrastructure: 'Infrastruktur', model: 'Modell',
-        security: 'Sicherheit', cyber: 'Cyber', fire: 'Feuer',
-      } as Record<string, string>,
     },
     useCases: {
       heading: 'Wofür das Modell genutzt werden kann', sub: 'Ein abfragbares Data Warehouse des Weltwissens.',

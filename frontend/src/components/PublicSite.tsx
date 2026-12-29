@@ -24,6 +24,7 @@ import { ServicesHubSection, HUB_COPY, serviceGroupFromSection, type ServiceGrou
 import { ScrollSpine } from './sections/Spine'
 import { FlowCanvas } from './sections/FlowCanvas'
 import { useRails } from '../hooks/useRails'
+import { useStations } from '../hooks/useStations'
 import { useScrollQuiet } from '../hooks/useScrollQuiet'
 import { AppPrivacySection } from './sections/AppPrivacy'
 import { IntegrationsSection } from './sections/Integrations'
@@ -825,7 +826,7 @@ export function PublicSite({ initialSection, initialReportSlug, initialDocSlug, 
     }, { rootMargin: '120px' })
     io.observe(footer)
     return () => { io.disconnect(); document.removeEventListener('scroll', onScroll, { capture: true }) }
-  }, [cookieBannerOpen])
+  }, [cookieBannerOpen, view])
 
   // Lock background scroll while a modal is open - without this the page behind a
   // fixed-position modal keeps scrolling under it, which reads as "scrolling is broken."
@@ -998,6 +999,7 @@ export function PublicSite({ initialSection, initialReportSlug, initialDocSlug, 
   const narrow = useMobile(900)
   const rails = useRails(narrow)
   useScrollQuiet()
+  useStations(narrow && rails)
   // Services footer column (2026-10-31, buyer-term sweep): real crawlable links to the four
   // search landing pages from every public view. German visitors get the /de/ twins so the
   // German footer feeds link equity to German pages (the /de/ homepage was "crawled, not
@@ -1793,7 +1795,8 @@ export function PublicSite({ initialSection, initialReportSlug, initialDocSlug, 
           BG would work even better" - dark/hc now go flat black instead of the
           slightly-lighter --glass-bg-solid token; light theme keeps that token
           since a dark tint would be backwards there. */}
-      <footer style={{ borderTop: '1px solid var(--border)', padding: '40px 2rem 28px', textAlign: 'center', background: theme === 'light' ? 'var(--glass-bg-solid)' : '#000000' }}>
+      {/* Simeon 29.12.2026: the footer belongs to the landing page only, every other page ends with its content. */}
+      {view === 'home' && <footer style={{ borderTop: '1px solid var(--border)', padding: '40px 2rem 28px', textAlign: 'center', background: theme === 'light' ? 'var(--glass-bg-solid)' : '#000000' }}>
         {/* Rebuilt as a dense link directory (live feedback 2026-08-14, relayed
             from Laura via Simeon: "wir sollten wie alle unsere arbeit da rein
             tun" - link every public RFI-IRFOS repo, not just the three curated
@@ -2097,7 +2100,7 @@ export function PublicSite({ initialSection, initialReportSlug, initialDocSlug, 
           </>)}
         </div>
         {systemModalExit.rendered && <SystemCardModal systemKey={systemModalExit.rendered} closing={systemModalExit.closing} onClose={() => setSystemModal(null)} onNavigate={setSystemModal} />}
-      </footer>
+      </footer>}
       {/* Simeon 01.11.: on phones the hamburger drawer covered half the page and squeezed its
           CTA, so mobile gets an app-style tab bar instead: the four views plus Home in the middle.
           The spacer keeps the footer's last line clear of the fixed bar. */}

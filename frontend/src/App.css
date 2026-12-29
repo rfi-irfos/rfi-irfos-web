@@ -411,7 +411,6 @@ html[data-scrolling] :is(.ekg-line, .kpi-glass, .had-caret, .irf-badge-pulse) { 
    empty"); with many entries (up to 25, once the real feed ships) they
    naturally overflow that same height and overflow-y takes over as scroll -
    the two behaviours compose without a guessed pixel cap. */
-.wm-feed-list { overflow-y: auto; }
 /* Causal-chain preview row: three linked node-cards, not plain text pills.
    Step 0 carries the chain's real classification icon (content data, not
    invented). Steps progress white -> teal -> amber: the same story every
@@ -444,15 +443,6 @@ html[data-scrolling] :is(.ekg-line, .kpi-glass, .had-caret, .irf-badge-pulse) { 
 .wm-chain-dot { flex: 0 0 auto; width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: .8; }
 .wm-chain-flag { position: absolute; top: 6px; right: 6px; color: #ffb454; opacity: .85; }
 .wm-chain-arrow { color: var(--text3); flex: 0 0 auto; align-self: center; }
-.wm-feed-item + .wm-feed-item { border-top: 1px solid var(--wm-border); }
-.wm-feed-row { width: 100%; display: flex; align-items: center; gap: 12px; padding: 11px 4px; background: none; border: none; border-radius: 6px; cursor: pointer; text-align: left; font: inherit; color: inherit; transition: background-color .15s; }
-.wm-feed-row:hover, .wm-feed-row[aria-expanded="true"] { background: color-mix(in srgb, var(--wm-surface) 70%, var(--bg)); }
-.wm-feed-icon { width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center; flex: 0 0 auto; background: color-mix(in srgb, var(--wm-surface) 60%, var(--bg)); border: 1px solid var(--wm-border); }
-.wm-feed-body { flex: 1; min-width: 0; }
-.wm-feed-title { font-size: var(--fs-body); font-weight: 700; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.wm-feed-time { font-size: var(--fs-label); color: var(--text2); font-variant-numeric: tabular-nums; }
-.wm-feed-tag { font-size: var(--fs-label); font-weight: 700; color: var(--text2); background: color-mix(in srgb, var(--wm-surface) 60%, var(--bg)); border: 1px solid var(--wm-border); border-radius: 999px; padding: 3px 8px; white-space: nowrap; flex: 0 0 auto; }
-.wm-feed-new { display: flex; align-items: center; gap: 5px; font-size: var(--fs-label); font-weight: 700; color: #3ddc84; white-space: nowrap; flex: 0 0 auto; }
 .wm-panel-link { display: inline-block; margin-top: auto; padding-top: 14px; font-size: var(--fs-small); font-weight: 700; color: var(--accent-text); text-decoration: none; background: none; border: none; cursor: pointer; align-self: flex-start; font-family: inherit; }
 
 /* 3 columns, not 6 (live feedback 2026-09-01: German titles like "Frühwarnung &
@@ -549,7 +539,6 @@ html[data-scrolling] :is(.ekg-line, .kpi-glass, .had-caret, .irf-badge-pulse) { 
      back to the event title (the row icon already carries the category). */
   .wm-panel-head-row { flex-direction: column; align-items: flex-start; gap: 4px; }
   .wm-panel-head-row h3 { white-space: nowrap; }
-  .wm-feed-tag { display: none; }
   .wm-early-row { flex-direction: column; }
   .wm-early-row button { width: 100%; }
 }
@@ -1910,10 +1899,6 @@ html[data-scrolling] :is(.ekg-line, .kpi-glass, .had-caret, .irf-badge-pulse) { 
 .wm-chain-row + .wm-chain-row { border-top: 0; margin-top: 0; padding-top: 10px; }
 .wm-chain-step { background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.015)), color-mix(in srgb, var(--wm-surface) 70%, var(--bg)); box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 6px 14px -8px rgba(0,0,0,.8); transition: transform .45s cubic-bezier(.2,.8,.2,1), box-shadow .45s; }
 .wm-chain-row:hover .wm-chain-step { transform: translateY(-2px); box-shadow: inset 0 1px 0 rgba(255,255,255,.09), 0 12px 22px -10px rgba(0,0,0,.9); }
-.wm-feed-item + .wm-feed-item { border-top: 0; }
-.wm-feed-item { margin-top: 8px; }
-.wm-feed-row { padding: 10px 12px; border-radius: 12px; background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.01)); border: 1px solid color-mix(in srgb, var(--text) 7%, transparent); box-shadow: inset 0 1px 0 rgba(255,255,255,.05); transition: transform .45s cubic-bezier(.2,.8,.2,1), background-color .3s; }
-.wm-feed-row:hover { transform: translateY(-2px); }
 
 .wm-stat { align-items: center; text-align: center; padding-bottom: 0; overflow: hidden; }
 .wm-stat-accent { flex: 1 1 auto; align-self: stretch; display: flex; align-items: flex-end; min-height: 46px; margin: 4px -16px 0; padding-top: 0; border-top: 0; }
@@ -2026,9 +2011,6 @@ html[data-scrolling] :is(.ekg-line, .kpi-glass, .had-caret, .irf-badge-pulse) { 
 @supports not (grid-template-rows: subgrid) { .wm-chaincard { display: block; } .wm-chaincard-steps { display: block; } }
 /* round 10b: live feed packs its rows at the top and fills the column the chain cards set; overflow fades out at the bottom edge */
 .wm-split .wm-panel-col > .wm-panel { display: flex; flex-direction: column; }
-.wm-split .wm-feed-list { flex: 1 1 0; height: 0; min-height: 320px; display: flex; flex-direction: column; justify-content: flex-start; gap: 8px; overflow: hidden; -webkit-mask-image: linear-gradient(180deg, #000 88%, transparent); mask-image: linear-gradient(180deg, #000 88%, transparent); }
-.wm-split .wm-feed-list > .wm-feed-item { flex: none; }
-@media (max-width: 900px) { .wm-split .wm-feed-list { height: auto; max-height: 520px; } }
 /* round 10c: benefit pills gone, the button keeps its breathing room under the text */
 .wm-early .wm-early-cta { margin-top: 26px; }
 .wm-section-box > .wm-statband, .wm-section-box > div > .wm-statband { margin: 0 0 16px; }

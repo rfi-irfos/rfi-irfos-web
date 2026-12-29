@@ -248,12 +248,12 @@ export const EN = {
 
   appPrivacy: {
     steps: [
-      { title: 'You share access', text: 'Point us to your codebase with read access: a GitHub or GitLab repository, an archive, a build, an API specification or a staging environment.' },
-      { title: 'We investigate', text: 'Our in-house agents run thousands of parallel tests across code, dependencies, APIs, endpoints, certificates, configurations and data flows.' },
-      { title: 'We verify', text: 'Every finding is rated for its risk to your business, and its attack path is documented with evidence and a working PoC.' },
-      { title: 'We fix', text: 'We engineer the fix down to the code, ready to apply where possible, while your dashboard in the customer portal keeps every step traceable.' },
+      { title: 'Access and context', text: 'The assessment is established through controlled read access. Its starting point can be a GitHub or GitLab repository, a code archive, a build, an API specification or a staging environment.' },
+      { title: 'Agent-driven investigation', text: 'A purpose-built swarm of specialized agents examines your codebase and its connected technical components. Thousands of parallel tests cover code, dependencies, APIs, endpoints, certificates, configurations and data flows.' },
+      { title: 'Evidence-based verification', text: 'Technical observations are developed into actionable findings, reproduced and assessed for their potential impact. Each verified finding includes a traceable attack path, supporting technical evidence and, where possible, an executable proof of concept.' },
+      { title: 'Engineering remediation', text: 'Findings are carried through to the code level. Concrete fixes are developed and, where possible, prepared for direct integration into the codebase. Findings, evidence and changes remain documented and traceable in the customer portal.' },
     ],
-    howLabel: 'How this works',
+    howLabel: 'Anatomy of an investigation',
     testHeading: 'Domain Security Test',
     testSub: 'Put your domain under audit. Submit it for an initial external security assessment of your publicly accessible attack surface.',
     scopeLabel: 'What we examine',
@@ -280,7 +280,6 @@ export const EN = {
 
   initialReview: {
     badge: 'Quick Check',
-    headedTitle: 'Read-only audit',
     introTitle: 'Domain Security Test',
     introSubtitle: 'Find out what your security tools might be missing.',
     introShort: ['A researcher responds within one business day. You then receive a short report with findings, risks and next steps.', 'We check your certificate, security headers, SPF, DMARC and DNSSEC, among other things.'],
@@ -904,7 +903,7 @@ export const EN = {
     stats: {
       historical: { label: 'Historical observations', value: '3,334,419', sub: 'back to 55,500 BCE' },
       live: { label: 'Live observations', value: '46,512,948', sub: 'cumulative across all streams' },
-      nodes: { label: 'World graph', value: '183,974', sub: 'places, systems and events' },
+      nodes: { label: 'World graph nodes', value: '183,974', sub: 'places, systems and events' },
       edges: { label: 'World graph edges', value: '774,240', sub: 'causal and relational links' },
       streams: { label: 'Live streams', value: '27', sub: 'feeding new data right now' },
       domains: { label: 'Domains', value: '20+', sub: 'from earthquakes to markets' },
@@ -923,20 +922,11 @@ export const EN = {
     },
     reasoningIntro: {
       heading: 'How DINGIR reasons',
-      sub: 'Traced causal chains, and the live events feeding them, side by side.',
+      sub: 'Traceable causal chains, from trigger to effect.',
     },
     chainsPreview: {
       heading: "A look into Dingir's Mind",
       viewMore: 'View all 20 causality chains',
-    },
-    liveFeed: {
-      heading: 'Live Feed',
-      newBadge: 'new', viewAll: 'View all live events',
-      empty: 'No live events in the current window.',
-      kinds: {
-        seismic: 'Seismic', weather: 'Weather', maritime: 'Maritime', infrastructure: 'Infrastructure', model: 'Model',
-        security: 'Security', cyber: 'Cyber', fire: 'Fire',
-      } as Record<string, string>,
     },
     useCases: {
       heading: 'What the model can be used for', sub: 'A queryable data warehouse of world knowledge.',

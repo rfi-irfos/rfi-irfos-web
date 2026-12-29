@@ -193,9 +193,10 @@ html[data-theme=hc] .irf-letter button[type=submit] { color: #000 !important; }
   :root { --sat: env(safe-area-inset-top, 0px); --sab: env(safe-area-inset-bottom, 0px); }
   .irf-rail, .irf-contact { -webkit-tap-highlight-color: transparent; }
   /* svh: kleinste Höhe mit eingeblendeter Adressleiste; oben Kopfzeile, unten Navigationsleiste */
-  .irf-rail { --vh: calc(100svh / 0.9); --top: calc(84px + var(--sat)); --bot: calc(104px + var(--sab)); height: calc(var(--vh) * var(--len) * .82); }
-  .irf-stage > .irf-label { top: var(--top); }
+  .irf-rail { --vh: calc(100svh / 0.9); --top: calc(84px + var(--sat)); --bot: calc(104px + var(--sab)); height: calc(var(--vh) * var(--len) * 1.02); /* Stufen weiter auseinander als ein Daumenweg, siehe useStations.ts */ }
+  .irf-stage > .irf-label { top: var(--top); font-size: 25px; line-height: 1.2; text-wrap: balance; }
   .irf-act { inset: calc(var(--top) + 48px) var(--sec-pad-x) var(--bot); grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); gap: 22px; }
+  .irf-label ~ .irf-act { top: calc(var(--top) + 76px); }
   .irf-act__art { order: -1; min-height: 0; }
   .irf-act__text { transform: translateY(calc(var(--side, 1) * 36px)); }
   .irf-act:not(.irf-act--drop) .irf-act__text { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px 14px; align-items: center; min-height: 170px; align-content: start; }

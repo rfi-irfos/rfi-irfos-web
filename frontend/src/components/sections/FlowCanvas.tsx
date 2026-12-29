@@ -2,7 +2,7 @@
 // (mehrere Namen: mehrere Stufen am selben Platz). Beim Scrollen gehen die Linien ohne Schnitt von Szene zu Szene über.
 // Schnell, weil pro Bild kein CSS berechnet wird: Layout wird nur bei Größenänderung gemessen, gezeichnet nur bei Änderung.
 import { useEffect, useRef } from 'react'
-import { tailOf } from '../../hooks/useScrub'
+import { SOFT, tailOf } from '../../hooks/useScrub'
 import { pageZoom } from './shared'
 import { getScene, NL, NM, NP, type Panel, type Scene } from '../../lib/flow/scenes'
 
@@ -66,7 +66,12 @@ function start(base: HTMLCanvasElement, over: HTMLCanvasElement) {
         return { sc: getScene(name), at, lead: i ? h : at - top + (stages.at(-1)!.prev ? 0 : vh * .12), hold: i < n - 1 ? h : Math.max(tail ? 0 : h, top + (tail ? way - vh * .32 : way) - at), x: b.left, y: b.top - S.top, w: b.width, h: b.height, pin: top, way, alpha: 1, far: i === n - 1 } })
     })
     if (keys.length) keys.unshift({ ...keys[0], sc: getScene('stream'), at: keys[0].at - keys[0].lead - vh * .7, lead: 0, hold: 0, alpha: 0 })
-    dirty = true
+    // Jeder Wechsel braucht Weg: liegen zwei Plätze zu nah beieinander, stehen beide Zeichnungen kürzer still, sonst springt die Form.
+    for (let i = 1; i < keys.length; i++) {
+      const a = keys[i - 1], b = keys[i], miss = vh * .55 - (b.at - b.lead - a.at - a.hold), give = Math.max(0, a.hold) + Math.max(0, b.lead)
+      if (miss > 0 && give > 0) { const f = 1 - Math.min(1, miss / give); if (a.hold > 0) a.hold *= f; if (b.lead > 0) b.lead *= f }
+    }
+    dirty = true;
   }
   const topOf = (k: Key, s: number) => k.pin < 0 ? k.y - s : k.y + (s < k.pin ? k.pin - s : s > k.pin + k.way ? k.pin + k.way - s : 0)
 
@@ -228,7 +233,7 @@ function start(base: HTMLCanvasElement, over: HTMLCanvasElement) {
       if (v !== r.was) { r.was = v; r.stage.style.opacity = v; r.stage.style.pointerEvents = +v < .5 ? 'none' : '' }
     }
     if (Number.isNaN(pos) || Math.abs(s - pos) > H * 2.5) pos = s
-    pos += (s - pos) * (1 - Math.exp(-dt * 16)); if (Math.abs(s - pos) < .3) pos = s
+    pos += (s - pos) * (1 - Math.exp(-dt * SOFT)); if (Math.abs(s - pos) < .3) pos = s
     let k = 0; while (k < keys.length - 2 && pos > keys[k + 1].at + keys[k + 1].hold) k++
     const a = keys[k], b = keys[k + 1], from = a.at + a.hold, to = b.at - b.lead, u = clamp((pos - from) / Math.max(1, to - from)), rest = u <= 0 ? a : u >= 1 ? b : null
     let ya = topOf(a, s), yb = topOf(b, s)

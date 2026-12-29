@@ -5,7 +5,8 @@ import { useLocale } from '../../hooks/useLocale'
 import { localeHref } from '../../lib/localeHref'
 import type { Content } from '../../content/en'
 import { Reveal } from './shared'
-import { SVC_ICONS } from './serviceIcons'
+import { Node, TileArt } from './PlotStages'
+import { PAGE_PLOTS } from '../../lib/flow/pagePlots'
 import {
   IconRadar, IconTargetArrow, IconCode, IconScale, IconTool, IconArrowRight, IconArrowLeft,
   IconShieldCheck, IconWorldSearch, IconMapPin, IconBug, IconApi, IconCloud, IconWorldWww, IconBrain,
@@ -55,13 +56,17 @@ export const SERVICE_GROUPS = [
   ] },
 ] as const satisfies readonly { id: string; Icon: typeof IconRadar; ib: string; services: readonly Svc[] }[]
 
+// One technical diagram per area instead of an icon (Simeon 29.12.2026, pick L4).
+const AREA_PLOTS = ['watch', 'breach', 'code', 'neuro', 'check', 'fix'] as const
+
+
 export type ServiceGroupId = typeof SERVICE_GROUPS[number]['id']
 export const SERVICE_GROUP_IDS = SERVICE_GROUPS.map(g => g.id) as readonly ServiceGroupId[]
 
 export const HUB_COPY = {
   en: {
     title: 'Security services for software and AI',
-    intro: 'Six areas, from round-the-clock monitoring to the evidence an auditor asks for, all carried out by our own agents while your team keeps its tools. Pick the area that matches your question and go one level deeper.',
+    intro: 'Six areas, from round-the-clock monitoring to the evidence an auditor asks for, all carried out by our own agents while your team keeps its tools.',
     cta: 'See scope, delivery and price on Access',
     // Simeon 28.11.2026: the AI stays on our side, written into every area page (no stand-alone block on the hub).
     aiTitle: 'Add us to your workflow, the AI stays with us',
@@ -88,7 +93,7 @@ export const HUB_COPY = {
   },
   de: {
     title: 'Leistungen für die Sicherheit von Software und KI',
-    intro: 'Sechs Bereiche, von der Überwachung rund um die Uhr bis zu den Nachweisen, die Prüfer verlangen, und unsere eigenen Agenten erledigen die Arbeit, während Ihr Team bei seinen Werkzeugen bleibt. Wählen Sie den Bereich, der zu Ihrer Frage passt, und gehen Sie eine Ebene tiefer.',
+    intro: 'Sechs Bereiche, von der Überwachung rund um die Uhr bis zu den Nachweisen, die Prüfer verlangen, und unsere eigenen Agenten erledigen die Arbeit, während Ihr Team bei seinen Werkzeugen bleibt.',
     cta: 'Umfang, Lieferzeit und Preis auf Access ansehen',
     aiTitle: 'Holen Sie uns in Ihren Ablauf, die KI bleibt bei uns',
     ai: {
@@ -200,19 +205,19 @@ function HubPage({ t, group, onOpen }: {
   const links = t.footer.groups.services.links
   const g = group ? SERVICE_GROUPS.find(x => x.id === group)! : null
 
-  if (!g) return <div className="data-solutions svc-hub">
+  if (!g) return <div className="data-solutions svc-hub svc-hub--all">
     <header className="data-hero data-wrap">
       <Reveal><h1>{c.title}</h1></Reveal>
       <Reveal delay={1}><p className="data-lede">{c.intro}</p></Reveal>
     </header>
     <section className="data-section svc-section"><div className="data-wrap">
       <div className="svc-grid">{SERVICE_GROUPS.map((x, i) => <Reveal key={x.id} delay={(i % 3) + 1}>
-        <a href={href(`/services/${x.id}/`)} onClick={e => onOpen(e, `/services/${x.id}/`)} className="svc-tile rfi-icon-tile svc-tile--area rfi-glass-flat rfi-glass-solid rfi-hover-card" style={tileStyle(x.ib)}>
-          <div className="data-icon rfi-ri-box">{SVC_ICONS[x.id]}</div>
+        <a href={href(`/services/${x.id}/`)} onClick={e => onOpen(e, `/services/${x.id}/`)} className="svc-tile svc-tile--area svc-tile--plot rfi-glass-flat rfi-glass-solid rfi-hover-card" style={tileStyle(x.ib)}>
+          <TileArt name={AREA_PLOTS[i]} i={i} n={SERVICE_GROUPS.length} />
           <h2>{c.groups[x.id][0]}</h2>
         </a>
       </Reveal>)}</div>
-      <div style={{ display: 'flex', justifyContent: 'center', marginTop: 36 }}>
+      <div className="svc-hub__cta">
         <Reveal><a href={href('/access/')} onClick={e => onOpen(e, '/access/')} className="data-cta" style={{ margin: 0, display: 'inline-block', textDecoration: 'none' }}>{c.cta} <span aria-hidden="true">→</span></a></Reveal>
       </div>
     </div></section>
@@ -229,14 +234,14 @@ function HubPage({ t, group, onOpen }: {
     </header>
     <section className="data-section svc-section"><div className="data-wrap">
       <div className="svc-grid svc-grid--4">{g.services.map((s, i) => <Reveal key={s.slug} delay={(i % 3) + 1}>
-        <a href={href(`/${s.slug}/`)} onClick={e => onOpen(e, `/${s.slug}/`)} className="svc-tile rfi-icon-tile rfi-glass-flat rfi-glass-solid rfi-hover-card" style={tileStyle(g.ib)}>
-          <div className="data-icon rfi-ri-box">{SVC_ICONS[s.slug]}</div>
+        <a href={href(`/${s.slug}/`)} onClick={e => onOpen(e, `/${s.slug}/`)} className="svc-tile svc-tile--plot rfi-glass-flat rfi-glass-solid rfi-hover-card" style={tileStyle(g.ib)}>
+          <TileArt name={PAGE_PLOTS[s.slug] ?? 'check'} i={i} n={g.services.length} />
           <h2><TitleArrow text={links[s.key]} /></h2>
         </a>
       </Reveal>)}</div>
       {/* Simeon 29.11.2026: Leistungen, dann "Add us to your workflow", dann FAQ, dann die anderen Bereiche. */}
       <Reveal><div className="svc-ask svc-ai-card rfi-glass-flat rfi-glass-solid">
-        <div className="data-icon rfi-ri-box"><IconPlugConnected size={26} stroke={1.6} aria-hidden /></div>
+        <Node><IconPlugConnected stroke={2} /></Node>
         <div className="svc-ask-copy">
           <h2>{c.aiTitle}</h2>
           <p>{c.ai[g.id]}</p>
