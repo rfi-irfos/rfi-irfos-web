@@ -1,35 +1,50 @@
 // Scrollposition als weich nachlaufender Regler. Schreibt CSS-Variablen direkt in die [data-scene]-Kinder,
-// ohne React-Render pro Bild. pin: stehende Szenen, deck: Kartenfächer, view: Karten im normalen Fluss.
+// ohne React-Render pro Bild. pin: stehende Szenen, deck: Kartenfächer, view: Karten im normalen Fluss,
+// enter: setzt beim Hereinscrollen nur data-in, die Bewegung läuft als CSS-Übergang und damit unabhängig vom Skript.
 import { useEffect, type RefObject } from 'react'
 
 const clamp = (x: number) => Math.min(1, Math.max(0, x))
 
-export function useScrub(ref: RefObject<HTMLElement | null>, mode: 'pin' | 'deck' | 'view') {
+// Nur schreiben, was sich ändert: jede Variable löst sonst in jedem Bild eine Stilberechnung aus.
+const put = (el: HTMLElement, name: string, v: string) => { if (el.style.getPropertyValue(name) !== v) el.style.setProperty(name, v) }
+
+// Überlappt die nächste Schiene diese, lösen sich beide Bühnen am selben Platz ab. Dafür bleibt am Ende dieser Weg frei.
+export function tailOf(rail: Element, vh: number) {
+  const all = [...document.querySelectorAll('.irf-rail')], next = all[all.indexOf(rail) + 1]
+  return next && next.getBoundingClientRect().top < rail.getBoundingClientRect().bottom - vh * 0.5 ? vh * 0.5 : 0
+}
+
+export function useScrub(ref: RefObject<HTMLElement | null>, mode: 'pin' | 'deck' | 'view' | 'enter') {
   useEffect(() => {
     const el = ref.current
     if (!el) return
     let raf = 0
     let cur = NaN
+    let last = 0
+    let items: HTMLElement[] = []
+    let tick = 0
+    let tail = 0
     const seen: number[] = []
 
-    const frame = () => {
+    const frame = (now: number) => {
       raf = requestAnimationFrame(frame)
-      // Je Bild neu lesen: die vierte Zahl kommt erst, wenn der Server geantwortet hat.
-      const items = [...el.querySelectorAll<HTMLElement>('[data-scene]')]
+      // Nach Zeit statt nach Bildern glätten: gleiches Tempo wie FlowCanvas, egal wie schnell das Gerät zeichnet.
+      const ease = 1 - Math.exp(-Math.min(0.1, (now - last) / 1000) * 16)
+      last = now
+      // Zweimal pro Sekunde neu lesen: die vierte Zahl kommt erst, wenn der Server geantwortet hat.
+      if (tick++ % 30 === 0) items = [...el.querySelectorAll<HTMLElement>('[data-scene]')]
       const n = items.length
       const r = el.getBoundingClientRect()
       const vh = window.innerHeight
-      const target = clamp(-r.top / Math.max(1, r.height - vh))
-      cur = Number.isNaN(cur) ? target : cur + (target - cur) * 0.14
-      if (mode === 'pin') el.style.setProperty('--t', cur.toFixed(4)) // Gesamtfortschritt für durchlaufende Szenen
+      if ((mode === 'pin' || mode === 'deck') && tick % 30 === 1) tail = tailOf(el, vh)
+      const target = clamp(-r.top / Math.max(1, r.height - vh - tail))
+      cur = Number.isNaN(cur) ? target : Math.abs(target - cur) < 0.0002 ? target : cur + (target - cur) * ease
       items.forEach((it, i) => {
-        let t: number
         let on: boolean
         if (mode === 'pin') {
           const seg = cur * n - i
           on = i === Math.min(n - 1, Math.floor(cur * n))
-          t = clamp((seg + 0.15) / 0.85)
-          it.style.setProperty('--side', on ? '0' : seg < 0 ? '1' : '-1')
+          put(it, '--side', on ? '0' : seg < 0 ? '1' : '-1')
         } else if (mode === 'deck') {
           // Jede Karte rastet kurz vorne ein, bevor die nächste kommt.
           const pos = cur * (n - 1)
@@ -37,18 +52,20 @@ export function useScrub(ref: RefObject<HTMLElement | null>, mode: 'pin' | 'deck
           const f = clamp((pos - base - 0.25) / 0.5)
           const d = i - (base + f * f * (3 - 2 * f))
           on = Math.abs(d) < 0.5
-          t = clamp(1 - (i - pos) - 0.35)
-          if (i === 0) t = clamp((vh * 0.6 - r.top) / vh)
-          it.style.setProperty('--d', d.toFixed(4))
-          it.style.setProperty('--ad', Math.min(3, Math.abs(d)).toFixed(4))
-          it.style.zIndex = String(10 - Math.round(Math.abs(d) * 2))
+          put(it, '--d', d.toFixed(4))
+          put(it, '--ad', Math.min(3, Math.abs(d)).toFixed(4))
+        } else if (mode === 'enter') {
+          const b = it.getBoundingClientRect()
+          on = b.bottom > 0 && b.top < vh
+          if (b.top < vh * 0.78) it.setAttribute('data-in', '')
+          else if (b.top > vh) it.removeAttribute('data-in')
         } else {
           const b = it.getBoundingClientRect()
           const goal = clamp((vh * 0.98 - b.top) / (vh * 0.55))
-          t = seen[i] = (seen[i] ?? 0) + (goal - (seen[i] ?? 0)) * 0.14
+          const t = seen[i] = (seen[i] ?? 0) + (goal - (seen[i] ?? 0)) * ease
           on = b.bottom > 0 && b.top < vh
+          put(it, '--t', t.toFixed(3))
         }
-        it.style.setProperty('--t', t.toFixed(4))
         it.toggleAttribute('data-on', on)
       })
     }
@@ -77,7 +94,7 @@ export function useSwipe(ref: RefObject<HTMLElement | null>, active: boolean) {
       down = false
       const last = el.querySelectorAll('[data-scene]').length - 1
       const r = el.getBoundingClientRect()
-      const way = r.height - window.innerHeight
+      const way = r.height - window.innerHeight - tailOf(el, window.innerHeight)
       const goal = Math.min(last, Math.max(0, Math.round(-r.top / way * last) - Math.sign(dx)))
       window.scrollTo({ top: window.scrollY + r.top + way * goal / last, behavior: 'smooth' })
     }

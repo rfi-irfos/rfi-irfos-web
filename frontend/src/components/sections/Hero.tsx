@@ -258,7 +258,10 @@ export function HeroSlideshow({ images, zoomEffect = true, fit = 'cover', interv
     const preload = new Image()
     preload.src = images[(current + 1) % images.length]
 
-    const id = setTimeout(() => { setCycled(true); setCurrent(c => (c + 1) % images.length) }, intervalMs)
+    // Weiter unten auf der Seite sieht niemand den Hero: warten statt im Hintergrund Bilder zu überblenden.
+    let id = 0
+    const next = () => { if (window.scrollY > window.innerHeight * 1.2) { id = window.setTimeout(next, 1000); return } setCycled(true); setCurrent(c => (c + 1) % images.length) }
+    id = window.setTimeout(next, intervalMs)
     return () => clearTimeout(id)
   }, [current, images, reduced, intervalMs])
 

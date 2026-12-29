@@ -159,17 +159,25 @@ export function InitialReviewFlow({ variant, wide = false, headed = false, slim 
           </div>
           {badge}
         </div>
-        {wide ? (
+        {slim ? (
+          <div style={{ display: 'grid', marginTop: wide ? 14 : 0 }}>
+            {([['own', c.introShort], ['any', sc.anyShort]] as const).map(([id, paras]) => (
+              <div key={id} aria-hidden={mode !== id} style={{ ...paneStyle(mode === id, 0), display: 'flex', flexDirection: 'column', gap: 10 }}>
+                {paras.map(p => <p key={p} style={{ fontSize: wide ? 16 : 'var(--fs-small)', color: 'var(--text)', lineHeight: 'var(--lh-body)', margin: 0 }}>{p}</p>)}
+              </div>
+            ))}
+          </div>
+        ) : wide ? (
           <div key={mode} style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 10, flex: 1, marginTop: 14, animation: 'dsc-pop .4s ease' }}>
             {(mode === 'any' || !headed) && <p style={{ fontSize: 16, fontWeight: 700, color: 'var(--text)', lineHeight: 1.35, margin: 0 }}>{mode === 'any' ? sc.anyLead : c.introText[0]}</p>}
-            <p style={{ fontSize: 16, fontWeight: 400, color: 'var(--text)', lineHeight: 'var(--lh-body)', margin: 0 }}>{mode === 'any' ? sc.anyBody : slim ? c.introShort[0] : c.introText[2]}</p>
-            {mode !== 'any' && <p style={{ fontSize: 16, fontWeight: 400, color: 'var(--text)', lineHeight: 'var(--lh-body)', margin: 0 }}>{slim ? c.introShort[1] : c.introText[3]}</p>}
-            {mode !== 'any' && !slim && <p style={{ fontSize: 16, fontWeight: 400, color: 'var(--text)', lineHeight: 'var(--lh-body)', margin: 0 }}>{c.introText[4]}</p>}
+            <p style={{ fontSize: 16, fontWeight: 400, color: 'var(--text)', lineHeight: 'var(--lh-body)', margin: 0 }}>{mode === 'any' ? sc.anyBody : c.introText[2]}</p>
+            {mode !== 'any' && <p style={{ fontSize: 16, fontWeight: 400, color: 'var(--text)', lineHeight: 'var(--lh-body)', margin: 0 }}>{c.introText[3]}</p>}
+            {mode !== 'any' && <p style={{ fontSize: 16, fontWeight: 400, color: 'var(--text)', lineHeight: 'var(--lh-body)', margin: 0 }}>{c.introText[4]}</p>}
             {mode === 'any' && <p style={{ fontSize: 16, fontWeight: 400, color: 'var(--text)', lineHeight: 'var(--lh-body)', margin: 0 }}>{sc.anyMore}</p>}
           </div>
         ) : (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-            {(slim ? c.introShort : c.introText.slice(0, -1).filter((_, i) => i !== 1 && !(headed && i === 0))).map((para, i) => (
+            {c.introText.slice(0, -1).filter((_, i) => i !== 1 && !(headed && i === 0)).map((para, i) => (
               <p key={i} style={{ fontSize: 'var(--fs-small)', fontWeight: 400, color: 'var(--text)', lineHeight: 'var(--lh-body)', margin: 0 }}>{para}</p>
             ))}
           </div>

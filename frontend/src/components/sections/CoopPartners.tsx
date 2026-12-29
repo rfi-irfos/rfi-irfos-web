@@ -85,12 +85,10 @@ export function CoopPartnersSection({
   const { t, locale } = useLocale()
   const rails = useRails(mobile)
   if (rails) return <section id="coop-partners" style={{ padding: '0 var(--sec-pad-x)' }}>
-    <LabStage title={t.coopPartners.heading} text={t.coopPartners.subheading} role={t.coopPartners.role} paragraphs={t.coopPartners.laura.paragraphs}
-      topics={locale === 'de' ? ['Zur Person', 'Langzeitforschung', 'Systeme und Architektur'] : ['Profile', 'Long-term research', 'Systems and architecture']}
-      groups={[
-        ...GROUPS.map(g => ({ title: g.kind === 'research' && locale === 'de' ? 'Forschung' : g.title, links: g.links })),
-        { title: 'Lab', links: [{ label: 'Website', href: 'https://emergent-interaction-lab.com' }, { label: 'GitHub', href: 'https://github.com/emergentinteractionlab' }] },
-      ]} />
+    <LabStage title={t.coopPartners.heading} role={t.coopPartners.role}
+      text={locale === 'de' ? 'Das Lab forscht, wir bauen und betreiben die Systeme.' : 'The Lab does the research, we build and operate the systems.'}
+      more={[t.coopPartners.laura.paragraphs[0], t.coopPartners.laura.paragraphs[2]]}
+      links={[{ label: 'Website', href: 'https://emergent-interaction-lab.com' }, { label: 'GitHub', href: 'https://github.com/emergentinteractionlab' }]} />
   </section>
   return (
     <section id="coop-partners" style={{ padding: '48px var(--sec-pad-x) 72px' }}>

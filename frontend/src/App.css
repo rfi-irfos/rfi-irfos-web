@@ -26,6 +26,7 @@ button { cursor: pointer; font-family: inherit; }
    `both` holds the empty start and end frames, so the swap to the next shape never flashes. */
 @keyframes ekgPulse { from { stroke-dashoffset: 100 } to { stroke-dashoffset: -100 } }
 .ekg-line { stroke-dasharray: 100 100; animation: ekgPulse 4.2s linear 1 both; }
+html[data-scrolling] :is(.ekg-line, .kpi-glass, .had-caret, .irf-badge-pulse) { animation-play-state: paused; }
 
 .rfi-faq { padding: 88px var(--sec-pad-x) 96px; background: transparent; }
 .rfi-faq-inner { max-width: 820px; margin: 0 auto; }

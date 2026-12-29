@@ -22,6 +22,9 @@ type ProofModule = typeof import('./sections/Proof')
 import { NavMegaMenu, type MegaMenuKey } from './NavMegaMenu'
 import { ServicesHubSection, HUB_COPY, serviceGroupFromSection, type ServiceGroupId } from './sections/ServicesHub'
 import { ScrollSpine } from './sections/Spine'
+import { FlowCanvas } from './sections/FlowCanvas'
+import { useRails } from '../hooks/useRails'
+import { useScrollQuiet } from '../hooks/useScrollQuiet'
 import { AppPrivacySection } from './sections/AppPrivacy'
 import { IntegrationsSection } from './sections/Integrations'
 import { WorldModelSection } from './sections/WorldModel'
@@ -803,7 +806,7 @@ export function PublicSite({ initialSection, initialReportSlug, initialDocSlug, 
   // version closed the banner for good once the footer appeared, so it looked like it
   // vanished. Only the close button dismisses it now. IntersectionObserver on the footer,
   // so it works whichever element scrolls.
-  const [footerInView, setFooterInView] = useState(false)
+  // Schreibt ein Attribut statt React-Zustand: der Zustand hat beim Kontakt mitten im Scrollen die ganze Startseite neu gebaut.
   useEffect(() => {
     if (!cookieBannerOpen) return
     const footer = document.querySelector('footer')
@@ -816,8 +819,8 @@ export function PublicSite({ initialSection, initialReportSlug, initialDocSlug, 
     document.addEventListener('scroll', onScroll, { capture: true, passive: true })
     const io = new IntersectionObserver((entries) => {
       for (const e of entries) {
-        if (e.isIntersecting) setFooterInView(true)
-        else if (performance.now() - lastScroll < 1000) setFooterInView(false)
+        if (e.isIntersecting) bannerRef.current?.setAttribute('data-away', '')
+        else if (performance.now() - lastScroll < 1000) bannerRef.current?.removeAttribute('data-away')
       }
     }, { rootMargin: '120px' })
     io.observe(footer)
@@ -992,6 +995,9 @@ export function PublicSite({ initialSection, initialReportSlug, initialDocSlug, 
   }, [])
 
   const mobile = useMobile()
+  const narrow = useMobile(900)
+  const rails = useRails(narrow)
+  useScrollQuiet()
   // Services footer column (2026-10-31, buyer-term sweep): real crawlable links to the four
   // search landing pages from every public view. German visitors get the /de/ twins so the
   // German footer feeds link equity to German pages (the /de/ homepage was "crawled, not
@@ -1387,7 +1393,9 @@ export function PublicSite({ initialSection, initialReportSlug, initialDocSlug, 
         backgroundRepeat: 'repeat', backgroundSize: '180px 180px',
       }} />
 
-      <ScrollSpine theme={theme} />
+      {/* Am Handy mit Bühnen war die Linie nur ausgeblendet und rechnete trotzdem bei jedem Scrollen mit. */}
+      {!(rails && narrow) && <ScrollSpine theme={theme} />}
+      {rails && <FlowCanvas />}
 
       <ResearchDocModal slug={libDoc} onClose={closeDoc} h1={!!initialDocSlug} />
 
@@ -2117,9 +2125,8 @@ export function PublicSite({ initialSection, initialReportSlug, initialDocSlug, 
                   borderRadius: 12,
                   padding: '20px 24px',
                   display: 'flex', alignItems: 'center', gap: 20, flexWrap: 'wrap',
-                  transform: bannerClosing ? 'scale(0.85)' : footerInView ? 'translateY(14px)' : 'none',
-                  opacity: bannerClosing || footerInView ? 0 : 1,
-                  pointerEvents: footerInView ? 'none' : undefined,
+                  transform: bannerClosing ? 'scale(0.85)' : 'none',
+                  opacity: bannerClosing ? 0 : 1,
                   transition: bannerClosing ? 'transform 0.24s ease-in, opacity 0.24s ease-in' : 'transform 0.4s cubic-bezier(.2,.7,.2,1), opacity 0.4s ease',
                   // Orange glow so the banner stands out until it is closed (Simeon 18.11.).
                   boxShadow: '0 0 0 1px rgba(255,138,40,0.32), 0 0 18px 2px rgba(255,138,40,0.2), 0 0 64px 10px rgba(255,110,20,0.11)',

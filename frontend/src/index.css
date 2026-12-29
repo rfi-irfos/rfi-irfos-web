@@ -1219,3 +1219,6 @@ svg .k3 { color: #5aa9ff; }
 /* Cookie plate (Simeon 22.11.2026): a tad more see-through in light and dark, the blur keeps the text readable.
    Needs the extra .rfi-cookie-plate to beat the opaque raised-plate recipe for dark above. */
 [data-theme="dark"] .rfi-glass-flat.rfi-glass-solid.rfi-cookie-plate { background-image: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.015) 55%, rgba(255,255,255,0)); border: 1px solid rgba(255,255,255,.08); border-top-color: rgba(255,255,255,.18); background-color: rgba(16,19,26,.72); -webkit-backdrop-filter: blur(6px) saturate(1.2); backdrop-filter: blur(6px) saturate(1.2); }
+
+/* Cookie-Banner tritt zurück, solange der Footer im Bild ist (Attribut aus PublicSite) */
+.rfi-cookie-plate[data-away] { opacity: 0 !important; transform: translateY(14px) !important; pointer-events: none !important; }

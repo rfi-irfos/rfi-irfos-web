@@ -1,17 +1,19 @@
-// Ablauf, Prüfumfang und Ergebnis als gezeichnete Szenen, die das Scrollen steuert.
+// Ablauf, Prüfumfang und Ergebnis als Bühnen. Die Diagramme zeichnet FlowCanvas an die Plätze mit data-flow.
 // Texte kommen unverändert aus content. Das Handy bekommt dieselben Szenen im Hochformat (Bild oben, Text darunter).
 // Bei reduced-motion und in älteren Desktop-Browsern bleibt die Seite wie bisher.
 import { Fragment, useEffect, useRef, type CSSProperties, type ReactNode } from 'react'
 import type { Content } from '../../content/en'
 import { useScrub, useSwipe } from '../../hooks/useScrub'
 import { useMobile } from './shared'
-import { STEP_SCENES, SCOPE_SCENES, STRIPS, LAB_SCENES, ClearanceScene, ReportScene, ProbeScene, ProbeSceneDown } from './ScrollScenes'
 import './ScrollFx.css'
 
 // Überschrift, deren Wörter nacheinander aus einer Kante hochkommen.
 function Words({ text }: { text: string }) {
   return <>{text.split(' ').map((w, i) => <Fragment key={i}>{i > 0 && ' '}<span className="irf-w"><span style={{ '--w': i } as CSSProperties}>{w}</span></span></Fragment>)}</>
 }
+
+const STEPS = ['access', 'examine', 'verify', 'fix']
+const SCOPE = ['deps', 'roles', 'gates', 'leak', 'switches']
 
 export function ProcessRails({ c }: { c: Content['appPrivacy'] }) {
   const story = useRef<HTMLDivElement>(null)
@@ -23,7 +25,7 @@ export function ProcessRails({ c }: { c: Content['appPrivacy'] }) {
   useScrub(result, 'pin')
   return (
     <>
-      <div ref={story} className="irf-rail" style={{ '--len': 6 } as CSSProperties}>
+      <div ref={story} className="irf-rail" style={{ '--len': 4.8 } as CSSProperties}>
         <div className="irf-stage">
           <h2 className="irf-label">{c.howLabel}</h2>
           {c.steps.map((s, i) => (
@@ -33,27 +35,23 @@ export function ProcessRails({ c }: { c: Content['appPrivacy'] }) {
                 <h3><Words text={s.title} /></h3>
                 <p>{s.text}</p>
               </div>
-              <div className="irf-act__art">{STEP_SCENES[i]}</div>
+              <div className="irf-act__art" data-flow={STEPS[i]} />
             </article>
           ))}
         </div>
       </div>
 
-      <div ref={deck} className="irf-rail irf-rail--deck" style={{ '--len': 5.5 } as CSSProperties}>
+      <div ref={deck} className="irf-rail irf-rail--deck" style={{ '--len': 4.8 } as CSSProperties}>
         <div className="irf-stage">
           <h2 className="irf-label">{c.scopeLabel}</h2>
           <div className="irf-deck">
-            {c.scope.map((row, i) => (
-              <article key={row.title} data-scene className="irf-card">
-                <div className="irf-card__art">{SCOPE_SCENES[i]}</div>
-                <div className="irf-card__text"><h3>{row.title}</h3><p>{row.text}</p></div>
-              </article>
-            ))}
+            <div className="irf-deck__art" data-flow={SCOPE.join(' ')} />
+            {c.scope.map(row => <article key={row.title} data-scene className="irf-card"><h3>{row.title}</h3><p>{row.text}</p></article>)}
           </div>
         </div>
       </div>
 
-      <div ref={result} className="irf-rail" style={{ '--len': 6 } as CSSProperties}>
+      <div ref={result} className="irf-rail" style={{ '--len': 4.8 } as CSSProperties}>
         <div className="irf-stage">
           <h2 className="irf-label">{c.evidenceLabel}</h2>
           <div className="irf-result">
@@ -61,12 +59,13 @@ export function ProcessRails({ c }: { c: Content['appPrivacy'] }) {
               <p className="irf-result__lead">{c.report.title}</p>
               {c.report.items.map(item => (
                 <article key={item.title} data-scene className="irf-point">
+                  <svg className="irf-point__ok" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" /><path d="M7.4 12.4l3.1 3.1 6.2-6.6" /></svg>
                   <h3>{item.title}</h3>
                   <div className="irf-point__more"><p>{item.text}</p></div>
                 </article>
               ))}
             </div>
-            <div className="irf-result__paper" data-on=""><ReportScene /></div>
+            <div className="irf-result__paper" data-flow="report0 report1 report2 report3 report4" />
           </div>
         </div>
       </div>
@@ -78,7 +77,7 @@ export function NumbersRow({ items }: { items: { n: string; label: string; icon:
   const ref = useRef<HTMLDivElement>(null)
   useScrub(ref, 'view')
   return (
-    <div ref={ref} className="irf-nums">
+    <div ref={ref} className="irf-nums" data-flow="stream">
       {items.map((k, i) => (
         <div key={i} data-scene className="irf-num" style={{ '--i': i } as CSSProperties}>
           <div className="irf-num__art">{k.icon}</div>
@@ -96,51 +95,32 @@ export function NumbersRow({ items }: { items: { n: string; label: string; icon:
 export function CheckStage({ title, text, children }: { title: string; text: string; children: ReactNode }) {
   const narrow = useMobile(900)
   const ref = useRef<HTMLDivElement>(null)
-  useScrub(ref, 'view')
+  useScrub(ref, 'enter')
   return (
     <div ref={ref} className="irf-check">
       <div data-scene className="irf-check__head"><h2><Words text={title} /></h2><p>{text}</p></div>
-      <div data-scene className="irf-check__body">{children}{narrow ? <div data-scene className="irf-check__art"><ProbeSceneDown /></div> : <div className="irf-check__art"><ProbeScene /></div>}</div>
+      <div data-scene className="irf-check__body">{children}<div className="irf-check__art" data-flow={narrow ? 'probeDown' : 'probe'} /></div>
     </div>
   )
 }
 
-type LinkGroup = { title: string; links: { label: string; href: string }[] }
-export function LabStage({ title, text, role, paragraphs, topics, groups }: { title: string; text: string; role: string; paragraphs: readonly string[]; topics: string[]; groups: LinkGroup[] }) {
+// Lab: ein stehender Text, daneben wird aus einer Form der Stapel der vier Systeme. Am Handy ohne die längeren Absätze.
+export function LabStage({ title, text, more, role, links }: { title: string; text: string; more: readonly string[]; role: string; links: { label: string; href: string }[] }) {
   const ref = useRef<HTMLDivElement>(null)
-  const narrow = useMobile(900)
-  useScrub(ref, narrow ? 'view' : 'pin')
-  const ext = { target: '_blank', rel: 'noopener noreferrer' }
-  const who = (
-    <div className="irf-who">
-      <div><strong>Laura Serna Gaviria</strong><span>{role}</span></div>
-      {groups.map(g => <div key={g.title}><strong>{g.title}</strong><span className="irf-who__links">{g.links.map(l => <a key={l.label} href={l.href} {...ext}>{l.label}</a>)}</span></div>)}
-    </div>
-  )
-  // Handy: ein kompakter Block statt vier Bildschirmen, die langen Texte klappen einzeln auf.
-  if (narrow) return (
-    <div ref={ref} className="irf-labm">
-      <div data-scene>
-        <div className="irf-labm__art">{STRIPS.lab}</div>
-        <h2><Words text={title} /></h2>
-      </div>
-      <p>{text}</p>
-      <div className="irf-labm__more">
-        {paragraphs.map((p, i) => <details key={i} name="lab"><summary>{topics[i]}</summary><p>{p}</p></details>)}
-      </div>
-      {who}
-    </div>
-  )
+  useScrub(ref, 'pin')
   return (
-    <div ref={ref} className="irf-rail" style={{ '--len': 5.5 } as CSSProperties}>
+    <div ref={ref} className="irf-rail" style={{ '--len': 2.8 } as CSSProperties}>
       <div className="irf-stage">
-        {[text, ...paragraphs].map((p, i) => (
-          <div key={i} data-scene className="irf-act irf-act--lab">
-            <div className="irf-act__text">{i === 0 && <h2><Words text={title} /></h2>}<p>{p}</p></div>
-            <div className="irf-act__art">{LAB_SCENES[i]}</div>
+        <div data-scene className="irf-act irf-act--lab">
+          <div className="irf-act__text">
+            <h2><Words text={title} /></h2>
+            <p>{text}</p>
+            {more.map(p => <p key={p} className="irf-lab__more">{p}</p>)}
+            <div className="irf-who"><strong>Laura Serna Gaviria</strong><span>{role}</span></div>
+            <div className="irf-who__links">{links.map(l => <a key={l.label} href={l.href} target="_blank" rel="noopener noreferrer">{l.label}</a>)}</div>
           </div>
-        ))}
-        {who}
+          <div className="irf-act__art" data-flow="emergence stack" />
+        </div>
       </div>
     </div>
   )
@@ -152,7 +132,7 @@ export function ContactStage({ title, text, mailHeading, mails, policy, sent, ba
 }) {
   const ref = useRef<HTMLDivElement>(null)
   const narrow = useMobile(900)
-  useScrub(ref, 'view')
+  useScrub(ref, 'enter')
   // Am Handy liegt der Umschlag beim Tippen oft unter dem Bildrand: zum Einpacken ins Bild holen.
   useEffect(() => {
     if (sent && narrow) ref.current?.querySelector('.irf-letter')?.scrollIntoView({ block: 'end', behavior: 'smooth' })
@@ -162,10 +142,10 @@ export function ContactStage({ title, text, mailHeading, mails, policy, sent, ba
       <div data-scene className="irf-contact__left">
         <h2><Words text={title} /></h2>
         <p>{text}</p>
-        <div className="irf-contact__art">{STRIPS.contact}</div>
+        <div className="irf-contact__art" data-flow="contact" />
         <p className="irf-mails__head">{mailHeading}</p>
         <div className="irf-mails">
-          {mails.map((m, i) => <a key={m.value} href={m.href} className="k k-in" style={{ '--a': .3 + i * .1, '--b': .55 + i * .1, '--dx': '-90px', '--dy': '0px' } as CSSProperties}><span>{m.label}</span><strong>{m.value}</strong></a>)}
+          {mails.map((m, i) => <a key={m.value} href={m.href} style={{ '--i': i } as CSSProperties}><span>{m.label}</span><strong>{m.value}</strong></a>)}
         </div>
         <div className="irf-contact__policy">{policy}</div>
       </div>
@@ -188,11 +168,11 @@ export function ClearanceStage({ id, title, text, children }: { id: string; titl
   // Titel, Text und Kopierfeld passen am Handy nicht in eine Bildhöhe, daher dort im normalen Fluss.
   useScrub(ref, useMobile(900) ? 'view' : 'pin')
   return (
-    <div ref={ref} className="irf-rail irf-rail--flow" style={{ '--len': 2.6 } as CSSProperties}>
+    <div ref={ref} className="irf-rail irf-rail--flow" style={{ '--len': 2 } as CSSProperties}>
       <div className="irf-stage">
         <div data-scene className="irf-act irf-act--drop">
           <div className="irf-act__text"><h2 id={id}><Words text={title} /></h2><p>{text}</p>{children}</div>
-          <div className="irf-act__art"><ClearanceScene /></div>
+          <div className="irf-act__art" data-flow="clearance" />
         </div>
       </div>
     </div>
