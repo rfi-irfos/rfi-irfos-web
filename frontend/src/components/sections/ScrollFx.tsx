@@ -44,7 +44,7 @@ export function ProcessRails({ c }: { c: Content['appPrivacy'] }) {
           <h2 className="irf-label">{c.scopeLabel}</h2>
           <div className="irf-deck">
             {c.scope.map((row, i) => (
-              <article key={row.title} data-scene className="irf-card" style={{ '--tone': `var(--ic-${i + 1})` } as CSSProperties}>
+              <article key={row.title} data-scene className="irf-card">
                 <div className="irf-card__art">{SCOPE_SCENES[i]}</div>
                 <div className="irf-card__text"><h3>{row.title}</h3><p>{row.text}</p></div>
               </article>

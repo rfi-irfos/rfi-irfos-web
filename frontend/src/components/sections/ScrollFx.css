@@ -20,7 +20,7 @@
   box-shadow: 0 50px 100px -40px rgba(0,0,0,.75), inset 0 1px 0 color-mix(in srgb, var(--text) 16%, transparent);
   transform: translateY(-50%) translateX(calc(var(--d, 3) * 74%)) translateZ(calc(var(--ad, 3) * -260px)) rotateY(calc(var(--d, 3) * -24deg));
   opacity: calc(1.15 - var(--ad, 3) * .5); will-change: transform; }
-.irf-card__art { flex: 1; min-height: 0; padding: 32px 40px 12px; background: color-mix(in srgb, var(--tone) 9%, transparent); display: flex; }
+.irf-card__art { flex: 1; min-height: 0; padding: 32px 40px 12px; background: color-mix(in srgb, var(--text) 2.5%, transparent); display: flex; }
 .irf-card__text { padding: 28px 40px 34px; border-top: 1px solid color-mix(in srgb, var(--text) 10%, transparent); }
 .irf-card h3 { margin: 0 0 8px; font-size: 29px; line-height: 1.15; letter-spacing: -.015em; color: var(--text); }
 .irf-card p { margin: 0; font-size: 17px; line-height: 1.5; color: var(--text); }
@@ -139,23 +139,25 @@
 @keyframes irf-stroke { to { stroke-dashoffset: 0; } }
 .irf-contact__after { grid-column: 1 / -1; }
 
-/* ---------- Zeichnung ---------- */
-.scene { width: 100%; height: 100%; max-height: 100%; overflow: visible; --tn: var(--tone, var(--accent-text)); --bad: #ff6b5e; }
-.scene :is(.s-tone, .s-bad, .s-dim, .s-text, .s-ink, .s-surface, .ln) { fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-.scene .s-tone { stroke: var(--tn); } .scene .s-bad { stroke: var(--bad); } .scene .s-text { stroke: var(--text); }
-.scene .s-dim { stroke: color-mix(in srgb, var(--text) 38%, transparent); } .scene .s-ink { stroke: #0b0b10; stroke-width: 4; } .scene .s-surface { stroke: var(--glass-bg-solid); }
-.scene .ln { stroke: color-mix(in srgb, var(--text) 18%, transparent); stroke-width: 2; }
-.scene .dashed { stroke-dasharray: 2 10; } .scene .thick { stroke-width: 5; } .scene .heavy { stroke-width: 11; }
-.scene .f-tone { fill: var(--tn); } .scene .f-bad { fill: var(--bad); } .scene .f-text { fill: var(--text); } .scene .f-surface { fill: var(--glass-bg-solid); }
-.scene .f-dim { fill: color-mix(in srgb, var(--text) 20%, transparent); } .scene .f-soft { fill: color-mix(in srgb, var(--tn) 32%, transparent); } .scene .f-badsoft { fill: color-mix(in srgb, var(--bad) 22%, transparent); }
-.scene .sf { fill: color-mix(in srgb, var(--text) 5%, transparent); stroke: color-mix(in srgb, var(--text) 20%, transparent); stroke-width: 2; }
-.scene .sf.solid { fill: color-mix(in srgb, var(--text) 8%, var(--glass-bg-solid)); }
+/* ---------- Zeichnung: Haarlinien, Akzent nur für das Signal, Rot nur für den Fund ---------- */
+.scene { width: 100%; height: 100%; max-height: 100%; overflow: visible; --tn: var(--accent-text); --bad: #ef6a5e; --sw: 1.25px; --ground: color-mix(in srgb, var(--text) 4%, var(--glass-bg-solid)); }
+.scene :is(.s-tone, .s-bad, .s-dim, .s-faint, .s-text, .ln, .bar) { fill: none; stroke-width: var(--sw); stroke-linecap: round; stroke-linejoin: round; }
+.scene .s-tone { stroke: var(--tn); } .scene .s-bad { stroke: var(--bad); stroke-width: calc(var(--sw) * 1.35); } .scene .s-text { stroke: color-mix(in srgb, var(--text) 82%, transparent); }
+.scene .s-dim { stroke: color-mix(in srgb, var(--text) 40%, transparent); } .scene .s-faint { stroke: color-mix(in srgb, var(--text) 22%, transparent); } .scene .ln { stroke: color-mix(in srgb, var(--text) 13%, transparent); }
+.scene .dashed { stroke-dasharray: 2 5; }
+.scene .bar { stroke: color-mix(in srgb, var(--text) 34%, transparent); stroke-width: 4px; stroke-linecap: butt; } .scene .bar.bad { stroke: var(--bad); } .scene .bar.tone { stroke: var(--tn); }
+.scene .f-tone { fill: var(--tn); } .scene .f-bad { fill: var(--bad); } .scene .f-text { fill: color-mix(in srgb, var(--text) 88%, transparent); } .scene .f-dim { fill: color-mix(in srgb, var(--text) 30%, transparent); }
+.scene .f-ground { fill: var(--ground); } .scene .f-faint { fill: color-mix(in srgb, var(--text) 9%, transparent); }
+.scene .f-soft { fill: color-mix(in srgb, var(--tn) 11%, transparent); } .scene .f-badsoft { fill: color-mix(in srgb, var(--bad) 14%, transparent); }
+.scene .sf { fill: color-mix(in srgb, var(--text) 3%, transparent); stroke: color-mix(in srgb, var(--text) 24%, transparent); stroke-width: var(--sw); } .scene .sf.solid { fill: var(--ground); }
+.scene .lb { fill: color-mix(in srgb, var(--text) 75%, transparent); font: 500 12px var(--font-mono, ui-monospace, monospace); }
 
 /* Papier: bleibt in jedem Farbschema hell */
-.scene :is(.p-line, .p-green, .p-red, .p-strike) { fill: none; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
-.scene .p-paper { fill: #f5f4f0; } .scene .p-back { fill: #d9d7d0; } .scene .p-ink { fill: #26272d; } .scene .p-line { stroke: #d5d3cb; stroke-width: 3; }
-.scene .p-green { stroke: #00977a; } .scene .p-green.thin { stroke-width: 2; } .scene .p-fill { fill: #00977a; } .scene .p-soft { fill: #d3ebe4; }
-.scene .p-red { stroke: #d9473a; } .scene .p-redfill { fill: #d9473a; } .scene .p-redsoft { fill: #f7dcd8; } .scene .p-strike { stroke: #26272d; stroke-width: 3; }
+.scene :is(.p-line, .p-ax, .p-green, .p-red, .p-text) { fill: none; stroke-width: 1.6px; stroke-linejoin: round; }
+.scene .p-paper { fill: #f5f4f0; } .scene .p-back { fill: #cfcdc6; } .scene .p-line { stroke: #dcdad3; stroke-width: 1.2px; } .scene .p-ax { stroke: #6d6e76; stroke-width: 1.2px; } .scene .p-grey { fill: #8b8c93; }
+.scene .p-text { stroke: #55565e; stroke-width: 3px; } .scene .p-text.red { stroke: #c94a3e; } .scene .p-text.green { stroke: #00806a; }
+.scene .p-green { stroke: #00806a; } .scene .p-green.thin { stroke-width: .8px; } .scene .p-fill { fill: #00806a; } .scene .p-soft { fill: #dfece7; }
+.scene .p-red { stroke: #c94a3e; stroke-width: 2px; } .scene .p-redfill { fill: #c94a3e; } .scene .p-redsoft { fill: #f3e2de; }
 
 /* Zeitfenster je Teil: --k läuft 0..1 zwischen --a und --b */
 .k { --k: clamp(0, (var(--t, 0) - var(--a)) / (var(--b) - var(--a)), 1); }
@@ -163,24 +165,18 @@
 .k-out { opacity: calc(1 - var(--k)); }
 .k-move { transform: translate(calc(var(--k) * var(--dx)), calc(var(--k) * var(--dy))); }
 .k-grow { transform: scaleX(var(--k)); transform-origin: left; transform-box: fill-box; }
-.k-pop { opacity: var(--k); transform: scale(calc(.4 + var(--k) * .6)); transform-origin: center; transform-box: fill-box; }
+.k-pop { opacity: var(--k); transform: scale(calc(.7 + var(--k) * .3)); transform-origin: center; transform-box: fill-box; }
 .k-rise { transform: scaleY(var(--k)); transform-origin: bottom; transform-box: fill-box; }
-.k-stamp { opacity: var(--k); transform: scale(calc(2.4 - var(--k) * 1.4)); transform-origin: center; transform-box: fill-box; }
+.k-stamp { opacity: var(--k); transform: scale(calc(1.5 - var(--k) * .5)); transform-origin: center; transform-box: fill-box; }
 .k-draw > * { stroke-dasharray: 1 1.1; stroke-dashoffset: calc(1.02 - var(--k) * 1.02); }
 
 /* Leben im Stillstand, nur in der aktiven Szene */
-.scene :is(.packet, .spin, .twinkle, .beat, .ripple) { animation-play-state: paused; }
-[data-on] .scene :is(.packet, .spin, .twinkle, .beat, .ripple) { animation-play-state: running; }
+.scene :is(.packet, .spin) { animation-play-state: paused; }
+[data-on] .scene :is(.packet, .spin) { animation-play-state: running; }
 .packet { animation: irf-travel 2.4s linear infinite; offset-rotate: 0deg; }
 .spin { animation: irf-spin 14s linear infinite; }
-.twinkle { animation: irf-twinkle 3.2s ease-in-out infinite; }
-.beat { animation: irf-beat 1.5s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
-.ripple { animation: irf-ripple 2s ease-out infinite; transform-box: fill-box; transform-origin: center; }
 @keyframes irf-travel { from { offset-distance: 0%; opacity: 0; } 12%, 88% { opacity: 1; } to { offset-distance: 100%; opacity: 0; } }
 @keyframes irf-spin { to { transform: rotate(360deg); } }
-@keyframes irf-twinkle { 0%, 100% { opacity: var(--o, .5); } 50% { opacity: 1; } }
-@keyframes irf-beat { 50% { transform: scale(1.1); } }
-@keyframes irf-ripple { from { transform: scale(.7); opacity: 1; } to { transform: scale(1.25); opacity: 0; } }
 
 /* ---------- Der Rest der Seite ---------- */
 @supports (animation-timeline: view()) {
@@ -215,6 +211,8 @@ html[data-theme=hc] .irf-letter button[type=submit] { color: #000 !important; }
   .irf-act__art { order: -1; min-height: 0; transform: translateX(calc(var(--side, 1) * 90px)) scale(calc(1 - var(--side, 1) * var(--side, 1) * .1)); }
   .irf-act__text { transform: translateY(calc(var(--side, 1) * 36px)); }
   .irf-act:not(.irf-act--drop) .irf-act__text { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px 14px; align-items: center; min-height: 170px; align-content: start; }
+  /* Kleiner Maßstab: Linien etwas kräftiger, Kleinstbeschriftung weg */
+  .scene { --sw: 1.9px; } .scene .bar { stroke-width: 5px; } .scene .lb { display: none; }
   /* Erst ist der alte Text weg, dann kommt der neue */
   .irf-act:not(.irf-act--drop) { transition: opacity .14s ease, visibility 0s .14s; }
   .irf-act:not(.irf-act--drop)[data-on] { transition: opacity .3s ease .16s, visibility 0s .14s; }
