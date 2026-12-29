@@ -3,6 +3,8 @@ import { ib2 } from '../../lib/iconTone'
 // verbatim from PublicSite.tsx.
 import { useState } from 'react'
 import { Reveal } from './shared'
+import { LabStage } from './ScrollFx'
+import { useRails } from '../../hooks/useRails'
 import { useLocale } from '../../hooks/useLocale'
 
 const GH = 'https://github.com/rfi-irfos/'
@@ -80,7 +82,15 @@ export function CoopPartnersSection({
 }: {
   mobile: boolean
 }) {
-  const { t } = useLocale()
+  const { t, locale } = useLocale()
+  const rails = useRails(mobile)
+  if (rails) return <section id="coop-partners" style={{ padding: '0 var(--sec-pad-x)' }}>
+    <LabStage title={t.coopPartners.heading} text={t.coopPartners.subheading} role={t.coopPartners.role} paragraphs={t.coopPartners.laura.paragraphs}
+      groups={[
+        ...GROUPS.map(g => ({ title: g.kind === 'research' && locale === 'de' ? 'Forschung' : g.title, links: g.links })),
+        { title: 'Lab', links: [{ label: 'Website', href: 'https://emergent-interaction-lab.com' }, { label: 'GitHub', href: 'https://github.com/emergentinteractionlab' }] },
+      ]} />
+  </section>
   return (
     <section id="coop-partners" style={{ padding: '48px var(--sec-pad-x) 72px' }}>
       <div style={{ maxWidth: 1000, margin: '0 auto' }}>

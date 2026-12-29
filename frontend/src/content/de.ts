@@ -260,6 +260,7 @@ export const DE: Content = {
     headedTitle: 'Prüfung nur lesend',
     introTitle: 'Domain-Sicherheitstest',
     introSubtitle: 'Finden Sie heraus, was Ihre Security-Tools übersehen könnten.',
+    introShort: ['Ein Researcher meldet sich innerhalb eines Werktags. Danach erhalten Sie einen kurzen Report mit Funden, Risiken und nächsten Schritten.', 'Geprüft werden unter anderem Zertifikat, Sicherheits-Header, SPF, DMARC und DNSSEC.'],
     introText: [
       'Stellen Sie Ihre Domain auf die Probe. Reichen Sie sie für eine erste externe Sicherheitsbewertung Ihrer öffentlich erreichbaren Angriffsfläche ein.',
       'Ohne Login, ohne Payloads und ohne Änderungen an Ihren Systemen.',

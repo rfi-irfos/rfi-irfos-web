@@ -4,6 +4,8 @@
 // arriving from the mail finds the same offer in the same order. The frame is
 // static and every cell reveals on its own (same converge-from-the-sides pattern
 // as the old table), because one Reveal around the whole panel is barely visible.
+import { ProcessRails, NumbersRow, CheckStage } from './ScrollFx'
+import { useRails } from '../../hooks/useRails'
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { Reveal, useMobile, prefersReducedMotion } from './shared'
 import { InitialReviewFlow } from './InitialReviewFlow'
@@ -94,6 +96,7 @@ export function AppPrivacySection() {
   const c = t.appPrivacy
   const stacked = useMobile(900)
   const phone = useMobile(640)
+  const rails = useRails(stacked)
   // Installed app (PWA): the domain-check figure leads the KPI row, right under the Check now button (Simeon 22.11.).
   const [active, setActive] = useState(0)
   const [completedSegments, setCompletedSegments] = useState(0)
@@ -152,6 +155,7 @@ export function AppPrivacySection() {
 
   return (
     <section id="app-privacy" style={{ padding: '36px var(--sec-pad-x) 12px' }}>
+      {rails && <ProcessRails c={c} />}
       <div style={{ maxWidth: 1320, margin: '0 auto' }}>
         {/* Thin violet frame around process card + Free Check widget so the two read as one unit. */}
         {/* Flagship block reads one type step up (Simeon 31.10.: "flagshippy", ca. 5 % größer): the scale
@@ -164,6 +168,7 @@ export function AppPrivacySection() {
               glow on its right (live feedback 2026-10-14: the glow "overshadows" this card where
               its blur bleeds across the grid gap - without this, the later grid item wins paint
               order by default and the glow sits in front of this card's edge). */}
+          {!rails && <>
           {/* Own heading above the process card, small label like "What we examine" (Simeon 28.11.). */}
           <p style={{ fontSize: 'var(--fs-small)', fontWeight: 600, color: 'var(--text)', margin: '0 0 -10px', textAlign: 'center' }}>{c.howLabel}</p>
           <div className="fx-panel irf-scope-band" style={{ position: 'relative', zIndex: 1, minWidth: 0, borderRadius: 20, padding: phone ? 18 : 28 }}>
@@ -274,12 +279,18 @@ export function AppPrivacySection() {
               </Reveal>
             </div>
           </div>
+          </>}
 
           {/* Evidence strip: two build-time research totals and two live database counters. */}
         <div style={{ maxWidth: 1320, margin: '0 auto', width: '100%', textAlign: 'center' }}>
           {/* Glass cards after Simeon's reference (01.11.): icon tile, hairline, figure and label left-aligned.
               Phone stacks them full width, the horizontal card reads better as a row than squeezed in pairs. */}
-          <div className="kpi-grid" style={phone ? { gridTemplateColumns: '1fr' } : visibleKpiCount < 4 ? { gridTemplateColumns: `repeat(${visibleKpiCount}, minmax(0, 1fr))`, maxWidth: 1000 } : undefined}>
+          {rails && <NumbersRow items={[
+            ...kpis.map(k => ({ n: k.n, label: k.label, icon: <KpiArt kind={k.art} /> })),
+            { n: honeypotTotal === null ? '—' : `${honeypotTotal.toLocaleString(locale === 'de' ? 'de-AT' : 'en-GB')}+`, label: t.trackRecord.kpis.attacksCaught, icon: <KpiArt kind="bugs" /> },
+            ...(checkTotal === null ? [] : [{ n: `${checkTotal.toLocaleString(locale === 'de' ? 'de-AT' : 'en-GB')}+`, label: t.trackRecord.kpis.domainChecks, icon: <KpiArt kind="globe" /> }]),
+          ]} />}
+          {!rails && <div className="kpi-grid" style={phone ? { gridTemplateColumns: '1fr' } : visibleKpiCount < 4 ? { gridTemplateColumns: `repeat(${visibleKpiCount}, minmax(0, 1fr))`, maxWidth: 1000 } : undefined}>
             {kpis.map((k, i) => (
               <Reveal key={k.label} delay={i}>
                 <div className="kpi-cq"><div className={`kpi-card kpi-card--${i + 1}`}>
@@ -316,7 +327,7 @@ export function AppPrivacySection() {
                 </div></div>
               </Reveal>
             )}
-          </div>
+          </div>}
         </div>
           {/* Right: the embedded review flow (2026-10-14 redesign — this
               used to be four trust-point cards stacked above a CTA link to
@@ -327,8 +338,9 @@ export function AppPrivacySection() {
               those clicks landed on the top of the homepage instead of the form. */}
           <div id="domain-check" style={{
             display: 'flex', flexDirection: 'column', gap: 16, alignSelf: 'stretch', scrollMarginTop: 84,
-            width: '100%', maxWidth: 1080, margin: '0 auto',
+            width: '100%', maxWidth: rails ? 1400 : 1080, margin: '0 auto',
           }}>
+            {rails ? <CheckStage title={c.testHeading} text={c.testSub}><InitialReviewFlow variant="embedded" wide headed slim /></CheckStage> : <>
             {/* Own heading for the check (Simeon 28.11.): the widget below drops its title and lead, so the block reads calmer. */}
             <Reveal>
               <div style={{ textAlign: 'center', margin: phone ? '18px 0 4px' : '28px 0 8px' }}>
@@ -339,6 +351,7 @@ export function AppPrivacySection() {
             <Reveal delay={1} style={{ flex: 1 }}>
               <InitialReviewFlow variant="embedded" wide={!stacked} headed />
             </Reveal>
+            </>}
           </div>
         </div>
         </div>

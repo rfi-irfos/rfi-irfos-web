@@ -24,7 +24,7 @@ function emailMatchesDomain(email: string, domain: string): boolean {
 // unchanged on the backend.
 // `wide`: full-width band with the intro left and the form right, for the homepage block.
 // headed: the page shows the title and lead above the widget (homepage, Simeon 28.11.), so the widget shows a short title instead and leaves out the lead.
-export function InitialReviewFlow({ variant, wide = false, headed = false }: { variant: 'embedded' | 'modal'; wide?: boolean; headed?: boolean }) {
+export function InitialReviewFlow({ variant, wide = false, headed = false, slim = false }: { variant: 'embedded' | 'modal'; wide?: boolean; headed?: boolean; slim?: boolean }) {
   const { t, locale } = useLocale()
   const c = t.initialReview
   const pre = locale === 'de' ? '/de' : ''
@@ -162,9 +162,9 @@ export function InitialReviewFlow({ variant, wide = false, headed = false }: { v
         {wide ? (
           <div key={mode} style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 10, flex: 1, marginTop: 14, animation: 'dsc-pop .4s ease' }}>
             {(mode === 'any' || !headed) && <p style={{ fontSize: 16, fontWeight: 700, color: 'var(--text)', lineHeight: 1.35, margin: 0 }}>{mode === 'any' ? sc.anyLead : c.introText[0]}</p>}
-            <p style={{ fontSize: 16, fontWeight: 400, color: 'var(--text)', lineHeight: 'var(--lh-body)', margin: 0 }}>{mode === 'any' ? sc.anyBody : c.introText[2]}</p>
-            {mode !== 'any' && <p style={{ fontSize: 16, fontWeight: 400, color: 'var(--text)', lineHeight: 'var(--lh-body)', margin: 0 }}>{c.introText[3]}</p>}
-            {mode !== 'any' && <p style={{ fontSize: 16, fontWeight: 400, color: 'var(--text)', lineHeight: 'var(--lh-body)', margin: 0 }}>{c.introText[4]}</p>}
+            <p style={{ fontSize: 16, fontWeight: 400, color: 'var(--text)', lineHeight: 'var(--lh-body)', margin: 0 }}>{mode === 'any' ? sc.anyBody : slim ? c.introShort[0] : c.introText[2]}</p>
+            {mode !== 'any' && <p style={{ fontSize: 16, fontWeight: 400, color: 'var(--text)', lineHeight: 'var(--lh-body)', margin: 0 }}>{slim ? c.introShort[1] : c.introText[3]}</p>}
+            {mode !== 'any' && !slim && <p style={{ fontSize: 16, fontWeight: 400, color: 'var(--text)', lineHeight: 'var(--lh-body)', margin: 0 }}>{c.introText[4]}</p>}
             {mode === 'any' && <p style={{ fontSize: 16, fontWeight: 400, color: 'var(--text)', lineHeight: 'var(--lh-body)', margin: 0 }}>{sc.anyMore}</p>}
           </div>
         ) : (

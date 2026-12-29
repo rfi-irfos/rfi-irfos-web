@@ -146,7 +146,7 @@ async function newWorker() {
   const browser = await chromium.launch({ args: ['--disable-dev-shm-usage'] })
   const page = await browser.newPage()
   await page.route(/\.(png|jpe?g|webp|gif|mp4|webm)(\?|$)/, r => r.abort())
-  await page.addInitScript(() => { try { localStorage.removeItem('rfi-locale') } catch { /* ignore */ } })
+  await page.addInitScript(() => { window.__RFI_PRERENDER__ = true; try { localStorage.removeItem('rfi-locale') } catch { /* ignore */ } })
   return { browser, page, count: 0 }
 }
 

@@ -1,5 +1,8 @@
 import { useLocale } from '../../hooks/useLocale'
 import { AgentDrop } from './AgentDrop'
+import { ClearanceStage } from './ScrollFx'
+import { useMobile } from './shared'
+import { useRails } from '../../hooks/useRails'
 
 // First section under the hero (Simeon 28.11.2026): "Agent-Native by Design" means the visitor's agent speaks our
 // dialect. One copyable line is the lowest entry point we have, ahead of the Free Check. Every point below is a
@@ -30,6 +33,9 @@ function AgentConnectInner({ de, id }: { de: boolean; id: string }) {
 
 export function AgentConnectSection() {
   const { locale } = useLocale()
+  const rails = useRails(useMobile(900))
+  const c = COPY[locale === 'de' ? 'de' : 'en']
+  if (rails) return <section id="agent-connect" className="agc agc--stage" aria-labelledby="agc-title"><ClearanceStage id="agc-title" title={c.h} text={c.sub}><AgentDrop de={locale === 'de'} /></ClearanceStage></section>
   return <section id="agent-connect" className="agc" aria-labelledby="agc-title"><AgentConnectInner de={locale === 'de'} id="agc-title" /></section>
 }
 

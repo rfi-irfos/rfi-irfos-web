@@ -32,7 +32,7 @@ import type { Theme } from '../../hooks/useTheme'
 // property - so it needs the actual RGB triple per theme, picked here once.
 const ACCENT_RGB: Record<Theme, string> = { dark: '0,245,196', light: '0,158,122', hc: '255,212,0' }
 
-const SPINE_HIDDEN_BEHIND = '.agc .had, .kpi-grid, .fx-laura'
+const SPINE_HIDDEN_BEHIND = '.agc .had, .kpi-grid, .fx-laura, .irf-rail, .irf-nums, .irf-check, .irf-contact'
 
 export function ScrollSpine({ theme }: { theme: Theme }) {
   const reduced = prefersReducedMotion()

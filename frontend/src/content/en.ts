@@ -284,6 +284,7 @@ export const EN = {
     headedTitle: 'Read-only audit',
     introTitle: 'Domain Security Test',
     introSubtitle: 'Find out what your security tools might be missing.',
+    introShort: ['A researcher responds within one business day. You then receive a short report with findings, risks and next steps.', 'We check your certificate, security headers, SPF, DMARC and DNSSEC, among other things.'],
     introText: [
       'Put your domain to the test. Submit it for an initial external security assessment of your publicly accessible attack surface.',
       'No login, no payloads and no changes to your systems.',
