@@ -251,19 +251,6 @@ export function AppPrivacySection() {
               <p style={{ fontSize: 'var(--fs-small)', fontWeight: 600, color: 'var(--text)', margin: phone ? '16px 0 0' : 0, textAlign: 'center', gridColumn: phone ? undefined : 2, gridRow: phone ? undefined : 1 }}>{c.evidenceLabel}</p>
               <Reveal delay={2} style={{ height: '100%', gridColumn: phone ? undefined : 2, gridRow: phone ? undefined : 2 }}>
                 <div className="fx-evidence irf-evidence-band" style={{ borderRadius: 18, padding: 22, display: 'flex', flexDirection: 'column', height: '100%', boxSizing: 'border-box' }}>
-                  <div style={{ display: 'flex', gap: 14, alignItems: 'center', marginBottom: 16 }}>
-                    <span className="rfi-glass-icon" style={{ ...tile, width: 48, height: 48, color: '#fff', borderColor: 'rgba(255,255,255,.2)', boxShadow: 'none' }}>
-                      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                        <rect x="3.25" y="3.25" width="7.5" height="7.5" rx="2" />
-                        <path d="M10.75 7h2.5a2.5 2.5 0 0 1 2.5 2.5v3a2.5 2.5 0 0 0 2.5 2.5h.5" />
-                        <rect x="16.25" y="15" width="5" height="5.5" rx="1.6" />
-                      </svg>
-                    </span>
-                    <div>
-                      <div style={{ fontWeight: 700, fontSize: 'var(--fs-lead)', lineHeight: 1.3, color: 'var(--text)' }}>{c.report.title}</div>
-                      {c.report.sub && <div style={{ fontSize: 'var(--fs-small)', color: 'var(--text)' }}>{c.report.sub}</div>}
-                    </div>
-                  </div>
                   <ul style={{ listStyle: 'none', margin: 0, padding: '0 0 0 18px', flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 16 }}>
                     {c.report.items.map(item => (
                       <li key={item.title} style={{ display: 'flex', gap: 6 }}>
@@ -275,6 +262,7 @@ export function AppPrivacySection() {
                       </li>
                     ))}
                   </ul>
+                  <p style={{ margin: '18px 0 0 18px', fontWeight: 700, fontSize: 'var(--fs-body)', color: 'var(--text)' }}>{c.report.end}</p>
                 </div>
               </Reveal>
             </div>
@@ -338,9 +326,9 @@ export function AppPrivacySection() {
               those clicks landed on the top of the homepage instead of the form. */}
           <div id="domain-check" style={{
             display: 'flex', flexDirection: 'column', gap: 16, alignSelf: 'stretch', scrollMarginTop: 'calc(84px + env(safe-area-inset-top, 0px))',
-            width: '100%', maxWidth: rails ? 1400 : 1080, margin: '0 auto',
+            width: '100%', maxWidth: rails ? 1640 : 1080, margin: '0 auto',
           }}>
-            {rails ? <CheckStage title={c.testHeading} text={c.testSub}><InitialReviewFlow variant="embedded" wide={!stacked} headed slim /></CheckStage> : <>
+            {rails ? <CheckStage><InitialReviewFlow variant="embedded" wide={!stacked} headed slim /></CheckStage> : <>
             {/* Own heading for the check (Simeon 28.11.): the widget below drops its title and lead, so the block reads calmer. */}
             <Reveal>
               <div style={{ textAlign: 'center', margin: phone ? '18px 0 4px' : '28px 0 8px' }}>

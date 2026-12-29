@@ -1727,8 +1727,8 @@ export function PublicSite({ initialSection, initialReportSlug, initialDocSlug, 
         {view === 'home' && <>
           <HeroSection mobile={mobile} theme={theme} onOpenPortal={() => setLoginOpen(true)} onOpenCompliance={() => setComplianceOpen(true)} />
           <IntegrationsSection />
-          <AgentConnectSection />
           <AppPrivacySection />
+          <AgentConnectSection />
           <CoopPartnersSection mobile={mobile} />
           <SubmitSection mobile={mobile} tipForm={tipForm} setTipForm={setTipForm} tipFormState={tipFormState} submitTip={submitTip} />
         </>}

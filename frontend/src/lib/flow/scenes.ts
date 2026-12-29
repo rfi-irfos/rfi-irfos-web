@@ -4,13 +4,13 @@
 export const NL = 132 // Linien je Szene
 export const NP = 28 // Stützpunkte je Linie
 export const NM = 340 // Marken je Szene
-export const INK = { text: 0, sig: 1, ok: 2, dark: 3, darkOk: 4, darkSig: 5 } as const
+export const INK = { text: 0, sig: 1, ok: 2 } as const
 type Pt = number[]
 type Line = { p: Pt[]; c: number; a: number; w: number; run: boolean }
 type Mark = { x: number; y: number; X: number; Y: number; w: number; c: number; a: number; round: boolean }
 export type Panel = { x: number; y: number; w: number; h: number; r: number; fill: number[]; edge: number[]; back: number; accent?: boolean }
-// s: „deutsch|englisch“ oder ein Text für beide; c, a: Farbe und Deckkraft; code: Schreibmaschinenschrift
-export type Label = { x: number; y: number; s: string; size: number; c?: number; a?: number; code?: boolean }
+// s: „deutsch|englisch“ oder ein Text für beide; c, a: Farbe und Deckkraft; code: Schreibmaschinenschrift, mid: mittig gesetzt
+export type Label = { x: number; y: number; s: string; size: number; c?: number; a?: number; code?: boolean; mid?: boolean }
 export type Scene = {
   box: [number, number]; stretch: boolean; device: number // Stufe auf dem Gerät, -1: flach auf der Seite
   panel: Panel | null; labels: Label[]
@@ -18,7 +18,7 @@ export type Scene = {
   mp: Float32Array; ms: Float32Array // Marken: zwei Endpunkte; Farbe, Deckkraft, Stärke, rund
 }
 
-const { text, sig, ok, dark, darkOk, darkSig } = INK
+const { text, sig, ok } = INK
 const TAU = Math.PI * 2
 const rand = (n: number) => { const s = Math.sin(n * 12.9898) * 43758.5453; return s - Math.floor(s) }
 const seq = (n: number) => Array.from({ length: n }, (_, i) => i)
@@ -193,29 +193,140 @@ function switches() {
   return s.done(680, 440)
 }
 
-/* ---------- Bericht: fünf Stufen desselben Blatts, der aktuelle Abschnitt ist kräftig ---------- */
-function report(step: number) {
-  const s = new Sketch(), on = (i: number) => i === step ? 1 : i < step ? .55 : .1
-  s.panel = { x: 62, y: 22, w: 436, h: 614, r: 6, fill: [240, 239, 234, 1], edge: [240, 239, 234, 1], back: 1 }
-  seq(8).forEach(i => { const a = polar(106, 64, 13, i / 8 * Math.PI), b = polar(106, 64, -13, i / 8 * Math.PI); s.line([a, b], .9, darkOk, 1.4) })
-  // Beschriftung: Musterbericht mit einem durchgehenden Beispiel (fremde Bestellung lesbar, CWE-639, ohne Anmeldung CVSS 7,5)
-  const say = (i: number, x: number, y: number, t: string, size = 11, c: number = dark, code = false) => s.labels.push({ x, y, s: t, size, c, code, a: i < 0 || i === step ? 1 : i < step ? .75 : .32 })
-  say(-1, 134, 62, 'Prüfbericht|Security report', 17); say(-1, 134, 77, 'Penetrationstest und Code Review|Penetration test and code review', 10.5); say(-1, 414, 62, 'RFI-IRFOS', 10.5); say(-1, 414, 77, 'Muster|Sample', 10.5)
-  ;['Abdeckung|Coverage', 'Angriffspfad|Attack path', 'Fix im Code|Fix in the code'].forEach((t, i) => say(i, 92, [118, 226, 344][i], t, 13)); say(1, 392, 226, 'CVSS 7,5 hoch|CVSS 7.5 high', 11, darkSig)
-  s.line([[92, 92], [468, 92]], .2, dark).line([[92, 206], [468, 206]], .2, dark)
-  ;['Webanwendungen|Web applications', 'Mobile Apps|Mobile apps', 'APIs', 'Cloud', 'Quellcode|Source code', 'Abhängigkeiten|Dependencies'].forEach((t, i) => { const x = 92 + (i % 2) * 196, y = 140 + Math.floor(i / 2) * 23
-    s.check(x + 8, y, 7.5, darkOk); s.lines.slice(-2).forEach(l => { l.a = on(0) }); say(0, x + 23, y + 4, t); seq(5).forEach(j => s.bar(x + 134 + j * 8, y, x + 140 + j * 8, y, 9, (.25 + rand(i * 7 + j) * .7) * on(0), darkOk)) })
-  seq(5).forEach(i => s.line([[92, 236 + i * 18], [468, 236 + i * 18]], .12, dark)); seq(9).forEach(i => s.line([[92 + i * 47, 236], [92 + i * 47, 308]], .12, dark))
-  seq(4).forEach(i => s.line(seq(9).map(j => [92 + j * 47, 298 - j * (2 + i * 1.4) - rand(i * 9 + j) * 20]), .45 * on(1), dark))
-  s.line([300, 292, 294, 276, 280, 262, 266, 244, 240].map((y, i) => [92 + i * 47, y]), on(1), darkSig, 2.2, step === 1).ring(421, 244, 9, on(1), darkSig, 1.8).dot(421, 244, 3, on(1), darkSig)
-  s.line([[112, 350], [112, 404]], .2, dark); say(2, 92, 419, 'orders.ts, CWE-639', 10.5)
-  s.bar(92, 363, 468, 363, 26, .15 * on(2), darkSig).bar(92, 391, 468, 391, 26, .17 * on(2), darkOk)
-  say(2, 98, 367, '-', 11, darkSig, true); say(2, 122, 367, 'return db.order.find(id)', 11, darkSig, true); say(2, 98, 395, '+', 11, darkOk, true); say(2, 122, 395, 'return db.order.find(id, { owner: user.id })', 11, darkOk, true)
-  seq(4).forEach(i => { const y = 442 + i * 19; say(3, 92, y + 4, ['OWASP ASVS', 'OWASP Top 10', 'CWE', 'CVSS'][i]); s.line([[190, y], [430, y]], .14, dark).line([[220 + i * 14, y - 4], [220 + i * 14, y + 4], [220 + i * 14, y], [340 + i * 5, y], [340 + i * 5, y - 4], [340 + i * 5, y + 4]], .7 * on(3), dark, 1.4).dot(276 + i * 11, y, 4, on(3), darkOk).line([[446, y], [451, y + 5], [461, y - 6]], on(3), darkOk, 1.8) })
-  s.line([[92, 520], [468, 520]], .2, dark); say(4, 92, 552, 'Verarbeitet in Graz|Processed in Graz', 13); say(4, 92, 574, 'Eigener Server|Our own server'); say(4, 92, 592, 'Ökostrom aus der Steiermark|Green power from Styria')
-  s.ring(402, 578, 44, on(4), darkOk, 1.8); seq(12).forEach(i => s.line(arc(...(polar(402, 578, 14, i / 12 * TAU) as [number, number]), 17), .4 * on(4), darkOk, 1))
-  seq(60).forEach(i => { const w = i / 60 * TAU, a = polar(402, 578, 37, w), b = polar(402, 578, i % 5 ? 40 : 43, w); s.bar(a[0], a[1], b[0], b[1], 1.3, on(4), darkOk) })
-  return s.line([[402, 596], [393, 585], [389, 575], [391, 566], [397, 561], [402, 560], [407, 561], [413, 566], [415, 575], [411, 585], [402, 596]], on(4), darkOk, 2.4).dot(402, 574, 4.5, on(4), darkOk).done(560, 660)
+/* ---------- Das bekommen Sie: fünf Bilder, die am Ende im Bericht zusammenlaufen ---------- */
+type At = [number, number]
+const AREAS = ['Webanwendungen|Web apps', 'Mobile Apps|Mobile apps', 'APIs', 'Cloud', 'Quellcode|Source code', 'Abhängigkeiten|Dependencies']
+// Prüfumfang als Polarraster: sechs Sektoren, jede Zelle eine Prüfung
+function coverage() {
+  const s = new Sketch(), cx = 350, cy = 280, gap = .07
+  seq(6).forEach(i => { const from = i * TAU / 6 - TAU / 4 + gap, wide = TAU / 6 - gap * 2
+    seq(7).forEach(k => seq(7).forEach(j => { const r = 78 + k * 20, w = from + wide * (j + .5) / 7, half = wide / 7 * .39, a = polar(cx, cy, r, w - half), b = polar(cx, cy, r, w + half), v = rand(i * 60 + k * 7 + j); s.bar(a[0], a[1], b[0], b[1], 12, v > .97 ? 1 : .14 + v * .72, v > .97 ? sig : ok) }))
+    s.line(arc(cx, cy, 214, from, from + wide), .8, text, 1.6).line(arc(cx, cy, 58, from, from + wide), .4)
+    s.line([polar(cx, cy, 214, from + wide / 2), polar(cx, cy, 226, from + wide / 2)], .8, text, 1.4)
+    const p = polar(cx, cy, i % 3 === 1 ? 288 : 246, from + wide / 2, 1.02); s.labels.push({ x: p[0], y: p[1] + 5, s: AREAS[i], size: 15, mid: true }) })
+  seq(26).forEach(i => s.line([polar(cx, cy, 64, -.5 - i * .02), polar(cx, cy, 208, -.5 - i * .02)], .5 - i * .018))
+  return s.line([polar(cx, cy, 20, -.5), polar(cx, cy, 214, -.5)], 1, text, 1.8).ring(cx, cy, 20, .9, ok, 1.8).dot(cx, cy, 5, 1, ok).done(700, 560)
+}
+// Ausnutzbarkeit als Höhenkarte: der Angriffspfad steigt vom Rand bis zu den Daten
+function exploit() {
+  const s = new Sketch(), cx = 350, cy = 236, rim = (r: number, w: number) => polar(cx, cy, r * (1 + .13 * Math.sin(w * 2 + .6) + .08 * Math.sin(w * 3 + r * .012) + .05 * Math.sin(w * 5 - r * .02)), w, 1.12)
+  seq(20).forEach(i => s.line(seq(NP).map(j => rim(24 + i * 11, j / (NP - 1) * TAU)), i % 4 ? .24 : .72, i < 5 ? sig : text, i % 4 ? 1.1 : 1.6))
+  seq(120).forEach(i => { const w = rand(i + 3) * TAU, a = rim(30 + rand(i + 50) * 205, w), b = polar(a[0], a[1], 7, w); s.bar(a[0], a[1], b[0], b[1], 1.2, .4) })
+  const way: At[] = [[46, 500], [150, 398], [236, 330], [350, 236]]
+  s.line(bez(way[0], [96, 380], [190, 470], way[2]), 1, sig, 2.4, true).line(bez(way[2], [262, 268], [330, 300], way[3]), 1, sig, 2.4, true)
+  s.ring(way[0][0], way[0][1], 9, 1, sig, 1.8).dot(way[0][0], way[0][1], 3.5, 1, sig).ring(way[2][0], way[2][1], 9, 1, sig, 1.8).dot(way[2][0], way[2][1], 3.5, 1, sig).target(cx, cy, 14)
+  s.labels.push({ x: 68, y: 516, s: 'Einstieg|Entry point', size: 16 }, { x: 254, y: 352, s: 'Fremdes Konto|Another account', size: 16 }, { x: 384, y: 230, s: 'Kundendaten|Customer data', size: 16 })
+  return s.done(640, 540)
+}
+// Codestelle mit Änderung, darunter läuft der übrige Code weiter
+function patch() {
+  const s = new Sketch(), row = (i: number) => 124 + i * 31, code = (y: number, t: string, c: number) => s.labels.push({ x: 104, y: y + 5.5, s: t, size: 16.5, c, code: true })
+  s.panel = { x: 16, y: 30, w: 608, h: 480, r: 14, fill: [13, 14, 19, .94], edge: [232, 232, 240, .2], back: 0 }
+  s.line([[16, 84], [624, 84]], .16).labels.push({ x: 40, y: 63, s: 'orders.ts', size: 16, code: true }, { x: 570, y: 63, s: 'CWE-639', size: 14, a: .75, mid: true })
+  s.line([[84, 84], [84, 510]], .14)
+  seq(12).forEach(i => { const y = row(i); s.bar(46, y, 62, y, 2, .4); if (i === 5 || i === 6) return
+    let x = 104 + [0, 1, 1, 2, 2, 0, 0, 2, 1, 0, 0, 1][i] * 26; seq(2 + Math.floor(rand(i + 9) * 4)).forEach(j => { const w = 26 + rand(i * 9 + j) * 78; if (x + w < 590) s.bar(x, y, x + w, y, 7, j % 3 === 1 ? .5 : .2, j % 5 === 3 ? ok : text); x += w + 12 }) })
+  s.bar(17, row(5), 623, row(5), 29, .17, sig).bar(17, row(6), 623, row(6), 29, .2, ok).bar(18, row(5), 21, row(5), 29, 1, sig).bar(18, row(6), 21, row(6), 29, 1, ok)
+  code(row(5), 'return db.order.find(id)', sig); code(row(6), 'return db.order.find(id, { owner: user.id })', ok)
+  return s.done(640, 540)
+}
+// Schweregrad als Messuhr, darunter die Normen, auf die er sich stützt
+function severity() {
+  const s = new Sketch(), cx = 310, cy = 296, at = (v: number) => Math.PI + v / 10 * Math.PI
+  ;([[0, 3.9, .3, text], [4, 6.9, .65, text], [7, 8.9, .95, sig], [9, 10, .45, sig]] as const).forEach(([a, b, o, c]) => s.line(arc(cx, cy, 232, at(a) + .008, at(b) - .008), o, c, 9))
+  seq(101).forEach(i => { const w = at(i / 10), a = polar(cx, cy, 218, w), b = polar(cx, cy, i % 10 ? i % 5 ? 211 : 206 : 198, w); s.bar(a[0], a[1], b[0], b[1], i % 10 ? 1.2 : 2, i % 10 ? .5 : .95) })
+  seq(11).forEach(i => { const p = polar(cx, cy, 182, at(i)); s.labels.push({ x: p[0], y: p[1] + 5, s: String(i), size: 14, mid: true, a: .8 }) })
+  seq(90).forEach(i => { const v = i / 9, k = Math.exp(-((v - 7.4) ** 2) / 1.6) + .55 * Math.exp(-((v - 4.6) ** 2) / 2.4), a = polar(cx, cy, 84, at(v)), b = polar(cx, cy, 90 + k * 62 * (.72 + rand(i) * .28), at(v)); s.bar(a[0], a[1], b[0], b[1], 2, .3 + k * .4, v >= 7 ? sig : text) })
+  s.line([polar(cx, cy, 72, at(7.5)), polar(cx, cy, 226, at(7.5))], 1, sig, 3).labels.push({ x: cx, y: cy - 14, s: '7,5|7.5', size: 44, mid: true }, { x: cx, y: cy + 14, s: 'CVSS hoch|CVSS high', size: 15, c: sig, mid: true })
+  ;['OWASP ASVS', 'OWASP Top 10', 'CWE-639'].forEach((t, i) => { const x = 100 + i * 210; seq(7).forEach(j => s.line(drop(cx + (i - 1) * 40 + (j - 3) * 3, 334, x + (j - 3) * 2, 420), j === 3 ? .9 : .16, j === 3 ? ok : text, 1.3, j === 3)); s.check(x, 440, 18); s.labels.push({ x, y: 488, s: t, size: 16, mid: true }) })
+  return s.done(620, 510)
+}
+// Eigener Server in Graz, gespeist aus Wasserkraft
+function graz() {
+  const s = new Sketch(), X = 372, Y = 96, w = 196, h = 372
+  seq(26).forEach(i => { const v = i / 25 - .5, on = i % 6 === 3; s.line(seq(NP).map(j => { const u = j / (NP - 1), k = (1 - u) ** 1.3; return [16 + u * (X - 16), 282 + v * (54 + 250 * k) + Math.sin(u * 13 + i * .32) * 17 * k] }), on ? 1 : .24, on ? ok : text, on ? 1.8 : 1.1, on) })
+  s.line([[X, Y], [X + w, Y], [X + w, Y + h], [X, Y + h], [X, Y]], .95, text, 2).line([[X + 8, Y + 8], [X + w - 8, Y + 8], [X + w - 8, Y + h - 8], [X + 8, Y + h - 8], [X + 8, Y + 8]], .3)
+  seq(10).forEach(i => { const y = Y + 16 + i * 34.4, hot = i === 4; s.line([[X + 16, y], [X + w - 16, y], [X + w - 16, y + 27], [X + 16, y + 27], [X + 16, y]], hot ? 1 : .5, hot ? ok : text, hot ? 1.8 : 1.1)
+    seq(11).forEach(j => s.bar(X + 28 + j * 8, y + 8, X + 28 + j * 8, y + 19, 3, .16 + rand(i * 11 + j) * .5)); seq(3).forEach(j => s.dot(X + w - 30 - j * 12, y + 13.5, 2.8, rand(i * 3 + j) > .25 || hot ? 1 : .25, rand(i * 3 + j) > .25 || hot ? ok : text)) })
+  const px = X + w / 2; s.line([[px, 82], [px - 13, 60], [px - 18, 46], [px - 13, 32], [px, 26], [px + 13, 32], [px + 18, 46], [px + 13, 60], [px, 82]], 1, ok, 2.2).dot(px, 46, 5.5, 1, ok)
+  s.labels.push({ x: px + 32, y: 54, s: 'Graz', size: 21 }, { x: px, y: 498, s: 'Eigener Server|Our own server', size: 16, mid: true }, { x: 16, y: 498, s: 'Ökostrom aus der Steiermark|Green power from Styria', size: 16 })
+  return s.done(620, 520)
+}
+// Der Bericht im Obsidian-Stil. Musterbericht mit einem durchgehenden Beispiel (fremde Bestellung lesbar, CWE-639, ohne Anmeldung CVSS 7,5)
+function report() {
+  const s = new Sketch(), say = (x: number, y: number, t: string, size = 11, c: number = text, a = 1, code = false) => s.labels.push({ x, y, s: t, size, c, a, code })
+  s.panel = { x: 62, y: 22, w: 436, h: 614, r: 6, fill: [8, 11, 22, 1], edge: [240, 243, 248, .3], back: 1 }
+  seq(8).forEach(i => { const a = polar(106, 64, 13, i / 8 * Math.PI), b = polar(106, 64, -13, i / 8 * Math.PI); s.line([a, b], .95, ok, 1.4) })
+  say(134, 62, 'Prüfbericht|Security report', 17); say(134, 77, 'Penetrationstest und Code Review|Penetration test and code review', 10.5, text, .75); say(414, 62, 'RFI-IRFOS', 10.5); say(414, 77, 'Muster|Sample', 10.5, text, .75)
+  ;['Abdeckung|Coverage', 'Angriffspfad|Attack path', 'Fix im Code|Fix in the code'].forEach((t, i) => say(92, [118, 226, 344][i], t, 13)); say(392, 226, 'CVSS 7,5 hoch|CVSS 7.5 high', 11, sig)
+  s.line([[92, 92], [468, 92]], .22).line([[92, 206], [468, 206]], .22)
+  ;['Webanwendungen|Web applications', ...AREAS.slice(1)].forEach((t, i) => { const x = 92 + (i % 2) * 196, y = 140 + Math.floor(i / 2) * 23
+    s.check(x + 8, y, 7.5); say(x + 23, y + 4, t); seq(5).forEach(j => s.bar(x + 134 + j * 8, y, x + 140 + j * 8, y, 9, .25 + rand(i * 7 + j) * .7, ok)) })
+  seq(5).forEach(i => s.line([[92, 236 + i * 18], [468, 236 + i * 18]], .13)); seq(9).forEach(i => s.line([[92 + i * 47, 236], [92 + i * 47, 308]], .13))
+  seq(4).forEach(i => s.line(seq(9).map(j => [92 + j * 47, 298 - j * (2 + i * 1.4) - rand(i * 9 + j) * 20]), .45))
+  s.line([300, 292, 294, 276, 280, 262, 266, 244, 240].map((y, i) => [92 + i * 47, y]), 1, sig, 2.2, true).ring(421, 244, 9, 1, sig, 1.8).dot(421, 244, 3, 1, sig)
+  s.line([[112, 350], [112, 404]], .22); say(92, 419, 'orders.ts, CWE-639', 10.5, text, .75)
+  s.bar(92, 363, 468, 363, 26, .2, sig).bar(92, 391, 468, 391, 26, .2, ok)
+  say(98, 367, '-', 11, sig, 1, true); say(122, 367, 'return db.order.find(id)', 11, sig, 1, true); say(98, 395, '+', 11, ok, 1, true); say(122, 395, 'return db.order.find(id, { owner: user.id })', 11, ok, 1, true)
+  seq(4).forEach(i => { const y = 442 + i * 19; say(92, y + 4, ['OWASP ASVS', 'OWASP Top 10', 'CWE', 'CVSS'][i]); s.line([[190, y], [430, y]], .16).line([[220 + i * 14, y - 4], [220 + i * 14, y + 4], [220 + i * 14, y], [340 + i * 5, y], [340 + i * 5, y - 4], [340 + i * 5, y + 4]], .7, text, 1.4).dot(276 + i * 11, y, 4, 1, ok).line([[446, y], [451, y + 5], [461, y - 6]], 1, ok, 1.8) })
+  s.line([[92, 520], [468, 520]], .22); say(92, 552, 'Verarbeitet in Graz|Processed in Graz', 13); say(92, 574, 'Eigener Server|Our own server'); say(92, 592, 'Ökostrom aus der Steiermark|Green power from Styria')
+  s.ring(402, 578, 44, 1, ok, 1.8); seq(12).forEach(i => s.line(arc(...(polar(402, 578, 14, i / 12 * TAU) as At), 17), .4, ok, 1))
+  seq(60).forEach(i => { const w = i / 60 * TAU, a = polar(402, 578, 37, w), b = polar(402, 578, i % 5 ? 40 : 43, w); s.bar(a[0], a[1], b[0], b[1], 1.3, 1, ok) })
+  return s.line([[402, 596], [393, 585], [389, 575], [391, 566], [397, 561], [402, 560], [407, 561], [413, 566], [415, 575], [411, 585], [402, 596]], 1, ok, 2.4).dot(402, 574, 4.5, 1, ok).done(560, 660)
+}
+
+/* ---------- The Squad: sechs Fragen, sechs Messbilder ---------- */
+// Wer bewegt sich: viele Spuren, eine bricht aus
+function moves() {
+  const s = new Sketch()
+  seq(9).forEach(i => s.line([[30, 40 + i * 52], [610, 40 + i * 52]], .1)); seq(12).forEach(i => s.line([[30 + i * 52.7, 40], [30 + i * 52.7, 456]], .1))
+  seq(46).forEach(i => { const x = 50 + rand(i + 1) * 440, y = 160 + rand(i + 31) * 270, l = 34 + rand(i + 61) * 66, w = -.5 + rand(i + 91) * 1.1, X = x + Math.cos(w) * l, Y = Math.min(446, y + Math.sin(w) * l)
+    s.line(bez([x, y], [x + l * .4, y - 10], [X - l * .3, Y + 12], [X, Y]), .42).dot(X, Y, 2.4 + rand(i + 7) * 5, .85); seq(3).forEach(j => s.dot(x + (X - x) * j / 3.4, y + (Y - y) * j / 3.4, 1.5, .4)) })
+  return s.line(bez([96, 404], [260, 392], [330, 330], [540, 88]), 1, sig, 2.6, true).ring(96, 404, 7, 1, sig, 1.8).target(540, 88, 15).done(640, 480)
+}
+// Fließt Kapital: viele Quellen, ein Filter, wenige passen
+function capital() {
+  const s = new Sketch(), src = [[40, 108], [128, 178], [198, 300], [320, 372], [392, 440]]
+  seq(92).forEach(i => { const [a, b] = src[i % 5], y = a + rand(i + 4) * (b - a), pass = i % 8 === 3, gate = 60 + rand(i + 44) * 360
+    s.line(flow(52, y, 330, gate), pass ? .95 : .22, pass ? ok : text, pass ? 1.6 : 1.1, pass); if (pass) s.line(flow(342, gate, 552, 240 + (gate - 240) * .06), .95, ok, 1.6, true); else s.dot(326, gate, 1.8, .6) })
+  src.forEach(([a, b]) => s.bar(44, a, 44, b, 9, .85)); seq(56).forEach(i => s.bar(336, 48 + i * 7, 336, 51 + i * 7, 8, .55))
+  return s.ring(580, 240, 26, 1, ok, 2.2).ring(580, 240, 34, .3).check(580, 240, 13).done(640, 480)
+}
+// Was driftet: Plan und Wirklichkeit laufen auseinander
+function drift() {
+  const s = new Sketch(), plan = (u: number) => 390 - u * 270, real = (u: number) => plan(u) + 236 * Math.max(0, u - .3) ** 1.5 + Math.sin(u * 16) * 7, x = (u: number) => 40 + u * 560
+  seq(22).forEach(i => { const v = i / 21 - .5; s.line(seq(NP).map(j => { const u = j / (NP - 1); return [x(u), plan(u) + v * (24 + 74 * u)] }), .2) })
+  seq(64).forEach(i => { const u = .3 + i / 63 * .7; s.bar(x(u), plan(u), x(u), real(u), 2, .24 + u * .5, sig) })
+  s.line([[40, 440], [610, 440]], .6).line([[40, 440], [40, 50]], .6); seq(41).forEach(i => s.bar(40 + i * 14, 440, 40 + i * 14, i % 5 ? 446 : 452, 1.4, .6))
+  s.line(seq(NP).map(j => [x(j / (NP - 1)), plan(j / (NP - 1))]), 1, ok, 2.2, true).line(seq(NP).map(j => [x(j / (NP - 1)), real(j / (NP - 1))]), 1, sig, 2.4, true)
+  s.labels.push({ x: 470, y: 92, s: 'Plan', size: 16, c: ok }, { x: 470, y: 340, s: 'Wirklichkeit|Reality', size: 16, c: sig })
+  return s.ring(x(.3), plan(.3), 9, 1, text, 1.8).done(640, 480)
+}
+// Ist es wirklich fertig: jede Anforderung eine Zelle, drei fehlen
+function finished() {
+  const s = new Sketch(), gaps = [47, 90, 118]
+  seq(15).forEach(c => s.line([[62 + c * 37, 44], [62 + c * 37, 430]], .1)); seq(10).forEach(r => s.line([[44, 62 + r * 40], [598, 62 + r * 40]], .1))
+  seq(150).forEach(i => { const x = 62 + i % 15 * 37, y = 62 + Math.floor(i / 15) * 40, bad = gaps.includes(i)
+    if (bad) s.line([[x - 13, y - 13], [x + 13, y - 13], [x + 13, y + 13], [x - 13, y + 13], [x - 13, y - 13]], 1, sig, 2).line([[x - 5, y - 5], [x + 5, y + 5]], 1, sig, 2).line([[x + 5, y - 5], [x - 5, y + 5]], 1, sig, 2); else s.bar(x - 13, y, x + 13, y, 26, .16 + rand(i + 2) * .62, ok) })
+  return s.done(640, 470)
+}
+// Sind wir sichtbar: Rangverlauf, eine Linie steigt auf Platz eins
+function ranking() {
+  const s = new Sketch(), N = 12, C = 8, own = [10, 10, 8, 7, 4, 3, 1, 0], x = (c: number) => 64 + c * 74, y = (r: number) => 40 + r * 35
+  const cols = seq(C).map(c => { const rest = seq(N - 1).map(i => ({ i, k: i + (rand(i * 5 + c) - .5) * (2 + c * .7) })).sort((a, b) => a.k - b.k).map(e => e.i); rest.splice(own[c], 0, -1); return rest })
+  seq(C).forEach(c => s.line([[x(c), 26], [x(c), 440]], .16)); seq(N).forEach(r => s.bar(34, y(r), 46, y(r), 2, .5))
+  seq(N).forEach(n => { const me = n === N - 1, rows = cols.map(col => col.indexOf(me ? -1 : n)); seq(C - 1).forEach(c => s.line(flow(x(c), y(rows[c]), x(c + 1), y(rows[c + 1])), me ? 1 : .32, me ? ok : text, me ? 3 : 1.3, me)); rows.forEach((r, c) => s.dot(x(c), y(r), me ? 6 : 3, me ? 1 : .7, me ? ok : text)) })
+  return s.ring(x(C - 1), y(0), 13, 1, ok, 2).done(640, 460)
+}
+// Sind wir exponiert: Angriffsfläche ringsum, der Strahl findet offene Stellen
+function exposed() {
+  const s = new Sketch(), cx = 320, cy = 240, open = [9, 25, 38]
+  ;[52, 104, 156, 206].forEach((r, i) => s.ring(cx, cy, r, i === 3 ? .8 : .24, text, i === 3 ? 1.8 : 1.1)); seq(24).forEach(i => s.line([polar(cx, cy, 52, i / 24 * TAU), polar(cx, cy, 206, i / 24 * TAU)], .1))
+  seq(34).forEach(i => s.line([polar(cx, cy, 26, -.7 - i * .018), polar(cx, cy, 204, -.7 - i * .018)], .55 - i * .015, ok)); s.line([[cx, cy], polar(cx, cy, 206, -.7)], 1, ok, 2)
+  seq(120).forEach(i => { const a = polar(cx, cy, 212, i / 120 * TAU), b = polar(cx, cy, i % 10 ? 217 : 223, i / 120 * TAU); s.bar(a[0], a[1], b[0], b[1], 1.3, .6) })
+  seq(46).forEach(i => { const w = i / 46 * TAU, r = 70 + rand(i + 12) * 126, p = polar(cx, cy, r, w); if (!open.includes(i)) { s.dot(p[0], p[1], 2 + rand(i) * 2.6, .8); return }
+    const q = polar(cx, cy, 206, w); s.line([q, p], 1, sig, 1.9, true).line([p, polar(cx, cy, 22, w)], .6, sig, 1.4).target(p[0], p[1], 9) })
+  return s.ring(cx, cy, 20, 1, text, 1.8).dot(cx, cy, 5, 1).done(640, 480)
 }
 
 /* ---------- Unter den Zahlen: ein ruhiger Strom quer über die Seite ---------- */
@@ -279,7 +390,7 @@ const onDevice = (build: () => Scene, step: number) => () => ({ ...build(), devi
 const BUILD: Record<string, () => Scene> = {
   clearance, access: onDevice(access, 0), examine: onDevice(examine, 1), verify: onDevice(verify, 2), fix: onDevice(fix, 3), deps, roles, gates, leak, switches, stream, emergence, stack, contact,
   probe: () => probe(false), probeDown: () => probe(true),
-  report0: () => report(0), report1: () => report(1), report2: () => report(2), report3: () => report(3), report4: () => report(4),
+  coverage, exploit, patch, severity, graz, report, moves, capital, drift, finished, ranking, exposed,
 }
 const cache = new Map<string, Scene>()
 export function getScene(name: string): Scene {

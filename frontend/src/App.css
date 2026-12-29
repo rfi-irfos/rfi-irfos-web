@@ -728,6 +728,9 @@ html[data-scrolling] :is(.ekg-line, .kpi-glass, .had-caret, .irf-badge-pulse) { 
 .hic-diagram { overflow-x: auto; margin-bottom: 12px; }
 .hic-canvas { position: relative; min-width: 760px; }
 .hic-svg { display: block; width: 100%; height: auto; }
+.hic-in--wire { opacity: var(--o); }
+.hic-diagram--fx .hic-in { transition: opacity .6s ease calc(var(--i) * .22s); }
+.hic-diagram--fx .hic-canvas:not([data-in]) :is(.hic-in, .hic-pulse) { opacity: 0; transition: none; }
 /* Full title + body live inside the box now (live feedback 2026-10-14: no
    click-to-reveal popups, put the text directly in the box) - top-aligned
    rather than centered, since body copy can run 2-3 lines and centering made

@@ -45,6 +45,7 @@ export function useScrub(ref: RefObject<HTMLElement | null>, mode: 'pin' | 'deck
           const seg = cur * n - i
           on = i === Math.min(n - 1, Math.floor(cur * n))
           put(it, '--side', on ? '0' : seg < 0 ? '1' : '-1')
+          it.toggleAttribute('data-done', seg >= 1 && !on)
         } else if (mode === 'deck') {
           // Jede Karte rastet kurz vorne ein, bevor die nächste kommt.
           const pos = cur * (n - 1)

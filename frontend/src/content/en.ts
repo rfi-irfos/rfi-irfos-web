@@ -266,11 +266,10 @@ export const EN = {
       { title: 'Misconfigurations and bugs', text: 'Insecure defaults in cloud and servers, overly broad permissions and software defects with security impact.' },
     ],
     report: {
-      title: 'A security report with traceable findings and concrete code changes.',
-      sub: '',
+      end: 'All of it in one security report',
       items: [
         { title: 'Penetration test and code review', text: 'Depending on scope, for web applications, mobile apps (Android and iOS), APIs (REST and GraphQL), cloud environments (AWS and Azure) and source code with its dependencies.' },
-        { title: 'Exploitability analysis', text: 'The report shows which vulnerabilities can actually be exploited, which data and accounts would be affected and how far an attacker could get.' },
+        { title: 'Exploitability analysis', text: 'You learn which vulnerabilities can actually be exploited, which data and accounts would be affected and how far an attacker could get.' },
         { title: 'Fixes down to the code', text: 'You see the affected code and the change that closes it, ready to apply where possible. Included from the Growth plan.' },
         { title: 'Tested against OWASP, CWE and CVSS', text: 'OWASP ASVS and OWASP Top 10 form the basis of the test, CWE classifies each vulnerability, and CVSS gives its severity.' },
         { title: 'Graz-based processing', text: 'Your investigation is handled by our team in Graz, Austria, and your project data is stored on our own server in Graz. Our office and that server run on green power from Styria, 100 % from renewable energy (a contract with Energie Steiermark, at a deliberate premium).' },
@@ -989,7 +988,6 @@ export const EN = {
     trustBadges: ['Explainable by Design', 'Every Decision Traceable', 'EU AI Act Compliant'],
     overview: {
       heading: 'Selected From Our Own Production',
-      sub: 'Each takes on a whole area of work autonomously, researching, monitoring and acting, the way a team member does after one onboarding. Pick one, or start with the whole squad.',
       columns: { monitors: 'Monitors', detects: 'Detects', output: 'You get' },
     },
     agents: {

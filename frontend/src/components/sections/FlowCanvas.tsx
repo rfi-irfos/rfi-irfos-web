@@ -15,8 +15,8 @@ const arch = (v: number, n: number, x: number, y: number, X: number, Y: number) 
 // Umriss eines abgerundeten Rechtecks: Richtung der Rundung und zugehörige Ecke
 const seqRim = (n: number) => Array.from({ length: n }, (_, i) => { const q = Math.floor(i / n * 4), w = (q + (i % (n / 4)) / (n / 4 - 1)) * Math.PI / 2; return [Math.cos(w), Math.sin(w), q === 0 || q === 3 ? 1 : -1, q < 2 ? 1 : -1] })
 const PALETTE = {
-  dark: [[232, 232, 240], [242, 100, 58], [84, 200, 172], [58, 59, 68], [0, 128, 106], [205, 78, 48]],
-  hc: [[255, 255, 255], [255, 212, 0], [125, 255, 217], [30, 30, 34], [0, 110, 90], [190, 50, 30]],
+  dark: [[232, 232, 240], [242, 100, 58], [84, 200, 172]],
+  hc: [[255, 255, 255], [255, 212, 0], [125, 255, 217]],
 }
 // Farben auf 5 Bit je Kanal, damit pro Bild keine neuen Zeichenketten entstehen
 const lut: string[] = []
@@ -31,7 +31,7 @@ function straight(s: Scene) {
 function start(base: HTMLCanvasElement, over: HTMLCanvasElement) {
   const g = base.getContext('2d'), o = over.getContext('2d')
   if (!g || !o) return () => {}
-  let stages: Rail[] = [], keys: Key[] = [], W = 0, H = 0, dpr = 1, pos = NaN, last = 0, raf = 0, sign = '', dirty = true, count = 0, overDirty = false, pal = PALETTE.dark, tick = 0, mat: number[] | null = null, german = true, anchor = NaN, zoom = 1
+  let stages: Rail[] = [], keys: Key[] = [], W = 0, H = 0, dpr = 1, pos = NaN, last = 0, raf = 0, sign = '', dirty = true, count = 0, overDirty = false, pal = PALETTE.dark, tick = 0, mat: number[] | null = null, german = true, anchor = NaN, zoom = 1, held: Key | null = null
   const wp = new Float32Array(NL * NP * 2), run = new Uint8Array(NL)
 
   // Zeichnungen im Textfluss hängen fest an der Seite: so scrollt der Browser sie mit dem Text, ohne Nachlauf und ohne Neuzeichnen.
@@ -129,12 +129,10 @@ function start(base: HTMLCanvasElement, over: HTMLCanvasElement) {
     g.globalAlpha = alpha; g.drawImage(buf.canvas, 0, 0, W, H); g.globalAlpha = 1
   }
 
-  const contrast = (a: Panel | null, b: Panel | null) => !!a && !!b && Math.abs(a.fill[0] - b.fill[0]) > 100
-  const drawPanel = (a: Panel | null, b: Panel | null, u: number, A: number[], B: number[], fade: number, swap = 1.2) => {
+  const drawPanel = (a: Panel | null, b: Panel | null, u: number, A: number[], B: number[], fade: number) => {
     const p = a ?? b, q = b ?? a
     if (!p || !q) return
-    if (a && b && contrast(a, b) && u > 0 && u < 1) { drawPanel(a, null, u, A, B, fade); drawPanel(null, b, u, A, B, fade, .2); return }
-    const mix = (x: number, y: number) => x + (y - x) * u, alpha = (a ? b ? 1 : 1 - clamp(u * 2.2) : clamp(u * 2.2 - swap)) * fade
+    const mix = (x: number, y: number) => x + (y - x) * u, alpha = (a ? b ? 1 : 1 - clamp(u * 2.2) : clamp(u * 2.2 - 1.2)) * fade
     if (alpha < .01) return
     // Fehlt das Blatt auf einer Seite, bleibt es an seinem Platz und blendet nur
     const TA = a ? A : B, TB = b ? B : A
@@ -142,7 +140,7 @@ function start(base: HTMLCanvasElement, over: HTMLCanvasElement) {
     const css = (m: number[], n: number[], k = 1) => `rgba(${Math.round(mix(m[0], n[0]))},${Math.round(mix(m[1], n[1]))},${Math.round(mix(m[2], n[2]))},${(mix(m[3], n[3]) * alpha * k).toFixed(3)})`
     const box = () => { g.beginPath(); if (g.roundRect) g.roundRect(x, y, w, h, r); else g.rect(x, y, w, h) }
     const edge = (e: Panel) => e.accent ? [...pal[1], .9] : e.edge, back = mix(p.back, q.back)
-    if (back > .02) for (const t of [.045, -.03]) { g.save(); g.translate(x + w / 2, y + h / 2); g.rotate(t * back); g.translate(-x - w / 2, -y - h / 2); g.fillStyle = css([196, 195, 188, .9], [196, 195, 188, .9], back); box(); g.fill(); g.restore() }
+    if (back > .02) for (const t of [.045, -.03]) { g.save(); g.translate(x + w / 2, y + h / 2); g.rotate(t * back); g.translate(-x - w / 2, -y - h / 2); g.fillStyle = css([18, 22, 36, 1], [18, 22, 36, 1], back); box(); g.fill(); g.strokeStyle = css([240, 243, 248, .16], [240, 243, 248, .16], back); g.lineWidth = 1; g.stroke(); g.restore() }
     g.fillStyle = css(p.fill, q.fill); box(); g.fill(); g.strokeStyle = css(edge(p), edge(q)); g.lineWidth = 1.2; g.stroke()
   }
 
@@ -150,7 +148,7 @@ function start(base: HTMLCanvasElement, over: HTMLCanvasElement) {
     g.setTransform(dpr, 0, 0, dpr, 0, 0); g.globalAlpha = 1; g.clearRect(0, 0, W, H)
     const place = (k: Key, y: number) => { const [bw, bh] = k.sc.box; if (k.sc.stretch) { const sx = k.w / bw, sy = Math.min(k.h / bh, sx * 1.5); return [k.x, y + (k.h - bh * sy) / 2, sx, sy] } const s = Math.min(k.w / bw, k.h / bh); return [k.x + (k.w - bw * s) / 2, y + (k.h - bh * s) / 2, s, s] }
     const A = place(a, ya), B = place(b, yb), sa = a.sc, sb = b.sc, still = u <= 0 || u >= 1
-    const fade = (a.alpha + (b.alpha - a.alpha) * ease(u)) * (a.far && !still && !contrast(sa.panel, sb.panel) ? 1 - .62 * Math.sin(Math.PI * u) : 1)
+    const fade = (a.alpha + (b.alpha - a.alpha) * ease(u)) * (a.far && !still ? 1 - .62 * Math.sin(Math.PI * u) : 1)
     if (fade < .01) return
     // Kippen: 0 flach auf der Seite, 1 liegt es auf dem Gerät
     const e = ease(u), ka = sa.device < 0 ? 0 : 1, kb = sb.device < 0 ? 0 : 1, k = ka + (kb - ka) * e
@@ -208,13 +206,12 @@ function start(base: HTMLCanvasElement, over: HTMLCanvasElement) {
       }
       if (key >= 0) g.stroke()
     }
-    // Stufen desselben Blatts teilen sich die Beschriftung, dort ändert sich nur die Deckkraft. Sonst erst aus-, dann einblenden.
-    const paper = !!sa.panel?.back && !!sb.panel?.back
-    for (const [s, P, al] of paper ? [[sa, A, 1] as const] : [[sa, A, 1 - clamp(u * 4)], [sb, B, clamp(u * 4 - 3)]] as const) if (al > .02) s.labels.forEach((l, i) => {
-      const size = l.c === undefined ? Math.max(11, l.size * P[2]) : l.size * P[2], a = l.a ?? 1, c = pal[l.c ?? 0], to = paper ? sb.labels[i].a ?? 1 : a
-      g.globalAlpha = al * fade * (a + (to - a) * e); g.fillStyle = paint(c[0], c[1], c[2])
+    // Beschriftung: erst aus-, dann einblenden
+    for (const [s, P, al] of [[sa, A, 1 - clamp(u * 4)], [sb, B, clamp(u * 4 - 3)]] as const) if (al > .02) s.labels.forEach(l => {
+      const size = l.c === undefined ? Math.max(11, l.size * P[2]) : l.size * P[2], c = pal[l.c ?? 0]
+      g.globalAlpha = al * fade * (l.a ?? 1); g.textAlign = l.mid ? 'center' : 'start'; g.fillStyle = paint(c[0], c[1], c[2])
       g.font = l.code ? `500 ${size}px "JetBrains Mono", ui-monospace, monospace` : `600 ${size}px "Plus Jakarta Sans", system-ui, sans-serif`
-      g.fillText(l.s.split('|')[l.s.includes('|') && !german ? 1 : 0], P[0] + l.x * P[2] + (paper ? (B[0] - A[0]) * e : 0), P[1] + l.y * P[3] + (paper ? (B[1] - A[1]) * e : 0))
+      g.fillText(l.s.split('|')[l.s.includes('|') && !german ? 1 : 0], P[0] + l.x * P[2], P[1] + l.y * P[3])
     })
   }
 
@@ -239,7 +236,8 @@ function start(base: HTMLCanvasElement, over: HTMLCanvasElement) {
     // Ruht die Szene im Fluss und war sie beim Zeichnen ganz im Bild, bleibt die Fläche dort hängen
     if (rest && rest.pin < 0 && rest.alpha > 0 && seen) {
       const y = rest.y - s
-      if (Number.isNaN(anchor) && y > 24 && y + rest.h < H - 24) hold(s)
+      if (held !== rest) hold(NaN)
+      if (Number.isNaN(anchor) && y > 24 && y + rest.h < H - 24) { hold(s); held = rest }
       if (!Number.isNaN(anchor)) { ya = topOf(a, anchor); yb = topOf(b, anchor) }
     } else hold(NaN)
     const fixed = Number.isNaN(anchor), move = (k: Key) => k.pin < 0 ? 0 : (pos - k.at) / H

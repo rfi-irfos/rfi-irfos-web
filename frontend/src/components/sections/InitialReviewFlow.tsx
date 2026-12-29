@@ -155,12 +155,13 @@ export function InitialReviewFlow({ variant, wide = false, headed = false, slim 
                 <path d="M18.500 21l1.800 1.800 3.200-3.400" />
               </svg>
             </span>
-            <div className={wide ? 'irf-dlt-title' : undefined} style={{ fontWeight: 700, fontSize: wide ? 23 : 'var(--fs-lead)', lineHeight: 1.15, color: 'var(--text)' }}>{headed ? c.headedTitle : c.introTitle}</div>
+            {!slim && <div className={wide ? 'irf-dlt-title' : undefined} style={{ fontWeight: 700, fontSize: wide ? 23 : 'var(--fs-lead)', lineHeight: 1.15, color: 'var(--text)' }}>{headed ? c.headedTitle : c.introTitle}</div>}
           </div>
           {badge}
         </div>
+        {slim && <div className="irf-check__head"><h2>{t.appPrivacy.testHeading}</h2><p>{t.appPrivacy.testSub}</p></div>}
         {slim ? (
-          <div style={{ display: 'grid', marginTop: wide ? 14 : 0 }}>
+          <div style={{ display: 'grid', marginTop: wide ? 12 : 0 }}>
             {([['own', c.introShort], ['any', sc.anyShort]] as const).map(([id, paras]) => (
               <div key={id} aria-hidden={mode !== id} style={{ ...paneStyle(mode === id, 0), display: 'flex', flexDirection: 'column', gap: 10 }}>
                 {paras.map(p => <p key={p} style={{ fontSize: wide ? 16 : 'var(--fs-small)', color: 'var(--text)', lineHeight: 'var(--lh-body)', margin: 0 }}>{p}</p>)}

@@ -23,6 +23,7 @@ export function ProcessRails({ c }: { c: Content['appPrivacy'] }) {
   useScrub(deck, 'deck')
   useSwipe(deck, useMobile(900))
   useScrub(result, 'pin')
+  const tick = <svg className="irf-point__ok" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" /><path pathLength={1} d="M7.4 12.4l3.1 3.1 6.2-6.6" /></svg>
   return (
     <>
       <div ref={story} className="irf-rail" style={{ '--len': 4.8 } as CSSProperties}>
@@ -51,21 +52,21 @@ export function ProcessRails({ c }: { c: Content['appPrivacy'] }) {
         </div>
       </div>
 
-      <div ref={result} className="irf-rail" style={{ '--len': 4.8 } as CSSProperties}>
+      <div ref={result} className="irf-rail" style={{ '--len': 5.8 } as CSSProperties}>
         <div className="irf-stage">
           <h2 className="irf-label">{c.evidenceLabel}</h2>
-          <div className="irf-result">
+          <div className="irf-result irf-result--build">
             <div className="irf-result__list">
-              <p className="irf-result__lead">{c.report.title}</p>
               {c.report.items.map(item => (
                 <article key={item.title} data-scene className="irf-point">
-                  <svg className="irf-point__ok" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" /><path d="M7.4 12.4l3.1 3.1 6.2-6.6" /></svg>
+                  {tick}
                   <h3>{item.title}</h3>
                   <div className="irf-point__more"><p>{item.text}</p></div>
                 </article>
               ))}
+              <article data-scene className="irf-point irf-point--end">{tick}<h3>{c.report.end}</h3></article>
             </div>
-            <div className="irf-result__paper" data-flow="report0 report1 report2 report3 report4" />
+            <div className="irf-result__paper" data-flow="coverage exploit patch severity graz report" />
           </div>
         </div>
       </div>
@@ -92,13 +93,12 @@ export function NumbersRow({ items }: { items: { n: string; label: string; icon:
 }
 
 // Domain-Test: das Formular selbst schickt Fühler zu den Prüfpunkten aus.
-export function CheckStage({ title, text, children }: { title: string; text: string; children: ReactNode }) {
+export function CheckStage({ children }: { children: ReactNode }) {
   const narrow = useMobile(900)
   const ref = useRef<HTMLDivElement>(null)
   useScrub(ref, 'enter')
   return (
     <div ref={ref} className="irf-check">
-      <div data-scene className="irf-check__head"><h2><Words text={title} /></h2><p>{text}</p></div>
       <div data-scene className="irf-check__body">{children}<div className="irf-check__art" data-flow={narrow ? 'probeDown' : 'probe'} /></div>
     </div>
   )
@@ -173,6 +173,37 @@ export function ClearanceStage({ id, title, text, children }: { id: string; titl
         <div data-scene className="irf-act irf-act--drop">
           <div className="irf-act__text"><h2 id={id}><Words text={title} /></h2><p>{text}</p>{children}</div>
           <div className="irf-act__art" data-flow="clearance" />
+        </div>
+      </div>
+    </div>
+  )
+}
+
+const ASKS = 'moves capital drift finished ranking exposed'
+
+// Fragen links, das Diagramm zur offenen Frage rechts. Ein Klick auf eine Frage scrollt zu ihr.
+export function AskStage({ title, items }: { title: string; items: { title: string; text: string; icon: ReactNode; foot: ReactNode }[] }) {
+  const ref = useRef<HTMLDivElement>(null)
+  useScrub(ref, 'pin')
+  const open = (i: number) => {
+    const r = ref.current!.getBoundingClientRect()
+    window.scrollTo({ top: window.scrollY + r.top + (r.height - window.innerHeight) * (i + .5) / items.length, behavior: 'smooth' })
+  }
+  return (
+    <div ref={ref} className="irf-rail" style={{ '--len': 5.8 } as CSSProperties}>
+      <div className="irf-stage">
+        <h2 className="irf-label">{title}</h2>
+        <div className="irf-result irf-result--ask">
+          <div className="irf-result__list">
+            {items.map((item, i) => (
+              <article key={item.title} data-scene className="irf-point">
+                {item.icon}
+                <h3><button type="button" onClick={() => open(i)}>{item.title}</button></h3>
+                <div className="irf-point__more"><div><p>{item.text}</p>{item.foot}</div></div>
+              </article>
+            ))}
+          </div>
+          <div className="irf-result__paper" data-flow={ASKS} />
         </div>
       </div>
     </div>

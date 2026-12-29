@@ -242,11 +242,10 @@ export const DE: Content = {
       { title: 'Fehlkonfigurationen und Bugs', text: 'Unsichere Voreinstellungen in Cloud und Server, zu weite Berechtigungen und Programmfehler mit Folgen für die Sicherheit.' },
     ],
     report: {
-      title: 'Ein Prüfbericht mit nachvollziehbaren Befunden und konkreten Codeänderungen.',
-      sub: '',
+      end: 'Alles zusammen im Prüfbericht',
       items: [
         { title: 'Penetrationstest und Code Review', text: 'Je nach Auftrag für Webanwendungen, mobile Apps (Android und iOS), APIs (REST und GraphQL), Cloud-Umgebungen (AWS und Azure) und den Quellcode samt Abhängigkeiten.' },
-        { title: 'Ausnutzbarkeitsanalyse', text: 'Der Bericht zeigt, welche Schwachstellen sich tatsächlich ausnutzen lassen, welche Daten und Konten betroffen wären und wie weit ein Angreifer damit käme.' },
+        { title: 'Ausnutzbarkeitsanalyse', text: 'Sie erfahren, welche Schwachstellen sich tatsächlich ausnutzen lassen, welche Daten und Konten betroffen wären und wie weit ein Angreifer damit käme.' },
         { title: 'Fix bis in den Code', text: 'Sie sehen die betroffene Codestelle und die Änderung, die sie schließt, wo möglich direkt anwendbar. Ab dem Growth-Plan.' },
         { title: 'Prüfung nach OWASP, CWE und CVSS', text: 'OWASP ASVS und OWASP Top 10 bilden die Prüfgrundlage, CWE ordnet jede Schwachstelle ein, und CVSS gibt den Schweregrad an.' },
         { title: 'Verarbeitung in Graz', text: 'Ihre Untersuchung liegt bei unserem Team in Graz, Österreich, und Ihre Projektdaten werden auf unserem eigenen Server in Graz gespeichert. Unser Büro und dieser Server laufen mit Ökostrom aus der Steiermark, zu 100 % aus erneuerbaren Energien (Vertrag mit Energie Steiermark, bewusst zum höheren Preis).' },
@@ -956,7 +955,6 @@ export const DE: Content = {
     trustBadges: ['Nachvollziehbar durch Design', 'Jede Entscheidung rückverfolgbar', 'EU-AI-Act-konform'],
     overview: {
       heading: 'Direkt aus unserer eigenen Produktion',
-      sub: 'Jeder übernimmt ein ganzes Arbeitsfeld selbständig, mit Recherche, Überwachung und Handlung, so wie ein Teammitglied nach einer einzigen Einarbeitung. Wählen Sie einen aus oder starten Sie mit dem ganzen Squad.',
       columns: { monitors: 'Überwacht', detects: 'Erkennt', output: 'Sie bekommen' },
     },
     agents: {
@@ -1054,7 +1052,7 @@ export const DE: Content = {
         ] },
         { label: 'Geprüfte Auslieferung', steps: [
           { icon: 'deliver', title: 'Befunde & Maßnahmen', body: 'Über denselben Kanal zurück: Webhook, CLI-Ausgabe oder Dashboard-Alert.' },
-          { icon: 'act', title: 'Freigabe & Handlung', body: 'Jede Entscheidung bleibt nachvollziehbar, vom ersten Signal bis zur freigegebenen Handlung.' },
+          { icon: 'act', title: 'Freigabe & Handlung', body: 'Jede Entscheidung bleibt nachvollziehbar, vom ersten Signal bis zur Freigabe.' },
         ] },
       ],
     },

@@ -7,7 +7,7 @@
 // Deliberately does NOT duplicate World Model's real corpus numbers (would drift
 // out of sync across two pages) and does NOT show a "recent signals" feed with
 // fictional company names (the original mockup's placeholder data).
-import { useState, type CSSProperties, type FormEvent } from 'react'
+import { useRef, useState, type CSSProperties, type FormEvent } from 'react'
 import { motion } from 'framer-motion'
 import {
   IconTrendingUp, IconCoin, IconGitCompare, IconCircleCheck, IconSearch, IconShieldLock, IconMessageCircle,
@@ -15,6 +15,9 @@ import {
   IconSend, IconCpu, IconScale, IconBulb, IconHistory, IconUserCheck,
 } from '@tabler/icons-react'
 import { useLocale } from '../../hooks/useLocale'
+import { useRails } from '../../hooks/useRails'
+import { useScrub } from '../../hooks/useScrub'
+import { AskStage } from './ScrollFx'
 import { localeHref } from '../../lib/localeHref'
 import { Reveal, useMobile, beacon, OUTPUT_TAG_HUES, FilmPanel, linkPhrase } from './shared'
 import { SQUAD_AGENTS, agentByKey, type AgentKey } from '../../content/squadAgents'
@@ -131,7 +134,7 @@ function SquadOverview({
   return (
     <section id="squad-overview" className="sq-overview wm-section">
       <div className="wm-wrap">
-        <Reveal><div className="wm-section-head"><h2>{s.overview.heading}</h2><p>{s.overview.sub}</p></div></Reveal>
+        <Reveal><div className="wm-section-head"><h2>{s.overview.heading}</h2></div></Reveal>
         <div className={mobile ? 'sq-overview-mobile sq-overview-frame' : 'sq-overview-grid sq-overview-frame'}>
           {mobile ? (
             <div className="sq-chip-row">
@@ -307,13 +310,18 @@ function HowItConnects() {
   const s = t.squad.howItConnects
   const allSteps = s.zones.flatMap(z => z.steps)
   const stepById = (id: string) => allSteps.find(st => st.icon === id)
+  // Zonen, Pfeile und Kästen kommen von links nach rechts, sobald das Diagramm ins Bild scrollt
+  const rails = useRails(useMobile(900))
+  const wrap = useRef<HTMLDivElement>(null)
+  useScrub(wrap, 'enter')
+  const order = (i: number) => ({ '--i': i }) as CSSProperties
   return (
     <section id="sq-connects" className="sq-connects wm-section">
       <div className="wm-wrap">
         <Reveal><div className="wm-section-head"><h2>{s.heading}</h2><p>{s.sub}</p></div></Reveal>
         <Reveal>
-          <div className="hic-diagram">
-            <div className="hic-canvas">
+          <div ref={wrap} className={rails ? 'hic-diagram hic-diagram--fx' : 'hic-diagram'}>
+            <div className="hic-canvas" data-scene>
             <svg viewBox="0 0 1200 480" className="hic-svg" role="img" aria-label={s.heading}>
               <defs>
                 <marker id="hic-arrowhead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
@@ -334,7 +342,7 @@ function HowItConnects() {
                 </filter>
               </defs>
               {HIC_ZONE_BANDS.map((band, zi) => (
-                <g key={band.x}>
+                <g key={band.x} className="hic-in" style={order(zi)}>
                   {/* Solid base under the tint - without it the page's own plexus
                       background bleeds through the translucent hue and the whole
                       diagram reads as washed out (live feedback: "opacity
@@ -347,17 +355,16 @@ function HowItConnects() {
                 </g>
               ))}
               {s.zones.map((zone, zi) => (
-                <text key={zone.label} x={HIC_ZONE_BANDS[zi].x + HIC_ZONE_BANDS[zi].w / 2} y="28"
+                <text key={zone.label} className="hic-in" style={order(zi)} x={HIC_ZONE_BANDS[zi].x + HIC_ZONE_BANDS[zi].w / 2} y="28"
                   textAnchor="middle" fontSize="11.5" fontWeight="800" letterSpacing="0.1em"
                   fill="var(--text)">{`${String(zi + 1).padStart(2, '0')} · ${zone.label}`}</text>
               ))}
               {HIC_ARROWS.map(a => (
-                <polyline key={a.id} points={a.pts.map(p => p.join(',')).join(' ')}
+                <polyline key={a.id} className="hic-in hic-in--wire" style={{ ...order(a.delay * 1.6 + 1), '--o': a.feedback ? 0.5 : a.return ? 0.7 : 0.9 } as CSSProperties} points={a.pts.map(p => p.join(',')).join(' ')}
                   fill="none" stroke="var(--accent-text)"
                   strokeWidth={a.feedback ? 1.5 : 2}
                   strokeDasharray={a.feedback || a.return || a.dashed ? '5 5' : undefined}
                   strokeLinejoin="round" strokeLinecap="round"
-                  opacity={a.feedback ? 0.5 : a.return ? 0.7 : 0.9}
                   markerEnd="url(#hic-arrowhead)" />
               ))}
               {/* Travelling pulse per arrow, showing direction of flow. pathLength
@@ -375,7 +382,7 @@ function HowItConnects() {
                 if (!step) return null
                 const Icon = HIC_STEP_ICONS[id] ?? IconDatabase
                 return (
-                  <g key={id} className={id === 'hub' ? 'hic-hub-box' : undefined}>
+                  <g key={id} className={id === 'hub' ? 'hic-in hic-hub-box' : 'hic-in'} style={order(HIC_ZONE_BANDS.findIndex(z => b.x > z.x && b.x < z.x + z.w) + .6)}>
                     <rect x={b.x} y={b.y} width={b.w} height={b.h} rx="12" fill="url(#hic-box-grad)" filter="url(#hic-shadow)"
                       stroke={id === 'hub' ? 'var(--accent-text)' : 'rgba(255,255,255,0.11)'} strokeWidth={id === 'hub' ? 2 : 1} />
                     {/* top highlight line, the lit edge of a raised card */}
@@ -407,6 +414,20 @@ function HowItConnects() {
 function SquadNeedToKnow({ onRequestAccess }: { onRequestAccess: (keys: AgentKey[]) => void }) {
   const { t } = useLocale()
   const s = t.squad
+  const rails = useRails(useMobile(900))
+  if (rails) return (
+    <section id="sq-need-to-know" className="sq-need-to-know wm-section">
+      <AskStage title={s.needToKnow.heading} items={s.needToKnow.cards.map((card, i) => {
+        const Icon = NEED_TO_KNOW_ICONS[i % NEED_TO_KNOW_ICONS.length], tags = card.tags as AgentKey[]
+        return { title: card.question, text: card.body, icon: <Icon stroke={1.6} aria-hidden />, foot: (
+          <div className="irf-ask__foot">
+            {tags.map(agentByKey).map(a => <span key={a.key} className="irf-ask__agent"><a.icon size={18} stroke={1.6} color={a.color} aria-hidden />{a.name}</span>)}
+            <button type="button" className="sq-link-btn" onClick={() => onRequestAccess(tags)}>{s.needToKnow.requestAccess}</button>
+          </div>
+        ) }
+      })} />
+    </section>
+  )
   return (
     <section id="sq-need-to-know" className="sq-need-to-know wm-section">
       <div className="wm-wrap">
