@@ -32,7 +32,7 @@ import type { Theme } from '../../hooks/useTheme'
 // property - so it needs the actual RGB triple per theme, picked here once.
 const ACCENT_RGB: Record<Theme, string> = { dark: '0,245,196', light: '0,158,122', hc: '255,212,0' }
 
-const SPINE_HIDDEN_BEHIND = '.agc .had, .kpi-grid, .fx-laura, .irf-rail, .irf-nums, .irf-check, .irf-contact'
+const SPINE_HIDDEN_BEHIND = '.agc .had, .kpi-grid, .fx-laura, .irf-rail, .irf-nums, .irf-check, .irf-who, .irf-contact'
 
 export function ScrollSpine({ theme }: { theme: Theme }) {
   const reduced = prefersReducedMotion()
@@ -193,7 +193,7 @@ export function ScrollSpine({ theme }: { theme: Theme }) {
   if (theme === 'hc') return null
 
   return (
-    <motion.div aria-hidden="true" style={{ position: 'fixed', inset: 0, zIndex: -1, pointerEvents: 'none', opacity: reduced ? 1 : groupOpacity }}>
+    <motion.div aria-hidden="true" className="irf-spine" style={{ position: 'fixed', inset: 0, zIndex: -1, pointerEvents: 'none', opacity: reduced ? 1 : groupOpacity }}>
       <motion.div ref={railRef} style={{ position: 'absolute', top: 0, left: 0, right: 0, height: clipHeight, overflow: 'hidden' }}>
         <div style={{ position: 'absolute', top: 0, bottom: 0, left: '50%', width: 2, transform: 'translateX(-50%)', background: 'rgba(255,255,255,0.1)', boxShadow: `0 0 6px rgba(${accentRgb},0.08)` }} />
         <motion.div style={{ position: 'absolute', left: '50%', width: 0, height: 0, top: topPct, opacity: reduced ? 1 : orbOpacity }}>

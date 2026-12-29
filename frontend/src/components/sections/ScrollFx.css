@@ -1,4 +1,4 @@
-/* PROTOTYP: Scroll-Szenen unter dem Hero. html hat zoom 0.9, daher 100vh / 0.9. */
+/* Scroll-Szenen unter dem Hero. html hat zoom 0.9, daher 100vh / 0.9. */
 .irf-rail { --vh: calc(100vh / 0.9); height: calc(var(--vh) * var(--len)); margin: 0 calc(-1 * var(--sec-pad-x)); }
 .irf-stage { position: sticky; top: 0; height: var(--vh); overflow: hidden; }
 .irf-label { margin: 0; text-align: center; font-weight: 700; font-size: var(--fs-h2); color: var(--text); }
@@ -55,7 +55,7 @@
 .agc--stage .irf-rail { margin: 0; }
 .agc--stage .had .had-hint { text-align: left; }
 .irf-act--drop { inset: 100px 10% 60px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-:is(.irf-act--drop, .irf-act--lab, .irf-contact, .irf-check) h2 { font-size: clamp(36px, 3.3vw, 58px); line-height: 1.06; letter-spacing: -.025em; font-weight: 800; margin: 0 0 20px; color: var(--text); text-wrap: balance; }
+:is(.irf-act--drop, .irf-act--lab, .irf-labm, .irf-contact, .irf-check) h2 { font-size: clamp(36px, 3.3vw, 58px); line-height: 1.06; letter-spacing: -.025em; font-weight: 800; margin: 0 0 20px; color: var(--text); text-wrap: balance; }
 .irf-act.irf-act--drop .irf-act__text > p { max-width: 620px; font-size: 17.5px; margin-bottom: 24px; }
 
 /* MCP-Kasten: gleiche ruhige Fläche wie die Szenen, Leitung führt zum Ausweis */
@@ -202,3 +202,99 @@
 @keyframes irf-leave { to { opacity: 0; transform: perspective(1600px) rotateX(-10deg) scale(.88); } }
 
 html[data-theme=hc] .irf-letter button[type=submit] { color: #000 !important; }
+
+/* ---------- Handy: dieselben Szenen im Hochformat, Bild oben, Text darunter ---------- */
+@media (max-width: 899.98px) {
+  /* Installierte App: oben Uhr und Notch, unten der Home-Balken. Kopf- und Tableiste rücken um dasselbe Maß ein. */
+  :root { --sat: env(safe-area-inset-top, 0px); --sab: env(safe-area-inset-bottom, 0px); }
+  .irf-rail, .irf-contact { -webkit-tap-highlight-color: transparent; }
+  /* svh: kleinste Höhe mit eingeblendeter Adressleiste; oben Kopfzeile, unten Navigationsleiste */
+  .irf-rail { --vh: calc(100svh / 0.9); --top: calc(84px + var(--sat)); --bot: calc(104px + var(--sab)); height: calc(var(--vh) * var(--len) * .82); }
+  .irf-stage > .irf-label { top: var(--top); }
+  .irf-act { inset: calc(var(--top) + 48px) var(--sec-pad-x) var(--bot); grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); gap: 22px; }
+  .irf-act__art { order: -1; min-height: 0; transform: translateX(calc(var(--side, 1) * 90px)) scale(calc(1 - var(--side, 1) * var(--side, 1) * .1)); }
+  .irf-act__text { transform: translateY(calc(var(--side, 1) * 36px)); }
+  .irf-act:not(.irf-act--drop) .irf-act__text { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px 14px; align-items: center; min-height: 170px; align-content: start; }
+  /* Erst ist der alte Text weg, dann kommt der neue */
+  .irf-act:not(.irf-act--drop) { transition: opacity .14s ease, visibility 0s .14s; }
+  .irf-act:not(.irf-act--drop)[data-on] { transition: opacity .3s ease .16s, visibility 0s .14s; }
+  .irf-act__no { width: 40px; height: 40px; font-size: 18px; }
+  .irf-act h3 { font-size: 34px; margin: 0; }
+  .irf-act__text > p { grid-column: 1 / -1; font-size: 17px; }
+  :is(.irf-act--drop, .irf-act--lab, .irf-labm, .irf-contact, .irf-check) h2 { font-size: 34px; margin-bottom: 14px; }
+
+  /* Sicherheitsfreigabe im normalen Fluss */
+  .irf-rail--flow { height: auto; }
+  .irf-rail--flow .irf-stage { position: static; height: auto; overflow: visible; }
+  .irf-act.irf-act--drop { position: static; visibility: visible; opacity: 1; display: flex; flex-direction: column; align-items: stretch; gap: 26px; }
+  .irf-act--drop :is(.irf-act__art, .irf-act__text) { transform: none; }
+  .irf-act--drop .irf-act__art { height: 320px; }
+  .agc.agc--stage { padding: 72px var(--sec-pad-x) 48px; }
+
+  /* Karten: Scrollen schiebt sie quer weiter, seitliches Wischen blättert */
+  .irf-rail--deck { touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+  .irf-deck { inset: calc(var(--top) + 56px) 0 var(--bot); }
+  .irf-card { top: 50%; width: calc(78vw / .9); height: min(500px, 100% - 12px); margin-left: calc(-39vw / .9); border-radius: 26px; box-shadow: 0 26px 40px -24px rgba(0,0,0,.7), inset 0 1px 0 color-mix(in srgb, var(--text) 16%, transparent);
+    transform: translateY(-50%) translateX(calc(var(--d, 3) * 88%)) translateZ(calc(var(--ad, 3) * -200px)) rotateY(calc(var(--d, 3) * -24deg)); }
+  .irf-card__art { padding: 26px 22px 12px; }
+  .irf-card__text { padding: 22px 24px 26px; }
+  .irf-card h3 { font-size: 25px; }
+
+  /* Ergebnis: Bericht oben, darunter immer nur der aktive Punkt */
+  .irf-result { inset: calc(var(--top) + 62px) var(--sec-pad-x) var(--bot); grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); gap: 18px; }
+  .irf-result__paper { order: -1; min-height: 0; }
+  .irf-result__paper .scene { filter: none; }
+  .irf-result__list { display: grid; }
+  .irf-result__lead { font-size: 17px; margin: 0 0 12px; text-align: center; }
+  .irf-point { grid-area: 2 / 1; padding: 16px 0 0; min-height: 168px; opacity: 0; visibility: hidden; transform: translateY(18px); transition: opacity .14s ease, transform .5s cubic-bezier(.16,1,.3,1), visibility 0s .14s; }
+  .irf-point[data-on] { opacity: 1; visibility: visible; transform: none; transition: opacity .3s ease .16s, transform .5s cubic-bezier(.16,1,.3,1) .14s, visibility 0s .14s; }
+  .irf-point h3 { font-size: 25px; }
+  .irf-point__more { grid-template-rows: 1fr; opacity: 1; }
+
+  /* Zahlen zu zweit */
+  .irf-nums { grid-template-columns: 1fr 1fr; gap: 44px 12px; padding: 64px 0 72px; }
+  .irf-num strong { font-size: 44px; }
+  .irf-num__art .kpi-art { zoom: .8; }
+  .irf-num__art .kpi-glass { transform: translate(calc((1 - var(--k)) * -40px), calc((1 - var(--k)) * -30px)) rotate(calc((1 - var(--k)) * -24deg)); }
+  .irf-num__art .kpi-glass ~ .kpi-glass { transform: translate(calc((1 - var(--k)) * 40px), calc((1 - var(--k)) * 40px)) rotate(calc((1 - var(--k)) * 24deg)); }
+
+  /* Domain-Test */
+  .irf-check { padding: 24px 0 0; }
+  .irf-check__head { margin-bottom: 28px; }
+  .irf-check__head p, .irf-contact__left > p { font-size: 17px; }
+  .irf-check__body { display: block; }
+  .irf-check__art { height: auto; padding: 0 6px; }
+  .irf-check__art .scene { display: block; height: auto; }
+
+  /* Lab: ein kompakter Block */
+  .irf-labm { padding: 56px 0 40px; color: var(--text); }
+  .irf-labm__art { margin: 0 0 24px; }
+  .irf-labm__art .scene { display: block; height: auto; }
+  .irf-labm > p { font-size: 17px; line-height: 1.55; margin: 0 0 22px; }
+  .irf-labm summary { display: flex; justify-content: space-between; align-items: center; min-height: 52px; font-size: 17px; font-weight: 700; cursor: pointer; list-style: none; border-top: 1px solid color-mix(in srgb, var(--text) 16%, transparent); }
+  .irf-labm summary::-webkit-details-marker { display: none; }
+  .irf-labm summary::after { content: ''; width: 9px; height: 9px; margin-right: 6px; border: solid var(--accent-text); border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); transition: transform .25s ease; }
+  .irf-labm details[open] summary::after { transform: translateY(2px) rotate(225deg); }
+  .irf-labm details p { font-size: 16px; line-height: 1.55; margin: 0 0 20px; }
+  .irf-who { position: static; display: block; }
+  .irf-who > div { flex-direction: row; align-items: baseline; gap: 16px; }
+  .irf-who > div:first-child { flex-direction: column; gap: 4px; max-width: none; margin-bottom: 12px; }
+  .irf-who > div:not(:first-child) > strong { flex: 0 0 112px; }
+  .irf-who__links { flex-wrap: wrap; gap: 0 18px; }
+  .irf-who a { padding: 9px 0; }
+
+  /* Kontakt */
+  .irf-contact { grid-template-columns: minmax(0, 1fr); gap: 40px; padding: 24px 0; }
+  .irf-contact__art { height: auto; margin: 24px 0; }
+  .irf-contact__art .scene { display: block; height: auto; }
+  .irf-mails a { flex-direction: column; gap: 2px; }
+  .irf-letter { scroll-margin-bottom: calc(120px + var(--sab)); }
+  .irf-letter__env { padding: 0 12px; }
+  .irf-letter__sheet { padding: 24px 18px 150px; }
+  .irf-letter__flap, .irf-letter__pocket { height: 140px; }
+  .irf-letter__flap { bottom: 139px; height: 100px; }
+  .irf-letter__seal { bottom: 8px; }
+  /* Zwischen den Bühnen blieben vom Mittelstrich nur einzelne Stummel übrig */
+  body:has(.irf-rail) .irf-spine { display: none !important; }
+  #coop-partners, #submit, #agent-connect, #app-privacy { overflow-x: clip; }
+}

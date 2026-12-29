@@ -60,3 +60,36 @@ export function useScrub(ref: RefObject<HTMLElement | null>, mode: 'pin' | 'deck
     return () => { io.disconnect(); cancelAnimationFrame(raf) }
   }, [ref, mode])
 }
+
+// Seitlich wischen (Finger oder Maus) blättert im Kartenfächer: die Geste scrollt die Seite zur Nachbarkarte.
+export function useSwipe(ref: RefObject<HTMLElement | null>, active: boolean) {
+  useEffect(() => {
+    const el = ref.current
+    if (!el || !active) return
+    let x = 0
+    let y = 0
+    let down = false
+    const start = (e: PointerEvent) => { down = e.isPrimary; x = e.clientX; y = e.clientY }
+    const end = () => { down = false }
+    const move = (e: PointerEvent) => {
+      const dx = e.clientX - x
+      if (!down || Math.abs(dx) < 36 || Math.abs(dx) < Math.abs(e.clientY - y)) return
+      down = false
+      const last = el.querySelectorAll('[data-scene]').length - 1
+      const r = el.getBoundingClientRect()
+      const way = r.height - window.innerHeight
+      const goal = Math.min(last, Math.max(0, Math.round(-r.top / way * last) - Math.sign(dx)))
+      window.scrollTo({ top: window.scrollY + r.top + way * goal / last, behavior: 'smooth' })
+    }
+    el.addEventListener('pointerdown', start)
+    el.addEventListener('pointermove', move)
+    el.addEventListener('pointerup', end)
+    el.addEventListener('pointercancel', end)
+    return () => {
+      el.removeEventListener('pointerdown', start)
+      el.removeEventListener('pointermove', move)
+      el.removeEventListener('pointerup', end)
+      el.removeEventListener('pointercancel', end)
+    }
+  }, [ref, active])
+}

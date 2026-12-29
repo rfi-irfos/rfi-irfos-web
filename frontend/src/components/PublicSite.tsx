@@ -422,6 +422,27 @@ export function PublicSite({ initialSection, initialReportSlug, initialDocSlug, 
     navMenuCloseTimer.current = setTimeout(() => setHoveredNavKey(null), 160)
   }
 
+  // Eigener Effekt: der Meta-Effekt darunter endet auf der Startseite sofort, der Sprung wird aber gerade dort gebraucht.
+  useEffect(() => {
+    // DLT mails link to /#domain-check. createRoot replaces the prerendered DOM, so the
+    // browser's own load-time hash jump can land on stale layout; jump again once the
+    // live tree is mounted, and once more after lazy sections above it have settled.
+    // Lighthouse round 58 (2026-10-31): the footer now links /#research instead of the
+    // /research/ alias (canonical = home), so any in-page section id gets the same jump.
+    const hashId = window.location.hash.slice(1)
+    // Old bookmarks and shared links to /#research: the section moved to its own page.
+    if (hashId === 'research' && viewForSection(initialSection) !== 'research') {
+      setView('research')
+      return
+    }
+    if (/^[a-z][a-z-]*$/.test(hashId)) {
+      const jump = () => document.getElementById(hashId)?.scrollIntoView({ block: 'start' })
+      requestAnimationFrame(jump)
+      setTimeout(jump, 700)
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
   // Landed on a section's own URL (crawler or external link, not an in-page nav
   // click) - set that section's meta tags and scroll to it once on mount.
   useEffect(() => {
@@ -452,22 +473,6 @@ export function PublicSite({ initialSection, initialReportSlug, initialDocSlug, 
     }
     if (initialSection === 'submit') {
       requestAnimationFrame(() => document.getElementById('submit')?.scrollIntoView({ block: 'start' }))
-    }
-    // DLT mails link to /#domain-check. createRoot replaces the prerendered DOM, so the
-    // browser's own load-time hash jump can land on stale layout; jump again once the
-    // live tree is mounted, and once more after lazy sections above it have settled.
-    // Lighthouse round 58 (2026-10-31): the footer now links /#research instead of the
-    // /research/ alias (canonical = home), so any in-page section id gets the same jump.
-    const hashId = window.location.hash.slice(1)
-    // Old bookmarks and shared links to /#research: the section moved to its own page.
-    if (hashId === 'research' && viewForSection(initialSection) !== 'research') {
-      setView('research')
-      return
-    }
-    if (/^[a-z][a-z-]*$/.test(hashId)) {
-      const jump = () => document.getElementById(hashId)?.scrollIntoView({ block: 'start' })
-      requestAnimationFrame(jump)
-      setTimeout(jump, 700)
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])

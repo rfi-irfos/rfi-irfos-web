@@ -169,7 +169,7 @@ export function InitialReviewFlow({ variant, wide = false, headed = false, slim 
           </div>
         ) : (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-            {c.introText.slice(0, -1).filter((_, i) => i !== 1 && !(headed && i === 0)).map((para, i) => (
+            {(slim ? c.introShort : c.introText.slice(0, -1).filter((_, i) => i !== 1 && !(headed && i === 0))).map((para, i) => (
               <p key={i} style={{ fontSize: 'var(--fs-small)', fontWeight: 400, color: 'var(--text)', lineHeight: 'var(--lh-body)', margin: 0 }}>{para}</p>
             ))}
           </div>

@@ -86,6 +86,7 @@ export function CoopPartnersSection({
   const rails = useRails(mobile)
   if (rails) return <section id="coop-partners" style={{ padding: '0 var(--sec-pad-x)' }}>
     <LabStage title={t.coopPartners.heading} text={t.coopPartners.subheading} role={t.coopPartners.role} paragraphs={t.coopPartners.laura.paragraphs}
+      topics={locale === 'de' ? ['Zur Person', 'Langzeitforschung', 'Systeme und Architektur'] : ['Profile', 'Long-term research', 'Systems and architecture']}
       groups={[
         ...GROUPS.map(g => ({ title: g.kind === 'research' && locale === 'de' ? 'Forschung' : g.title, links: g.links })),
         { title: 'Lab', links: [{ label: 'Website', href: 'https://emergent-interaction-lab.com' }, { label: 'GitHub', href: 'https://github.com/emergentinteractionlab' }] },

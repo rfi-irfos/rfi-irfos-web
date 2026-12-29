@@ -266,6 +266,16 @@ export const ProbeScene = () => <Svg box="0 0 320 480">
       <K a={.6 + i * .09} b={.7 + i * .09} kind="pop">{bad ? <Cross x={296} y={y - 38} r={16} /> : <Check x={296} y={y - 38} r={16} />}</K></g>
   })}
 </Svg>
+// Handy: die Fühler laufen vom Formular nach unten.
+export const ProbeSceneDown = () => <Svg box="0 0 400 190">
+  {[50, 150, 250, 350].map((x, i) => {
+    const d = `M200 0C200 70 ${x} 30 ${x} 100`, bad = i === 2
+    return <g key={x}><path d={d} className="ln dashed" /><K a={.1 + i * .09} b={.4 + i * .09} kind="draw"><path d={d} pathLength={1} className={bad ? 's-bad thick' : 's-tone thick'} /></K>
+      <Packet d={d} bad={bad} delay={i * .55} /><Packet d={d} bad={bad} delay={i * .55 + 1.2} />
+      <K a={.3 + i * .09} b={.5 + i * .09} kind="pop"><rect x={x - 38} y="100" width="76" height="76" rx="22" className="sf solid" /><g transform={`translate(${x} 138) scale(1.1)`}><Glyph i={i} /></g></K>
+      <K a={.5 + i * .09} b={.62 + i * .09} kind="pop">{bad ? <Cross x={x + 34} y={104} r={15} /> : <Check x={x + 34} y={104} r={15} />}</K></g>
+  })}
+</Svg>
 const LabScene = () => <Svg box={W}>
   <path d="M300 74C400 14 500 14 600 74M600 156C500 216 400 216 300 156" className="ln" />
   <K a={.35} b={.7} kind="draw"><path d="M300 74C400 14 500 14 600 74" pathLength={1} className="s-tone thick" /></K><K a={.45} b={.8} kind="draw"><path d="M600 156C500 216 400 216 300 156" pathLength={1} className="s-tone thick" /></K>

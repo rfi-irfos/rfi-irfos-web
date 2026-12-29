@@ -1,9 +1,11 @@
-// PROTOTYP (Wegwerf, 29.12.2026): Ablauf, Prüfumfang und Ergebnis als gezeichnete Szenen, die das Scrollen steuert.
-// Texte kommen unverändert aus content. Handy, reduced-motion und ältere Browser sehen die Seite wie bisher.
-import { Fragment, useRef, type CSSProperties, type ReactNode } from 'react'
+// Ablauf, Prüfumfang und Ergebnis als gezeichnete Szenen, die das Scrollen steuert.
+// Texte kommen unverändert aus content. Das Handy bekommt dieselben Szenen im Hochformat (Bild oben, Text darunter).
+// Bei reduced-motion und in älteren Desktop-Browsern bleibt die Seite wie bisher.
+import { Fragment, useEffect, useRef, type CSSProperties, type ReactNode } from 'react'
 import type { Content } from '../../content/en'
-import { useScrub } from '../../hooks/useScrub'
-import { STEP_SCENES, SCOPE_SCENES, STRIPS, LAB_SCENES, ClearanceScene, ReportScene, ProbeScene } from './ScrollScenes'
+import { useScrub, useSwipe } from '../../hooks/useScrub'
+import { useMobile } from './shared'
+import { STEP_SCENES, SCOPE_SCENES, STRIPS, LAB_SCENES, ClearanceScene, ReportScene, ProbeScene, ProbeSceneDown } from './ScrollScenes'
 import './ScrollFx.css'
 
 // Überschrift, deren Wörter nacheinander aus einer Kante hochkommen.
@@ -17,6 +19,7 @@ export function ProcessRails({ c }: { c: Content['appPrivacy'] }) {
   const result = useRef<HTMLDivElement>(null)
   useScrub(story, 'pin')
   useScrub(deck, 'deck')
+  useSwipe(deck, useMobile(900))
   useScrub(result, 'pin')
   return (
     <>
@@ -36,7 +39,7 @@ export function ProcessRails({ c }: { c: Content['appPrivacy'] }) {
         </div>
       </div>
 
-      <div ref={deck} className="irf-rail" style={{ '--len': 5.5 } as CSSProperties}>
+      <div ref={deck} className="irf-rail irf-rail--deck" style={{ '--len': 5.5 } as CSSProperties}>
         <div className="irf-stage">
           <h2 className="irf-label">{c.scopeLabel}</h2>
           <div className="irf-deck">
@@ -91,21 +94,43 @@ export function NumbersRow({ items }: { items: { n: string; label: string; icon:
 
 // Domain-Test: das Formular selbst schickt Fühler zu den Prüfpunkten aus.
 export function CheckStage({ title, text, children }: { title: string; text: string; children: ReactNode }) {
+  const narrow = useMobile(900)
   const ref = useRef<HTMLDivElement>(null)
   useScrub(ref, 'view')
   return (
     <div ref={ref} className="irf-check">
       <div data-scene className="irf-check__head"><h2><Words text={title} /></h2><p>{text}</p></div>
-      <div data-scene className="irf-check__body">{children}<div className="irf-check__art"><ProbeScene /></div></div>
+      <div data-scene className="irf-check__body">{children}{narrow ? <div data-scene className="irf-check__art"><ProbeSceneDown /></div> : <div className="irf-check__art"><ProbeScene /></div>}</div>
     </div>
   )
 }
 
 type LinkGroup = { title: string; links: { label: string; href: string }[] }
-export function LabStage({ title, text, role, paragraphs, groups }: { title: string; text: string; role: string; paragraphs: readonly string[]; groups: LinkGroup[] }) {
+export function LabStage({ title, text, role, paragraphs, topics, groups }: { title: string; text: string; role: string; paragraphs: readonly string[]; topics: string[]; groups: LinkGroup[] }) {
   const ref = useRef<HTMLDivElement>(null)
-  useScrub(ref, 'pin')
+  const narrow = useMobile(900)
+  useScrub(ref, narrow ? 'view' : 'pin')
   const ext = { target: '_blank', rel: 'noopener noreferrer' }
+  const who = (
+    <div className="irf-who">
+      <div><strong>Laura Serna Gaviria</strong><span>{role}</span></div>
+      {groups.map(g => <div key={g.title}><strong>{g.title}</strong><span className="irf-who__links">{g.links.map(l => <a key={l.label} href={l.href} {...ext}>{l.label}</a>)}</span></div>)}
+    </div>
+  )
+  // Handy: ein kompakter Block statt vier Bildschirmen, die langen Texte klappen einzeln auf.
+  if (narrow) return (
+    <div ref={ref} className="irf-labm">
+      <div data-scene>
+        <div className="irf-labm__art">{STRIPS.lab}</div>
+        <h2><Words text={title} /></h2>
+      </div>
+      <p>{text}</p>
+      <div className="irf-labm__more">
+        {paragraphs.map((p, i) => <details key={i} name="lab"><summary>{topics[i]}</summary><p>{p}</p></details>)}
+      </div>
+      {who}
+    </div>
+  )
   return (
     <div ref={ref} className="irf-rail" style={{ '--len': 5.5 } as CSSProperties}>
       <div className="irf-stage">
@@ -115,10 +140,7 @@ export function LabStage({ title, text, role, paragraphs, groups }: { title: str
             <div className="irf-act__art">{LAB_SCENES[i]}</div>
           </div>
         ))}
-        <div className="irf-who">
-          <div><strong>Laura Serna Gaviria</strong><span>{role}</span></div>
-          {groups.map(g => <div key={g.title}><strong>{g.title}</strong><span className="irf-who__links">{g.links.map(l => <a key={l.label} href={l.href} {...ext}>{l.label}</a>)}</span></div>)}
-        </div>
+        {who}
       </div>
     </div>
   )
@@ -129,7 +151,12 @@ export function ContactStage({ title, text, mailHeading, mails, policy, sent, ba
   title: string; text: string; mailHeading: string; mails: { label: string; value: string; href: string }[]; policy: ReactNode; sent: boolean; back: boolean; okText: string; againText: string; onAgain: () => void; children: ReactNode; after: ReactNode
 }) {
   const ref = useRef<HTMLDivElement>(null)
+  const narrow = useMobile(900)
   useScrub(ref, 'view')
+  // Am Handy liegt der Umschlag beim Tippen oft unter dem Bildrand: zum Einpacken ins Bild holen.
+  useEffect(() => {
+    if (sent && narrow) ref.current?.querySelector('.irf-letter')?.scrollIntoView({ block: 'end', behavior: 'smooth' })
+  }, [sent, narrow])
   return (
     <div ref={ref} className="irf-contact">
       <div data-scene className="irf-contact__left">
@@ -158,9 +185,10 @@ export function ContactStage({ title, text, mailHeading, mails, policy, sent, ba
 
 export function ClearanceStage({ id, title, text, children }: { id: string; title: string; text: string; children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null)
-  useScrub(ref, 'pin')
+  // Titel, Text und Kopierfeld passen am Handy nicht in eine Bildhöhe, daher dort im normalen Fluss.
+  useScrub(ref, useMobile(900) ? 'view' : 'pin')
   return (
-    <div ref={ref} className="irf-rail" style={{ '--len': 2.6 } as CSSProperties}>
+    <div ref={ref} className="irf-rail irf-rail--flow" style={{ '--len': 2.6 } as CSSProperties}>
       <div className="irf-stage">
         <div data-scene className="irf-act irf-act--drop">
           <div className="irf-act__text"><h2 id={id}><Words text={title} /></h2><p>{text}</p>{children}</div>

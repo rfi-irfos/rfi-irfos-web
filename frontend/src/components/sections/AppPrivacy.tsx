@@ -337,10 +337,10 @@ export function AppPrivacySection() {
               (rfi-irfos.com/#domain-check). It didn't exist until 2026-10-31, so
               those clicks landed on the top of the homepage instead of the form. */}
           <div id="domain-check" style={{
-            display: 'flex', flexDirection: 'column', gap: 16, alignSelf: 'stretch', scrollMarginTop: 84,
+            display: 'flex', flexDirection: 'column', gap: 16, alignSelf: 'stretch', scrollMarginTop: 'calc(84px + env(safe-area-inset-top, 0px))',
             width: '100%', maxWidth: rails ? 1400 : 1080, margin: '0 auto',
           }}>
-            {rails ? <CheckStage title={c.testHeading} text={c.testSub}><InitialReviewFlow variant="embedded" wide headed slim /></CheckStage> : <>
+            {rails ? <CheckStage title={c.testHeading} text={c.testSub}><InitialReviewFlow variant="embedded" wide={!stacked} headed slim /></CheckStage> : <>
             {/* Own heading for the check (Simeon 28.11.): the widget below drops its title and lead, so the block reads calmer. */}
             <Reveal>
               <div style={{ textAlign: 'center', margin: phone ? '18px 0 4px' : '28px 0 8px' }}>
