@@ -130,14 +130,14 @@ function serviceGroupOfSlug(slug: string): ServiceGroupId | null {
   return SERVICE_GROUPS.find(g => g.services.some(s => s.slug === slug))?.id ?? null
 }
 
-/** Runder Zurück-Knopf rechts auf Titelhöhe, wie auf den Bereichsseiten (Simeon 29.11.2026): führt von einer
+/** Zurück-Knopf in der Knopfreihe unter dem Titel (Simeon 30.12.2026, vorher runder Pfeil rechts oben): führt von einer
  *  Service-Seite zurück in ihren Bereich, sonst zur Übersicht aller Leistungen. */
 export function BackToArea({ slug, locale }: { slug: string; locale: 'en' | 'de' }) {
   const c = HUB_COPY[locale]
   const g = serviceGroupOfSlug(slug)
   const label = g ? `${c.back} ${c.groups[g][0]}` : c.all
-  return <a className="svc-back svc-secondary" href={localeHref(g ? `/services/${g}/` : '/services/', locale)} aria-label={label} title={label}>
-    <IconArrowLeft size={20} stroke={2} aria-hidden />
+  return <a className="svc-back svc-secondary" href={localeHref(g ? `/services/${g}/` : '/services/', locale)} title={label}>
+    <IconArrowLeft size={18} stroke={2} aria-hidden />{locale === 'de' ? 'Zur Übersicht' : 'Back to overview'}
   </a>
 }
 
@@ -226,11 +226,11 @@ function HubPage({ t, group, onOpen }: {
   const [title, intro] = c.groups[g.id]
   return <div className="data-solutions svc-hub">
     <header className="data-hero data-wrap svc-area-head">
-      <div className="svc-title-row">
-        <Reveal><h1>{title}</h1></Reveal>
-        <a className="svc-back svc-secondary" href={href('/services/')} onClick={e => onOpen(e, '/services/')} aria-label={c.all} title={c.all}><IconArrowLeft size={20} stroke={2} aria-hidden /></a>
-      </div>
+      <div className="svc-title-row"><Reveal><h1>{title}</h1></Reveal></div>
       <Reveal delay={1}><p className="data-lede">{intro}</p></Reveal>
+      <Reveal delay={2}><div className="svc-hero-actions">
+        <a className="svc-back svc-secondary" href={href('/services/')} onClick={e => onOpen(e, '/services/')} title={c.all}><IconArrowLeft size={18} stroke={2} aria-hidden />{locale === 'de' ? 'Zur Übersicht' : 'Back to overview'}</a>
+      </div></Reveal>
     </header>
     <section className="data-section svc-section"><div className="data-wrap">
       <div className="svc-grid svc-grid--4">{g.services.map((s, i) => <Reveal key={s.slug} delay={(i % 3) + 1}>

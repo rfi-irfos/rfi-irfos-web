@@ -85,7 +85,7 @@ export function ShowcaseTop({ doc, locale, slug, onTalk }: { doc: ShowcaseDoc; l
   const details = DETAILS[slug as keyof typeof DETAILS]?.[locale]
   return <>
     <header className="data-hero svc-split" key={slug}>
-      <div className="svc-title-row"><h1>{doc.h1}</h1><BackToArea slug={slug} locale={locale} /></div>
+      <div className="svc-title-row"><h1>{doc.h1}</h1></div>
       <p className="data-lede">{doc.lede}</p>
       <div className="svc-hero-actions">
         {/* Simeon 28.11.2026: the left hero button opens the demo instance (was "Plans and prices"). */}
@@ -94,6 +94,7 @@ export function ShowcaseTop({ doc, locale, slug, onTalk }: { doc: ShowcaseDoc; l
         {onTalk
           ? <button type="button" onClick={() => onTalk()} className="data-cta"><IconMessageCircle size={18} stroke={2} aria-hidden />{de ? 'Sprechen Sie mit uns' : 'Talk to us'}</button>
           : <a href={localePath(locale, '/#contact')} className="data-cta"><IconMessageCircle size={18} stroke={2} aria-hidden />{de ? 'Sprechen Sie mit uns' : 'Talk to us'}</a>}
+        <BackToArea slug={slug} locale={locale} />
       </div>
     </header>
 

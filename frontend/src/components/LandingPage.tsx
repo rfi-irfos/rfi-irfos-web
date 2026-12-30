@@ -100,11 +100,12 @@ function ServiceLandingBody({ slug, locale, onAsk }: { slug: ServiceLandingSlug;
     {showcase ? <><ShowcaseTop doc={showcase} locale={locale} slug={slug} onTalk={onAsk ? topic => onAsk(topic ? `${d.label}: ${topic}` : d.label) : undefined} /></> : <>
     <header className="data-hero">
       <Reveal><div className="data-icon rfi-ri-box"><Icon size={30} stroke={1.6} /></div></Reveal>
-      <div className="svc-title-row"><Reveal><h1>{d.h1}</h1></Reveal><BackToArea slug={slug} locale={locale} /></div>
+      <div className="svc-title-row"><Reveal><h1>{d.h1}</h1></Reveal></div>
       <Reveal delay={1}><p className="data-lede">{d.lead}</p></Reveal>
       <Reveal delay={2}><div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, justifyContent: 'center' }}>
         <a href={DEMO_START_URL} onClick={addDemoFrom} style={SECONDARY}>{de ? 'Hier ausprobieren' : 'Put it to the test'}</a>
         <a href="#domain-check" onClick={toCheck} className="data-cta" style={{ textDecoration: 'none', display: 'inline-block' }}>{de ? 'Quick Check starten' : 'Start the Quick Check'} <span aria-hidden="true">→</span></a>
+        <BackToArea slug={slug} locale={locale} />
       </div></Reveal>
     </header>
 
