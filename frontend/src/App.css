@@ -588,142 +588,6 @@ html[data-scrolling] :is(.ekg-line, .kpi-glass, .had-caret, .irf-badge-pulse) { 
    too tight. */
 .sq-hero { padding-block: 80px 56px; }
 .sq-overview { padding-top: 40px; padding-bottom: 56px; }
-/* zoom (not transform: scale) so the reduced size actually reflows the
-   layout - the card reserves 95% of the space it needs instead of shrinking
-   visually while leaving a transform's leftover blank margin around it
-   (live feedback 2026-10-14: "a bit huge relative to the how it connects
-   visualization"). */
-/* Glaskarte statt grünem Rahmen (31.10., Simeon: "als obs auf einer Glaskarte liegt, so ne transparente"):
-   leicht getönte, unscharf hinterlegte Fläche, feine helle Kante oben als Lichtkante, Tiefe über den Schatten. */
-.sq-overview-frame { border: 1px solid color-mix(in srgb, var(--text) 10%, transparent); border-top-color: color-mix(in srgb, var(--text) 20%, transparent); border-radius: 16px; padding: 18px; background: color-mix(in srgb, var(--text) 3.5%, transparent); backdrop-filter: blur(14px) saturate(130%); -webkit-backdrop-filter: blur(14px) saturate(130%); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text) 8%, transparent), 0 24px 60px rgba(0,0,0,0.35); zoom: 0.95; }
-/* align-items: stretch (was start) - live feedback: switching agents changed
-   the spec-sheet's content length (description, list wraps), so the trust
-   badges + Request Access button drifted to a different vertical position
-   per agent. Stretch locks the card to the sidebar's fixed height (the agent
-   list never changes length), and .sq-trust-badges below gets margin-top:
-   auto to pin the badges+button flush to the bottom of that now-fixed card
-   every time, regardless of how much content sits above them. */
-.sq-overview-grid { display: grid; grid-template-columns: 320px 1fr; gap: 24px; align-items: stretch; }
-.sq-overview-mobile { display: flex; flex-direction: column; gap: 18px; }
-.sq-chip-row { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; -webkit-overflow-scrolling: touch; }
-.sq-chip { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--wm-surface); color: var(--text); font-size: var(--fs-small); font-weight: 700; white-space: nowrap; cursor: pointer; }
-.sq-chip--active { background: color-mix(in srgb, var(--accent) 12%, var(--wm-surface)); }
-
-/* space-between so the eight rows spread across the full column height. The
-   list already stretches to match the spec sheet beside it, but its rows
-   stacked from the top, so once the sheet grew to eight bullets per column the
-   leftover height showed as dead space in the frame's bottom-left corner
-   (live feedback 2026-09-07). Same treatment as .sq-spec-panel ul. */
-.sq-agent-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
-/* Each row grows to share the column height instead of the list distributing
-   leftover space as large gaps between fixed-height rows. space-between filled
-   the column but pushed the rows 26px apart, which read as too airy once the
-   card became a fixed 745px (live feedback 2026-09-07: "die karten bissl tighter
-   beieinander"). Growing the rows keeps the column full AND the gaps tight. */
-.sq-agent-list > li { flex: 1; display: flex; }
-.sq-agent-row { width: 100%; display: flex; align-items: center; gap: 12px; padding: 16px; border-radius: 10px; border: 1px solid var(--border); background: var(--wm-surface); cursor: pointer; text-align: left; transition: border-color .2s, background .2s, transform .2s; box-shadow: 0 1px 2px rgba(0,0,0,0.2); }
-.sq-agent-row:hover { border-color: color-mix(in srgb, var(--accent) 40%, var(--border)); transform: translateX(2px); }
-.sq-agent-row--active { background: color-mix(in srgb, var(--accent) 8%, var(--wm-surface)); box-shadow: 0 0 0 1px var(--row-color, var(--accent)), 0 4px 16px rgba(0,0,0,0.3); }
-.sq-agent-row-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-.sq-agent-row-text strong { font-size: var(--fs-body); font-weight: 700; }
-/* White, not muted grey (live feedback: job title under the agent name needs
-   to actually read easily, not squint-worthy). */
-.sq-agent-row-text span { font-size: var(--fs-small); color: var(--text); }
-.sq-pill { flex: 0 0 auto; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--border); font-size: 10px; font-weight: 700; color: var(--text2); }
-
-.sq-spec-sheet { padding: 28px; display: flex; flex-direction: column; box-shadow: inset 0 1px 0 rgba(255,255,255,0.05), 0 12px 32px rgba(0,0,0,0.28); }
-/* Reserve the tallest agent's height so the card stops resizing as you click
-   through the list (live feedback 2026-09-07: "die box springt rum und die
-   grösse ändert sich"). Measured across all eight at desktop width: 672px to
-   739px, a 67px jump, caused purely by how many bullets wrap to a second line
-   (the description is a constant 48px for every agent). min-height rather than
-   height, so unusually narrow desktop widths can still grow past it, and the
-   columns' space-between distribution absorbs the slack on shorter agents.
-   Scoped above the 3-column breakpoint - below it the stack is single-column
-   and this reservation would just be dead space. */
-@media (min-width: 1100px) {
-  .sq-spec-sheet { min-height: 745px; }
-}
-.sq-spec-head { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
-.sq-spec-head h3 { margin: 0; font-size: var(--fs-h3); font-weight: 900; flex: 1; }
-.sq-spec-desc { margin: 0 0 34px; color: var(--text); line-height: var(--lh-body); font-size: var(--fs-body); }
-/* align-items: stretch (was start) - live feedback: the three columns sized to
-   their own content, so Monitors/Detects/You get ended up different heights
-   per agent (line-wrap differences), and the Request Access button below
-   shifted up/down depending on which column happened to be tallest. Stretch
-   makes all three match the tallest column every time, button position now
-   fixed relative to the card regardless of which agent is selected. */
-.sq-spec-stack { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 24px; align-items: stretch; }
-.sq-spec-panel { background: var(--bg3); border: 1px solid var(--border); border-radius: 10px; padding: 16px; display: flex; flex-direction: column; }
-/* Centered, bold, white, larger (was small grey left-aligned caps) - live
-   feedback: the column headers should anchor and fill the top of each box,
-   not read as a faint label. */
-/* h4 is now just a centering wrapper - the visible pill styling moved onto the
-   .sq-tag--column span inside it (live feedback: wrap MONITORS/DETECTS/YOU GET
-   in a silver pill like the agent tags, for the same visual language). */
-.sq-spec-panel h4 { margin: 0 0 20px; text-align: center; }
-/* 2026-10-23: the pill sits ABOVE its card as its own heading, the card wraps only the list
-   (live feedback: "the cards wrap the text and the pills stand alone"). */
-.sq-spec-col { display: flex; flex-direction: column; min-width: 0; }
-.sq-spec-col > h4 { margin: 0 0 20px; text-align: center; }
-.sq-spec-col > .sq-spec-panel { flex: 1; }
-/* The list grows to fill its panel and spreads its items across that height
-   (live feedback 2026-09-07: "no empty spaces in those three tables"). All three
-   panels are the same height via the grid's stretch, but the columns wrap to
-   different line counts, so without this the two shorter ones left visible dead
-   space at the bottom. display: list-item on the li keeps the bullet markers,
-   which a plain flex container would otherwise drop. */
-.sq-spec-panel ul { margin: 0; padding-left: 18px; color: var(--text); font-size: var(--fs-body); line-height: var(--lh-body); flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 6px; }
-.sq-spec-panel ul li { display: list-item; }
-/* Fixed trust-badge row above the Request Access button, same four for every
-   agent (not per-agent content) - a distinct icon per badge, not the same
-   checkmark four times over. Gap/font bumped up to match the larger icons
-   (live feedback 2026-10-14: after the overview card's zoom:0.95, these read
-   too small - "change them a bit to be more expressive... make them bigger"). */
-.sq-trust-badges { list-style: none; padding: 0; margin: auto 0 16px; display: flex; flex-wrap: wrap; justify-content: center; gap: 18px 28px; }
-.sq-trust-badges li { display: flex; align-items: center; gap: 8px; font-size: var(--fs-body); font-weight: 700; color: var(--text); }
-.sq-trust-badges li svg { flex-shrink: 0; color: var(--accent-text); }
-
-/* "How It Connects" flow diagram (live feedback 2026-09-07 - rejected first
-   cut, "four disjointed cards" with a plain chevron between them, was not a
-   diagram: "an actual diagram, showing the actual how it connects... like a
-   schoolbook diagram"). Rebuilt as one real SVG: colored zone bands +
-   rectangular icon boxes wired together with actual arrows (see the
-   HIC_BOX/HIC_ARROWS layout in Squad.tsx), plus a text legend below spelling
-   out each box in full since the SVG boxes themselves only carry icon+short
-   title. Zone hue from OUTPUT_TAG_HUES (same calibrated palette
-   DataSolutions/Research already use), not new colors. */
-.sq-connects { padding-top: 16px; padding-bottom: 40px; }
-.hic-diagram { overflow-x: auto; margin-bottom: 12px; }
-.hic-canvas { position: relative; min-width: 760px; }
-.hic-svg { display: block; width: 100%; height: auto; }
-.hic-in--wire { opacity: var(--o); }
-.hic-diagram--fx .hic-in { transition: opacity .6s ease calc(var(--i) * .22s); }
-.hic-diagram--fx .hic-canvas:not([data-in]) :is(.hic-in, .hic-pulse) { opacity: 0; transition: none; }
-/* Full title + body live inside the box now (live feedback 2026-10-14: no
-   click-to-reveal popups, put the text directly in the box) - top-aligned
-   rather than centered, since body copy can run 2-3 lines and centering made
-   boxes with short vs. long bodies look inconsistent. */
-.hic-box-content { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 4px; text-align: center; font-family: inherit; padding-top: 10px; box-sizing: border-box; }
-.hic-box-icon { color: var(--accent-text); display: flex; }
-.hic-box-title { font-size: var(--fs-small); font-weight: 700; color: var(--text); line-height: var(--lh-tight); }
-.hic-box-body { font-size: var(--fs-label); line-height: var(--lh-body); color: var(--text); }
-/* The Agent OS hub box is visually the control plane the three entry points
-   feed into - heavier border + tinted fill sets it apart from a plain step. */
-.hic-hub-box rect { fill: color-mix(in srgb, var(--accent-text) 10%, var(--bg)); }
-.hic-hub-box .hic-box-title { color: var(--accent-text); }
-/* fill: none is load-bearing, not cosmetic - an SVG <polyline> defaults to
-   fill: black, so without this the pulse overlays render as huge filled black
-   wedges across the diagram (exactly what shipped for one broken frame on
-   2026-09-07 when the class was referenced before this rule existed). */
-.hic-pulse {
-  fill: none; stroke: var(--accent-text); stroke-width: 3.5;
-  stroke-linecap: round; stroke-dasharray: 4 96;
-  animation: hic-flow 3.5s linear infinite;
-}
-@keyframes hic-flow { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
-@media (prefers-reduced-motion: reduce) { .hic-pulse { display: none; } }
-
 /* Free Check widget on the Access page - soft turquoise glow around the card
    plus a breathing ring on its "Free check" badge, to draw the eye to it
    among everything else on that page (live feedback 2026-10-14). */
@@ -815,7 +679,6 @@ html[data-scrolling] :is(.ekg-line, .kpi-glass, .had-caret, .irf-badge-pulse) { 
 @media (max-width: 980px) {
   .sq-hero-grid { grid-template-columns: 1fr; }
   .sq-hub-panel { max-width: 420px; margin: 0 auto; }
-  .sq-overview-frame { padding: 14px; }
 }
 @media (max-width: 900px) {
   .sq-cards-grid { grid-template-columns: repeat(2, 1fr); }
@@ -824,11 +687,9 @@ html[data-scrolling] :is(.ekg-line, .kpi-glass, .had-caret, .irf-badge-pulse) { 
   .sq-request-form input.rfi-input { width: 100%; }
 }
 @media (max-width: 700px) {
-  .sq-spec-stack { grid-template-columns: 1fr; }
 }
 @media (max-width: 560px) {
   .sq-cards-grid { grid-template-columns: 1fr; }
-  .sq-overview-grid { grid-template-columns: 1fr; }
 }
 /* ── LANGUAGE TOGGLE (EN / DE) ────────────────────────────────────────────── */
 .lang-toggle {

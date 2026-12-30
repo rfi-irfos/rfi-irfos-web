@@ -32,7 +32,7 @@ import type { Theme } from '../../hooks/useTheme'
 // property - so it needs the actual RGB triple per theme, picked here once.
 const ACCENT_RGB: Record<Theme, string> = { dark: '0,245,196', light: '0,158,122', hc: '255,212,0' }
 
-const SPINE_HIDDEN_BEHIND = '.agc .had, .kpi-grid, .fx-laura, .irf-rail, .irf-nums, .irf-check, .irf-who, .irf-contact, #pricing-managed-soc, .plt-ask, .data-wrap:has(.plt-full)'
+const SPINE_HIDDEN_BEHIND = '.agc .had, .kpi-grid, .fx-laura, .irf-rail, .irf-nums, .irf-check, .irf-who, .irf-contact, .sqm-agents, .sqm-stage, #pricing-managed-soc, .plt-ask, .data-wrap:has(.plt-full)'
 
 export function ScrollSpine({ theme }: { theme: Theme }) {
   const reduced = prefersReducedMotion()
@@ -54,7 +54,7 @@ export function ScrollSpine({ theme }: { theme: Theme }) {
   // render phase) so this doesn't need its own synchronized motion-value plumbing.
   const heroBottom = useMotionValue(600)
   useEffect(() => {
-    if (document.getElementById('agent-connect')) heroBottom.set(200)
+    if (document.getElementById('app-privacy')) heroBottom.set(200)
   }, [heroBottom])
   const groupOpacity = useTransform([mv, heroBottom], (latest) => {
     const hb = (latest as number[])[1]

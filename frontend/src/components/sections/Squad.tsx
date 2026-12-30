@@ -7,19 +7,20 @@
 // Deliberately does NOT duplicate World Model's real corpus numbers (would drift
 // out of sync across two pages) and does NOT show a "recent signals" feed with
 // fictional company names (the original mockup's placeholder data).
-import { useRef, useState, type CSSProperties, type FormEvent } from 'react'
+import { useState, type CSSProperties, type FormEvent } from 'react'
 import { motion } from 'framer-motion'
 import {
   IconTrendingUp, IconCoin, IconGitCompare, IconCircleCheck, IconSearch, IconShieldLock, IconMessageCircle,
   IconDatabase, IconPlug, IconTerminal2, IconRobot, IconWorld,
-  IconSend, IconCpu, IconScale, IconBulb, IconHistory, IconUserCheck,
+  IconSend, IconCpu,
 } from '@tabler/icons-react'
 import { useLocale } from '../../hooks/useLocale'
 import { useRails } from '../../hooks/useRails'
-import { useScrub } from '../../hooks/useScrub'
 import { AskStage } from './ScrollFx'
+import { AgentConnectSection } from './AgentConnect'
+import { AgentMap, RouteMap } from './SquadMaps'
 import { localeHref } from '../../lib/localeHref'
-import { Reveal, useMobile, beacon, OUTPUT_TAG_HUES, FilmPanel, linkPhrase } from './shared'
+import { Reveal, useMobile, beacon, FilmPanel, linkPhrase } from './shared'
 import { SQUAD_AGENTS, agentByKey, type AgentKey } from '../../content/squadAgents'
 import { adClickId } from '../../lib/adClick'
 // Stable URL (Lighthouse R88): the watch page /squad/film/ and the VideoObject need a
@@ -28,10 +29,6 @@ import { adClickId } from '../../lib/adClick'
 const squadHeroWorkflow = '/media/the-squad-film.mp4?v=20261117'
 
 const NEED_TO_KNOW_ICONS = [IconTrendingUp, IconCoin, IconGitCompare, IconCircleCheck, IconSearch, IconShieldLock]
-// One distinct icon per trust badge instead of the same checkmark four times
-// over (live feedback 2026-10-14: "change them a bit to be more expressive"),
-// same locale-independent, position-keyed convention as NEED_TO_KNOW_ICONS.
-const TRUST_BADGE_ICONS = [IconScale, IconBulb, IconShieldLock, IconHistory, IconUserCheck]
 
 // Icons are locale-independent (module-level, matches the SQUAD_AGENTS convention
 // in content/squadAgents.ts) - one icon per step, keyed by a stable id so content/
@@ -48,7 +45,6 @@ export function SquadSection() {
   const [selectedKey, setSelectedKey] = useState<AgentKey>(OVERVIEW_ORDER[0].key)
   const [form, setForm] = useState<SquadForm>({ email: '', botcheck: '', interest: [] })
   const [formState, setFormState] = useState<FormState>('idle')
-  const mobile = useMobile(768)
 
   function requestAccess(agentKeys: AgentKey[]) {
     setForm(f => ({ ...f, interest: agentKeys }))
@@ -62,8 +58,9 @@ export function SquadSection() {
   return (
     <>
       <SquadHero onRequestAccess={() => requestAccess([])} />
-      <SquadOverview mobile={mobile} selectedKey={selectedKey} setSelectedKey={setSelectedKey} onRequestAccess={requestAccess} />
+      <SquadOverview selectedKey={selectedKey} setSelectedKey={setSelectedKey} onRequestAccess={requestAccess} />
       <HowItConnects />
+      <AgentConnectSection />
       <SquadNeedToKnow onRequestAccess={requestAccess} />
       <SquadRequestForm form={form} setForm={setForm} formState={formState} setFormState={setFormState} />
     </>
@@ -117,295 +114,65 @@ function SquadHero({ onRequestAccess }: { onRequestAccess: () => void }) {
   )
 }
 
-function SquadOverview({
-  mobile, selectedKey, setSelectedKey, onRequestAccess,
-}: {
-  mobile: boolean
+// So viele Punkte je Spalte stehen gleich da (Simeon 30.12.2026: "nicht mit so viel Text"), der Rest klappt auf.
+const SHORT = 3
+
+function SquadOverview({ selectedKey, setSelectedKey, onRequestAccess }: {
   selectedKey: AgentKey
   setSelectedKey: (k: AgentKey) => void
   onRequestAccess: (keys: AgentKey[]) => void
 }) {
   const { t } = useLocale()
   const s = t.squad
-  const selected = agentByKey(selectedKey)
+  const [all, setAll] = useState(false)
   const content = s.agents[selectedKey]
-  const SelectedIcon = selected.icon
 
   return (
     <section id="squad-overview" className="sq-overview wm-section">
-      <div className="wm-wrap">
-        <Reveal><div className="wm-section-head"><h2>{s.overview.heading}</h2></div></Reveal>
-        <div className={mobile ? 'sq-overview-mobile sq-overview-frame' : 'sq-overview-grid sq-overview-frame'}>
-          {mobile ? (
-            <div className="sq-chip-row">
-              {OVERVIEW_ORDER.map(a => (
-                <button
-                  key={a.key}
-                  type="button"
-                  className={a.key === selectedKey ? 'sq-chip sq-chip--active' : 'sq-chip'}
-                  style={{ borderColor: a.key === selectedKey ? a.color : undefined }}
-                  onClick={() => setSelectedKey(a.key)}
-                >
-                  <a.icon size={14} color={a.color} />
-                  {a.name}
-                </button>
+      <div className="wm-wrap sqm-agents">
+        <Reveal>
+          <h2>{s.overview.heading}</h2>
+          <AgentMap agents={OVERVIEW_ORDER} selected={selectedKey} onSelect={setSelectedKey} label={s.overview.heading} />
+        </Reveal>
+        <div className="sqm-detail" aria-live="polite">
+          {/* Keyed fade WITHOUT AnimatePresence: mode="wait" never got its exit callback here
+              and froze the sheet on the first agent. Keying lets React swap the subtree at once. */}
+          <motion.div key={selectedKey} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35, ease: 'easeOut' }}>
+            <h3>{agentByKey(selectedKey).name}</h3>
+            <p className="sqm-job">{content.jobTitle}</p>
+            <p className="sqm-desc">{content.description}</p>
+            <div className="sqm-cols">
+              {(['monitors', 'detects', 'output'] as const).map(col => (
+                <div key={col}>
+                  <h4>{s.overview.columns[col]}</h4>
+                  <ul>{content[col].map((item, i) => <li key={item} hidden={!all && i >= SHORT}>{item}</li>)}</ul>
+                </div>
               ))}
             </div>
-          ) : (
-            <ul className="sq-agent-list">
-              {OVERVIEW_ORDER.map(a => (
-                <li key={a.key}>
-                  <button
-                    type="button"
-                    className={a.key === selectedKey ? 'sq-agent-row sq-agent-row--active' : 'sq-agent-row'}
-                    style={{ borderColor: a.key === selectedKey ? a.color : undefined, '--row-color': a.color } as CSSProperties}
-                    onClick={() => setSelectedKey(a.key)}
-                  >
-                    <span className="rfi-glass-icon" style={{ width: 44, height: 44, borderRadius: 12, borderColor: `color-mix(in srgb, ${a.color} 32%, rgba(255,255,255,0.14))` }}><a.icon size={22} color={a.color} /></span>
-                    <span className="sq-agent-row-text">
-                      <strong>{a.name}</strong>
-                      {/* Job title only (live feedback: sidebar stays icon + name
-                          + title, e.g. "Strategic Operations Lead" for Atlas -
-                          the full "X is the agent you call when..." description
-                          belongs exclusively in the detail panel on the right). */}
-                      <span>{s.agents[a.key].jobTitle}</span>
-                    </span>
-                  </button>
-                </li>
-              ))}
-            </ul>
-          )}
-
-          <div className="sq-spec-sheet wm-card">
-            {/* Fade the new agent in on key change, deliberately WITHOUT
-                AnimatePresence. The first cut used AnimatePresence mode="wait",
-                which only mounts the incoming child once the outgoing one
-                reports its exit animation complete - that callback never fired
-                here, so the sheet froze on ATLAS while the sidebar highlight
-                moved (caught by measuring: sidebar active index 3, sheet still
-                showing ATLAS, on a hard reload). Keying a plain motion.div lets
-                React swap the subtree immediately and the new content fades in,
-                which is smooth and cannot deadlock on an exit callback. */}
-              <motion.div
-                key={selectedKey}
-                initial={{ opacity: 0, y: 6 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.22, ease: 'easeOut' }}
-              >
-                <div className="sq-spec-head">
-                  <SelectedIcon size={22} color={selected.color} />
-                  <h3>{selected.name}</h3>
-                  <span className="sq-pill" style={{ borderColor: selected.color, color: selected.color }}>{s.statusLine}</span>
-                </div>
-                <p className="sq-spec-desc">{content.description}</p>
-                <div className="sq-spec-stack">
-                  <div className="sq-spec-col">
-                    <h4><span className="sq-tag sq-tag--column">{s.overview.columns.monitors}</span></h4>
-                    <div className="sq-spec-panel">
-                      <ul>{content.monitors.map(m => <li key={m}>{m}</li>)}</ul>
-                    </div>
-                  </div>
-                  <div className="sq-spec-col">
-                    <h4><span className="sq-tag sq-tag--column">{s.overview.columns.detects}</span></h4>
-                    <div className="sq-spec-panel">
-                      <ul>{content.detects.map(d => <li key={d}>{d}</li>)}</ul>
-                    </div>
-                  </div>
-                  <div className="sq-spec-col">
-                    <h4><span className="sq-tag sq-tag--column">{s.overview.columns.output}</span></h4>
-                    <div className="sq-spec-panel">
-                      <ul>{content.output.map(o => <li key={o}>{o}</li>)}</ul>
-                    </div>
-                  </div>
-                </div>
-              </motion.div>
-            {/* Fixed trust badges, the same regardless of which agent is selected
-                (not per-agent content like the three columns above), right above
-                the CTA and separate from the "You get" list. */}
-            <ul className="sq-trust-badges">
-              {s.trustBadges.map((badge, i) => {
-                const Icon = TRUST_BADGE_ICONS[i % TRUST_BADGE_ICONS.length]
-                return <li key={badge}><Icon size={19} stroke={1.8} />{badge}</li>
-              })}
-            </ul>
+          </motion.div>
+          <div className="sqm-actions">
             <button type="button" className="wm-btn-primary" onClick={() => onRequestAccess([selectedKey])}>
               <IconMessageCircle size={18} stroke={2} aria-hidden />{s.primaryCta}
             </button>
+            <button type="button" className="sqm-more" aria-expanded={all} onClick={() => setAll(v => !v)}>{all ? s.overview.less : s.overview.more}</button>
           </div>
+          <ul className="sqm-badges">{s.trustBadges.map(badge => <li key={badge}>{badge}</li>)}</ul>
         </div>
       </div>
     </section>
   )
 }
 
-// Fixed pixel layout for the flow diagram below (viewBox 0 0 1200 480) - box
-// positions and which arrow connects to which are hardcoded here (not
-// translatable, only the box content is), keyed by the same icon id used in
-// content/en.ts+de.ts howItConnects.zones[].steps[].icon. Rejected cuts, in
-// order (live feedback quoted): 2026-09-07 "this is a disjointed element...
-// an actual diagram" (four cards + a chevron, no visible wiring); 2026-10-14
-// "lame... ohne clickable popups, lieber den text in der box" (click-to-reveal
-// detail popovers); 2026-10-14 "should it be not 5 boxes total..? cause the
-// agent os is a standalone thingy" -> "5 gleichwertige zonen" (Agent OS
-// crammed into the same zone as its entry points); 2026-10-14 "lets delete
-// dashboard and control, cause the agent OS is the dashboard and the
-// control... and the agent os i the direct neighbor of your sytems" - deleted
-// the Dashboard & Control box entirely and moved Agent OS to sit right next
-// to Your Systems, pushing Connect (now just MCP, CLI) out to zone 3. Five
-// equal-width zones - Your Systems, Agent OS (standalone hub), Connect (the
-// two remaining entry points), The Squad, Verified Delivery - full title+body
-// text in every box. The hub<->squad hand-off now arcs over/under Connect's
-// boxes instead of routing through them: delegate out through the zone's top
-// margin, verified results back through its bottom margin.
-const HIC_BOX: Record<string, { x: number; y: number; w: number; h: number }> = {
-  data:       { x: 25,   y: 135, w: 190, h: 130 },
-  hub:        { x: 265,  y: 135, w: 190, h: 130 },
-  mcp:        { x: 505,  y: 80,  w: 190, h: 110 },
-  cli:        { x: 505,  y: 210, w: 190, h: 110 },
-  process:    { x: 745,  y: 80,  w: 190, h: 110 },
-  crosscheck: { x: 745,  y: 210, w: 190, h: 110 },
-  deliver:    { x: 985,  y: 80,  w: 190, h: 110 },
-  act:        { x: 985,  y: 210, w: 190, h: 110 },
-}
-const HIC_ZONE_BANDS = [
-  { x: 10,  w: 220 },
-  { x: 250, w: 220 },
-  { x: 490, w: 220 },
-  { x: 730, w: 220 },
-  { x: 970, w: 220 },
-]
-// Explicit orthogonal waypoints per arrow, NOT computed diagonals (live feedback
-// 2026-09-07: "welcher pfeil geht wohin... diesen chaotischen pfeilen... lieber
-// eckige pfeile machen, mit 90 grad kanten"). Every segment is strictly
-// horizontal or vertical, fan-out/fan-in share one bus per junction so
-// convergence reads as a single point instead of crossing lines. `return: true`
-// marks the hub<->squad result arrow so it renders dashed, visually distinct
-// from the forward/delegation arrows without being mistaken for the big
-// feedback loop at the bottom. `dashed: true` marks the hub->squad delegation
-// arrow itself as dashed too (live feedback 2026-10-14), so both legs of the
-// Agent OS <-> Squad hand-off read as a matched pair against the solid
-// entry-point arrows. `delay` groups arrows into pipeline stages so a pulse
-// visibly splits/merges at each junction instead of staggering box by box.
-const HIC_ARROWS: { id: string; pts: [number, number][]; delay: number; feedback?: boolean; return?: boolean; dashed?: boolean }[] = [
-  { id: 'data-hub',        pts: [[215, 200], [265, 200]], delay: 0 },
-  { id: 'hub-mcp',         pts: [[455, 200], [480, 200], [480, 135], [505, 135]], delay: 0.6 },
-  { id: 'hub-cli',         pts: [[455, 200], [480, 200], [480, 265], [505, 265]], delay: 0.6 },
-  { id: 'hub-process',     pts: [[455, 175], [470, 175], [470, 40], [720, 40], [720, 135], [745, 135]], delay: 1.2, dashed: true },
-  { id: 'process-cross',   pts: [[840, 190], [840, 210]], delay: 1.7 },
-  { id: 'cross-hub',       pts: [[745, 265], [720, 265], [720, 360], [470, 360], [470, 225], [455, 225]], delay: 2.1, return: true },
-  { id: 'cross-deliver',   pts: [[935, 265], [960, 265], [960, 135], [985, 135]], delay: 2.1 },
-  { id: 'deliver-act',     pts: [[1080, 190], [1080, 210]], delay: 2.6 },
-  { id: 'act-data',        pts: [[1080, 320], [1080, 440], [120, 440], [120, 265]], delay: 3, feedback: true },
-]
-
-// Real technical diagram (live feedback 2026-09-07, reference: a Dialogflow-style
-// architecture diagram with colored zones, numbered steps, connected icon boxes).
-// Four zones left to right (your systems -> agent os -> the squad -> verified
-// delivery), zone numbered 01-04, every box wired by right-angled arrows to the
-// box(es) it hands off to - full title + body text sits directly in each box
-// rather than behind a click (live feedback 2026-10-14, see layout comment
-// above for the rejected cuts this replaces).
+// Agent OS sits right next to "Your systems", every station carries its full text, nothing opens on click
+// (Simeon 14.10.2026). Slanted lines instead of right angles since the map of 30.12.2026.
 function HowItConnects() {
   const { t } = useLocale()
   const s = t.squad.howItConnects
-  const allSteps = s.zones.flatMap(z => z.steps)
-  const stepById = (id: string) => allSteps.find(st => st.icon === id)
-  // Zonen, Pfeile und Kästen kommen von links nach rechts, sobald das Diagramm ins Bild scrollt
-  const rails = useRails(useMobile(900))
-  const wrap = useRef<HTMLDivElement>(null)
-  useScrub(wrap, 'enter')
-  const order = (i: number) => ({ '--i': i }) as CSSProperties
   return (
     <section id="sq-connects" className="sq-connects wm-section">
-      <div className="wm-wrap">
-        <Reveal><div className="wm-section-head"><h2>{s.heading}</h2><p>{s.sub}</p></div></Reveal>
-        <Reveal>
-          <div ref={wrap} className={rails ? 'hic-diagram hic-diagram--fx' : 'hic-diagram'}>
-            <div className="hic-canvas" data-scene>
-            <svg viewBox="0 0 1200 480" className="hic-svg" role="img" aria-label={s.heading}>
-              <defs>
-                <marker id="hic-arrowhead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                  <path d="M0,0 L10,5 L0,10 Z" fill="var(--accent-text)" />
-                </marker>
-                {/* Simeon 01.11.: depth instead of flat fills - a raised gradient per box,
-                    a soft drop shadow, and a top sheen on each zone band. */}
-                <linearGradient id="hic-box-grad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0" stopColor="#1a1f27" />
-                  <stop offset="1" stopColor="#0d1015" />
-                </linearGradient>
-                <linearGradient id="hic-zone-sheen" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0" stopColor="#fff" stopOpacity="0.07" />
-                  <stop offset="0.35" stopColor="#fff" stopOpacity="0" />
-                </linearGradient>
-                <filter id="hic-shadow" x="-20%" y="-20%" width="140%" height="150%">
-                  <feDropShadow dx="0" dy="8" stdDeviation="9" floodColor="#000" floodOpacity="0.5" />
-                </filter>
-              </defs>
-              {HIC_ZONE_BANDS.map((band, zi) => (
-                <g key={band.x} className="hic-in" style={order(zi)}>
-                  {/* Solid base under the tint - without it the page's own plexus
-                      background bleeds through the translucent hue and the whole
-                      diagram reads as washed out (live feedback: "opacity
-                      terrible"). */}
-                  <rect x={band.x} y="0" width={band.w} height="400" rx="14" fill="var(--bg)" />
-                  <rect x={band.x} y="0" width={band.w} height="400" rx="14"
-                    fill={OUTPUT_TAG_HUES[zi % OUTPUT_TAG_HUES.length].bg}
-                    stroke={OUTPUT_TAG_HUES[zi % OUTPUT_TAG_HUES.length].border} strokeWidth="1" />
-                  <rect x={band.x} y="0" width={band.w} height="400" rx="14" fill="url(#hic-zone-sheen)" pointerEvents="none" />
-                </g>
-              ))}
-              {s.zones.map((zone, zi) => (
-                <text key={zone.label} className="hic-in" style={order(zi)} x={HIC_ZONE_BANDS[zi].x + HIC_ZONE_BANDS[zi].w / 2} y="28"
-                  textAnchor="middle" fontSize="11.5" fontWeight="800" letterSpacing="0.1em"
-                  fill="var(--text)">{`${String(zi + 1).padStart(2, '0')} · ${zone.label}`}</text>
-              ))}
-              {HIC_ARROWS.map(a => (
-                <polyline key={a.id} className="hic-in hic-in--wire" style={{ ...order(a.delay * 1.6 + 1), '--o': a.feedback ? 0.5 : a.return ? 0.7 : 0.9 } as CSSProperties} points={a.pts.map(p => p.join(',')).join(' ')}
-                  fill="none" stroke="var(--accent-text)"
-                  strokeWidth={a.feedback ? 1.5 : 2}
-                  strokeDasharray={a.feedback || a.return || a.dashed ? '5 5' : undefined}
-                  strokeLinejoin="round" strokeLinecap="round"
-                  markerEnd="url(#hic-arrowhead)" />
-              ))}
-              {/* Travelling pulse per arrow, showing direction of flow. pathLength
-                  normalises every polyline to 100 units, so one shared dash
-                  pattern moves at the same visual speed on a short arrow and a
-                  long one. Staggered so the pulse propagates left to right
-                  through the pipeline instead of all arrows firing at once. */}
-              {HIC_ARROWS.map(a => (
-                <polyline key={`pulse-${a.id}`} points={a.pts.map(p => p.join(',')).join(' ')}
-                  pathLength={100} className="hic-pulse"
-                  style={{ animationDelay: `${a.delay}s` }} />
-              ))}
-              {Object.entries(HIC_BOX).map(([id, b]) => {
-                const step = stepById(id)
-                if (!step) return null
-                const Icon = HIC_STEP_ICONS[id] ?? IconDatabase
-                return (
-                  <g key={id} className={id === 'hub' ? 'hic-in hic-hub-box' : 'hic-in'} style={order(HIC_ZONE_BANDS.findIndex(z => b.x > z.x && b.x < z.x + z.w) + .6)}>
-                    <rect x={b.x} y={b.y} width={b.w} height={b.h} rx="12" fill="url(#hic-box-grad)" filter="url(#hic-shadow)"
-                      stroke={id === 'hub' ? 'var(--accent-text)' : 'rgba(255,255,255,0.11)'} strokeWidth={id === 'hub' ? 2 : 1} />
-                    {/* top highlight line, the lit edge of a raised card */}
-                    <line x1={b.x + 12} y1={b.y + 0.75} x2={b.x + b.w - 12} y2={b.y + 0.75} stroke="rgba(255,255,255,0.22)" strokeWidth="1" />
-                    <foreignObject x={b.x + 10} y={b.y} width={b.w - 20} height={b.h}>
-                      <div className="hic-box-content">
-                        <div className="hic-box-icon"><Icon size={17} stroke={1.8} /></div>
-                        <div className="hic-box-title">{step.title}</div>
-                        <div className="hic-box-body">{step.body}</div>
-                      </div>
-                    </foreignObject>
-                  </g>
-                )
-              })}
-              {/* Feedback loop's own label, centered on the horizontal leg of its
-                  path - the only arrow in the diagram that needs one, since every
-                  other hand-off is already named by the boxes it connects. */}
-              <text x="580" y="430" textAnchor="middle" fontSize="11" fontWeight="700"
-                fill="var(--text3)" opacity="0.8">{s.feedbackLabel}</text>
-            </svg>
-            </div>
-          </div>
-        </Reveal>
+      <div className="wm-wrap sqm-stage">
+        <div className="sqm-head"><Reveal><h2>{s.heading}</h2><p>{s.sub}</p></Reveal></div>
+        <RouteMap steps={s.zones.flatMap(z => z.steps)} icons={HIC_STEP_ICONS} feedback={s.feedbackLabel} label={s.heading} />
       </div>
     </section>
   )

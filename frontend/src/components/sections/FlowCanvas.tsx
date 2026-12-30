@@ -65,7 +65,8 @@ function start(base: HTMLCanvasElement, over: HTMLCanvasElement) {
       return list.map(({ el, name }, i) => { const b = el.getBoundingClientRect(), seg = use / (deck ? Math.max(1, n - 1) : n), at = top + (deck ? i : i + .5) * seg, h = seg * .17
         return { sc: getScene(name), at, lead: i ? h : at - top + (stages.at(-1)!.prev ? 0 : vh * .12), hold: i < n - 1 ? h : Math.max(tail ? 0 : h, top + (tail ? way - vh * .32 : way) - at), x: b.left, y: b.top - S.top, w: b.width, h: b.height, pin: top, way, alpha: 1, far: i === n - 1 } })
     })
-    if (keys.length) keys.unshift({ ...keys[0], sc: getScene('stream'), at: keys[0].at - keys[0].lead - vh * .7, lead: 0, hold: 0, alpha: 0 })
+    // Steht die erste Zeichnung schon beim Laden im Bild (Squad), ist sie sofort fertig statt halb verformt
+    if (keys.length && keys[0].at - keys[0].lead > vh * .5) keys.unshift({ ...keys[0], sc: getScene('stream'), at: keys[0].at - keys[0].lead - vh * .7, lead: 0, hold: 0, alpha: 0 })
     // Jeder Wechsel braucht Weg: liegen zwei Plätze zu nah beieinander, stehen beide Zeichnungen kürzer still, sonst springt die Form.
     for (let i = 1; i < keys.length; i++) {
       const a = keys[i - 1], b = keys[i], miss = vh * .55 - (b.at - b.lead - a.at - a.hold), give = Math.max(0, a.hold) + Math.max(0, b.lead)
@@ -93,20 +94,28 @@ function start(base: HTMLCanvasElement, over: HTMLCanvasElement) {
     g.save(); g.translate(cx, py(0, 0, 112)); g.scale(1, .56)
     const shade = g.createRadialGradient(0, 0, rad * .45, 0, 0, rad); shade.addColorStop(0, 'rgba(0,0,0,.6)'); shade.addColorStop(.6, 'rgba(0,0,0,.28)'); shade.addColorStop(1, 'rgba(0,0,0,0)')
     g.fillStyle = shade; g.beginPath(); g.arc(0, 0, rad, 0, 7); g.fill(); g.restore()
-    slab(56, 46, 62, '#0f0f12', [26, 25, 28]); slab(56, 24, 22, '#3a3a40', [128, 128, 136])
-    slab(34, 17, 7, paint(sig[0] * .75, sig[1] * .75, sig[2] * .75), sig.map(v => v * .85)); slab(28, 0, 17, '#141418', [52, 52, 58])
-    g.lineWidth = 1; g.strokeStyle = 'rgba(255,255,255,.16)'; g.stroke()
+    const plane = (grow: number, z: number, high: number, rgb: number[], fill: number, edge: number) => {
+      const c = rgb.join(',')
+      slab(grow, z, high, `rgba(${c},${fill})`, rgb.map(v => v * .5))
+      g.lineWidth = 1; g.strokeStyle = `rgba(${c},${edge})`; g.stroke()
+    }
+    g.globalAlpha = .28; slab(56, 84, 8, '#17171c', [70, 70, 78]); g.globalAlpha = 1
+    plane(56, 84, 0, [232, 232, 240], .02, .22)
+    g.globalAlpha = .55; slab(40, 46, 4, '#1a1a20', sig.map(v => v * .7)); g.globalAlpha = 1
+    plane(40, 46, 0, sig, .07, .7)
+    slab(28, 0, 9, '#141418', [52, 52, 58])
+    g.lineWidth = 1; g.strokeStyle = 'rgba(255,255,255,.2)'; g.stroke()
     }
     if (!(part & 2)) return
     // Leuchtband: jede Stufe hat ihr eigenes Muster, beim Übergang laufen die Säulen um
     const lit = (d: number, c: number) => d < 0 ? 0 : 1 + 4 * [.5 + .5 * Math.sin(c * .5), Math.abs(Math.sin(c * 2.4) * Math.cos(c * .31)), Math.exp(-(((c % 26) - 9) ** 2) / 26), 1 - (c % 26) / 26][d]
-    const N = 52, R = 5, dot = Math.max(1, 5.4 * s)
+    const N = 52, R = 5, dot = Math.max(1, 4.2 * s)
     for (let group = 0; group < 2; group++) {
       g.beginPath()
       for (let c = 0; c < N; c++) { const v = lit(sa.device, c) + (lit(sb.device, c) - lit(sa.device, c)) * u
         const f = c / (N - 1), left = f < .56, x = left ? -316 + f / .56 * 632 : 356, y = left ? 276 : 236 - (f - .57) / .43 * 472
         for (let r = 0; r < R; r++) if ((R - r <= v + .5 ? 1 : 0) === group) { const X = px(x, y), Y = py(x, y, 56 + r * 10.5); g.rect(X - dot / 2, Y - dot / 2, dot, dot) } }
-      g.globalAlpha = group ? 1 : .2; g.fillStyle = paint(sig[0], sig[1], sig[2]); g.fill()
+      g.globalAlpha = group ? .8 : .1; g.fillStyle = paint(sig[0], sig[1], sig[2]); g.fill()
     }
     g.globalAlpha = 1
   }
@@ -151,7 +160,7 @@ function start(base: HTMLCanvasElement, over: HTMLCanvasElement) {
 
   const draw = (a: Key, b: Key, u: number, ya: number, yb: number, da: number, db: number) => {
     g.setTransform(dpr, 0, 0, dpr, 0, 0); g.globalAlpha = 1; g.clearRect(0, 0, W, H)
-    const place = (k: Key, y: number) => { const [bw, bh] = k.sc.box; if (k.sc.stretch) { const sx = k.w / bw, sy = Math.min(k.h / bh, sx * 1.5); return [k.x, y + (k.h - bh * sy) / 2, sx, sy] } const s = Math.min(k.w / bw, k.h / bh); return [k.x + (k.w - bw * s) / 2, y + (k.h - bh * s) / 2, s, s] }
+    const place = (k: Key, y: number) => { const [bw, bh] = k.sc.box; if (k.sc.stretch) { const sx = k.w / bw, sy = Math.min(k.h / bh, sx * 1.5); return [k.x, y + (k.h - bh * sy) / 2, sx, sy] } const s = Math.min(k.w / bw, k.h / bh) * (k.sc.device >= 0 && W >= 700 ? .85 : 1); return [k.x + (k.w - bw * s) / 2, y + (k.h - bh * s) / 2, s, s] }
     const A = place(a, ya), B = place(b, yb), sa = a.sc, sb = b.sc, still = u <= 0 || u >= 1
     const fade = (a.alpha + (b.alpha - a.alpha) * ease(u)) * (a.far && !still ? 1 - .62 * Math.sin(Math.PI * u) : 1)
     if (fade < .01) return

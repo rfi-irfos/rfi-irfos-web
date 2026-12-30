@@ -55,7 +55,9 @@ export default function HeroCanvas() {
     const container = containerRef.current
     if (!container) return
 
-    const renderer = new Renderer({ alpha: true, dpr: 1 })
+    // Without WebGL ogl throws here and took the whole home page down; the glow is decoration, so leave it out.
+    let renderer: Renderer
+    try { renderer = new Renderer({ alpha: true, dpr: 1 }) } catch { return }
     const gl = renderer.gl
     gl.canvas.style.width = '100%'
     gl.canvas.style.height = '100%'

@@ -362,7 +362,7 @@ export function BuyerGuideBody({ slug, locale, onAsk }: { slug: BuyerSlug; local
       <Reveal delay={1}><p className="data-lede">{d.lead}</p></Reveal>
       <Reveal delay={2}><div className="svc-hero-actions">
         {slug === 'onboarding' ? <>
-          <a href={localePath(locale, '/') + '#agent-connect'} className="svc-secondary"><IconDeviceDesktopAnalytics size={18} stroke={2} aria-hidden />{de ? 'Agent verbinden' : 'Connect your agent'}</a>
+          <a href={localePath(locale, '/squad/') + '#agent-connect'} className="svc-secondary"><IconDeviceDesktopAnalytics size={18} stroke={2} aria-hidden />{de ? 'Agent verbinden' : 'Connect your agent'}</a>
           <a href={localGuideHref(locale, '/?check=any#domain-check')} className="data-cta"><IconRadar size={18} stroke={2} aria-hidden />{de ? 'Kostenlosen Sofort-Check starten' : 'Try the free instant check'} <IconArrowRight size={17} aria-hidden /></a>
         </> : <>
         <a href={localePath(locale, '/access/')} className="svc-secondary"><IconBook size={18} stroke={2} aria-hidden />{de ? 'Leistungen und Preise' : 'Services and pricing'}</a>

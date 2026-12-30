@@ -147,7 +147,7 @@ function fix() {
 }
 
 /* ---------- Prüfumfang: liegt jeweils auf einer Karte ---------- */
-const card = () => { const s = new Sketch(); s.panel = { x: 0, y: 0, w: 680, h: 440, r: 26, ...CARD }; return s }
+const card = () => { const s = new Sketch(); s.panel = { x: 0, y: 0, w: 680, h: 440, r: 26, ...CARD, fill: [18, 18, 22, 0], edge: [232, 232, 240, 0] }; return s }
 function deps() {
   const s = card(), cx = 340, cy = 220, at = (n: number, r: number) => (i: number) => polar(cx, cy, r, (i + .5) / n * TAU, 1.6), d1 = at(7, 58), d2 = at(21, 118), d3 = at(63, 180)
   ;[58, 118, 180].forEach(r => s.line(arc(cx, cy, r, 0, TAU, 1.6), .13))

@@ -224,22 +224,22 @@ export const DE: Content = {
 
   appPrivacy: {
     steps: [
-      { title: 'Zugang und Kontext', text: 'Die Untersuchung wird auf Basis eines kontrollierten Lesezugriffs eingerichtet. Als Ausgangspunkt dienen GitHub- und GitLab-Repositories, Codearchive, Builds, API-Spezifikationen oder Staging-Umgebungen.' },
-      { title: 'Parallele Untersuchung', text: 'Ein eigens entwickelter Schwarm spezialisierter Agenten untersucht Ihre Codebasis und die damit verbundenen technischen Komponenten. Tausende Prüfungen erfassen Code, Abhängigkeiten, APIs, Endpunkte, Zertifikate, Konfigurationen und Datenflüsse.' },
-      { title: 'Evidenzbasierte Verifikation', text: 'Technische Auffälligkeiten werden zu konkreten Befunden ausgearbeitet, reproduziert und hinsichtlich ihrer Auswirkungen bewertet. Jeder verifizierte Befund enthält einen nachvollziehbaren Angriffspfad, technische Nachweise und, wo möglich, einen ausführbaren Proof of Concept.' },
-      { title: 'Technische Behebung', text: 'Die Ergebnisse werden bis auf Codeebene weitergeführt. Daraus entstehen konkrete Korrekturen, die sich, wo möglich, direkt in die Codebasis übernehmen lassen. Befunde, Nachweise und Änderungen bleiben im Kundenportal dokumentiert und nachvollziehbar.' },
+      { title: 'Sie geben Lesezugriff', text: 'Ein GitHub- oder GitLab-Repository, ein Codearchiv, ein Build, eine API-Spezifikation oder eine Staging-Umgebung: Den Ausgangspunkt bestimmen Sie. An Ihrem Code und Ihren Systemen wird dabei nichts verändert.' },
+      { title: 'Unsere Agenten untersuchen', text: 'Ein spezialisierter Schwarm arbeitet sich nun durch Ihre Codebasis und alles, was damit verbunden ist. Tausende parallele Prüfungen erfassen Code, Abhängigkeiten, APIs, Endpunkte, Zertifikate, Konfigurationen und Datenflüsse.' },
+      { title: 'Jeder Befund wird belegt', text: 'Auffälligkeiten werden reproduziert und auf ihre Auswirkungen bewertet. Was sich bestätigt, sehen Sie samt dem Weg eines Angreifers, den technischen Nachweisen und, wo möglich, einem ausführbaren Proof of Concept.' },
+      { title: 'Sie erhalten die Korrektur', text: 'Jede Schwachstelle verfolgen wir bis in die betroffene Codezeile und entwickeln dafür eine konkrete Änderung, die sich, wo möglich, direkt übernehmen lässt. Im Kundenportal bleibt alles dokumentiert und nachvollziehbar.' },
     ],
-    howLabel: 'Anatomie einer Untersuchung',
+    howLabel: 'So läuft es ab',
     testHeading: 'Domain Security Test',
     testSub: 'Stellen Sie Ihre Domain auf den Prüfstand. Reichen Sie sie für eine erste externe Sicherheitsbewertung Ihrer öffentlich erreichbaren Angriffsfläche ein.',
     scopeLabel: 'Das prüfen wir',
       evidenceLabel: 'Das bekommen Sie',
     scope: [
-      { title: 'Quellcode und Abhängigkeiten', text: 'Secure Code Review Ihres Quellcodes, dazu eingebundene Bibliotheken mit Version und bekannten Schwachstellen (CVE).' },
-      { title: 'Autorisierung und Aktionen', text: 'Wer darf welche Daten lesen, ändern oder löschen, und wo lassen sich Rollen und Rechte umgehen?' },
-      { title: 'Autorisierungslogik der API', text: 'Anmeldung, Tokens und Zugriffskontrolle an REST- und GraphQL-Endpunkten, samt Vertrauensgrenzen zwischen den Diensten.' },
-      { title: 'Zugangsdaten und Datenflüsse', text: 'Offen liegende Schlüssel und Passwörter, eingebettete SDKs und Tracker sowie Daten, die an Dritte abfließen.' },
-      { title: 'Fehlkonfigurationen und Bugs', text: 'Unsichere Voreinstellungen in Cloud und Server, zu weite Berechtigungen und Programmfehler mit Folgen für die Sicherheit.' },
+      { title: 'Quellcode und Abhängigkeiten', text: 'Ihr Quellcode durchläuft ein Secure Code Review, bei dem wir nach Fehlern in Logik und Umsetzung suchen. Dazu kommen alle eingebundenen Bibliotheken: Wir gleichen ihre Versionen mit bekannten Schwachstellen (CVE) ab und zeigen, welche davon Ihre Anwendung betreffen.' },
+      { title: 'Autorisierung und Aktionen', text: 'Wer darf welche Daten lesen, ändern oder löschen? Wir spielen die Rollen Ihrer Anwendung durch und versuchen, ihre Grenzen zu umgehen, etwa mit dem Konto eines anderen Kunden oder einer Aktion, die nur Administratoren zusteht.' },
+      { title: 'Autorisierungslogik der API', text: 'An REST- und GraphQL-Endpunkten prüfen wir Anmeldung, Tokens und Zugriffskontrolle. Ebenso wichtig sind die Vertrauensgrenzen zwischen den Diensten, denn oft verlässt sich einer darauf, dass ein anderer bereits kontrolliert hat.' },
+      { title: 'Zugangsdaten und Datenflüsse', text: 'Offen liegende Schlüssel und Passwörter im Code oder in einem Build öffnen Angreifern direkt die Tür. Darüber hinaus verfolgen wir, welche Daten Ihre Anwendung über eingebettete SDKs und Tracker an Dritte weitergibt.' },
+      { title: 'Fehlkonfigurationen und Bugs', text: 'Unsichere Voreinstellungen in Cloud und Server oder zu weite Berechtigungen bleiben im Alltag leicht unbemerkt. Wir stellen sie dem sicheren Sollzustand gegenüber und untersuchen zusätzlich Programmfehler, die sich für einen Angriff ausnutzen lassen.' },
     ],
     report: {
       end: 'Alles zusammen im Prüfbericht',
@@ -946,6 +946,8 @@ export const DE: Content = {
     overview: {
       heading: 'Direkt aus unserer eigenen Produktion',
       columns: { monitors: 'Überwacht', detects: 'Erkennt', output: 'Sie bekommen' },
+      more: 'Alle Punkte zeigen',
+      less: 'Weniger zeigen',
     },
     agents: {
       atlas: {

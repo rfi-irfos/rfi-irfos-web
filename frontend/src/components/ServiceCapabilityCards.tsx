@@ -11,10 +11,13 @@ import { type TileText } from './serviceDetails'
 
 type ModalAction = { label: string; href: string }
 type Talk = { label: string; open: (topic: string) => void }
-type Props = { cards: [string, string][]; details: TileText[]; icons: TablerIcon[]; hue: (i: number) => CSSProperties; closeLabel: string; labels?: string[]; tileDescriptions?: string[]; actions?: (ModalAction | undefined)[]; talk?: Talk; deck?: { title: string; plots: PlotName[]; more: string; back: string } }
+type Props = { cards: [string, string][]; details: TileText[]; icons: TablerIcon[]; hue: (i: number) => CSSProperties; closeLabel: string; labels?: (string | undefined)[]; tileDescriptions?: string[]; actions?: (ModalAction | undefined)[]; talk?: Talk; deck?: { title: string; plots: PlotName[]; more: string; back: string } }
 
 const MOTION = { duration: 320, easing: 'cubic-bezier(.2,.8,.2,1)' }
-const DIVE = { duration: 900, easing: 'cubic-bezier(.45,.05,.1,1)' }
+const DIVE = { duration: 1150, easing: 'cubic-bezier(.6,0,.16,1)' }, DIVE_OUT = 800
+// Played backwards by turning the frames around, so closing starts and lands as softly as opening.
+const flip = (frames: Keyframe[]) => [...frames].reverse().map(f => typeof f.offset === 'number' ? { ...f, offset: 1 - f.offset } : f)
+const plotScale = (r: DOMRect) => Math.min(r.width / 560, r.height / 490) // as drawPlot fits its picture
 const still = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 export function ServiceCapabilityCards({ cards, details, icons, hue, closeLabel, labels = [], tileDescriptions = [], actions = [], talk, deck }: Props) {
@@ -44,16 +47,26 @@ function Detail({ title, text, Icon, style, from, opener, closeLabel, plot, acti
 
   const motion = plot ? DIVE : MOTION, parts = text.filter((part): part is string => !!part?.trim())
 
-  // Only transform and opacity move: the panel (or the drawing, when diving in) grows out of the tile and returns into it.
+  // The panel grows out of the tile and returns into it. Diving in, the tile itself opens to the full screen
+  // (its outline is a clip on the ground) and the drawing travels along on the same curve.
   const play = useCallback((direction: 'in' | 'out') => {
-    const el = plot ? panel.current!.querySelector('figure')! : panel.current!, to = el.getBoundingClientRect(), k = to.width / el.offsetWidth || 1
+    const el = plot ? panel.current!.querySelector('figure')! : panel.current!
+    el.getAnimations().forEach(a => a.cancel()) // closing halfway through opening must measure the resting place
+    const to = el.getBoundingClientRect(), k = to.width / el.offsetWidth || 1
     const dx = from.left + from.width / 2 - (to.left + to.width / 2), dy = from.top + from.height / 2 - (to.top + to.height / 2)
-    const frames = [{ opacity: 0, transform: `translate(${dx / k}px, ${dy / k}px) scale(${plot ? from.width / to.width : Math.max(0.4, from.width / to.width * 0.8)})` }, { opacity: 1, transform: 'none' }]
-    if (plot) frames[0].opacity = 1
-    const timing: KeyframeAnimationOptions = { ...motion, duration: still() ? 0 : direction === 'out' && plot ? 460 : motion.duration, fill: 'both', direction: direction === 'in' ? 'normal' : 'reverse' }
+    const frames = [{ opacity: 0, transform: `translate(${dx / k}px, ${dy / k}px) scale(${plot ? plotScale(from) / plotScale(to) : Math.max(0.4, from.width / to.width * 0.8)})` }, { opacity: 1, transform: 'none' }]
+    if (plot) {
+      const ground = veil.current!, tile = opener.closest('article')!.getBoundingClientRect(), all = ground.getBoundingClientRect()
+      const edge = [tile.top - all.top, all.right - tile.right, all.bottom - tile.bottom, tile.left - all.left].map(v => `${v / k}px`).join(' ')
+      const way = (f: Keyframe[]) => direction === 'in' ? f : flip(f), timing: KeyframeAnimationOptions = { duration: still() ? 0 : direction === 'in' ? DIVE.duration : DIVE_OUT, easing: DIVE.easing, fill: 'both' }
+      ground.animate(way([{ opacity: 0 }, { opacity: 1, offset: .1 }, { opacity: 1 }]), timing)
+      ground.animate(way([{ clipPath: `inset(${edge} round 28px)`, backgroundColor: '#1c1c21' }, { clipPath: 'inset(0px 0px 0px 0px round 0px)', backgroundColor: '#101014' }]), timing)
+      return el.animate(way([{ transform: frames[0].transform }, { transform: 'none' }]), timing)
+    }
+    const timing: KeyframeAnimationOptions = { ...motion, duration: still() ? 0 : motion.duration, fill: 'both', direction: direction === 'in' ? 'normal' : 'reverse' }
     veil.current!.animate([{ opacity: 0 }, { opacity: 1 }], timing)
     return el.animate(frames, timing)
-  }, [from, plot, motion])
+  }, [from, plot, motion, opener])
 
   const leave = useCallback(() => {
     if (closing.current) return
@@ -62,7 +75,7 @@ function Detail({ title, text, Icon, style, from, opener, closeLabel, plot, acti
     const end = () => { if (ended) return; ended = true; onDone(); opener.focus({ preventScroll: true }) }
     // A busy phone can hold an animation back; the timer makes sure the pop-up always goes away.
     panel.current!.toggleAttribute('data-out', true)
-    play('out').finished.then(end)
+    play('out').finished.then(end, () => undefined)
     window.setTimeout(end, motion.duration + 200)
   }, [motion, play, onDone, opener])
 
@@ -96,7 +109,7 @@ function Detail({ title, text, Icon, style, from, opener, closeLabel, plot, acti
     return () => { root.style.overflow = prev.overflow; document.body.style.paddingRight = prev.pad }
   }, [])
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!history.state?.svcDetail) history.pushState({ svcDetail: true }, '')
     play('in')
     closeBtn.current?.focus({ preventScroll: true })
@@ -124,10 +137,10 @@ function Detail({ title, text, Icon, style, from, opener, closeLabel, plot, acti
     return () => { window.removeEventListener('keydown', onKey); window.removeEventListener('popstate', leave) }
   }, [close, leave])
 
-  // Diving in (Simeon 29.12.2026): the drawing moves out of its card to the left edge, the text writes itself beside it.
+  // Diving in (Simeon 29.12.2026): the card opens to the full screen, its drawing settles half beyond the left edge, the text writes itself beside it.
   if (plot) return <div ref={panel} className="plt-dive" role="dialog" aria-modal="true" aria-labelledby="svc-modal-title">
     <div ref={veil} className="plt-dive__ground" />
-    <figure><DiveArt name={plot} /></figure>
+    <figure><DiveArt name={plot} source={opener.closest('article')!.querySelector('canvas')!} rest={DIVE.duration / 1000} /></figure>
     <div className="plt-dive__text">
       <h2 id="svc-modal-title">{title}</h2>
       {parts.map((part, n) => <p key={n}><Words text={part} from={parts.slice(0, n).join(' ').split(' ').length} /></p>)}

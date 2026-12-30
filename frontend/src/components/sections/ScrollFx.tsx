@@ -165,10 +165,10 @@ export function ContactStage({ title, text, mailHeading, mails, policy, sent, ba
 
 export function ClearanceStage({ id, title, text, children }: { id: string; title: string; text: string; children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null)
-  // Titel, Text und Kopierfeld passen am Handy nicht in eine Bildhöhe, daher dort im normalen Fluss.
-  useScrub(ref, useMobile(900) ? 'view' : 'pin')
+  // Steht im Squad zwischen zwei normalen Abschnitten, daher im normalen Fluss: eine stehende Bühne lässt darüber eine halbe Bildhöhe leer.
+  useScrub(ref, 'view')
   return (
-    <div ref={ref} className="irf-rail irf-rail--flow" style={{ '--len': 2 } as CSSProperties}>
+    <div ref={ref} className="irf-rail irf-rail--flow">
       <div className="irf-stage">
         <div data-scene className="irf-act irf-act--drop">
           <div className="irf-act__text"><h2 id={id}><Words text={title} /></h2><p>{text}</p>{children}</div>

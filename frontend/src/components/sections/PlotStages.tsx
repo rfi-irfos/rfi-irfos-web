@@ -1,6 +1,6 @@
 // Bewegte Abschnitte der Unterseiten: Ablauf als Strang, Kartenfahrt, Bereichskarten, 24-Stunden-Uhr.
 // Die Texte sind normales HTML und stehen immer vollständig im Dokument, die Bilder zeichnet lib/flow/plots.
-import { useEffect, useRef, type CSSProperties, type ReactNode, type RefObject } from 'react'
+import { useEffect, useLayoutEffect, useRef, type CSSProperties, type ReactNode, type RefObject } from 'react'
 import { useScrub, useSwipe } from '../../hooks/useScrub'
 import { clamp, drawClock, drawPlot, type PlotName } from '../../lib/flow/plots'
 import { makeRiver, type River } from '../../lib/flow/river'
@@ -31,17 +31,19 @@ function useFrames(ref: RefObject<HTMLCanvasElement | null>, frame: (now: number
 }
 // Kleine Zeichnungen in 2D: pen() leert die Fläche und wird nur geholt, wenn wirklich neu gezeichnet wird.
 type Paint = (now: number, dt: number, pen: () => { c: CanvasRenderingContext2D; w: number; h: number } | null) => void
-function usePaint(ref: RefObject<HTMLCanvasElement | null>, paint: Paint) {
-  useFrames(ref, (now, dt) => paint(now, dt, () => {
-    const el = ref.current, c = el?.getContext('2d'), w = el?.clientWidth, h = el?.clientHeight
-    if (!el || !c || !w || !h) return null
-    // Die Seite steht auf zoom .9: nur mit der tatsächlichen Breite trifft jeder Bildpunkt genau einen Bildschirmpunkt.
-    // Auf einfachen Bildschirmen zusätzlich doppelt so fein zeichnen, damit dünne Linien sauber bleiben.
-    const dpr = window.devicePixelRatio || 1, d = el.getBoundingClientRect().width / w * (dpr < 1.5 ? dpr * 2 : Math.min(dpr, 2)), W = Math.round(w * d), H = Math.round(h * d)
-    if (el.width !== W || el.height !== H) { el.width = W; el.height = H }
-    c.setTransform(d, 0, 0, d, 0, 0); c.globalAlpha = 1; c.clearRect(0, 0, w, h)
-    return { c, w, h }
-  }))
+function penFor(el: HTMLCanvasElement | null, scale: (el: HTMLCanvasElement) => number) {
+  const c = el?.getContext('2d'), w = el?.clientWidth, h = el?.clientHeight
+  if (!el || !c || !w || !h) return null
+  const d = scale(el), W = Math.round(w * d), H = Math.round(h * d)
+  if (el.width !== W || el.height !== H) { el.width = W; el.height = H }
+  c.setTransform(d, 0, 0, d, 0, 0); c.globalAlpha = 1; c.clearRect(0, 0, w, h)
+  return { c, w, h }
+}
+// Die Seite steht auf zoom .9: nur mit der tatsächlichen Breite trifft jeder Bildpunkt genau einen Bildschirmpunkt.
+// Auf einfachen Bildschirmen zusätzlich doppelt so fein zeichnen, damit dünne Linien sauber bleiben.
+const fine = (el: HTMLCanvasElement) => { const dpr = window.devicePixelRatio || 1; return el.getBoundingClientRect().width / el.clientWidth * (dpr < 1.5 ? dpr * 2 : Math.min(dpr, 2)) }
+function usePaint(ref: RefObject<HTMLCanvasElement | null>, paint: Paint, scale = fine) {
+  useFrames(ref, (now, dt) => paint(now, dt, () => penFor(ref.current, scale)))
 }
 
 /* ---------- Ablauf als Strang: eine Folge von Stationen, die beim Scrollen vorbeizieht ---------- */
@@ -132,16 +134,25 @@ export function TileArt({ name, i, n }: { name: PlotName; i: number; n: number }
 }
 
 /* ---------- Zeichnung, die beim ersten Erscheinen entsteht und sich danach nur bewegt, wenn ihre Karte vorne ist oder gezeigt wird ---------- */
+// Stand der Zeichnung (u = Aufbau, t = Zeit). Karte und große Ansicht teilen ihn, damit beim Öffnen und Schließen nichts springt.
+type Clock = { u: number; t: number }
+const clocks = new WeakMap<Element, Clock>()
+function clockOf(el: Element) {
+  let clock = clocks.get(el)
+  if (!clock) clocks.set(el, clock = { u: 0, t: 0 })
+  return clock
+}
 function CardArt({ name }: { name: PlotName }) {
-  const ref = useRef<HTMLCanvasElement>(null), u = useRef(0), t = useRef(0), was = useRef('')
+  const ref = useRef<HTMLCanvasElement>(null), was = useRef('')
   usePaint(ref, (now, dt, pen) => {
-    const el = ref.current!, live = !!now && el.closest('article')!.matches('[data-on], :hover')
-    u.current = now ? clamp(u.current + dt / 2) : 1
-    if (live) t.current += dt
-    const key = `${u.current}|${t.current}|${el.clientWidth}|${el.clientHeight}|${document.documentElement.dataset.theme}`
+    const el = ref.current!, card = el.closest('article')!, clock = clockOf(el)
+    if (card.hasAttribute('data-away')) return // die große Ansicht führt die Uhr
+    clock.u = now ? clamp(clock.u + dt / 2) : 1
+    if (now && card.matches('[data-on], :hover')) clock.t += dt
+    const key = `${clock.u}|${clock.t}|${el.clientWidth}|${el.clientHeight}|${document.documentElement.dataset.theme}`
     if (key === was.current) return
     const p = pen()
-    if (p) { was.current = key; drawPlot(p.c, name, p.w, p.h, u.current, t.current) }
+    if (p) { was.current = key; drawPlot(p.c, name, p.w, p.h, clock.u, clock.t) }
   })
   return <canvas ref={ref} aria-hidden="true" />
 }
@@ -186,10 +197,28 @@ export function Bento({ items }: { items: { text: string; plot: PlotName }[] }) 
   return <div ref={ref} className="plt-bento">{items.map(f => <article key={f.text} data-scene><p>{f.text}</p><CardArt name={f.plot} /></article>)}</div>
 }
 
-/* ---------- Zeichnung beim Eintauchen: steht sofort fertig da und bewegt sich weiter ---------- */
-export function DiveArt({ name }: { name: PlotName }) {
-  const ref = useRef<HTMLCanvasElement>(null)
-  usePaint(ref, (now, _dt, pen) => { const p = pen(); if (p) drawPlot(p.c, name, p.w, p.h, 1, now / 1000) })
+/* ---------- Zeichnung beim Eintauchen: übernimmt den Stand der Karte, ruht während des Flugs und läuft danach sanft an ---------- */
+// Die Feinheit hängt hier nicht an der sichtbaren Breite: die ändert sich im Flug, und jede Änderung legte die Fläche neu an.
+const steady = () => (parseFloat(getComputedStyle(document.documentElement).zoom) || 1) * Math.min(window.devicePixelRatio || 1, 2)
+// Ohne Karte als Quelle (World Model) steht sie sofort fertig da.
+export function DiveArt({ name, source, rest = 0 }: { name: PlotName; source?: Element; rest?: number }) {
+  const ref = useRef<HTMLCanvasElement>(null), age = useRef(0), was = useRef('')
+  const paint = (pen: () => ReturnType<typeof penFor>) => {
+    const el = ref.current!, clock = clockOf(source ?? el), key = `${clock.u}|${clock.t}|${el.clientWidth}|${el.clientHeight}|${document.documentElement.dataset.theme}`
+    if (key === was.current) return
+    const p = pen()
+    if (p) { was.current = key; drawPlot(p.c, name, p.w, p.h, clock.u, clock.t) }
+  }
+  // Das erste Bild steht, bevor die Karte ihre Zeichnung abgibt.
+  useLayoutEffect(() => { if (source) paint(() => penFor(ref.current, steady)) })
+  usePaint(ref, (now, dt, pen) => {
+    const clock = clockOf(source ?? ref.current!)
+    age.current += dt
+    if (!source || !now) clock.u = 1
+    if (!now) { paint(pen); return }
+    if (age.current > rest && !ref.current!.closest('[data-out]')) { clock.u = clamp(clock.u + dt / 2); clock.t += dt * clamp((age.current - rest) / .8) }
+    paint(pen)
+  }, source ? steady : fine)
   return <canvas ref={ref} aria-hidden="true" />
 }
 

@@ -248,22 +248,22 @@ export const EN = {
 
   appPrivacy: {
     steps: [
-      { title: 'Access and context', text: 'The assessment is established through controlled read access. Its starting point can be a GitHub or GitLab repository, a code archive, a build, an API specification or a staging environment.' },
-      { title: 'Agent-driven investigation', text: 'A purpose-built swarm of specialized agents examines your codebase and its connected technical components. Thousands of parallel tests cover code, dependencies, APIs, endpoints, certificates, configurations and data flows.' },
-      { title: 'Evidence-based verification', text: 'Technical observations are developed into actionable findings, reproduced and assessed for their potential impact. Each verified finding includes a traceable attack path, supporting technical evidence and, where possible, an executable proof of concept.' },
-      { title: 'Engineering remediation', text: 'Findings are carried through to the code level. Concrete fixes are developed and, where possible, prepared for direct integration into the codebase. Findings, evidence and changes remain documented and traceable in the customer portal.' },
+      { title: 'You grant read access', text: 'A GitHub or GitLab repository, a code archive, a build, an API specification or a staging environment: you choose our starting point. Nothing in your code or systems gets changed.' },
+      { title: 'Our agents investigate', text: 'A specialized swarm now works through your codebase and everything connected to it. Thousands of parallel tests cover code, dependencies, APIs, endpoints, certificates, configurations and data flows.' },
+      { title: 'Every finding is proven', text: 'Anything suspicious gets reproduced and assessed for impact. For whatever holds up, you see how an attacker would get there, the technical evidence and, where possible, an executable proof of concept.' },
+      { title: 'You receive the fix', text: 'We trace each vulnerability to the affected line of code and develop a concrete change, ready to apply where possible. Your customer portal keeps everything documented and traceable.' },
     ],
-    howLabel: 'Anatomy of an investigation',
+    howLabel: 'How this works',
     testHeading: 'Domain Security Test',
     testSub: 'Put your domain under audit. Submit it for an initial external security assessment of your publicly accessible attack surface.',
     scopeLabel: 'What we examine',
     evidenceLabel: 'What you receive',
     scope: [
-      { title: 'Source and dependencies', text: 'Secure code review of your source, plus the third-party libraries you use, their versions and known vulnerabilities (CVE).' },
-      { title: 'Authorization and actions', text: 'Who can read, change or delete which data, and where can roles and permissions be bypassed?' },
-      { title: 'API authorization logic', text: 'Login, tokens and access control on REST and GraphQL endpoints, including the trust boundaries between services.' },
-      { title: 'Credentials and data flows', text: 'Exposed keys and passwords, embedded SDKs and trackers, and data that flows to third parties.' },
-      { title: 'Misconfigurations and bugs', text: 'Insecure defaults in cloud and servers, overly broad permissions and software defects with security impact.' },
+      { title: 'Source and dependencies', text: 'Your source goes through a secure code review that looks for flaws in logic and implementation. We then match the versions of every third-party library you use against known vulnerabilities (CVE) and show which of them affect your application.' },
+      { title: 'Authorization and actions', text: 'Who can read, change or delete which data? We play through the roles in your application and try to get past their limits, for example with the account of another customer or an action reserved for administrators.' },
+      { title: 'API authorization logic', text: 'On REST and GraphQL endpoints we test login, tokens and access control. The trust boundaries between services matter just as much, because one service often assumes that another has already done the checking.' },
+      { title: 'Credentials and data flows', text: 'Exposed keys and passwords in code or in a build hand attackers a direct way in. We also trace which data your application passes on to third parties through embedded SDKs and trackers.' },
+      { title: 'Misconfigurations and bugs', text: 'Insecure defaults in cloud and servers or overly broad permissions easily go unnoticed in daily work. We compare them with the secure target state and also examine software defects that an attacker could exploit.' },
     ],
     report: {
       end: 'All of it in one security report',
@@ -979,6 +979,8 @@ export const EN = {
     overview: {
       heading: 'Selected From Our Own Production',
       columns: { monitors: 'Monitors', detects: 'Detects', output: 'You get' },
+      more: 'Show all points',
+      less: 'Show less',
     },
     agents: {
       atlas: {
