@@ -7,17 +7,14 @@ Chains free, unauthenticated public sources:
 Falls back gracefully if one source is blocked. No API key, no billing.
 """
 from __future__ import annotations
-import urllib.request, ssl, json, urllib.parse, re
+import urllib.request, json, urllib.parse, re
 
-CTX = ssl.create_default_context()
-CTX.check_hostname = False
-CTX.verify_mode = ssl.CERT_NONE
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/124 Safari/537.36"
 
 
 def _fetch(url: str, headers: dict | None = None, timeout: int = 12) -> str:
     req = urllib.request.Request(url, headers=headers or {"User-Agent": UA})
-    return urllib.request.urlopen(req, timeout=timeout, context=CTX).read().decode("utf-8", "ignore")
+    return urllib.request.urlopen(req, timeout=timeout).read().decode("utf-8", "ignore")
 
 
 def _wiki(query: str, limit: int = 8) -> list[dict]:
